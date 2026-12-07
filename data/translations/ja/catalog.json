@@ -1,0 +1,230 @@
+{
+  "items": {
+    "ai-adoption-maturity-model": {
+      "title": "AI 導入成熟度モデル",
+      "description": "インライン補完からエージェントチームのオーケストレーションまで、AI を活用する 5 つの段階を解説します。",
+      "lessonTitles": {
+        "main": "AI 導入成熟度モデル"
+      }
+    },
+    "ai-durable-skills-framework": {
+      "title": "AI 持続的スキルフレームワーク",
+      "description": "AI ツールやエージェントと協働し、AI が業務の一部となった環境で的確に思考するために必要なスキルを解説します。",
+      "lessonTitles": {
+        "main": "AI 持続的スキルフレームワーク"
+      }
+    },
+    "ai-foundations": {
+      "title": "AI の基礎",
+      "description": "AI モデルが応答を生成する仕組みを理解し、モデルの選定、ハルシネーションの見抜き方、トークンコストの読み方、コンテキスト管理、エージェントへの作業委任までを学びます。",
+      "lessonTitles": {
+        "intro-to-ai-models": "AI モデル入門",
+        "spotting-hallucinations": "ハルシネーションを見抜く",
+        "how-usage-is-measured": "利用量の計測方法",
+        "what-the-model-can-see": "モデルが参照できる範囲",
+        "letting-the-model-act": "モデルにアクションを実行させる",
+        "tools-in-a-loop": "ループ内でのツール実行",
+        "quiz": "確認クイズ"
+      }
+    },
+    "cloud-agents-and-automations-building-a-self-driving-codebase": {
+      "title": "クラウドエージェントと自動化",
+      "description": "エージェントの並列実行や変更内容の確認から、セキュリティエージェント、各種自動化まで、エージェント作業をクラウドへ移行する方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "coding-agents": {
+      "title": "コーディングエージェント",
+      "description": "トークンやコンテキストの基本から、コードベースの探索、機能開発、バグ修正、テストまで、AI モデルとコーディングエージェントの仕組みを学びます。",
+      "lessonTitles": {
+        "working-with-agents": "エージェントとの協働",
+        "understanding-your-codebase": "コードベースの理解",
+        "developing-features": "機能の開発",
+        "finding-and-fixing-bugs": "バグの特定と修正",
+        "reviewing-and-testing-code": "コードのレビューとテスト",
+        "customizing-agents": "エージェントのカスタマイズ",
+        "putting-it-all-together": "総合実践"
+      }
+    },
+    "directing-agents": {
+      "title": "エージェントの指揮",
+      "description": "Grok Build で複数のエージェントを同時に指揮する方法を学びます。各エージェントへの適切なコンテキスト提供から、ルールの共有、ツール連携、タスク分割までを解説します。",
+      "lessonTitles": {
+        "choose-the-work-youll-hand-to-your-agents": "エージェントに任せる作業を選ぶ",
+        "check-what-fills-your-agents-context-window": "エージェントのコンテキストウィンドウを消費する要素を確認する",
+        "point-each-agent-at-the-context-it-needs": "各エージェントに必要なコンテキストを提示する",
+        "start-a-new-agent-when-context-grows": "コンテキストが増大したら新しいエージェントを開始する",
+        "choose-between-a-rule-and-a-skill": "ルールとスキルの使い分けを選ぶ",
+        "turn-an-instruction-you-repeat-into-a-skill": "繰り返す指示をスキル化する",
+        "share-a-skill-with-your-team-from-the-repo": "リポジトリからチームとスキルを共有する",
+        "connect-only-the-mcp-servers-your-workflow-needs": "ワークフローに必要な MCP サーバーのみを接続する",
+        "package-your-teams-tool-workflow-as-a-plugin": "チームのツールワークフローをプラグインとしてパッケージ化する",
+        "choose-how-to-split-a-task-across-agents": "複数エージェントへのタスク分割方法を選ぶ",
+        "set-up-a-plan-and-subagents-before-you-launch": "実行前にプランとサブエージェントを準備する",
+        "run-a-task-with-multitask-and-review-the-result": "/multitask でタスクを実行し結果を確認する",
+        "quiz": "確認クイズ"
+      }
+    },
+    "getting-started-with-grok-build": {
+      "title": "Grok Build 入門",
+      "description": "モードの選択や Auto 機能の活用から変更のレビュー、ルールの設定まで、実際のコーディング作業を Grok Build に任せる方法を学びます。",
+      "lessonTitles": {
+        "what-is-grok-build": "Grok Build とは",
+        "find-the-work-an-agent-can-do-for-you": "エージェントに任せられる作業を見つける",
+        "open-a-codebase-you-know-in-grok-build": "馴染みのあるコードベースを Grok Build で開く",
+        "choose-ai-assisted-or-agent-first-work": "AI アシスト型とエージェント主導型の作業を選ぶ",
+        "give-the-agent-what-it-needs-to-do-good-work": "エージェントが質の高い作業を行うために必要な情報を与える",
+        "match-the-mode-to-the-task": "タスクに合わせてモードを選ぶ",
+        "review-steer-and-rewind-the-agents-changes": "エージェントの変更をレビュー・誘導・巻き戻しする",
+        "let-auto-pick-the-model-for-each-task": "タスクごとに Auto にモデルを選ばせる",
+        "set-rules-so-the-agent-follows-your-standards": "エージェントが開発標準に従うようルールを設定する",
+        "connect-tools-with-mcp-and-track-work-in-canvas": "MCP でツールを接続し Canvas で作業を追跡する",
+        "work-within-your-organizations-controls": "組織のガバナンス管理下で作業する",
+        "complete-a-real-task-from-prompt-to-approved-changes": "プロンプト入力から変更承認まで実際のタスクを完了する",
+        "quiz": "確認クイズ"
+      }
+    },
+    "grok-bot-best-practices": {
+      "title": "Grok Bot ベストプラクティス",
+      "description": "Grok Bot で実際の業務を着実に進めるための 20 の実践的なヒントを紹介します。",
+      "lessonTitles": {
+        "main": "Grok Bot ベストプラクティス"
+      }
+    },
+    "grok-bot-for-admins": {
+      "title": "管理者向け Grok Bot",
+      "description": "MCP やネットワークのガードレールから、クラウド VM のセキュリティ、Team Bots、利用上限の設定まで、組織全体へ安全に Grok Bot を展開する方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "grok-bot-for-customer-support": {
+      "title": "カスタマーサポート向け Grok Bot",
+      "description": "サポートチケットの回答やフラグ付けから、アラート対応のルーティン、承認済み返金処理、ヘルプ記事の修正まで、Grok Bot にサポート業務を任せる方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "grok-bot-for-enterprise-teams": {
+      "title": "エンタープライズチーム向け Grok Bot",
+      "description": "ブラウザ操作タスクやルーティンの教育から、音声サポート対応、コード修正まで、部門横断でチームの一員として Grok Bot を活用する方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "grok-bot-for-financial-services": {
+      "title": "金融サービス向け Grok Bot",
+      "description": "個人用リサーチボットから、エクスポージャー分析、コンプライアンス、投資委員会（IC）メモ向けの管理者所有 Team Bots まで、ガバナンスの効いたアナリストワークフローを構築する方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "grok-bot-for-gtm-from-prospecting-to-customer-calls": {
+      "title": "GTM 向け Grok Bot",
+      "description": "受信トレイの整理や商談準備から、リード開拓、売上予測、アカウントプランニング、ボットへのワークフロー指導まで、Grok Bot で週次の営業業務を回す方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "grok-bot-for-marketing": {
+      "title": "マーケティング向け Grok Bot",
+      "description": "マーケティング業務ですでに 1 体のボットに作業を任せている方は、ローンチ業務を専門ボット群へ分割して進めることができます。",
+      "lessonTitles": {
+        "set-up-your-chief-of-staff-first": "まずチーフ・オブ・スタッフを設定する",
+        "split-your-launch-into-bot-jobs": "ローンチ業務をボットのジョブに分割する",
+        "connect-your-marketing-stack-to-bots": "マーケティングスタックをボットに接続する",
+        "add-and-customize-1-marketing-template": "マーケティングテンプレートを 1 つ追加してカスタマイズする",
+        "try-it-start-your-chief-of-staff": "実践：チーフ・オブ・スタッフを起動する",
+        "find-positioning-gaps-against-competitors": "競合に対するポジショニングのギャップを見つける",
+        "turn-doc-comments-into-a-revised-brief": "ドキュメントのコメントを反映してブリーフを改訂する",
+        "build-the-page-and-paused-ad-shell": "ページと一時停止状態の広告構成を作成する",
+        "make-the-call-from-a-campaign-readout": "キャンペーン結果レポートから判断を下す",
+        "try-it-find-your-positioning-gaps": "実践：ポジショニングのギャップを見つける",
+        "try-it-revise-a-real-brief": "実践：実際のブリーフを改訂する",
+        "run-campaigns-through-1-project-manager-bot": "1 体のプロジェクトマネージャーボットを通じてキャンペーンを運用する",
+        "triage-your-ops-queue-with-bots": "ボットで運用キューをトリアージする",
+        "guard-spend-publishing-and-sends": "予算・公開・送信をガードする",
+        "try-it-hand-off-1-real-campaign": "実践：実際のキャンペーンを 1 つ引き継ぐ",
+        "quiz": "確認クイズ"
+      }
+    },
+    "grok-build-for-admins": {
+      "title": "管理者向け Grok Build",
+      "description": "サインインやチーム管理から、モデル・利用上限の設定、エージェント権限、利用状況データまで、企業向けの安全なエージェント管理体制を構築する方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "introduction-to-grok-bot": {
+      "title": "Grok Bot 入門",
+      "description": "最初の専用ボットの作成やアプリ連携から、スキル、ルーティン、承認設定、安全なチーム運用まで、Grok Bot を実際の業務に活用する方法を学びます。",
+      "lessonTitles": {
+        "meet-grok-bot": "Grok Bot の紹介",
+        "set-up-your-primary-bot": "メインボットを設定する",
+        "decide-when-to-use-a-focused-bot": "専用ボットを使うタイミングを見極める",
+        "create-a-focused-bot": "専用ボットを作成する",
+        "point-the-bot-at-your-work": "ボットに業務対象を指示する",
+        "finish-one-real-task-end-to-end": "実際のタスクを最初から最後まで完了する",
+        "write-standing-preferences-that-stick": "継続的に適用される基本設定を記述する",
+        "turn-a-workflow-into-a-skill": "ワークフローをスキル化する",
+        "create-a-routine-that-runs-alone": "自動で実行されるルーティンを作成する",
+        "build-a-small-specialist-roster": "小規模な専門ボットチームを編成する",
+        "add-connected-apps-and-accounts": "連携アプリとアカウントを追加する",
+        "finish-jobs-without-a-connected-app": "アプリ連携なしでジョブを完了する",
+        "keep-work-moving-from-mobile": "モバイルから業務を進め続ける",
+        "set-allow-and-ask-rules": "許可ルールと確認ルールを設定する",
+        "test-a-workflow-before-you-trust-it": "運用前にワークフローをテストする",
+        "share-a-bot-with-your-team": "チームとボットを共有する",
+        "quiz": "確認クイズ"
+      }
+    },
+    "meet-grok-bot-your-team-of-ai-agents": {
+      "title": "Grok Bot の紹介：あなたの AI エージェントチーム",
+      "description": "作業の振り分けやスキルの追加から、ルーティン、アクション設定、エンジニアリングペルソナまで、Grok Bot エージェントのチームと協働する方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "model-selection-token-efficiency": {
+      "title": "モデル選択とトークン効率",
+      "description": "トークンコストの要因から、モデルの選定、推論負荷（effort）レベル、Auto 機能、根拠に基づいたプロンプトまで、エージェント実行ごとのコストを抑える方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "rules-skills-and-mcps": {
+      "title": "ルール、スキル、および MCP",
+      "description": "ルールの配置場所の判断から、ルールの記述、スキルの管理、Model Context Protocol サーバーの接続まで、エージェントの出力をコントロールする方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "ship-code-at-scale-with-grok-bot-and-cursor": {
+      "title": "Grok Bot と Cursor で大規模にコードを出荷する",
+      "description": "遅いエンジニアリングの引き継ぎからマルチプレイヤースレッドへ移行し、共有再現環境用の Team Bots やクラウド環境からコード定義の BDK ボットまでを構築する方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    },
+    "spacexsi-for-higher-education": {
+      "title": "高等教育機関向け SpaceXSI",
+      "description": "学生からの受信トレイのトリアージや電話受付から、ADA アクセシビリティ監査、Web サイト修正まで、キャンパス全体で Grok Bot、Grok Voice、Grok Build を活用する方法を学びます。",
+      "lessonTitles": {
+        "watch-the-recording": "録画を視聴する",
+        "session-notes": "セッションノート"
+      }
+    }
+  }
+}

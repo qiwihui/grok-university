@@ -1,0 +1,123 @@
+<div id="reviewing-and-testing-code-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="reviewing-and-testing-code-watch" aria-selected="true">動画を見る</li><li tabindex="0" role="tab" aria-controls="reviewing-and-testing-code-read" aria-selected="false">記事を読む</li></ul><main>
+<div id="reviewing-and-testing-code-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/H9pe4ol02Gwai6JMWA849qbPQuguzO902ak003HPpJWesI?accent-color=%23EB5600&player=mux-player" title="コードのレビューとテスト" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="reviewing-and-testing-code-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>コーディングエージェントは大量のコードを生成できますが、それは技術的負債を生む可能性もあるということです。開発スピードが速いのは素晴らしいことですが、品質の基準は高く保つ必要があります。マージするコードの基準は、手書きのコードであってもエージェントが書いたコードであっても同じでなければなりません。</p>
+<p>AI が生成したコードは一見正しく見えても、微妙に誤っていることがあります。既存のパターンに従い、コンパイルが通り、書いたテストにも合格するかもしれませんが、それでもエッジケースの見落としやセキュリティ上の問題、あるいはコードベース内の別の場所にあるロジックとの重複を含んでいる場合があります。</p>
+<p>だからこそ、コードレビューが非常に重要になります。コードベースを高品質に保ち、本番環境に到達する前に問題を発見するための適切なプロセスを整える必要があります。コードレビューを成功させるために投資することは、エンジニアとしての重要な役割です。</p>
+<h3>セルフレビュー</h3>
+<p>他の人にコードを見てもらう前に、まずは自分自身でコードレビューを行うべきです。</p>
+<p><strong>エージェントの作業を見守る。</strong>差分ビューには変更がリアルタイムで表示されます。エージェントが誤った方向に進んでいることに気づいたら、<strong>Stop</strong> をクリックするか、<code>Cmd Shift Backspace</code> / <code>Ctrl Shift Backspace</code> を押して中断し、軌道修正してください。完了するまで待つ必要はありません。より大きな軌道修正が必要な場合は、<a href="https://cursor.com/learn/creating-features#when-to-start-over">機能の開発</a>で説明したように、変更を元に戻してプランを練り直してから再実行してください。</p>
+<p><strong>すべての変更をまとめてレビューするようエージェントに依頼する。</strong>プロンプト内で <a href="https://cursor.com/docs/agent/prompting"><code>@Branch</code></a> をタグ付けすると、現在のブランチの差分全体をエージェントに渡すことができます。「このブランチの変更をレビューして」「今、私は何の作業をしているか」といったように尋ねることで、エージェントに十分なコンテキストを与え、複数のファイルにまたがる問題を発見できます。</p>
+<p>たとえば、エージェントに自身の作業をレビューさせることができます：</p>
+<p><strong>Ask モードの例：セルフレビュー</strong></p>
+<blockquote>
+<p>割引コード機能に加えた変更をレビューしてください。バグ、エラーハンドリングの漏れ、および <code>src/services/PricingService.ts</code> のパターンと一致していない箇所がないか確認してください</p>
+</blockquote>
+<p><strong>Ask モードの例：レビュアーの質問を予測する</strong></p>
+<blockquote>
+<p>これらの変更について、レビュアーはどのような質問をしてくるでしょうか？PR の説明文にはどのようなコンテキストを含めるべきですか？</p>
+</blockquote>
+<h3>ピアレビューに備える</h3>
+<p>エージェントは一度に多くのコード変更を生成することがあります。その結果、数百行の変更を含む巨大な 1 つのコミットになってしまうことがありますが、そのような変更は誰にとってもレビューが困難です。</p>
+<p>明確な説明を添えた小さなセマンティックコミットに分けることをおすすめします。各コミットが 1 つの論理的な変更を表すようにすれば、人間のレビュアーは大量の変更の塊を解読する代わりに、コミット履歴を順を追って確認できるようになります。</p>
+<p>こうしたコミット履歴の整理を手作業で行うのは手間がかかりますが、エージェントはそれをうまく処理できます。たとえば次のように進めます：</p>
+<ol type="1">
+<li>機能自体は自由に構築します。イテレーション中はコミットの粒度を気にする必要はありません。</li>
+<li>すべてが動作するようになったら、レビューしやすい単位にコミット履歴を整理するようエージェントに依頼します。</li>
+<li>エージェントは <code>main</code> にリセットし、すべての変更を読み込んだうえで、分かりやすいメッセージ付きのクリーンなコミットを作るための論理的な順序を計画します。</li>
+<li>最終的な差分が元の変更と一致していることを検証するため、変更が失われることはありません。</li>
+</ol>
+<p>次のプロンプトを使って <a href="https://cursor.com/docs/skills">スキル</a> を作成しておけば、チームの誰でも機能開発を終えた後に <code>/rework-commits</code> を実行できるようになります：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">Create a skill file at .cursor/skills/rework-commits/SKILL.md with this content:
+
+# Split branch into reviewable commits
+
+Rework a branch into a sequence of small, semantic commits for review.
+
+## Important
+
+- Prepend `GIT_EDITOR=true` to all git commands you run, especially ones looking at diffs, so you avoid getting blocked
+
+## Instructions
+
+1. **Check for uncommitted changes**: Abort if there are any.
+2. **Check rebase status**: Verify the branch is rebased on top of `main`. Abort if not.
+3. **Save recovery point**: Tell the user the current commit hash in case we need to `git reset --hard` to it later.
+4. **Save the original diff**: Save the full git diff to `/tmp/original-diff.patch` before making changes.
+5. **Reset to main**: Run `git reset main` to unstage all changes.
+6. **Plan the commits**: Read through ALL changes carefully. Plan a logical breakdown into small, sequential, semantic commits. Write a TODO for each in `/tmp/split-todos.md`. Order: database/schema changes first, backend second, frontend last.
+7. **Create the commits**: Work through the TODOs one by one. Write excellent commit descriptions for human reviewers.
+8. **Validate**: Compare the current diff against `/tmp/original-diff.patch` to ensure no changes were lost or altered.
+9. **Cleanup**: Delete temporary files once validation passes.
+
+## Notes
+
+- If validation fails, tell the user and provide the original commit hash for recovery
+- Each commit should be self-contained and represent a logical unit of work
+- Commit messages should explain the "why" behind the changes</code></pre>
+<h3>Agent Review</h3>
+<p>エージェントがタスクを完了したら、<strong>Review</strong> をクリックし、続いて <strong>Find Issues</strong> をクリックして専用のコードレビューを実行します。エージェントは提案された編集内容を 1 行ずつ分析し、潜在的な問題を指摘します。</p>
+<p>ローカルのすべての変更を対象にする場合は、Source Control タブを開いて <a href="https://cursor.com/docs/agent/agent-review">Agent Review</a> を実行し、main ブランチと比較します。これにより、一連の変更全体にわたって問題を検出できます。</p>
+<p><video src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-1.mp4" controls=""></video></p>
+<p>これはエージェントに手動で変更のレビューをプロンプトで依頼するのと似ていますが、より効果的に機能するようにプロンプトを丁寧に構造化しています。</p>
+<h3>プルリクエスト向けの Bugbot</h3>
+<p><a href="https://cursor.com/docs/bugbot">Bugbot</a> はソース管理プロバイダーと連携し、プルリクエストを自動でレビューします。PR 上で直接フィードバックを返す、増えつつあるツールの 1 つです。</p>
+<p>Bugbot はプッシュ時に PR をレビューします。変更されたコードがコードベースの他の部分とどのように結びついているかを含め、変更のコンテキスト全体を読み取り、本番環境に到達しかねないバグを探します。フォーマットの問題を検出するリンターとは異なり、Bugbot は null ポインタ例外、レースコンディション、エラーハンドリングの漏れ、セキュリティ問題といったロジックエラーを発見します。</p>
+<p>Bugbot は問題を見つけると、修正案も提示できます。<a href="https://cursor.com/docs/bugbot#autofix">autofix</a> が有効になっていれば、プルリクエスト上のコメントから直接その修正をコミットできます。</p>
+<p>また、<a href="https://cursor.com/docs/bugbot">追加ルール</a> を指定して Bugbot をカスタマイズすることもできます。これについては、次の「エージェントのカスタマイズ」セクションで詳しく説明します。</p>
+<h3>検証可能な目標</h3>
+<p>コードの正しさを確実に担保するために、エージェント自身が作業を検証できる明確なシグナルを与えることが重要です：</p>
+<ul>
+<li><strong>テスト</strong>は振る舞いのリグレッションを検出します</li>
+<li><strong>型チェック</strong>は構造上のエラーを検出します</li>
+<li><strong>Lint（静的解析）</strong>はスタイルやパターンの違反を検出します</li>
+</ul>
+<p>こうしたチェック機構が整っているほど、安心してエージェントに作業を任せられます。エージェントと併用する場合は、型付き言語、テストカバレッジ、Lint ルールを組み合わせて使うことをおすすめします。</p>
+<h3>エージェントにテストを書かせる</h3>
+<p>以前は、十分なテストカバレッジを構築するのに多大な労力がかかりました。多くのチームは何かが壊れた後にしかテストを追加しないか、一定のカバレッジ率を維持するための重いプロセスを敷いていました。</p>
+<p>エージェントを使うと、テストの作成ははるかに取り組みやすくなります。エージェントにテストを書いてもらったうえで、そのテストが正しいかを検証できます。また、エージェントは<a href="https://cursor.com/docs/agent/tools/browser">ブラウザ</a>を通じて手動テストに相当する確認も行えるため、従来は手作業で確認していた UI の状態やフローもチェックできます。</p>
+<p><strong>エージェント例：エージェントによるテスト作成</strong></p>
+<blockquote>
+<p>割引コード API エンドポイントの統合テストと、チェックアウトの割引フローの E2E テストを作成してください。既存のテストパターンを確認し、それに合わせて実装してください。</p>
+</blockquote>
+<p>これが重要なのは、高品質なテストがあることで、将来的にリグレッションを起こさずにより自律的にエージェントへ作業や変更を任せる自信が得られるからです。</p>
+<p>テスト生成に有効なプロンプトの例：</p>
+<ul>
+<li>「チェックアウトフローの E2E カバレッジを確保するための計画を立ててください。どのシナリオをテストすべきですか？」</li>
+<li>「決済 API の統合テストをセットアップしてください。<code>src/__tests__/</code> にある既存のテスト基盤を使ってください。」</li>
+<li>「割引機能の現在のテストでカバーされていないエッジケースは何ですか？」</li>
+<li>「<code>PaymentService.ts</code> で修正したバグに対するリグレッションテストを書いてください。」</li>
+</ul>
+<p>エージェントは、テスト基盤をゼロから構築する手助けもできます。Web アプリケーションに Playwright が設定されていない場合でも、プロジェクトのセットアップ、設定ファイルの記述、最初のテストの作成までをエージェントに依頼できます。</p>
+<h3>クラウドエージェント</h3>
+<p>ここまでは、エディタ内でローカルに動作するエージェントを扱ってきました。<a href="https://cursor.com/docs/cloud-agent">クラウドエージェント</a>はリモートのサンドボックス内で動作するため、ノートパソコンを閉じて後から結果を確認できます。</p>
+<p>仕組みは次のとおりです：</p>
+<ol type="1">
+<li>タスクを説明し、関連するコンテキストを提供します</li>
+<li>エージェントがリポジトリをクローンし、ブランチを作成します</li>
+<li>自律的に作業を進め、完了するとプルリクエストを作成します</li>
+<li>完了すると通知が届きます（<a href="https://cursor.com/docs/integrations/slack">Slack</a>、メール、または <a href="https://cursor.com/agents">Web インターフェース</a>経由）</li>
+<li>変更をレビューし、準備が整ったらマージします</li>
+</ol>
+<p>クラウドエージェントは、他の作業中に気づいたバグの修正、既存コードのテストカバレッジ追加、ドキュメント更新、リファクタリングなど、普段なら To-Do リストに入れておくようなタスクに適しています。</p>
+<h3>クラウドエージェントを使った大規模テスト</h3>
+<p>強力な活用パターンの 1 つに、クラウドエージェントを使って多数のバリエーションを並列でテストする方法があります。複数のクラウドエージェントを起動し、アプリケーション全体でさまざまなエッジケース、エラー条件、入力の組み合わせを試させることができます。</p>
+<p>たとえば、新しい割引コード機能を追加したとします。すべての割引タイプのテスト、無効な入力の試行、割引の併用といった組み合わせのテスト、境界値におけるエッジケースの挙動確認などを、クラウドエージェントに分担して実行させることができます。</p>
+<p>各クラウドエージェントはテストケースと結果を含むブランチを作成します。その後、失敗したケースを再現可能なローカルのテストケースとして集約し、マージ前に修正することができます。</p>
+<h3>フィードバックループを高速化する</h3>
+<p>より多くのコーディングエージェントと協働するようになると、システムの中で最も遅い部分がボトルネックになります。多くの場合、それはテストスイートの完了待ち、コードベース全体に対する型チェックや Lint チェックの実行、あるいは CI パイプラインのその他のステップです。</p>
+<p>こうした待ち時間のコストは、エージェントとのすべての会話で発生します。テストの実行に 10 分かかる場合、10 体のエージェントを並列で起動すると合計で約 2 時間もの待ち時間になります。テストを 50% 高速化できれば、毎回ほぼ 1 時間を節約できます。</p>
+<p>こうした改善は、すべてのセッション、すべてのブランチ、すべてのエージェントにわたって繰り返し効果を発揮します。効果の高い改善例をいくつか挙げます：</p>
+<ul>
+<li>テストスイートの高速化</li>
+<li>依存関係ツリーの整理</li>
+<li>CI パイプラインの最適化</li>
+<li>型チェックの高速化</li>
+<li>ビルド時間の短縮</li>
+</ul>
+<p>これらはチーム内で後回しにされがちなタスクですが、エージェントが 1 日に何十回もコマンドを実行するようになると、時間の節約が複利的に効いてきます。高速なテストに 1 時間投資するだけで、長期的には何百時間もの節約につながります。</p>
+<p>さらに良いことに、こうした作業もエージェントに任せることができます。テストをプロファイリングして最も遅いものを特定し修正するよう依頼したり、依存関係を監査して未使用のものを削除するよう頼んだりできます。これらはスコープが明確で検証可能な出力が得られるタスクであり、まさにエージェントが最も力を発揮する領域です。</p>
+<h3>よくある失敗パターン</h3>
+<p>テストが通ったからといって、コードが正しく動作するとは限りません。テスト自体が誤った振る舞いを検証している可能性があります。エージェントは正常系（ハッピーパス）では動作しても、すべてのエッジケースを考慮していないコードを書いているかもしれません。</p>
+<p>コードの変更内容をあなた自身が理解することが重要です。変更が大きすぎて無理なくレビューできない場合は、あなたにとってもエージェントにとってもレビューしやすいように、より小さな単位へ分割することを検討してください。</p>
+<h3>次のステップ</h3>
+<p>これで、新機能のリリース方法、問題が発生した際のデバッグ方法、そして高品質を保つためのコードレビューの方法を理解できました。最後の要素は、自分のコードベースに合わせてエージェントをカスタマイズし、ワークフローをさらに高速化することです。</p></div></main></div>

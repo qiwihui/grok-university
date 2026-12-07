@@ -1,0 +1,99 @@
+<div id="finding-and-fixing-bugs-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="finding-and-fixing-bugs-watch" aria-selected="true">Watch it!</li><li tabindex="0" role="tab" aria-controls="finding-and-fixing-bugs-read" aria-selected="false">Read it!</li></ul><main>
+<div id="finding-and-fixing-bugs-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/iCgsFA1V2Th02ZdAEsdjiN1kzes01IGKwyRai9Xg3OzKo?accent-color=%23EB5600&player=mux-player" title="Finding and fixing bugs" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="finding-and-fixing-bugs-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>As coding agents write more code, engineers spend more time reviewing that code and tracking down bugs. Even with help from coding agents, it's worth brushing up on the fundamentals of effective debugging and finding ways to speed up your work by delegating parts of that process to agents.</p>
+<h3>Debugging fundamentals</h3>
+<p>Good debugging follows the same principles whether a human or an agent does the work:</p>
+<ol type="1">
+<li><strong>Create a reliable reproduction.</strong> If you can't reproduce the bug, you can't verify the fix. Write down the exact steps, inputs, and conditions that trigger the issue.</li>
+<li><strong>Reduce to a minimal case.</strong> Strip away everything not related to the bug. The smaller the reproduction, the easier it is to find the root cause.</li>
+<li><strong>Isolate variables.</strong> Change one thing at a time. If you change three things and the bug goes away, you don't know which change fixed it.</li>
+<li><strong>Form specific hypotheses.</strong> Come up with a few ideas for what could be the root cause. "The bug is probably in the payment code" is too vague. "The bug occurs because <code>calculateTotal()</code> doesn't account for negative discounts" is specific enough to test.</li>
+<li><strong>Instrument your code.</strong> Add logging at the inputs and outputs of where you suspect the issue. Compare expected values to what you see.</li>
+<li><strong>Prevent regressions with tests.</strong> Once you find and fix the bug, write a test that would have caught it. This prevents the same bug from coming back.</li>
+</ol>
+<h3>Two approaches to debugging</h3>
+<h4>Quickly solving simple errors</h4>
+<p>For bugs with clear error messages or straightforward causes, the agent can often find and fix the problem directly. Paste in the error, give it some context about when it happens, and let the agent work.</p>
+<p><strong>Agent example: Stack trace debugging</strong></p>
+<blockquote>
+<p>This test is failing:</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-text">TypeError: Cannot read properties of undefined (reading 'profile')
+at getProfile (src/services/UserService.ts:45)
+at UserController.show (src/controllers/UserController.ts:23)</code></pre>
+<p>The error happens when a user created before we added the profile onboarding flow tries to view their profile. Find the root cause and fix it.</p>
+</blockquote>
+<p>This works well when the cause is visible in the error message. The agent can read the stack trace, find the code, and patch it. However, this doesn't always work, and you might need to take a more systematic approach to finding the root cause.</p>
+<h4>Debug Mode: evidence first</h4>
+<p>For trickier bugs, <a href="https://cursor.com/docs/agent/debug-mode">Debug Mode</a> takes a different approach. Instead of guessing at fixes, it collects runtime evidence first.</p>
+<p><img src="/assets/img/cb2cf71d1889.jpg" alt="Debug Mode in the agent dropdown" data-image="9kbrhqwck9th"></p>
+<p>Debug Mode follows five steps, which mirror the debugging fundamentals:</p>
+<ol type="1">
+<li><strong>Generates hypotheses</strong> about what could go wrong</li>
+<li><strong>Instruments your code</strong> with targeted logging</li>
+<li><strong>Asks you to reproduce</strong> the bug while it collects data</li>
+<li><strong>Analyzes the logs</strong> to identify the root cause</li>
+<li><strong>Makes a targeted fix</strong> based on your evidence</li>
+</ol>
+<p><strong>Debug Mode example: Intermittent failure</strong></p>
+<blockquote>
+<p>Checkout is failing intermittently for some users. No consistent error message. Sometimes the order goes through, sometimes it silently fails and the user sees a blank confirmation page.</p>
+</blockquote>
+<p>Debug Mode can help you find and fix your trickiest bugs. It takes the fundamentals we covered earlier and teaches the agent to be an effective debugger, automating the investigation you'd otherwise do manually.</p>
+<h3>Run multiple models in parallel</h3>
+<p>For hard bugs, different models sometimes find different things. Outside of single-agent Debug Mode, you can run the same debugging prompt across multiple models simultaneously in default build mode (with no mode selected). Each model works in its own isolated Git worktree, so their changes won't interfere with each other.</p>
+<p>The workflow:</p>
+<ol type="1">
+<li>Switch back to default build mode (no mode selected) and write a clear debugging brief with the reproduction steps and your hypotheses</li>
+<li>Select multiple models from the model picker</li>
+<li>Submit the prompt; each model works independently in its own isolated worktree</li>
+<li>Compare the proposed fixes from each model</li>
+<li>Keep the approach with the strongest evidence</li>
+</ol>
+<p>Cursor will suggest which solution it believes is best, but you should evaluate the reasoning, not only the final solution. To further confirm the accuracy of the fix, you can ask the model to verify its work and ensure it's the correct solution.</p>
+<p><img src="/assets/img/69757dfecae1.jpg" alt="Multi-agent judging shows which solution Cursor recommends" data-image="01snrp5f0uc1"></p>
+<h3>Bring runtime data into the agent loop</h3>
+<p>The agent can spot performance problems and common bugs by reading code alone. But the more runtime evidence you give it, the deeper it can go.</p>
+<h4>Start with a question</h4>
+<p>You don't always need logs or profiling tools to start investigating. Ask the agent a direct question and it will analyze your code for common issues.</p>
+<p><strong>Agent example: Performance debugging from code</strong></p>
+<blockquote>
+<p>The order history page takes 4 seconds to load for users with lots of orders. Why is this slow?</p>
+</blockquote>
+<p>In the example above, the agent found a slow query by reading through the code. No logging or performance profiling needed. For some performance issues, this is enough.</p>
+<h4>Feed it runtime evidence</h4>
+<p>When code analysis alone isn't enough, give the agent real data. Paste terminal output, query logs, or other data into the conversation. The agent can use this data to more effectively find the root cause.</p>
+<p>For example, if you're investigating a slow database query, you can run <code>EXPLAIN ANALYZE</code> on a slow Postgres query, paste the output, and the agent can trace the issue back to your schema:</p>
+<p><strong>Agent example: EXPLAIN ANALYZE debugging</strong></p>
+<blockquote>
+<p>This query is taking 1.2 seconds in production. Here's the EXPLAIN ANALYZE output:</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-text">Seq Scan on orders  (cost=0.00..45892.00 rows=47 width=244) (actual time=0.423..1203.112 rows=47 loops=1)
+Filter: (user_id = 'usr_abc123')
+Rows Removed by Filter: 2341856
+Planning Time: 0.089 ms
+Execution Time: 1203.298 ms</code></pre>
+<p>Find why it's doing a sequential scan and fix it.</p>
+</blockquote>
+<p>The same pattern works for application logs, profiling data, or build and test output.</p>
+<h4>Use the browser for frontend debugging</h4>
+<p>For frontend issues, Cursor's <a href="https://cursor.com/docs/agent/tools/browser">integrated browser</a> gives the agent direct access to your web application. It can read console logs, inspect network requests, and observe the DOM without you needing to copy anything.</p>
+<p>Ask the agent to open a page, reproduce an issue, and check the console for errors or the network tab for slow requests. The agent sees what you'd see in DevTools and can trace problems back to your source code.</p>
+<h4>Connect monitoring tools with MCP</h4>
+<p><a href="https://cursor.com/docs/mcp">MCP servers</a> give your agent new capabilities and connect it to production observability tools. Instead of pasting data manually, the agent pulls what it needs on demand.</p>
+<p><strong>Agent example: MCP-powered debugging</strong></p>
+<blockquote>
+<p>We're getting a spike in checkout errors since yesterday's deploy. Can you pull the details from Sentry and check the Datadog logs to figure out what's going on?</p>
+</blockquote>
+<p>In the example above, the agent queries Sentry through MCP and pulls in the relevant error details. It correlates the error with logs, finds the offending code, and proposes a fix, all in the same conversation.</p>
+<p>Useful MCP servers for debugging:</p>
+<ul>
+<li><strong><a href="https://cursor.com/marketplace/sentry">Sentry</a></strong>: Error details, stack traces, and breadcrumbs</li>
+<li><strong><a href="https://cursor.com/marketplace/datadog">Datadog</a></strong>: Production logs and APM traces</li>
+<li><strong>Databases</strong>: Query production data to verify hypotheses</li>
+<li><strong>Linear or GitHub Issues</strong>: Pull bug reports and reproduction steps into the conversation</li>
+</ul>
+<p>You can set up workflows where monitoring alerts on your production application trigger agent investigations automatically. If an error rate spikes, a ticket gets created in Linear, and an agent starts diagnosing the issue before a human even looks. This can reduce the time to solve customer-reported errors, or even fix issues before customers notice.</p>
+<h3>Common failure pattern: accepting fixes you don't understand</h3>
+<p>If you don't understand the fix, you can't validate whether it's correct. The agent might add a null check that makes the error go away, but the underlying data inconsistency remains.</p>
+<p>When the agent proposes a fix, ask questions until you understand it. Why is that value null? What changed to cause this? Is this the root cause, or are we masking the symptom? As we covered in <a href="/courses/ai-foundations">AI Foundations</a>, agents can hallucinate plausible-sounding explanations. You need to develop your own understanding and use the data from your investigation to confirm the agent has identified the real root cause.</p>
+<h3>What's next</h3>
+<p>Now that you understand debugging and how coding agents can speed up your investigation, you need to make sure your changes are correct and won't introduce regressions. In the next chapter, you'll learn how to review code and test it systematically.</p></div></main></div>

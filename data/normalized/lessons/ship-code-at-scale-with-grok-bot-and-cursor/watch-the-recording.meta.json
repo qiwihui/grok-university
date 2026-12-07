@@ -1,0 +1,17 @@
+{
+  "courseSlug": "ship-code-at-scale-with-grok-bot-and-cursor",
+  "lessonSlug": "watch-the-recording",
+  "title": "Watch the recording",
+  "type": "video",
+  "videos": [
+    {
+      "provider": "wistia",
+      "id": "a39q1no9w0",
+      "title": "ship-code-at-scale-with-grok-bot-and-cursor.mp4",
+      "durationSeconds": 3434.6,
+      "embedUrl": "https://fast.wistia.net/embed/iframe/a39q1no9w0?seo=true&videoFoam=true",
+      "thumbnailUrl": null,
+      "transcript": []
+    }
+  ]
+}

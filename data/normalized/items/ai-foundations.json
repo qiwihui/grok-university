@@ -1,0 +1,391 @@
+{
+  "slug": "ai-foundations",
+  "title": "AI Foundations",
+  "description": "See how an AI model produces a response, then choose models, spot hallucinations, read token costs, manage context, and hand work to agents.",
+  "metaDescription": "AI Foundations is the starting point for anyone bringing AI models into everyday work, especially software work. You will go from how a response is produced and how to choose a model, through hallucinations, tokens, and context, then on to tool calling and agents. The patterns apply beyond any single product, so you can use them with the tools you already have.",
+  "kind": "courseGroup",
+  "contentType": "eLearning",
+  "productArea": "AI Fluency",
+  "coverImage": "/assets/img/6b798ad6de0c.png",
+  "detailImage": "/assets/img/8efe800e6ece.png",
+  "sourceUrl": "https://learn.grok.com/courses/ai-foundations",
+  "isPublic": true,
+  "openLessonCount": 6,
+  "gatedLessonCount": 1,
+  "lessons": [
+    {
+      "slug": "intro-to-ai-models",
+      "title": "Intro to AI Models",
+      "access": "open",
+      "type": "text",
+      "videos": [
+        {
+          "provider": "mux",
+          "id": "00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU",
+          "embedUrl": "https://player.mux.com/00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU?accent-color=%23EB5600",
+          "transcript": [
+            {
+              "start": "00:00",
+              "text": "- What is the meaning of life? Deep question. Let's see if the AI comes back with an answer, it's planning, its next move. It's, you know, thinking really deeply what is the meaning of life? We can see some of the reasoning or the model's thinking as it's coming back. It's trying to think deeply about what I just asked."
+            },
+            {
+              "start": "00:28",
+              "text": "Let's talk about how AI models work. You can think about them like super intelligent, general purpose, API endpoints, just like you would integrate with Stripe to handle payments or maybe Twilio to send text messages. AI models allow you to solve basically any task through an API call. The biggest difference though, you are not guaranteed to get the same results every time."
+            },
+            {
+              "start": "00:51",
+              "text": "With traditional software, there's been a developer who's handwritten all of the code for every single path. So if you give a program some input, you run it again, you're going to get the same output. But AI models are just not this way. They're probabilistic instead of deterministic. This means that there are many different paths that the model might take, even given the exact same input."
+            },
+            {
+              "start": "01:12",
+              "text": "For example, let's go over to Cursor and I'll ask, what is the meaning of life respond in one word. Let's see what it says. What does the AI model think? Purpose. Okay, I could agree with that. Let's, let's do another chat. Let's say, what is the meaning of life? One word."
+            },
+            {
+              "start": "01:33",
+              "text": "Same input. Basically enter purpose again. Okay, so I might start to build a mental model that if I ask the same question every single time, I'm always gonna get the same result, right? Not necessarily. Let's make another new chat and let's actually explicitly pick the model that we want to use. So I'm gonna use pro tip here."
+            },
+            {
+              "start": "01:54",
+              "text": "I'm gonna use command slash, and it opens our model picker. And rather than using auto, I'm gonna pick a very specific model here. Let's do a non reasoning model, which we'll talk more about later. I'm gonna use Claude 4 Sl- onnet here. I'm gonna say the same question. What is the meaning of life? One word, experience."
+            },
+            {
+              "start": "02:20",
+              "text": "Interesting. So it's not purpose, is it purpose or experience? I'm trying to figure it out. The point of showing this is that these models are really good at predicting the next word in a series. They're not deterministic. We cannot guarantee that we're gonna get the same result every single time. Even running the exact same prompt for the exact same model might give a different answer."
+            },
+            {
+              "start": "02:42",
+              "text": "So as you saw, I changed models and you might've thought, how do you know when to use which model? Different models vary in their intelligence, their speed, their cost, and even their area of expertise. While some models are fast and cheap, they might not be able to solve these deeper technical problems, which require a bit more thinking."
+            },
+            {
+              "start": "03:02",
+              "text": "Other models are slower and maybe more expensive, but they can really think and work on problems for significantly longer, especially on more complicated tasks. So for example, back in cursor, again, command slash open up this model picker. I'm gonna pick GPT five. And you see this brain icon. This brain icon means that it's a reasoning model, a model that can think for longer that's gonna allow it to do more complicated."
+            },
+            {
+              "start": "03:27",
+              "text": "Maybe finding bugs in the background or planning out a very complicated feature that a faster cheaper model might be not the right fit for now, the ultimate goal is a model that is both incredibly smart, extremely fast, and very affordable. And honestly, there are some amazing models today, and they're only getting better, especially for building software."
+            },
+            {
+              "start": "03:48",
+              "text": "The current models are very, very capable of handling a variety of coding tasks. We have new models being released every month, and the state of the art and AI is just continuously being redefined. It's a great time to be a developer. This means that you're gonna see even smarter models that are more capable of solving coding problems and just more tasks for building software."
+            },
+            {
+              "start": "04:10",
+              "text": "As the capability continues to improve. You can also interact with models in different ways or modalities. For example, I have this image of a mockup, and maybe I wanna paste this into our input and cursor, and I can hover over it and see this here, and I can say, let's build this mockup. Another fun thing here is I don't even have to type perfectly."
+            },
+            {
+              "start": "04:31",
+              "text": "I can have typos and the model generally understands what I'm saying. So I can hit enter, and we're gonna let this model kind of cook in the background as we're working, we have text inputs, we have image inputs, we have audio inputs. I could even talk into the model using some speech to text tools, and also video too. The quality of models just continues to improve rapidly, and the functionality of the models improves at the same time."
+            },
+            {
+              "start": "04:58",
+              "text": "So video generation models, honestly, were not very good just a few years ago, but now as you can see, they're actually quite realistic. That's a lot of progress in a couple years for building software, different modalities might look like pasting in mockups here, or maybe working with the AI together to define a plan. Maybe you wanna vocally just talk through the plan and kind of go back and forth, but I've found attaching images to be really helpful for more of the front end and design type of things."
+            },
+            {
+              "start": "05:28",
+              "text": "Or even if your design or your UI is just a little off, maybe the spacing of the colors just aren't perfect. It's a nice way to get feedback back to the AI model for what you're trying to build. Now, if we go back into Cursor, we can see that agent run where we paste it in the mockup. We see that it's thinking, it's writing some code that we can review. It's actually fixing some of the linter errors for us."
+            },
+            {
+              "start": "05:49",
+              "text": "Now, don't be overwhelmed if this seems like a lot. We're gonna cover agents in a future chapter, and we're gonna go way more in depth on these, but the nice thing here is you can see that you can paste in images and the model can generate code based on that mockup. Now, before we get into how to use these models effectively, I really want you to understand their limitations."
+            },
+            {
+              "start": "06:09",
+              "text": "So let's dig into that more in our next lesson."
+            }
+          ]
+        }
+      ],
+      "hasHtml": true
+    },
+    {
+      "slug": "spotting-hallucinations",
+      "title": "Spotting hallucinations",
+      "access": "open",
+      "type": "video",
+      "videos": [
+        {
+          "provider": "wistia",
+          "id": "0d03k6oln2",
+          "title": "video.mp4",
+          "durationSeconds": 401.5,
+          "embedUrl": "https://fast.wistia.net/embed/iframe/0d03k6oln2?seo=true&videoFoam=true",
+          "thumbnailUrl": null,
+          "transcript": []
+        }
+      ],
+      "hasHtml": false
+    },
+    {
+      "slug": "how-usage-is-measured",
+      "title": "How usage is measured",
+      "access": "open",
+      "type": "text",
+      "videos": [
+        {
+          "provider": "mux",
+          "id": "cn2X5ZT3WN3WDEQGex02yXArr02U0002hw2oCA7oFwuhL4c",
+          "embedUrl": "https://player.mux.com/cn2X5ZT3WN3WDEQGex02yXArr02U0002hw2oCA7oFwuhL4c?accent-color=%23EB5600",
+          "transcript": [
+            {
+              "start": "00:00",
+              "text": "- Now that we understand how AI models work at a high level, let's dive into something that will help you understand both how these models think and how much they cost to use. And that's tokens. You think about tokens, kind of like the words an AI model actually understands."
+            },
+            {
+              "start": "00:23",
+              "text": "But here's the thing, they're not quite the same as the words that you or I would use. Just like your computer doesn't actually understand the letter A, but instead works with binary like ones and zeros. AI models don't work directly with words like hello or world either. They break everything down into smaller chunks called tokens."
+            },
+            {
+              "start": "00:44",
+              "text": "For example, if we look at the open AI token, we can see how their models take text and turn them into tokens. So we could type and say Hello World, and you could see the color coding down below showing how that's broken into two tokens. But if I actually paste in a larger sentence here, we can see Hello might be one token, but the word Understanding is actually multiple tokens and parts of words or punctuation and spaces can also become their own tokens."
+            },
+            {
+              "start": "01:12",
+              "text": "The reason this is important is because tokens are how models are priced. You pay per token not per word or character. And this is also how many folks measure the speed of a model. So a faster model is gonna generate more tokens per second, or a faster tokens per second, which is how fast you're getting a response back from talking to a model."
+            },
+            {
+              "start": "01:35",
+              "text": "So let's talk about pricing first, since this is gonna impact how much you spend when you're using AI models to do coding. If we keep this analogy going that AI models are kind of like these super powerful APIs, tokens are the units that we can use to measure and charge for the input and output traffic. So there's two different types of tokens we're working with."
+            },
+            {
+              "start": "01:56",
+              "text": "One is the input tokens, which include everything that you send to the model, like your prompt and the existing conversation, and then output tokens, which is what the model generates back to you. Now, output tokens typically cost more than input tokens because generating this new content requires a bit more computational work than just processing what you sent."
+            },
+            {
+              "start": "02:18",
+              "text": "Have you ever noticed how Chat GPT and other AI bots seem to type their responses in almost real time? It's not just a visual effect, it's actually how the models work under the hood. These models are generating tokens one at a time in a sequence. They're predicting the next token, and then they use that prediction to help predict the next token after that and so on and so forth."
+            },
+            {
+              "start": "02:40",
+              "text": "This is why you see the responses kind of come in word by word or rather token by token. Now these responses can stream back to you. This is great because you don't have to wait for the entire response to finish, which you know could take minutes and you can go interrupt the model if it starts to go off track. AI tools like Cursor also can use a number of techniques to optimize the information that get sent to the underlying models."
+            },
+            {
+              "start": "03:05",
+              "text": "For example, cursor can automatically cache parts of the prompt that you use repeatedly, especially in larger conversations that can help you save money on the tokens used. Part of understanding this is understanding what context is. So let's dive into that in our next lesson."
+            }
+          ]
+        }
+      ],
+      "hasHtml": true
+    },
+    {
+      "slug": "what-the-model-can-see",
+      "title": "What the model can see",
+      "access": "open",
+      "type": "text",
+      "videos": [
+        {
+          "provider": "mux",
+          "id": "ecriU3JRk4stxv4g1jf6sZ7w501krfJAtqWQgy4ywiJM",
+          "embedUrl": "https://player.mux.com/ecriU3JRk4stxv4g1jf6sZ7w501krfJAtqWQgy4ywiJM?accent-color=%23EB5600",
+          "transcript": [
+            {
+              "start": "00:00",
+              "text": "So we understand how models work, we understand tokens, let's explore how we can improve the quality of the code that gets generated. Now you might think to improve the model output, we need to write better prompts, and that will certainly help, but it's kind of missing the bigger point."
+            },
+            {
+              "start": "00:25",
+              "text": "Working with these models is all about managing the context that you provided. You can kind of think about it like cooking. So let's say we're in the kitchen and we're making this amazing soup. You have all these inputs into the cooking process, all of these ingredients, and you're following some recipe step by step, kind of keeping track along the way."
+            },
+            {
+              "start": "00:45",
+              "text": "And hopefully at the end, you know you have a good result. Different chefs might add in different ingredients or modify it based on their own taste. And even if you follow the recipe in the exact same way, it might taste slightly different at the end. I don't know what my mom does when she makes the soup, but it usually tastes better than when I make it. There's just that magic touch that gets added in."
+            },
+            {
+              "start": "01:07",
+              "text": "So just like with cooking where you want high quality ingredients, when working with AI models, you want to give high quality context. That's the first part. The second part is that recipe. So following a list, let's go back into Cursor and look at an example here. So we have our page in the context and maybe we wanna say something like Add advanced filtering capabilities, and we're gonna kick this off and send it over to the agent."
+            },
+            {
+              "start": "01:33",
+              "text": "Now we want the agent to be able to follow a list and work through it step by step. So it's gonna read the context that we provided, and it's gonna make a to-do list, and it's gonna go through and check off each item incrementally step by step. So it's gonna add some filter controls to the UI. It's gonna add some state management for the filters. It's going to apply those filters to the runs, improve the sorting options, and just like at the end of cooking, you get that tasty soup that you can eat at the end of this generated code process."
+            },
+            {
+              "start": "02:03",
+              "text": "Hopefully we have some working software that we can run and try out. So let's talk about what makes up the model context. You have your inputs, like the messages that you send, as well as the model outputs. All of this builds up over time, kind of like a long list where the AI model is keeping this working memory of a conversation. So at the start, kind of hidden from the user is the system prompt."
+            },
+            {
+              "start": "02:27",
+              "text": "This is how the tool creator is injecting some instructions or style for the model to follow. It's just trying to help nudge the output in a specific direction and give it some instructions, which might be some rules to follow as well. And then you have the user message or prompt, which could be really any directions that you want to give the model. For example, in this case, we asked the model to add advanced filtering capabilities."
+            },
+            {
+              "start": "02:50",
+              "text": "This doesn't have to be just text two. We showed an example earlier where you can include images and the underlying model can actually read the contents of that image and then include the text representation in the context. Tools like Cursor can automatically include context based on the state of your code base. So if we go back to our chat where we said add advanced filtering capabilities, you'll see that there was actually some linter errors generated by the model, and Cursor was able to take those errors"
+            },
+            {
+              "start": "03:19",
+              "text": "and send them back to the model. Then the model can actually go ahead and just fix those automatically without you having to manually put that context in. Now as you have more context build over time in your chat and as you ask more questions, this all builds on top of each other and fills up the context window. So if I said in the chat, explain what these changes did, just adding another user message into this conversation, what you're gonna see is when we talk to the model,"
+            },
+            {
+              "start": "03:50",
+              "text": "it actually takes all of the previous conversation and includes that in the request. So you can think about this as that context building and building over time, which means that if you have a separate or discrete tasks, it's probably better to start a new chat and just clear out the context window. Because we see this 18%, we've used about 18,000 tokens here of a 200,000 token context window."
+            },
+            {
+              "start": "04:18",
+              "text": "So if I didn't actually need all of that previous context, we can get higher quality answers and also save on token usage by starting new chats. Your conversation with the AI model may go on for many different turns. Now, every message in that conversation, including both the inputs and the outputs gets stored in the working memory of context, and this length grows over time, which is really important to note."
+            },
+            {
+              "start": "04:43",
+              "text": "Just like if you and I were having a conversation, there's only so much that you can keep in your brain at one time as the conversation goes on. After a while, it gets harder and harder for the model to remember things that you've said. Just like if we were talking and you said something three hours ago, it gets hard to remember those things. That's why managing context is a very important skill to learn and master."
+            },
+            {
+              "start": "05:03",
+              "text": "So we've talked about how we can give the model context that we control, but what about if we want the model to dynamically retrieve context itself? That's where tool calling comes in. Let's take a look."
+            }
+          ]
+        }
+      ],
+      "hasHtml": true
+    },
+    {
+      "slug": "letting-the-model-act",
+      "title": "Letting the model act",
+      "access": "open",
+      "type": "text",
+      "videos": [
+        {
+          "provider": "mux",
+          "id": "TVEI1qteP9PzBGojxcJazbO24ipeCrwAaYERrJMIXag",
+          "embedUrl": "https://player.mux.com/TVEI1qteP9PzBGojxcJazbO24ipeCrwAaYERrJMIXag?accent-color=%23EB5600",
+          "transcript": [
+            {
+              "start": "00:00",
+              "text": "- So we've talked about how we can give the model context that we control, but what about if we want the model to dynamically retrieve context itself? That's where tool calling comes in. Let's take a look."
+            },
+            {
+              "start": "00:21",
+              "text": "Okay, now that you understand what context is and how it works, let's explore how AI models can do more than just generate text. They can actually take actions and retrieve information dynamically through tool calling. We talked about how AI models are like API Endpoints tool calling is like giving those models the ability to call other APIs themselves."
+            },
+            {
+              "start": "00:43",
+              "text": "It's like the model can learn new skills. So if we go back to the cooking analogy, I'm like really hungry today or something. Imagine you're helping a friend cook and you're giving them instructions over the phone. You can give them these steps, but you can't actually see what's inside their fridge or taste the food that they're making. But imagine that they send you a photo of their fridge or they tell you the exact temperature of their oven."
+            },
+            {
+              "start": "01:07",
+              "text": "Suddenly you can give way better advice because you have access to this real time information. That's basically what tool calling does for AI models. The developers who are building AI applications are able to give the models these specific tools and extend the abilities beyond just thinking and responding with text. Now, you actually have already seen us use tools many different times in the demos that I've shown so far, and here's what's happening under the hood."
+            },
+            {
+              "start": "01:35",
+              "text": "The model is getting a request and it recognizes that it needs some additional capabilities like searching the code base or reading and writing to files. It takes this response in JSON, so a structured data format and it specifies what tool to use and what parameters to pass. Then the application runs that tool and returns the response and the model can incorporate that into the context and continue the conversation."
+            },
+            {
+              "start": "02:03",
+              "text": "So let's go into Cursor and take an example of using tools in a chat. So I've got the agent open on the right and I'm gonna say Fix all of the lint issues in this project. Now we're gonna see that the agent is able to call a number of different tools. We see it read the ES lint file that's reading a tool."
+            },
+            {
+              "start": "02:24",
+              "text": "We see that it runs ES lint through a shell command. That's also calling a tool. And as the model works, as the agent works, it calls additional files, it grips or searches over additional files, and it uses the shell to check the status of ES lint, which it's failing. Some things here makes some code modifications so we can actually click in and see the changes."
+            },
+            {
+              "start": "02:50",
+              "text": "That looks great. And then we see, hey, it fixed all the issues for us and it was able to successfully run the lint command again and validate that everything was working correctly. This is a great example of the model and the agent taking advantage of tools to be able to autonomously solve its own issues. This is why tools are so helpful when building software."
+            },
+            {
+              "start": "03:12",
+              "text": "You can read and write files in your code base. You can search through code, you can find specific functions or patterns. You can run shell commands, you can go search documentation or anything on the web. You can read back the results of linters or tests without tools. The models would be limited to only the information that you explicitly provide it in the context, but with tools it can actively explore and interact with your code base."
+            },
+            {
+              "start": "03:38",
+              "text": "Now remember how we talked about tokens in pricing? Tool calls also consume tokens in two different ways. The first is the tool definitions, which get included in the input context, which honestly isn't that many tokens. But number two, more importantly, are the results of calling a tool. So the output that gets put into the context. Now this is gonna vary based on the tool, how it's defined, how it's implemented, but the general theme is that conversations will fill up a lot faster and you'll fill up more of that context window when"
+            },
+            {
+              "start": "04:08",
+              "text": "you're using tools. Now this trade off is usually worth it because as we saw in this demo, it's really helpful when the model can autonomously use tools in a loop and be able to solve problems on its own while accessing this real time information. Recently, a new standard called Model Context Protocol or MCP was created, and you can think about this like a universal way for AI models to integrate and use tools across the entire ecosystem,"
+            },
+            {
+              "start": "04:37",
+              "text": "and not just external ones, but also internal tools and APIs. So you might connect to Figma to get some design files or linear to view issues or even query and read data from some internal database. Let's look at an example of how you can use MCP inside of Cursor. So I've already configured the Vercel MCP to work with Cursor, and in my agent chat here I'm gonna say, how many projects do I have on the site?"
+            },
+            {
+              "start": "05:07",
+              "text": "I can ask a question that requires external context and external information. And the Vercel MCP is like teaching the AI model new tricks or new skills it knows, and it has these tools available to list the teams and list the projects. And I see that there's about 11 projects on my Vercel team. This is able to go and securely authenticate and connect with that account and then bring that conversation back into the model context."
+            },
+            {
+              "start": "05:32",
+              "text": "So now that you understand how individual tool calls work, let's see what happens when we let the AI models use multiple tools in a sequence. That's where things start to get really interesting when working with AI agents."
+            }
+          ]
+        }
+      ],
+      "hasHtml": true
+    },
+    {
+      "slug": "tools-in-a-loop",
+      "title": "Tools in a loop",
+      "access": "open",
+      "type": "text",
+      "videos": [
+        {
+          "provider": "mux",
+          "id": "00kQO29X01QAx7UMwzWnkhfF9Vy9fl3HRE1N01iJwZCLF00",
+          "embedUrl": "https://player.mux.com/00kQO29X01QAx7UMwzWnkhfF9Vy9fl3HRE1N01iJwZCLF00?accent-color=%23EB5600",
+          "transcript": [
+            {
+              "start": "00:00",
+              "text": "- So we've learned that AI models can call tools to extend their capabilities. But what if we can let them call multiple tools, make decisions about what tools to use and even learn from the results? That's where agents come in."
+            },
+            {
+              "start": "00:23",
+              "text": "If you've been following along so far, you've already seen multiple demos of using the Cursor agent. At its core, an agent is simply running tools in a loop. You can kind of think about it like this. Instead of you having to tell the AI what to do step by step, you give it a goal and you let it figure out the steps itself."
+            },
+            {
+              "start": "00:44",
+              "text": "It's kind of like the difference between giving someone turn by turn directions versus just giving them the destination and then they use the GPS to figure it out. So back in Cursor, I'm gonna say, let's pop confetti when a chat finishes. Notice I didn't say, go look at this file and read this text and then add this new package."
+            },
+            {
+              "start": "01:07",
+              "text": "I just gave it a ambitious goal. Let's pop this confetti when the chat finishes, and I'm gonna let the agent figure out everything else between my intent and the code that gets output. Now, when we look through the output of the agent log here, we're gonna see all of the concepts that we've talked about so far, stacking and building on each other."
+            },
+            {
+              "start": "01:27",
+              "text": "We see a prompt that we give to the model. We see tool calls that the agent is able to make, like searching and reading files. We see the agent managing a to-do list and kind of walking through step by step everything that we need to do. It's running commands, like adding new dependencies into our application and checking things off along the way."
+            },
+            {
+              "start": "01:50",
+              "text": "It generates some code and it checks and makes sure that things work. By checking for linting errors, everything seems good. So it's able to actually start up our dev server in the background, and now we can actually step through the code in the editor and make sure that things look like what we expected. So we have this trigger confetti function that gets called when it finishes."
+            },
+            {
+              "start": "02:12",
+              "text": "It seems fine to me. And then we have this trigger confetti function. It decided to use a package called canvas confetti. Sure, I didn't even know that existed. So yeah, let's do that. And I can do a quick look over this code and this all seems fine to me. Now we see on the right that this finished and we can actually go to port 3000 and validate and make sure that this works successfully."
+            },
+            {
+              "start": "02:34",
+              "text": "So we have our application open on local host here. It's kind of meta since this is what you're looking at right now, but we can just say, Hey, and when this finishes, we get our confetti. So it's awesome to see that it works successfully. Agents work well when there are clear objectives and established patterns. So adding test to an existing code base or adding new documentation as you add a new feature."
+            },
+            {
+              "start": "02:57",
+              "text": "However, they still struggle with complex debugging. That requires this deep understanding of how the code base works. Also, if you give it a mockup or some design and you ask the agent to make this pixel perfect, make no mistakes, they're probably not gonna be a good fit for that either. You need to think about agents like very fast junior developers who require clear direction and oversight to make sure that they don't get stuck in these loops where they're repeating the same issue over"
+            },
+            {
+              "start": "03:25",
+              "text": "and over again without stepping back and realizing there was a completely different strategy that they could have taken. You as the developer, as the manager of the agents are still responsible for verifying the code works correctly and critically that it meets your standards. Working effectively with these agents is about learning what to delegate and when."
+            },
+            {
+              "start": "03:47",
+              "text": "So as you're just ramping up to working with agents, start with smaller well-defined tasks and build up your confidence in managing your fleet of agents. As you get comfortable, you can delegate out larger chunks of work, but you should always do this with validating and checking the work along the way. Now, in the future, we're gonna cover more practical examples of how you can best utilize working with agents."
+            },
+            {
+              "start": "04:10",
+              "text": "But for now, hopefully this is a good intro into how agents work and how you can think about using an agent. The goal isn't to remove the human involvement in any way, but to help augment you and allow you to get more done and delegate different parts of the software creation process. Now you have this foundational knowledge about how to build software with AI, but the next step is up to you."
+            },
+            {
+              "start": "04:32",
+              "text": "I want you to take this knowledge and go apply it. Go build something with AI tools, whether it's a completely new project or adding an existing feature into your application. The best way to really solidify this knowledge is to go actually get hands on the keyboard and build some things. So please do that and stay tuned as we create more content to teach practical application of using AI tools to build software."
+            },
+            {
+              "start": "04:55",
+              "text": "We'd love to hear what you want us to talk about and teach. So let us know and stay tuned for the next one."
+            }
+          ]
+        }
+      ],
+      "hasHtml": true
+    },
+    {
+      "slug": "quiz",
+      "title": "Quiz",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    }
+  ]
+}

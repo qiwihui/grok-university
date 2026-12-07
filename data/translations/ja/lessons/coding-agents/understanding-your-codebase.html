@@ -1,0 +1,48 @@
+<div id="understanding-your-codebase-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="understanding-your-codebase-watch" aria-selected="true">動画を見る</li><li tabindex="0" role="tab" aria-controls="understanding-your-codebase-read" aria-selected="false">記事を読む</li></ul><main>
+<div id="understanding-your-codebase-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/Qd4HOPoW018byI6froV6iiMH900mm00D802ywLjMueEZWQM?accent-color=%23EB5600&player=mux-player" title="コードベースの理解" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="understanding-your-codebase-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>ソフトウェアエンジニアの最も重要な仕事の1つは、コードベースの全体像を頭の中で把握し、システムがどのように動作しているかを深く理解することです。プロジェクトが大きくなるにつれて、目的のコードを見つけ出すことはますます難しくなります。</p>
+<p>以前は、大規模なコードベースを読み解くために、正規表現のパターンを覚えたり、効率的に検索するための専用ツールを習得したりする必要がありました。コーディングエージェントを使えば、探しているものを自然言語で説明するだけで、エージェントがツールを使って該当箇所を見つけ出してくれます。</p>
+<p>Cursor では、エージェントが効率的に検索できるよう専用のツールが用意されており、これらのツールの仕組みを理解することで、より適切な質問をして、より正確な結果を得られるようになります。</p>
+<h3>エージェントによる検索</h3>
+<p>コードの一部を見つける最も正確な方法は、関数名や変数名、あるいはコード内のその他の記述など、完全一致で検索することです。</p>
+<p>エージェントは、文字列の完全一致を検索する <code>grep</code> を利用できるほか、より複雑な正規表現パターンや単語境界の一致パターンを作成することもできます。また、<code>grep</code> を改良して再帰的な検索を可能にした <code>ripgrep</code> のようなツールも登場しています。</p>
+<p>これらのツールはいずれも非常に優秀ですが、Cursor は <a href="https://cursor.com/changelog/2-1#instant-grep-beta">Instant Grep</a> によって grep をさらに進化させており、大規模なコードベースにおいてエージェントによる検索を <code>ripgrep</code> よりも大幅に高速化できます。</p>
+<p><video src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-2.mp4" controls=""></video></p>
+<p>これらのツールを使うために何かを設定したり、操作方法を変えたりする必要はありません。Cursor が自動的にこれらを提供し、エージェントと対話すると裏側で自動的に使用されます。</p>
+<h3>意味による検索</h3>
+<p>正確なシンボル名や文字列がわからない場合でも、Agent はコードベースを意味に基づいて検索できます。これを grep と組み合わせることで、関連ファイルを特定し、正確な参照箇所を追跡します。詳しくは <a href="https://cursor.com/docs/agent/tools/search">Agent がコードベースを検索する仕組み</a> をご覧ください。</p>
+<h3>適切な質問をする</h3>
+<p>質問の言い回しによって、エージェントがどの検索ツールを使うか、そしてどの程度有効な結果が得られるかが変わります。具体的な質問から広範な質問まで幅があり、関数名のような完全一致の文字列を尋ねるケースもあれば、「ユーザーがアプリケーションで決済を送信したときに何が起きるのか理解したい」といった幅広い調査を依頼するケースもあります。</p>
+<p>探しているものが明確な場合は具体的に、不慣れな領域を探索する場合は広く質問しましょう。いくつか例を見てみます。</p>
+<p>最初の例では、プロンプトが具体的な対象を指定しているため、エージェントはまず grep から開始します。<code>import.*PaymentService</code> を検索し、そのサービスを参照しているすべてのファイルを特定します。</p>
+<p><strong>Ask モードの例：ピンポイント検索</strong></p>
+<blockquote>
+<p>PaymentService をインポートしているすべてのファイルを特定し、PaymentFailedError をどのように処理しているか教えてください。</p>
+</blockquote>
+<p>不慣れな領域を探索するときは、より広く質問します。次の例では、アプリケーションが決済失敗をどのように処理しているかについて一般的な質問をしています。最初のツール呼び出しが「Search codebase」になっている点に注目してください。Agent はまず関連ファイルを見つけ出し、その後 grep を使って詳細を補完します。</p>
+<p><strong>Ask モードの例：広範な探索</strong></p>
+<blockquote>
+<p>このアプリケーションでは決済失敗をどのように処理していますか？チェックアウトフォームからユーザーに表示されるエラーメッセージまでのエラーフローを順を追って説明してください。</p>
+</blockquote>
+<h3>Explore サブエージェント</h3>
+<p>エージェントは、タスクをより効率的に完了するためにサブエージェントを起動することもできます。</p>
+<p>コードベースの検索を支援する組み込みの <a href="https://cursor.com/docs/subagents">Explore サブエージェント</a> が用意されています。Explore サブエージェントは親エージェントとは別の独立したコンテキストウィンドウで動作し、より高速なモデルを使用するため、メインの会話を肥大化させることなく多くの検索を並列実行できます。</p>
+<p>これを手動で呼び出す必要はありません。エージェントが必要だと判断したときに自動的に使用されます。ただし、必要に応じてサブエージェントを使うよう直接指示することもできます。</p>
+<p><a href="https://cursor.com/learn/context">基礎コース</a> でも触れたように、コンテキストの使用量を理解し、注意を払うことは重要です。コードベース内の多数のファイルを検索すると、大量のコンテキストが消費されます。サブエージェントは調査結果のみを返してメインの会話の焦点を保つため、コンテキスト管理を大幅に改善できます。</p>
+<h3>アーキテクチャ図</h3>
+<p>大規模または不慣れなコードベースでは、コードベースを可視化するために、<a href="https://cursor.com/learn/understanding-your-codebase">Mermaid 図</a> などのアーキテクチャ図の生成をエージェントに依頼できます。</p>
+<p><strong>Ask モードの例：アーキテクチャ図</strong></p>
+<blockquote>
+<p>チェックアウトフォーム、API ルート、決済サービス、Stripe 連携を含む、決済システムのデータフローを示す Mermaid 図を作成してください。</p>
+</blockquote>
+<p>これらの図は、オンボーディング、ドキュメント作成、設計レビューに役立ちます。また、特定のサービスが過剰に多くの他サービスに依存している箇所や、意図しない経路をたどっているデータフローなど、アーキテクチャ上の問題を明らかにするうえでも有効です。</p>
+<h3>よくある失敗パターン：理解する前に変更してしまう</h3>
+<p>よくある失敗は、既存のコードを理解しないままエージェントにコードの変更を依頼してしまうことです。その結果、既存のユーティリティ関数がすでにあるにもかかわらず新しい関数を作成してしまったり、コードベースの他の部分とは異なるパターンを使ってしまったりすることがあります。</p>
+<p>変更を依頼する前に、まずはエージェントに調査を依頼しましょう。</p>
+<p><strong>Ask モードの例：変更前の調査</strong></p>
+<blockquote>
+<p>変更を加える前に、既存のフォームバリデーションがどのように動作しているか教えてください。どのようなパターンが使われており、共通のバリデータはどのファイルにありますか？</p>
+</blockquote>
+<p>コーディングエージェントは依頼内容を文字通りに受け取ります。意図を伝えていない部分については、エージェントが独自の判断で進めます。それでうまくいくこともありますが、既存のパターンに沿った変更が必要な場合は、まずコードベースを理解し、何を求めるかを具体的に指定することで、より良い結果を得られます。</p>
+<h3>次のステップ</h3>
+<p>コードを見つけて理解できるようになりました。次の章では、理解した内容をもとに機能の開発、テストの作成、設計のコード化を行い、リリースへとつなげる方法を学びます。</p></div></main></div>

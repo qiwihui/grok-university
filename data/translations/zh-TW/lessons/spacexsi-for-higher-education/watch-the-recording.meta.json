@@ -1,0 +1,17 @@
+{
+  "courseSlug": "spacexsi-for-higher-education",
+  "lessonSlug": "watch-the-recording",
+  "title": "觀看錄影",
+  "type": "video",
+  "videos": [
+    {
+      "provider": "wistia",
+      "id": "1szky34xq5",
+      "title": "spacexsi-for-higher-education.mp4",
+      "durationSeconds": 3507.9,
+      "embedUrl": "https://fast.wistia.net/embed/iframe/1szky34xq5?seo=true&videoFoam=true",
+      "thumbnailUrl": null,
+      "transcript": []
+    }
+  ]
+}

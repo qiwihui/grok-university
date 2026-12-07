@@ -1,0 +1,43 @@
+{
+  "slug": "grok-bot-for-admins",
+  "title": "Grok Bot for Admins",
+  "description": "Roll out Grok Bot safely across your organization, from MCP and network guardrails to cloud VM security, Team Bots, and spend limits.",
+  "metaDescription": "Roll out Grok Bot with enterprise guardrails. This workshop shows you how to control tools, network access, cloud VMs, Team Bots, audit exports, and spend.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/979e0cd901e4.png",
+  "detailImage": "/assets/img/04f5657e976a.png",
+  "sourceUrl": "https://learn.grok.com/courses/grok-bot-for-admins",
+  "isPublic": true,
+  "openLessonCount": 2,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "open",
+      "type": "video",
+      "videos": [
+        {
+          "provider": "wistia",
+          "id": "bc31j0340i",
+          "title": "grok-bot-for-admins.mp4",
+          "durationSeconds": 1774.9,
+          "embedUrl": "https://fast.wistia.net/embed/iframe/bc31j0340i?seo=true&videoFoam=true",
+          "thumbnailUrl": null,
+          "transcript": []
+        }
+      ],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}

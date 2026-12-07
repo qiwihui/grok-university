@@ -1,0 +1,33 @@
+{
+  "slug": "grok-bot-for-gtm-from-prospecting-to-customer-calls",
+  "title": "Grok Bot for GTM",
+  "description": "Run your sales week with Grok Bot, from inbox and call prep to prospecting, forecasts, account planning, and teaching bots your workflow.",
+  "metaDescription": "Run your sales week with Grok Bot. This workshop shows you bots for inbox and call prep, prospecting, slides, technical questions, forecasts, and account planning.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/ebd39d57d4fa.png",
+  "detailImage": "/assets/img/9cfe265696a1.png",
+  "sourceUrl": "https://learn.grok.com/courses/grok-bot-for-gtm-from-prospecting-to-customer-calls",
+  "isPublic": false,
+  "openLessonCount": 0,
+  "gatedLessonCount": 2,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<div id="v2-intro-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="v2-watch" aria-selected="true">Watch it!</li><li tabindex="0" role="tab" aria-controls="v2-read" aria-selected="false">Read it!</li></ul><main>
+<div id="v2-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU?accent-color=%23EB5600" title="How AI models work" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="v2-read" role="tabpanel" aria-expanded="false"><h2>Deterministic vs. probabilistic</h2>
+<p>Let’s talk about how AI models work.</p>
+<p>You can think of them like super intelligent, general purpose API endpoints. Just like you would integrate the Stripe API to handle payments, or Twilio to send text messages, you can call an AI model to solve a variety of tasks.</p>
+<p>The biggest difference is: <strong>you are not guaranteed to get the same results every time</strong>.</p>
+<p>Traditional software is deterministic. Given some input, if you run the program again, you will get the same output. A developer has explicitly written code to handle the paved path.</p>
+<p>AI models are not this way. They are probabilistic. This means there are many different paths the model might take given the same input.</p>
+<p><img src="/assets/img/5b128c3a4e0a.png" alt="Two different paths to take, deterministic vs probabilistic" style="max-width:100%;height:auto" data-image="uet9s3atc0wb"></p>
+<p>The first piece of your AI mental model is to <strong>never assume you are guaranteed to get the same answer every time</strong>.</p>
+<p>When the AI model decides to pick a path, how does it determine what to output? Under the hood, these models are predicting the next chunk of text to respond based on two things:</p>
+<ol>
+<li>The information the model was “trained” on</li>
+<li>What you provide the model as an input, called a “prompt”</li>
+</ol>
+<p>Given a prompt like "What is the meaning of life? Respond with a single word," the model predicts the next word to display. This has two important implications:</p>
+<ol>
+<li>The same model and prompt can give a <strong>different response to the same question</strong></li>
+<li><strong>Models don't always follow your instructions</strong>, including a one-word constraint</li>
+</ol><h2>Choosing a model</h2>
+<p>How do you know which model to use?</p>
+<p>AI models vary in their level of intelligence, speed to respond, cost, and areas of expertise. Some models are fast and cheap, but cannot solve deeper technical problems which require more thinking.</p>
+<p>Other models are slower and more expensive, but can “think” and work on problems for significantly longer when you have more complicated tasks.</p>
+<p><img src="/assets/img/ae4860953227.png" alt="AI model comparison chart showing different models plotted by intelligence vs speed vs cost" style="max-width:100%;height:auto" data-image="4dh4n0ybb2u9"></p>
+<p>The ultimate goal is a model that is incredibly smart, extremely fast, and very affordable. Whether that model exists today is a question of your use case.</p>
+<p>For building software, current models are very capable for a variety of coding tasks.</p>
+<p>New models are released almost every month, and the state of the art in AI is continuously being redefined. This means you can expect to see even smarter models, which are more capable of solving coding, planning, or other tasks for building software in the future.</p><h2>Modalities</h2>
+<p>You can also interact with models in different ways, or “modalities”. For example, through text into a chatbot, generating an image, talking to a virtual AI, or even generating video from prompts.</p>
+<p>Model quality is improving rapidly, so it's important to pay attention to the latest model releases. For example, video generation models were not very good just a few years ago, but are now quite realistic.</p>
+<p>For building software, using different modalities might look like:</p>
+<ol>
+<li>Using text to describe the product or feature you want to build, working with the AI together to define a plan</li>
+<li>Using images to share mockups or designs for the UI you’re trying to build, or providing feedback back to the AI model if the spacing or colors aren’t right</li>
+<li>Using voice to transcribe what you’re saying into an input for the AI model, saving you from needing to type out long or detailed instructions</li>
+</ol>
+<p>Before we talk about how to use AI models effectively, it’s helpful to understand their limitations. Let’s dig into that more in our next lesson.</p></div></main></div>

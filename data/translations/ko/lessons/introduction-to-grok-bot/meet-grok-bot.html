@@ -1,0 +1,54 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">실제 업무는 이미 Slack, 이메일, Docs, 후속 조치 전반에 걸쳐 이루어지고 있습니다. Grok Bot은 이러한 여러 단계의 작업을 함께 처리해 주는 팀원입니다. 덕분에 오직 사람만이 내릴 수 있는 판단에 에너지를 집중할 수 있습니다.</p>
+<section class="sec" aria-labelledby="what-is-grok-bot">
+<h2 id="what-is-grok-bot">Grok Bot이란 무엇인가요</h2>
+<p>Grok Bot은 사용자를 대신해 업무를 수행하는 AI 팀원을 제공합니다. 동료에게 메시지를 보내듯 Bot에게 메시지를 보내고 작업을 맡기면 Bot이 일을 처리합니다. 각 Bot에는 이름, 역할, 상시 브리프(standing brief)를 지정할 수 있으며, 담당 범위, 읽을 자료, 반환할 결과물, 절대 해서는 안 되는 일을 명확히 알려줄 수 있습니다. </p>
+<p>리서처나 제품 마케터처럼 각 업무 흐름마다 전담 Bot을 둘 수 있습니다. Bot끼리 서로 메시지를 주고받을 수 있으므로 사용자가 중간에서 전달하지 않아도 제품 마케터 Bot이 리서처 Bot에게서 분석 결과를 가져올 수 있습니다. 여러 Bot이 함께 협업할 때는 나머지 Bot을 지휘하는 Bot에게 요청하면 됩니다.</p>
+<p>각 Bot은 보유한 Bot들이 함께 공유하는 클라우드 컴퓨터에서 실행되며 사용자가 연결한 도구를 사용합니다. 도구가 연결된 앱이라면 Bot이 해당 연결을 사용합니다. 그렇지 않은 경우에는 Bot이 자체 데스크톱 창에서 작업하며, 필요할 때 사용자에게 로그인을 요청합니다. 또한 사용자가 알려준 내용을 기억합니다.</p>
+<p>루틴은 Bot이 스스로 수행하는 워크플로입니다. 일정에 따라 실행되거나 연결된 도구에서 변경 사항이 발생할 때 트리거되도록 루틴을 설정할 수 있습니다. 예를 들어 매주 월요일 오전 8시에 실행되거나, 리드의 단계가 변경될 때 또는 문서에 새 댓글이 달릴 때 실행되도록 설정할 수 있습니다. 루틴을 활용하면 대시보드를 따로 열지 않고도 지난주 지표를 채팅에서 바로 확인할 수 있습니다.</p>
+<p>템플릿은 다른 사람이 만들어 패키징한 Bot입니다. 이를 내 Bot으로 설치해 사용할 수 있습니다. Marketplace에는 역할별로 Bot이 정리되어 있으며, 원하는 템플릿을 설치해 필요에 맞게 수정할 수 있습니다. 팀에서 직접 템플릿을 만들어 공유할 수도 있습니다.</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/3644d74c1e2a.png" alt="오른쪽 상단 모서리에 Bot templates 버튼이 표시된 Connect Apps 창입니다." width="900" height="701" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Connect Apps를 열고 오른쪽 상단 모서리에서 Bot templates를 선택하세요.</figcaption></figure>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/25e3beea0247.png" alt="상단에 역할별 필터가 있고 Bot 템플릿 목록이 나열된 Grok Bot Marketplace 페이지입니다." width="1920" height="1000" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Marketplace에서는 역할별로 Bot 템플릿을 볼 수 있습니다.</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="how-grok-bot-works">
+<h2 id="how-grok-bot-works">Grok Bot 작동 방식</h2>
+<p>Grok Bot은 사용자가 컴퓨터 앞에 없을 때도 작업을 계속합니다. 모든 Bot은 하나의 공유 클라우드 컴퓨터에서 작업하며, 각 Bot은 그 컴퓨터 안에 자신만의 데스크톱 창을 가집니다. Bot들은 해당 컴퓨터의 파일, 프로그램, 로그인 정보를 공유합니다. 한 Bot이 스프레드시트를 다운로드하거나 초안을 저장하면, 같은 계정의 다른 Bot이 해당 파일을 열 수 있습니다. 다만 화면은 공유하지 않습니다. 각 Bot은 자체 브라우저와 자체 데스크톱을 사용하므로 두 Bot이 같은 창에서 작업하는 일은 없습니다. Bot들은 파일과 로그인 정보는 공유하면서도 같은 화면을 두고 서로 충돌하지 않습니다.</p>
+<figure class="photo" style="max-width:min(100%,360px)"><img src="/assets/img/17ec1fbf3994.png" alt="Activity 아래에 Bot의 컴퓨터 섹션이 표시된 오른쪽 세부 정보 패널입니다." width="360" height="600" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>세부 정보 패널의 Activity에서 Bot의 컴퓨터를 확인할 수 있습니다.</figcaption></figure>
+<p>이 컴퓨터는 사용자의 노트북이 아니라 클라우드에서 실행됩니다. 노트북을 가방에 넣어 두어도 작업은 계속 진행됩니다.</p>
+<p>Bot이 도구에 로그인해야 할 때는 다음 순서로 진행됩니다:</p>
+<ol>
+<li>Bot이 사용자에게 카드를 표시합니다.</li>
+<li><strong style="font-weight:600">Take control</strong>을 클릭하세요.<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/aea5fea3bfc3.png" alt="하단에 Take control 버튼이 표시된 Bot의 데스크톱 화면입니다." width="1920" height="1160" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Bot의 데스크톱 화면 하단에 Take control이 표시됩니다.</figcaption></figure></li>
+<li>로그인하세요.</li>
+</ol>
+<p>브라우저 세션은 작업 간에도 유지되므로, 다음 작업은 로그인된 상태에서 바로 시작됩니다.</p>
+<h3>연결된 앱과 컴퓨터</h3>
+<p>Bot은 2가지 방식으로 업무 도구에 접근합니다. 연결된 앱(connected app)은 공유 문서, 광고 플랫폼, 팀 채팅 등 지원되는 서비스에 구조화된 연결을 제공합니다. 도구가 연결된 앱으로 지원되지 않는 경우, Bot은 컴퓨터를 사용합니다. 자체 브라우저에서 사이트를 열고 사람이 작업하는 것과 동일한 방식으로 처리합니다. 비밀번호 등 민감한 정보는 채팅이 아니라 컴퓨터 화면 또는 Vault에 입력해야 합니다. 채팅창에는 절대 입력하지 마세요. 팀에서 비밀번호 관리 도구를 사용 중이라면 Bot에 연결해 루틴이 Vault에서 로그인 정보를 갱신하도록 설정할 수 있습니다.</p>
+</section>
+<section class="sec" aria-labelledby="approvals">
+<h2 id="approvals">승인(Approvals)</h2>
+<p>위험한 작업을 차단하는 2단계 보호 장치를 통해 제어권을 유지할 수 있습니다. Auto-review는 제안된 각 작업의 위험도를 평가해 위험한 작업을 자체적으로 중단합니다. 이때 사용자가 설정한 규칙은 Auto-review보다 우선 적용됩니다.</p>
+<ul>
+<li>Always Ask 규칙은 광고비 지출이나 페이지 게시처럼 조건에 해당하는 작업을 항상 중단합니다. </li>
+<li>Allow without Asking 규칙은 Auto-review에서 중단할 다른 사유가 없을 때 조건에 해당하는 작업을 계속 진행하도록 허용합니다. <figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/acdcd512487d.png" alt="Approvals, Always Ask, Allow without Asking 규칙 목록이 표시된 Settings의 Permissions 탭입니다." width="920" height="720" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Settings의 Permissions에는 Approvals, Always Ask, Allow without Asking 규칙이 있습니다.</figcaption></figure></li>
+</ul>
+<p>중단된 작업에는 <em>Paused by your Ask first rule</em>이라고 표시된 카드가 나타납니다. 해당 작업을 계속 진행하려면 Allow를 클릭하고, 중단하려면 Not now를 클릭하세요. 특정 작업에 대해 더 이상 확인을 받지 않으려면 Bot에게 규칙을 업데이트해 달라고 말하면 됩니다. 지출, 게시, 발송 작업은 승인 절차 뒤에 두는 것이 좋습니다.</p>
+<figure class="photo" style="max-width:min(100%,550px)"><img src="/assets/img/2dfbaa51d4c8.png" alt="규칙에 의해 작업이 일시 중지되었음을 알리며 Not now 및 Allow 버튼이 있는 승인 카드입니다." width="550" height="320" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>승인 카드에는 Not now와 Allow 버튼이 표시됩니다.</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="install-and-sign-in">
+<h2 id="install-and-sign-in">설치 및 로그인</h2>
+<p><a href="https://x.ai/bot" style="color:#0C64C1;text-decoration:underline">Grok Bot 다운로드</a>부터 진행한 뒤 로그인하세요. 조직에서 SSO를 사용 중이라면 해당 로그인 방식이 그대로 적용되므로 새 계정이나 별도의 비밀번호를 만들 필요가 없습니다. 이미 사용 중인 계정으로 로그인하므로 가장 중요한 단계인 업무용 Bot 설정으로 바로 넘어갈 수 있습니다.</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/a600a31929a7.png" alt="Sign in 버튼이 있는 Grok Bot 시작 화면입니다." width="1440" height="960" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>시작 화면에 Sign in 버튼이 표시됩니다.</figcaption></figure>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/6d9c4b1d1cb1.png" alt="Grok Bot 로그인이 완료되어 사용자가 앱으로 돌아갈 수 있음을 알리는 브라우저 확인 화면입니다." width="800" height="520" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>브라우저에서 로그인이 완료되었음을 확인해 주면 앱으로 돌아갈 수 있습니다.</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="try-this">
+<h2 id="try-this">직접 해보기</h2>
+<ol>
+<li>Grok Bot을 설치하세요.</li>
+<li>앱을 열고 Bot과 대화하는 곳, 도구를 연결하는 곳, 설정이나 승인을 관리하는 위치를 찾아보세요.<figure class="photo" style="max-width:min(100%,520px)"><img src="/assets/img/ec1231993c1c.png" alt="왼쪽 하단에 Settings, Add account, Log out 항목이 나열된 계정 메뉴입니다." width="520" height="300" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>계정 메뉴에서 Settings, Add account, Log out에 접근할 수 있습니다.</figcaption></figure></li>
+<li>이번 주에 도움을 받고 싶은 업무 3가지를 적어 보세요.</li>
+</ol>
+</section>
+</main>
+</div>

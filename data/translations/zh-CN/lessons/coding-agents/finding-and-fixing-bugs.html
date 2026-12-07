@@ -1,0 +1,99 @@
+<div id="finding-and-fixing-bugs-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="finding-and-fixing-bugs-watch" aria-selected="true">观看视频</li><li tabindex="0" role="tab" aria-controls="finding-and-fixing-bugs-read" aria-selected="false">阅读正文</li></ul><main>
+<div id="finding-and-fixing-bugs-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/iCgsFA1V2Th02ZdAEsdjiN1kzes01IGKwyRai9Xg3OzKo?accent-color=%23EB5600&player=mux-player" title="查找与修复 Bug" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="finding-and-fixing-bugs-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>随着编程智能体编写的代码越来越多，工程师花在审查代码和排查 Bug 上的时间也在增加。即便有编程智能体的协助，重温高效调试的基本功并学会把部分流程委托给智能体来提速，依然很有价值。</p>
+<h3>调试基本功</h3>
+<p>无论是人工还是智能体来执行，优秀的调试都遵循相同的原则：</p>
+<ol type="1">
+<li><strong>构建稳定复现。</strong>如果无法复现 Bug，就无法验证是否修复。记录下触发问题的准确步骤、输入与条件。</li>
+<li><strong>精简到最小用例。</strong>剔除与 Bug 无关的所有因素。复现范围越小，越容易定位根因。</li>
+<li><strong>隔离变量。</strong>每次只改动一处。如果同时改了三处后 Bug 消失了，你无法确定究竟是哪处改动修复了它。</li>
+<li><strong>提出具体假设。</strong>针对可能的根因列出几个明确猜想。“Bug 大概出在支付代码里”过于笼统；“Bug 是因为 <code>calculateTotal()</code> 没有处理负折扣”才具体到足以验证。</li>
+<li><strong>为代码插桩。</strong>在怀疑出问题的代码输入输出处添加日志，将预期值与实际观察值进行对比。</li>
+<li><strong>用测试防止回归。</strong>定位并修复 Bug 后，补上一条原本能拦截它的测试，防止同类 Bug 再次出现。</li>
+</ol>
+<h3>两种调试思路</h3>
+<h4>快速解决简单报错</h4>
+<p>对于错误信息明确或原因直接的 Bug，智能体通常可以直接定位并修复问题。把报错粘贴进去，补充一些触发背景信息，然后让智能体处理即可。</p>
+<p><strong>智能体示例：基于堆栈跟踪的调试</strong></p>
+<blockquote>
+<p>这条测试失败了：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-text">TypeError: Cannot read properties of undefined (reading 'profile')
+at getProfile (src/services/UserService.ts:45)
+at UserController.show (src/controllers/UserController.ts:23)</code></pre>
+<p>在引入个人资料引导流程之前创建的用户尝试查看其个人资料时会触发此报错。请找出根因并修复。</p>
+</blockquote>
+<p>当原因直接体现在报错信息中时，这种方式非常有效。智能体可以读取堆栈跟踪、找到对应代码并打上补丁。但这种方法并非总能奏效，遇到复杂情况时，你可能需要更系统化的方法来定位根因。</p>
+<h4>Debug Mode：证据优先</h4>
+<p>对于更棘手的 Bug，<a href="https://cursor.com/docs/agent/debug-mode">Debug Mode</a> 采取了不同的策略。它不会直接猜测修复方案，而是先收集运行时证据。</p>
+<p><img src="/assets/img/cb2cf71d1889.jpg" alt="智能体下拉菜单中的 Debug Mode" data-image="9kbrhqwck9th"></p>
+<p>Debug Mode 遵循五个步骤，与调试基本功一一对应：</p>
+<ol type="1">
+<li><strong>生成假设</strong>，推测可能出错的原因</li>
+<li><strong>为代码插桩</strong>，添加有针对性的日志</li>
+<li><strong>请你复现</strong> Bug，同时在后台收集数据</li>
+<li><strong>分析日志</strong>，定位真正根因</li>
+<li><strong>精准修复</strong>，基于收集到的证据实施修改</li>
+</ol>
+<p><strong>Debug Mode 示例：间歇性故障</strong></p>
+<blockquote>
+<p>部分用户在结账时出现间歇性失败，且没有稳定的报错信息。有时订单能正常提交，有时则会静默失败，用户只看到空白的确认页面。</p>
+</blockquote>
+<p>Debug Mode 可以帮你定位并修复最棘手的 Bug。它将前面介绍的调试基本功融入智能体工作流，使其成为高效的调试助手，把原本需要人工手动完成的排查过程自动化。</p>
+<h3>并行运行多个模型</h3>
+<p>面对疑难 Bug 时，不同模型有时能发现不同的切入点。除了单智能体的 Debug Mode 外，你还可以切回默认构建模式（不选中任何特定模式），让多个模型同时执行同一条调试提示词。每个模型都在各自隔离的 Git worktree 中运行，彼此改动互不干扰。</p>
+<p>具体流程如下：</p>
+<ol type="1">
+<li>切回默认构建模式（未选中任何模式），编写清晰的调试说明，包含复现步骤与你的假设</li>
+<li>在模型选择器中勾选多个模型</li>
+<li>提交提示词；每个模型在各自独立的 worktree 中分别处理</li>
+<li>对比各个模型给出的修复方案</li>
+<li>保留证据最充分的方案</li>
+</ol>
+<p>Cursor 会推荐它认为最优的方案，但你应当仔细评估其推理过程，而不仅看最终修改。为进一步确认修复准确性，你还可以要求模型自行验证其改动，确保方案确实正确。</p>
+<p><img src="/assets/img/69757dfecae1.jpg" alt="多智能体评审展示 Cursor 推荐的解决方案" data-image="01snrp5f0uc1"></p>
+<h3>将运行时数据引入智能体循环</h3>
+<p>智能体仅凭阅读代码就能发现性能问题与常见 Bug；但你提供的运行时证据越多，它能深入排查的程度就越高。</p>
+<h4>从一个问题开始</h4>
+<p>你并不总是需要先准备日志或性能分析工具才能开始排查。直接向智能体提问，它就会分析代码中的常见问题。</p>
+<p><strong>智能体示例：基于代码的性能调试</strong></p>
+<blockquote>
+<p>对于订单数量较多的用户，订单历史页面需要 4 秒才能加载完成。为什么这么慢？</p>
+</blockquote>
+<p>在上述示例中，智能体通过阅读代码就定位到了一条慢查询，无需日志或性能分析。对于部分性能问题，这样就已经足够。</p>
+<h4>提供运行时证据</h4>
+<p>当仅靠代码分析不足以定位问题时，向智能体提供真实数据。把终端输出、查询日志或其他数据粘贴到对话中，智能体就能借此更高效地找到根因。</p>
+<p>例如，在排查数据库慢查询时，你可以对较慢的 Postgres 查询执行 <code>EXPLAIN ANALYZE</code> 并粘贴输出，智能体就能将问题溯源至表结构设计：</p>
+<p><strong>智能体示例：EXPLAIN ANALYZE 调试</strong></p>
+<blockquote>
+<p>这条查询在生产环境耗时 1.2 秒。以下是 EXPLAIN ANALYZE 输出：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-text">Seq Scan on orders  (cost=0.00..45892.00 rows=47 width=244) (actual time=0.423..1203.112 rows=47 loops=1)
+Filter: (user_id = 'usr_abc123')
+Rows Removed by Filter: 2341856
+Planning Time: 0.089 ms
+Execution Time: 1203.298 ms</code></pre>
+<p>请找出它走全表顺序扫描的原因并修复。</p>
+</blockquote>
+<p>同样的模式也适用于应用日志、性能剖析数据或构建与测试输出。</p>
+<h4>使用内置浏览器调试前端</h4>
+<p>针对前端问题，Cursor 的<a href="https://cursor.com/docs/agent/tools/browser">集成浏览器</a>可让智能体直接访问你的 Web 应用。它无需你手动复制，就能自行读取控制台日志、检查网络请求并观察 DOM。</p>
+<p>让智能体打开页面、复现问题，并检查控制台报错或网络面板中的慢请求。智能体能看到你在 DevTools 中看到的信息，并将问题追踪到对应源码。</p>
+<h4>通过 MCP 连接监控工具</h4>
+<p><a href="https://cursor.com/docs/mcp">MCP 服务器</a>能为智能体扩展新能力，并将其接入生产环境的可观测性工具。智能体无需人工粘贴，可按需主动拉取所需数据。</p>
+<p><strong>智能体示例：基于 MCP 的调试</strong></p>
+<blockquote>
+<p>自昨天部署以来，结账报错激增。你能从 Sentry 拉取详情并查看 Datadog 日志，排查一下发生了什么吗？</p>
+</blockquote>
+<p>在上述示例中，智能体通过 MCP 查询 Sentry 并拉取相关错误详情，将其与日志关联分析，定位问题代码并提出修复方案——全都在同一轮对话中完成。</p>
+<p>适用于调试的常用 MCP 服务器包括：</p>
+<ul>
+<li><strong><a href="https://cursor.com/marketplace/sentry">Sentry</a></strong>：错误详情、堆栈跟踪与上下文轨迹（breadcrumbs）</li>
+<li><strong><a href="https://cursor.com/marketplace/datadog">Datadog</a></strong>：生产日志与 APM 链路追踪</li>
+<li><strong>数据库</strong>：查询生产数据以验证假设</li>
+<li><strong>Linear 或 GitHub Issues</strong>：将 Bug 报告与复现步骤直接拉入对话</li>
+</ul>
+<p>你还可以搭建自动化工作流，在生产应用触发监控告警时自动启动智能体排查。当错误率飙升时，Linear 自动创建工单，智能体在人工介入前就开始诊断问题。这能大幅缩短客户反馈问题的解决时间，甚至在客户察觉前就完成修复。</p>
+<h3>常见失败模式：接受自己不理解的修复</h3>
+<p>如果你不理解修复方案，就无法验证它是否正确。智能体可能会加上一个判空检查让报错消失，但底层的数据不一致依然存在。</p>
+<p>当智能体提出修复方案时，要不断追问直到彻底理解：为什么这个值会是 null？是什么改动引发了这个问题？这究竟是根因，还是仅仅掩盖了表象？正如我们在<a href="/courses/ai-foundations">AI 基础</a>中讲过的，智能体可能会产生幻觉，编造看似合理的解释。你必须建立自己的理解，并结合排查获得的数据来确认智能体真正找准了根因。</p>
+<h3>下一步</h3>
+<p>现在你已经掌握了调试方法以及如何借助编程智能体加速排查，接下来还需要确保改动本身正确且不会引入回归问题。在下一章中，你将学习如何系统性地审查代码并开展测试。</p></div></main></div>

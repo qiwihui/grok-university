@@ -1,0 +1,71 @@
+<div id="putting-it-all-together-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="putting-it-all-together-watch" aria-selected="true">動画を見る</li><li tabindex="0" role="tab" aria-controls="putting-it-all-together-read" aria-selected="false">記事を読む</li></ul><main>
+<div id="putting-it-all-together-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/ylToliwzdm02SrI74zoGntAgKlSuO6fElGjwmQWd2s7c?accent-color=%23EB5600&player=mux-player" title="すべてをひとつにまとめる" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="putting-it-all-together-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>お疲れさまでした。これでコーディングエージェントとの協働方法をひと通り学びました。</p>
+<p>エージェントを使ってコードベースを理解し、機能をすばやく作成し、コードを検索してバグを見つけ、より効率的にコードをレビューし、ニーズに合わせてエージェントをカスタマイズする方法が身につきました。このチャプターでは、それらすべての要素をひとつにまとめた実例を紹介します。</p>
+<h3>エンドツーエンドの実例</h3>
+<p>あなたは EC プラットフォームを運営するチームに新しく配属され、チェックアウトフローに割引コードを追加するタスクを任されました。コードベースにはまだ馴染みがなく、週の終わりまでに機能をリリースする必要があります。</p>
+<p>これは現場でよくある状況です。実装の前に探索し、コーディングの前に計画を立て、リリースの前にテストし、マージの前にレビューする必要があります。</p>
+<h3>ステップ 1：コードベースを理解する</h3>
+<p>コードに触れる前に、まずチェックアウトフローを調査します。エージェントを使って頭の中で全体像を組み立てましょう。</p>
+<p><strong>Ask モードの例：チェックアウトフローを調査する</strong></p>
+<blockquote>
+<p>チェックアウトフローに割引コードを追加する必要があります。変更を加える前に、現在のチェックアウトの仕組みを順を追って説明してください。どのコンポーネント、API ルート、サービスが関わっていますか？カートから決済確認までのデータフローを示してください。</p>
+</blockquote>
+<p>不足している部分を補うために、フォローアップの質問を行います。</p>
+<p><strong>Ask モードの例：割引の適用箇所を特定する</strong></p>
+<blockquote>
+<p><code>src/services/PricingService.ts</code> の価格計算はどのように動作していますか？注文合計はどこで計算されており、そのフローのどこに割引を適用するのが適切ですか？</p>
+</blockquote>
+<p>このプロンプトでは、<a href="https://cursor.com/learn/understanding-your-codebase">コードベースの理解</a>で学んだ検索手法を組み合わせてチェックアウトフローをたどり、調査結果を要約してくれます。</p>
+<h3>ステップ 2：機能のプランを作成する</h3>
+<p>コードベースが理解できたので、プランを作成します。Plan モード（<code>Shift+Tab</code>）に切り替え、作業内容を整理します。</p>
+<p><strong>プラン：discount-codes.md</strong></p>
+<blockquote>
+<p><strong>割引コード</strong></p>
+<p><strong>概要</strong></p>
+<p>チェックアウトに割引コードのサポートを追加します。ユーザーがコードを入力するとシステムが検証し、税引前の注文合計に割引を適用します。</p>
+<p><strong>アプローチ</strong></p>
+<ul>
+<li>検証ロジック（有効期限、使用回数制限）を備えた DiscountService を追加する</li>
+<li>任意の割引を受け取れるように PricingService.calculateTotal() を変更する</li>
+<li>OrderSummary コンポーネントに割引コード入力欄を追加する</li>
+<li>/api/discount/validate エンドポイントを追加する</li>
+</ul>
+<p>6 つのタスク</p>
+<ul>
+<li>discount_codes テーブルのマイグレーションを作成する</li>
+<li>applyDiscount() を持つ DiscountService を作成する</li>
+<li>PricingService.calculateTotal() に割引処理のステップを追加する</li>
+<li>OrderSummary コンポーネントにコード入力 UI を追加する</li>
+<li>/api/discount/validate ルートを追加する</li>
+<li>すべての割引タイプとエッジケースに対するテストを作成する</li>
+</ul>
+</blockquote>
+<p>プランを見直します。最初のイテレーションには大きすぎるステップを取り除き、コードの適用、割引額の計算、サマリーへの表示というコアのフローに絞ります。その後、<strong>Build</strong> をクリックして、この機能の最初のバージョンを作成します。</p>
+<h3>ステップ 3：失敗するエッジケースをデバッグする</h3>
+<p>ビルド後、1 つのテストが失敗し続けています。割合割引と定額割引を重ねて適用すると、誤った合計金額が算出されるという問題です。同じ割引の組み合わせでも、適用される順序によって異なる結果になってしまいます。</p>
+<p>Debug モードを使うか、エージェントに根本原因の調査を依頼します。</p>
+<p><strong>エージェント例：根本原因をデバッグする</strong></p>
+<blockquote>
+<p>割引の併用テストが失敗しています。同じ割引でも適用順序によって異なる合計金額になってしまいます。原因を突き止め、<code>src/services/DiscountService.ts</code> における割引適用の順序を修正してください。各ステップの修正前後の値も示してください。</p>
+</blockquote>
+<p>ここでは、「バグの発見と修正」のチャプターで学んだデバッグの原則（表面的な症状を直すのではなく、原因を突き止める）を適用しています。</p>
+<h3>ステップ 4：レビューとテスト</h3>
+<p>プッシュする前に、セルフレビューを実行します。</p>
+<p><strong>Ask モードの例：プッシュ前のセルフレビュー</strong></p>
+<blockquote>
+<p>割引コード機能のために行ったすべての変更をレビューしてください。バグ、エラーハンドリングの漏れ、エッジケース、既存パターンとの一貫性を確認してください。コードレビュアーならどこを指摘しますか？</p>
+</blockquote>
+<p>クラウドエージェントを設定している場合は、いくつか起動して見落としがちなエッジケース（割引コード内の Unicode 文字、大きな割引額、コードの同時使用など）をテストさせましょう。クラウドエージェントはカバーしたケースとさらにテストが必要な領域を報告してくれるため、マージ前に抜け漏れを埋めることができます。</p>
+<h3>ステップ 5：ルールを書く</h3>
+<p>この機能の実装を通じて、入力順序にかかわらず結果が一貫するように、割引計算では常に割合割引を定額割引より先に適用すべきだという学びが得られました。次回以降もエージェントが理解できるよう、この知見をルールに記録しておきます。</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown"># Pricing rules
+
+- Apply percentage discounts before fixed-amount discounts
+- Order total must never go below $0
+- See src/services/PricingService.ts for the canonical calculation pattern</code></pre>
+<p>これでサイクルが一周しました。探索し、計画し、構築し、テストし、デバッグし、レビューし、将来のための知識として記録するところまで完了です。</p>
+<h3>開発を続けよう</h3>
+<p>習得する最善の方法は、ここで学んだことを実際の開発に活かしてみることです。</p>
+<p>ツールやモデルは急速に進化しており、具体的な実践手法も時間とともに変化していくでしょう。しかし、コーディングエージェントと協調して作業する方法を学ぶというこのコアスキルは、今後さらに価値を高め続けます。これはソフトウェアエンジニアリングにおいて最も重要なスキルの 1 つになりつつあります。</p>
+<p>コーディングエージェントの可能性を限界まで引き出すことで、新たに登場する最新のツールやモデルを最大限に活用できるようになります。好奇心を大切に、これからも開発を続けてください。</p></div></main></div>

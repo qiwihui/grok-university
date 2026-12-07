@@ -1,0 +1,11 @@
+<h3 id="key-takeaways">重點摘要</h3>
+<ul>
+<li><strong>精簡用戶端、雲端執行、零資料保留。</strong>桌面與行動應用程式僅作為精簡用戶端；Bot 會在雲端為每位使用者配置的隔離 Linux 虛擬機器（VM）中執行，而代理程式執行框架（agent harness）則以零天資料保留機制呼叫模型。</li>
+<li><strong>事前管控工具、本機存取與網路對外連線。</strong>管理員可沿用 Grok Build 的 MCP 目錄、停用特定具破壞性的 MCP 工具（例如 Google Drive 中的刪除操作）、視需要關閉本機檔案執行功能，並針對瀏覽器／終端機虛擬機器流量與 MCP 呼叫強制套用網路允許清單。</li>
+<li><strong>結合決定性 Hook 與基於模型的自動審查機制（Auto-review）。</strong>團隊規則（Team Rules）會將常駐政策注入每個 Bot 的系統提示詞中；Auto-review 會在敏感步驟執行前評估回應、MCP 呼叫與電腦操作；而推論 Hook（Inference Hooks，搶先體驗功能）則可讓 Palo Alto Networks 或 Zscaler 等安全閘道器在模型推論前允許或拒絕提示詞。</li>
+<li><strong>使用自有的資安堆疊初始化虛擬機器。</strong>團隊設定指令碼會在虛擬機器啟動時執行，並將僅限管理員存取的密鑰對 Bot 隱藏，讓您能安裝企業 VPN 或 CrowdStrike 等 EDR 代理程式，接著透過保留政策與 Admin API 批次重新啟動、清除資料，或在閒置一段時間後自動刪除虛擬機器。</li>
+<li><strong>稽核人員與 Bot 的所有操作。</strong>稽核日誌會記錄管理員與使用者的事件，而 OpenTelemetry 自動匯出功能則會將完整的 Bot 提示詞、回應與 MCP 工具呼叫串流傳送至您的收集器。</li>
+<li><strong>透過試行群組分階段導入，再推送預設的 Team Bots。</strong>企業方案在啟用前預設關閉 Grok Bot；建議先從試行群組或 SCIM 群組開始（持有 Grok Build 授權席位的使用者已具備存取權限），與各職能負責人合作建置共用的 Team Bots，並將其指派為特定部門的預設 Bot。</li>
+<li><strong>Team Bots 會將共用頻道記憶與個人私訊記憶分開管理。</strong>在 Slack 頻道中，Team Bot 會更新共用記憶；在私訊（DM）或 Grok Bot 應用程式中，則會保留每位使用者的專屬記憶，且除非明確綁定至服務帳戶，否則預設沿用呼叫者自身的工具權限。</li>
+<li><strong>將自動化程度與花費一併納入衡量。</strong>使用量分析會依部門與自動化層級（未自動化的問答、需人工核准的半自動化，以及全自動化例行作業）對工作進行分類，並搭配團隊、群組與使用者的花費上限進行控管。</li>
+</ul>

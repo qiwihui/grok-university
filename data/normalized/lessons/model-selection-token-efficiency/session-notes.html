@@ -1,0 +1,12 @@
+<h3 id="key-takeaways">Key takeaways</h3>
+<ul>
+<li><strong>You pay for tokens in and out of the model.</strong> Agent actions such as reading files and running grep are largely free. Output tokens cost more than input and include the model's reasoning, and provider caches make repeated input much cheaper.</li>
+<li><strong>Start a new chat for each task.</strong> The model remembers nothing between turns, so the harness feeds it the context again each time. Near the context limit the agent compacts, and a chat kept for months loses its details. Use @-mentions to point a new chat at an old one.</li>
+<li><strong>No one model wins everything.</strong> As of the recording, the presenter uses cost-effective models such as Grok 4.7 or Composer 2.5 for everyday and well-scoped work. He saves expensive models such as Fable for broad refactors and complex bugs. Spend on a frontier reasoning model in plan mode. Check cursor.com/evals, because rankings change monthly.</li>
+<li><strong>Raise effort only when it pays.</strong> Above high, returns diminish; in the evals shown, extra high added nothing over high, and max cost about $13 per task for about the same score as high.</li>
+<li><strong>Fast mode doesn't make the model faster.</strong> It moves your request up the queue, which only shortens the time to the first token, and on some Anthropic and GPT models can cost two to five times more. Use standard unless speed is critical.</li>
+<li><strong>The Cursor router picks the model for you.</strong> Balance is the recommended mode. Admins can set a soft default (new chats start on the router) or a hard default (locked to the router) for teams or groups.</li>
+<li><strong>Plan your shot and ground the prompt.</strong> Name files, line numbers, and error types, keep to one task per turn, define done with tests or success criteria, and paste only the log lines you need. In the presenter's example, a vague prompt on Fable cost 175 times more than a grounded one on Composer. If steering a vague request isn't working, start over in a new chat.</li>
+<li><strong>Keep standing context small.</strong> Rules are sent on every turn, so keep them short. Prefer skills for elaborate workflows, because the agent reads a skill only when it's relevant. Prune Model Context Protocol (MCP) tools you don't use.</li>
+<li><strong>Use side chats and pointers to protect context.</strong> A side chat asks a question with the parent's context without interrupting it or adding to its window, and an @-mentioned chat arrives as a pointer, not a full copy.</li>
+</ul>

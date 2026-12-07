@@ -1,0 +1,33 @@
+{
+  "slug": "grok-bot-for-customer-support",
+  "title": "Grok Bot for Customer Support",
+  "description": "Let Grok Bot take on support tickets, from answering and flagging tickets to alerting routines, approved refunds, and help article fixes.",
+  "metaDescription": "Hand ticket work to Grok Bot. This workshop shows you how to have it answer tickets, flag tickets for a person, issue approved refunds, and fill help article gaps.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/913646ae49a8.png",
+  "detailImage": "/assets/img/d9bdc0ec099e.png",
+  "sourceUrl": "https://learn.grok.com/courses/grok-bot-for-customer-support",
+  "isPublic": false,
+  "openLessonCount": 0,
+  "gatedLessonCount": 2,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    }
+  ]
+}

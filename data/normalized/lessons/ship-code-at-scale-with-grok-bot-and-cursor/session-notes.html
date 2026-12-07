@@ -1,0 +1,9 @@
+<h3 id="key-takeaways">Key takeaways</h3>
+<ul>
+<li><strong>Collapse two-day bug relays into 90-minute threads.</strong> When a triage bot validates and deduplicates a report, a repro Team Bot posts light/dark screenshots, and a designer catches an edge case in the same Slack thread, fixes merge in one pass instead of bouncing across tickets and follow-up PRs.</li>
+<li><strong>Climb the trust curve in three stages: explore, share, codify.</strong> Start with a personal Grok Bot to explore messy tasks on its sandboxed VM, publish it as a Team Bot once the workflow proves out, and codify high-volume deterministic workflows in the Bot Development Kit (BDK).</li>
+<li><strong>Add plain-English skills to lock in lessons learned.</strong> When Ryan’s Grafana repro bot first tried reproducing a bug against Grafana’s public playground, a one-line skill taught it to always build locally inside Cursor’s prewarmed Cloud Agent Environment.</li>
+<li><strong>Use Grok Bot for open-ended VM exploration; use BDK for eval-tested precision.</strong> Reproducing tricky VPN setups fits Grok Bot’s flexible Linux VM, while routing hundreds of daily alerts across 8+ microservices fits a code-defined BDK bot with confidence scores and <code>npm run eval</code> test suites (e.g., 48/50 routing accuracy before deploy).</li>
+<li><strong>BDK acts like “Rails for Bots” on top of the Cursor SDK.</strong> It packages tools, skills, MCP and host connections, subagents, Slack/Teams channels, long-lived human-in-the-loop waits, secrets, and session trace observability under <code>Deployed agents</code> in Cursor.</li>
+<li><strong>Chain narrow specialists instead of one monolith.</strong> Pairing a repo-routing BDK bot with repo-specific reproduction bots scales cleanly across front-end, backend, and mobile repositories.</li>
+</ul>

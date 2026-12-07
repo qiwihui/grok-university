@@ -1,0 +1,69 @@
+{
+  "courseSlug": "coding-agents",
+  "lessonSlug": "understanding-your-codebase",
+  "title": "Understanding your codebase",
+  "type": "text",
+  "videos": [
+    {
+      "provider": "mux",
+      "id": "Qd4HOPoW018byI6froV6iiMH900mm00D802ywLjMueEZWQM",
+      "embedUrl": "https://player.mux.com/Qd4HOPoW018byI6froV6iiMH900mm00D802ywLjMueEZWQM?accent-color=%23EB5600",
+      "transcript": [
+        {
+          "start": "00:00",
+          "text": "One of the most important jobs of a software engineer is to build a mental map of a codebase, and to deeply understand how the system works. And as a project grows, it gets harder and harder to find the right code and to reason about these complex systems. In the past, Going through this code meant learning regex patterns or having to learn new tools to search the codebase effectively."
+        },
+        {
+          "start": "00:22",
+          "text": "But now with coding agents, you can describe what you're looking for in natural language, and then let the agents use tools to help find the right information for you. Cursor gives these agents very specific tools to search effectively, and understanding how these tools work will help you ask better questions and get more accurate results."
+        },
+        {
+          "start": "00:48",
+          "text": "The most precise way to find a piece of code is to look for an exact match, whether that is the name of a function or a variable, or just some other part of the code. Agents can use tools like grep, which help you find these exact string matches, and they're able to create the complicated regex patterns for you. Now there's been improvements over grep like ripgrep, which makes this recursive."
+        },
+        {
+          "start": "01:09",
+          "text": "And both of these are great, but we've taken this even further in Cursor using something called Instant Grep, which can speed up these agent searches even further on especially large codebases. Now you don't need to learn or configure anything to use these tools. The Cursor agent will use them automatically. You can just chat with the agent in natural language, and the agent will use these tools to search your codebase under the hood."
+        },
+        {
+          "start": "01:30",
+          "text": "Now, when you don't know exactly what you're looking for, semantic search can help you find parts of your codebase by the meaning you provide in your text. So if you ask the agent, where do we handle authentication? Semantic search helps you find files like middleware Even though the word authentication isn't a literal string match inside of that file. This is possible because Cursor transforms your codebase into these searchable vectors using an embedding model, which is a very fancy way of saying that Cursor has this understanding"
+        },
+        {
+          "start": "01:59",
+          "text": "of your entire codebase and all the symbols, and then maps that back to the natural language that you use. And based on some research we've done, this significantly improves the quality of the responses you get when you combine the literal matches like grep and then the semantic search inside of our codebase. And especially if you're working with very large codebases, this can have a dramatic effect."
+        },
+        {
+          "start": "02:20",
+          "text": "Now again you don't need to configure anything to use this Cursor will automatically index your codebase in the background. When you start up the application. The agent can also spawn subagents to complete tasks more efficiently. And there's actually a built in explore subagent that helps you search through your codebase. This subagent runs in its own context window, which is separate from the parent agent."
+        },
+        {
+          "start": "02:40",
+          "text": "So it can be both faster and more efficient without bloating the main conversation. And like we talked about in the first part of the course, understanding your context really, really matters. So you want to keep an eye on this. And if you're searching through a very large codebase with many files, it's going to generate a lot of context usage and a lot of tokens. So I highly recommend using subagents to improve your context management."
+        },
+        {
+          "start": "03:03",
+          "text": "They'll only return their findings and they'll keep that main conversation very focused. for larger unfamiliar codebases, you can also ask the agent to generate architecture diagrams for you. And one popular tool is called a mermaid diagram that helps you visualize your entire codebase. These diagrams are super helpful for onboarding documentation or reviewing how data flows through your system."
+        },
+        {
+          "start": "03:25",
+          "text": "A common mistake I see all the time is when developers ask the agents to change code, but they don't really understand exactly how that code works yet. And the agent might go and create these new utility functions or this new pattern in the codebase, when actually there was already existing code it could have taken advantage of. your intent really matters here. The coding agent will take your request very literally."
+        },
+        {
+          "start": "03:46",
+          "text": "If you don't provide that intent, they'll just use their best judgment. And sometimes that might work, but it's really important to follow the existing patterns in your codebase. Otherwise you can create a lot of tech debt. So I highly recommend using coding agents to develop a better understanding of your codebase. Before we get to the next section. Okay, now that you can find code and have a better understanding of your codebase, it's time for the next chapter."
+        },
+        {
+          "start": "04:08",
+          "text": "We're going to learn how you take your ideas and you actually develop new features. How you start with plans, how you validate that they work, and how you turn your ideas into real working software."
+        }
+      ]
+    },
+    {
+      "provider": "mp4",
+      "id": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-2.mp4",
+      "embedUrl": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-2.mp4",
+      "transcript": []
+    }
+  ]
+}

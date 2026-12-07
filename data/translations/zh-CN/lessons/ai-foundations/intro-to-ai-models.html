@@ -1,0 +1,35 @@
+<div id="v2-intro-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="v2-watch" aria-selected="true">观看视频</li><li tabindex="0" role="tab" aria-controls="v2-read" aria-selected="false">阅读正文</li></ul><main>
+<div id="v2-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU?accent-color=%23EB5600" title="AI 模型如何工作" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="v2-read" role="tabpanel" aria-expanded="false"><h2>确定性与概率性</h2>
+<p>我们来聊聊 AI 模型是如何工作的。</p>
+<p>你可以把它们想象成超级智能、通用的 API 端点。就像你会集成 Stripe API 来处理支付，或使用 Twilio 发送短信一样，你也可以通过调用 AI 模型来解决各类任务。</p>
+<p>最大的区别在于：<strong>你无法保证每次都会得到相同的结果</strong>。</p>
+<p>传统软件是确定性的。给定特定输入，只要再次运行程序，就会得到相同的输出。开发者已经为预设好的执行路径显式编写了全部代码。</p>
+<p>AI 模型并非如此，它们是概率性的。这意味着即使输入相同，模型也可能会走上许多不同的路径。</p>
+<p><img src="/assets/img/5b128c3a4e0a.png" alt="两条不同的执行路径：确定性与概率性" style="max-width:100%;height:auto" data-image="uet9s3atc0wb"></p>
+<p>建立 AI 心智模型的第一步，就是<strong>永远不要假设每次都一定能得到相同的答案</strong>。</p>
+<p>当 AI 模型选择一条路径时，它如何决定输出什么内容？在底层，这些模型基于以下两点来预测下一个要回复的文本片段：</p>
+<ol>
+<li>模型在“训练”阶段学到的信息</li>
+<li>你提供给模型的输入，即“提示词”（prompt）</li>
+</ol>
+<p>如果给出类似“生命的意义是什么？只用一个词回答。”这样的提示词，模型就会预测下一个要输出的词。这会带来两个重要影响：</p>
+<ol>
+<li>同一个模型面对相同的提示词和问题，也可能给出<strong>不同的回答</strong></li>
+<li><strong>模型并不总是严格遵守你的指令</strong>，包括“只用一个词”的限制</li>
+</ol><h2>如何选择模型</h2>
+<p>如何判断该使用哪个模型？</p>
+<p>不同 AI 模型在智能程度、响应速度、成本以及擅长领域上各有差异。有些模型速度很快、价格低廉，但无法解决需要深入思考的复杂技术问题。</p>
+<p>另一些模型响应较慢、成本也更高，但在面对更复杂的任务时，能够“思考”并持续处理明显更长的时间。</p>
+<p><img src="/assets/img/ae4860953227.png" alt="AI 模型对比图：按智能程度、速度与成本展示不同模型" style="max-width:100%;height:auto" data-image="4dh4n0ybb2u9"></p>
+<p>终极目标是找到一个既极其聪明、速度飞快又价格亲民的模型。目前是否已经存在这样的模型，取决于你的具体使用场景。</p>
+<p>在软件开发方面，现有模型已经能够很好地胜任各种编程任务。</p>
+<p>几乎每个月都会有新模型发布，AI 的技术前沿正在不断被刷新。这意味着未来会出现更聪明的模型，能够更出色地完成软件开发中的编码、规划及其他各类任务。</p><h2>多模态交互</h2>
+<p>你还可以用不同方式——即不同的“模态”——与模型交互。例如，在聊天机器人中输入文本、生成图像、与虚拟 AI 语音对话，甚至根据提示词生成视频。</p>
+<p>模型质量正在快速提升，因此关注最新发布的模型十分重要。例如，几年前的视频生成模型效果还不尽如人意，但现在已经相当逼真。</p>
+<p>在软件开发中，不同模态的常见用法包括：</p>
+<ol>
+<li>用文本描述你想要构建的产品或功能，与 AI 协作共同制定开发方案</li>
+<li>用图片分享目标 UI 的原型图或设计稿，或者在间距、配色不合适时截图向 AI 模型反馈调整</li>
+<li>用语音将口述内容转写为模型输入，省去手动输入冗长繁琐指令的麻烦</li>
+</ol>
+<p>在讨论如何高效使用 AI 模型之前，先了解它们的局限性会很有帮助。我们将在下一课对此展开深入探讨。</p></div></main></div>

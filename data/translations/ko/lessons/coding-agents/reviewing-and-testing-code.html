@@ -1,0 +1,123 @@
+<div id="reviewing-and-testing-code-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="reviewing-and-testing-code-watch" aria-selected="true">영상으로 보기!</li><li tabindex="0" role="tab" aria-controls="reviewing-and-testing-code-read" aria-selected="false">글로 읽기!</li></ul><main>
+<div id="reviewing-and-testing-code-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/H9pe4ol02Gwai6JMWA849qbPQuguzO902ak003HPpJWesI?accent-color=%23EB5600&player=mux-player" title="코드 리뷰 및 테스트" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="reviewing-and-testing-code-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>코딩 에이전트는 많은 양의 코드를 생성할 수 있으며, 이는 곧 기술 부채도 함께 만들어 낼 수 있다는 뜻입니다. 빠르게 개발하는 것도 좋지만 품질 기준은 계속 높게 유지해야 합니다. 병합되는 코드에 대한 기준은 사람이 직접 작성했든 에이전트가 작성했든 동일해야 합니다.</p>
+<p>AI가 생성한 코드는 겉보기에 올바르게 보이지만 미세하게 잘못되어 있을 수 있습니다. 기존 패턴을 따르고, 컴파일되며, 작성해 둔 테스트를 통과하더라도 여전히 엣지 케이스를 놓치거나, 보안 문제가 있거나, 코드베이스 어딘가에 이미 존재하는 로직을 중복 구현했을 수 있습니다.</p>
+<p>그렇기 때문에 코드 리뷰가 매우 중요합니다. 높은 코드베이스 품질을 유지하고 프로덕션에 도달하기 전에 문제를 잡아내려면 올바른 프로세스를 갖추어야 합니다. 코드 리뷰가 성공적으로 이루어지도록 투자하는 것은 엔지니어의 역할입니다.</p>
+<h3>셀프 리뷰</h3>
+<p>다른 사람에게 코드를 봐 달라고 요청하기 전에 먼저 스스로 코드를 리뷰해야 합니다.</p>
+<p><strong>에이전트의 작업 과정을 지켜보세요.</strong> diff 뷰에는 변경 사항이 실시간으로 표시됩니다. 에이전트가 잘못된 방향으로 가고 있는 것이 보이면 <strong>Stop</strong>을 클릭하거나 <code>Cmd Shift Backspace</code> / <code>Ctrl Shift Backspace</code>를 눌러 취소하고 방향을 수정하세요. 작업이 끝날 때까지 기다릴 필요가 없습니다. 더 큰 방향 수정이 필요하다면 <a href="https://cursor.com/learn/creating-features#when-to-start-over">기능 개발하기</a>에서 다룬 것처럼 변경 사항을 되돌리고 계획을 다듬은 뒤 다시 실행하세요.</p>
+<p><strong>에이전트에게 모든 변경 사항을 한꺼번에 리뷰해 달라고 요청하세요.</strong> 프롬프트에 <a href="https://cursor.com/docs/agent/prompting"><code>@Branch</code></a>를 태그하면 현재 브랜치의 전체 diff를 에이전트에게 전달할 수 있습니다. "이 브랜치의 변경 사항을 리뷰해 줘" 또는 "지금 내가 무슨 작업을 하고 있지?"처럼 말하면 에이전트에게 풍부한 컨텍스트를 제공하고 여러 파일에 걸친 문제를 잡아낼 수 있습니다.</p>
+<p>예를 들어 에이전트에게 자신이 작성한 작업을 리뷰해 달라고 다음과 같이 요청할 수 있습니다.</p>
+<p><strong>Ask 모드 예시: 셀프 리뷰</strong></p>
+<blockquote>
+<p>할인 코드 기능에 내가 적용한 변경 사항을 리뷰해 줘. 버그나 누락된 오류 처리가 있는지, 그리고 <code>src/services/PricingService.ts</code>의 기존 패턴과 맞지 않는 부분이 있는지 찾아 줘.</p>
+</blockquote>
+<p><strong>Ask 모드 예시: 리뷰어의 질문 미리 예상하기</strong></p>
+<blockquote>
+<p>리뷰어들이 이 변경 사항에 대해 어떤 질문을 할까? PR 설명에는 어떤 맥락을 포함해야 할까?</p>
+</blockquote>
+<h3>동료 리뷰 준비하기</h3>
+<p>에이전트는 한 번에 많은 코드 변경 사항을 만들어 낼 수 있습니다. 이로 인해 수백 줄이 바뀐 하나의 거대한 커밋이 생길 수 있는데, 이런 커밋은 누구라도 리뷰하기 어렵습니다.</p>
+<p>명확한 설명이 담긴 작고 의미 단위의 커밋을 사용하는 것을 권장합니다. 각 커밋은 하나의 논리적 변경을 나타냅니다. 그러면 사람 리뷰어가 거대한 코드 변경 덩어리를 한꺼번에 해석하는 대신 커밋 히스토리를 따라 단계별로 살펴볼 수 있습니다.</p>
+<p>이러한 커밋 정리는 손으로 하면 번거롭지만, 에이전트는 이 작업을 아주 잘 처리합니다. 예를 들면 다음과 같습니다.</p>
+<ol type="1">
+<li>기능을 자유롭게 구현합니다. 반복 작업을 하는 동안에는 커밋 정리에 신경 쓰지 마세요.</li>
+<li>모든 것이 정상 동작하면, 에이전트에게 커밋 히스토리를 리뷰하기 좋은 단위로 재구성해 달라고 요청합니다.</li>
+<li>에이전트는 <code>main</code> 기준으로 리셋한 뒤 모든 변경 사항을 읽고, 설명이 잘 담긴 깔끔한 커밋을 만들기 위한 논리적 순서를 계획합니다.</li>
+<li>최종 diff가 원본과 일치하는지 검증하여 변경 사항이 하나도 유실되지 않았음을 확인합니다.</li>
+</ol>
+<p>이 프롬프트를 사용해 <a href="https://cursor.com/docs/skills">스킬</a>을 만들어 두면, 팀원 누구나 기능을 마친 뒤 <code>/rework-commits</code>를 실행할 수 있습니다.</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">Create a skill file at .cursor/skills/rework-commits/SKILL.md with this content:
+
+# Split branch into reviewable commits
+
+Rework a branch into a sequence of small, semantic commits for review.
+
+## Important
+
+- Prepend `GIT_EDITOR=true` to all git commands you run, especially ones looking at diffs, so you avoid getting blocked
+
+## Instructions
+
+1. **Check for uncommitted changes**: Abort if there are any.
+2. **Check rebase status**: Verify the branch is rebased on top of `main`. Abort if not.
+3. **Save recovery point**: Tell the user the current commit hash in case we need to `git reset --hard` to it later.
+4. **Save the original diff**: Save the full git diff to `/tmp/original-diff.patch` before making changes.
+5. **Reset to main**: Run `git reset main` to unstage all changes.
+6. **Plan the commits**: Read through ALL changes carefully. Plan a logical breakdown into small, sequential, semantic commits. Write a TODO for each in `/tmp/split-todos.md`. Order: database/schema changes first, backend second, frontend last.
+7. **Create the commits**: Work through the TODOs one by one. Write excellent commit descriptions for human reviewers.
+8. **Validate**: Compare the current diff against `/tmp/original-diff.patch` to ensure no changes were lost or altered.
+9. **Cleanup**: Delete temporary files once validation passes.
+
+## Notes
+
+- If validation fails, tell the user and provide the original commit hash for recovery
+- Each commit should be self-contained and represent a logical unit of work
+- Commit messages should explain the "why" behind the changes</code></pre>
+<h3>Agent Review</h3>
+<p>에이전트가 작업을 마치면 <strong>Review</strong>를 클릭한 뒤 <strong>Find Issues</strong>를 선택해 전용 코드 리뷰를 실행하세요. 에이전트가 제안된 편집 내용을 한 줄씩 분석하고 잠재적인 문제를 표시해 줍니다.</p>
+<p>로컬의 모든 변경 사항을 점검하려면 Source Control 탭을 열고 <a href="https://cursor.com/docs/agent/agent-review">Agent Review</a>를 실행해 main 브랜치와 비교하세요. 이를 통해 전체 변경 사항 전반에 걸친 문제를 잡아낼 수 있습니다.</p>
+<p><video src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-1.mp4" controls=""></video></p>
+<p>이는 에이전트에게 변경 사항을 리뷰해 달라고 수동으로 프롬프트를 입력하는 것과 비슷합니다. 이 작업이 효과적으로 동작하도록 프롬프트가 세심하게 구조화되어 있습니다.</p>
+<h3>풀 리퀘스트용 Bugbot</h3>
+<p><a href="https://cursor.com/docs/bugbot">Bugbot</a>은 소스 제어 제공자와 연동해 풀 리퀘스트를 자동으로 리뷰합니다. PR에 직접 피드백을 남기는 도구가 점점 늘어나는 가운데, Bugbot도 그중 하나입니다.</p>
+<p>Bugbot은 변경 사항을 푸시하면 PR을 리뷰합니다. 수정된 코드가 코드베이스의 나머지 부분과 어떻게 연결되는지를 포함한 전체 컨텍스트를 읽고, 프로덕션에 유입될 수 있는 버그를 찾습니다. 포맷팅 문제를 잡는 린터와 달리, Bugbot은 널 포인터 예외, 경쟁 상태(race condition), 누락된 오류 처리, 보안 문제와 같은 논리 오류를 찾아냅니다.</p>
+<p>Bugbot은 문제를 발견하면 수정 방안도 함께 제안할 수 있습니다. <a href="https://cursor.com/docs/bugbot#autofix">autofix</a>를 활성화해 두면 풀 리퀘스트의 코멘트에서 바로 수정 사항을 커밋할 수 있습니다.</p>
+<p>또한 <a href="https://cursor.com/docs/bugbot">추가 규칙</a>을 제공해 Bugbot을 커스터마이징할 수도 있으며, 이에 대해서는 다음 섹션인 에이전트 커스터마이징에서 더 자세히 다루겠습니다.</p>
+<h3>검증 가능한 목표</h3>
+<p>코드의 정확성을 보장하려면 에이전트가 자신의 작업을 검증할 수 있도록 명확한 신호를 제공해야 합니다.</p>
+<ul>
+<li><strong>테스트</strong>는 동작 회귀를 잡아냅니다</li>
+<li><strong>타입 검사</strong>는 구조적 오류를 잡아냅니다</li>
+<li><strong>린팅</strong>은 스타일 및 패턴 위반을 잡아냅니다</li>
+</ul>
+<p>이러한 검사 장치를 많이 갖출수록 에이전트에게 더 안심하고 작업을 위임할 수 있습니다. 에이전트와 함께 사용할 때는 테스트 커버리지와 린팅 규칙이 적용된 타입 지정 언어를 사용하는 것을 권장합니다.</p>
+<h3>에이전트에게 테스트 작성 맡기기</h3>
+<p>과거에는 철저한 테스트 커버리지를 구축하는 데 상당한 노력이 필요했습니다. 대부분의 팀은 무언가 망가진 뒤에야 테스트를 추가하거나, 일정 비율의 커버리지를 유지하기 위해 무거운 프로세스를 운영하곤 했습니다.</p>
+<p>에이전트를 활용하면 테스트 작성이 훨씬 수월해집니다. 에이전트에게 테스트를 작성해 달라고 요청한 뒤 올바른지 검증할 수 있습니다. 또한 에이전트는 <a href="https://cursor.com/docs/agent/tools/browser">브라우저</a>를 통해 수동 테스트를 대신 수행하면서, 원래 사람이 직접 확인해야 했을 UI 상태나 흐름을 점검할 수도 있습니다.</p>
+<p><strong>에이전트 예시: 에이전트가 작성한 테스트</strong></p>
+<blockquote>
+<p>할인 코드 API 엔드포인트에 대한 통합 테스트와 결제 할인 흐름에 대한 e2e 테스트를 작성해 줘. 기존 테스트 패턴을 확인하고 그에 맞춰 작성해 줘.</p>
+</blockquote>
+<p>고품질 테스트가 있으면 향후 회귀를 일으키지 않으면서도 에이전트가 자율적으로 작업하고 변경을 수행하도록 훨씬 큰 신뢰를 가지고 맡길 수 있다는 점에서 중요합니다.</p>
+<p>테스트 생성을 위한 좋은 프롬프트 예시:</p>
+<ul>
+<li>"우리 결제 흐름에 대한 e2e 커버리지를 확보할 계획을 세워 줘. 어떤 시나리오를 테스트해야 할까?"</li>
+<li>"결제 API에 대한 통합 테스트를 설정해 줘. <code>src/__tests__/</code>에 있는 기존 테스트 인프라를 사용해 줘."</li>
+<li>"할인 기능에 대한 현재 테스트에서 다루지 못한 엣지 케이스가 무엇이 있을까?"</li>
+<li>"<code>PaymentService.ts</code>에서 수정한 버그에 대한 회귀 테스트를 작성해 줘."</li>
+</ul>
+<p>에이전트는 테스트 인프라를 처음부터 구축하는 일도 도울 수 있습니다. 웹 애플리케이션에 Playwright가 아직 설정되어 있지 않다면, 에이전트에게 프로젝트 설정과 구성 파일 작성, 그리고 첫 번째 테스트 생성까지 요청할 수 있습니다.</p>
+<h3>클라우드 에이전트</h3>
+<p>지금까지는 에디터 안에서 로컬로 실행되는 에이전트를 다뤘습니다. <a href="https://cursor.com/docs/cloud-agent">클라우드 에이전트</a>는 원격 샌드박스에서 실행되므로, 노트북을 덮어 두었다가 나중에 결과를 확인할 수 있습니다.</p>
+<p>동작 방식은 다음과 같습니다.</p>
+<ol type="1">
+<li>작업을 설명하고 관련 컨텍스트를 제공합니다</li>
+<li>에이전트가 저장소를 클론하고 브랜치를 생성합니다</li>
+<li>스스로 작업을 수행한 뒤 완료되면 풀 리퀘스트를 엽니다</li>
+<li>작업이 끝나면 알림을 받습니다(<a href="https://cursor.com/docs/integrations/slack">Slack</a>, 이메일 또는 <a href="https://cursor.com/agents">웹 인터페이스</a> 이용)</li>
+<li>변경 사항을 리뷰하고 준비가 되면 병합합니다</li>
+</ol>
+<p>클라우드 에이전트는 평소 할 일 목록에 적어 두었다가 처리하던 작업에 잘 어울립니다. 다른 작업을 하다가 발견한 버그 수정, 기존 코드의 테스트 커버리지 보강, 문서 업데이트, 리팩터링 등이 이에 해당합니다.</p>
+<h3>클라우드 에이전트로 대규모 테스트하기</h3>
+<p>강력한 활용 패턴 중 하나는 클라우드 에이전트를 사용해 수많은 변형 케이스를 병렬로 테스트하는 것입니다. 여러 클라우드 에이전트를 동시에 실행해 애플리케이션 전반의 다양한 엣지 케이스, 오류 조건, 입력 조합을 시험해 볼 수 있습니다.</p>
+<p>예를 들어 새로운 할인 코드 기능을 추가했다고 가정해 봅시다. 클라우드 에이전트들을 실행해 모든 할인 유형을 테스트하고, 잘못된 입력을 시도하며, 할인 중복 적용 같은 조합을 테스트하고, 경계값에서의 엣지 케이스 동작을 검증할 수 있습니다.</p>
+<p>각 클라우드 에이전트는 테스트 케이스와 결과가 담긴 브랜치를 생성합니다. 이후 실패 사례들을 재현 가능한 로컬 테스트 케이스로 모아 병합하기 전에 수정할 수 있습니다.</p>
+<h3>피드백 루프 속도 높이기</h3>
+<p>더 많은 코딩 에이전트와 함께 작업하기 시작하면 병목은 시스템에서 가장 느린 부분으로 이동합니다. 이는 대개 테스트 스위트 완료 대기, 코드베이스 전반의 타입 및 린팅 검사 실행, 또는 CI 파이프라인의 다른 단계들입니다.</p>
+<p>에이전트와의 모든 대화마다 이러한 비용이 발생합니다. 테스트 실행에 10분이 걸리는데 에이전트 10개를 병렬로 실행하면 대기 시간만 거의 2시간에 달합니다. 테스트 속도를 50%만 높여도 매번 거의 1시간을 절약할 수 있습니다.</p>
+<p>이러한 개선은 모든 세션, 모든 브랜치, 모든 에이전트에 걸쳐 반복적으로 효과를 발휘합니다. 레버리지가 큰 개선 사례는 다음과 같습니다.</p>
+<ul>
+<li>테스트 스위트 속도 향상</li>
+<li>의존성 트리 정리</li>
+<li>CI 파이프라인 최적화</li>
+<li>타입 검사 속도 개선</li>
+<li>빌드 시간 단축</li>
+</ul>
+<p>이런 작업들은 팀에서 우선순위를 낮추기 쉽지만, 에이전트가 하루에 수십 번씩 이 명령들을 실행하게 되면 절감 효과가 복리로 쌓입니다. 더 빠른 테스트를 위해 1시간을 투자하면 장기적으로 수백 시간을 아낄 수 있습니다.</p>
+<p>가장 좋은 점은 에이전트가 이 작업도 대신 해 줄 수 있다는 것입니다. 에이전트에게 테스트를 프로파일링해 가장 느린 테스트를 찾아 개선해 달라고 요청할 수 있습니다. 의존성을 감사해 사용하지 않는 항목을 제거해 달라고 할 수도 있습니다. 이런 작업들은 범위가 명확하고 검증 가능한 출력이 있으므로 에이전트가 가장 잘해내는 영역입니다.</p>
+<h3>흔한 실패 패턴</h3>
+<p>테스트가 통과한다고 해서 코드가 올바르게 동작한다고 보장할 수는 없습니다. 테스트 자체가 잘못된 동작을 검증하고 있을 가능성이 있습니다. 에이전트가 정상 경로(happy path)에서는 동작하지만 모든 엣지 케이스를 고려하지 못한 코드를 작성했을 수도 있습니다.</p>
+<p>코드 변경 사항을 직접 이해하는 것이 중요합니다. 한 번에 리뷰하기 부담스러울 정도로 변경 사항이 크다면, 여러분과 에이전트 모두가 리뷰하기 쉽도록 더 작은 단위로 나누는 것을 고려하세요.</p>
+<h3>다음 단계</h3>
+<p>이제 새로운 기능을 출시하고, 문제가 발생했을 때 디버깅하며, 코드를 리뷰해 높은 품질을 보장하는 방법을 모두 이해했습니다. 마지막 단계는 특정 코드베이스에 맞게 에이전트를 커스터마이징하여 워크플로를 더욱 빠르게 만드는 것입니다.</p></div></main></div>

@@ -1,0 +1,25 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">你的规则和审批把守着所有会触达他人的操作，而你构建的技能和例行任务（routine）现在也可以接管一周中的更多事务。不过，哪怕曾成功跑通一次的工作流，仍可能在客户或同事面前明显出错，因此务必先做一轮简短验证。通过用同一组输入多次试跑、将每次结果与预期输出比对、测试异常失败用例并加上人工确认节点，你就能放心地把真实工作交给这套自动化流程。</p>
+<section class="sec" aria-labelledby="define-test-cases">
+<h2 id="define-test-cases">定义测试用例</h2>
+<p>为一个已构建的技能或例行任务定义 2 到 3 个测试用例，其中至少包含 1 个异常或边界用例。常规输入用于检验工作流能否处理日常任务，而边界用例则用于观察当收到不完整或意料之外的内容时会发生什么——这往往能暴露出单次成功运行所掩盖的问题。</p>
+<p>为每个用例写下一行便于快速核对的预期输出。明确的预期标准能把验收变成简单的“是/否”判断，让你无需逐字重读每份结果就能快速发现偏差。</p>
+</section>
+<section class="sec" aria-labelledby="run-note-misses-add-checkpoints">
+<h2 id="run-note-misses-add-checkpoints">运行测试、记录偏差并设置检查点</h2>
+<p>使用相同输入运行这些用例并记下每一次偏差，因为重复出现的偏差往往指向需要改进的具体步骤。在一旦出错就会付出代价的环节——例如向客户发送消息或修改共享文件——添加一个人工检查点（human checkpoint），确保你在该步骤继续执行前先做复核。</p>
+<p>在工作流通过所有测试用例前，先暂停所有运行该工作流的例行任务；待验证通过后再分享给他人。到这时，你已经亲眼确认过它应对日常输入和边界情况的表现，自然可以放心地在客户面前使用它。</p>
+<figure class="photo" style="max-width:min(100%,320px)"><img src="/assets/img/ab2bbf2bd26e.png" loading="lazy" alt="Activity（活动）中的 Upcoming（即将执行）列表，显示例行任务在测试用例运行期间处于暂停状态。" width="320" height="160" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>在测试用例通过之前，先在 Upcoming（即将执行）下暂停相关例行任务。</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="try-this">
+<h2 id="try-this">动手试试</h2>
+<ol>
+<li>挑选一个你已经构建好的技能或例行任务。</li>
+<li>编写 2 到 3 个测试用例（其中包含 1 个边界用例），并为每个用例写明预期输出。</li>
+<li>运行这些用例，记录偏差，并在一旦出错会造成损失的步骤添加人工检查点。</li>
+<li>在工作流通过测试用例前暂停运行它的例行任务，验证通过后再进行分享，以便你在面对客户时放心使用。</li>
+</ol>
+</section>
+</main>
+</div>

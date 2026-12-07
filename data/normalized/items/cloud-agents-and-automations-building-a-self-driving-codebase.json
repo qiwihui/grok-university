@@ -1,0 +1,43 @@
+{
+  "slug": "cloud-agents-and-automations-building-a-self-driving-codebase",
+  "title": "Cloud Agents and Automations",
+  "description": "Move agent work to the cloud, from running agents in parallel and checking their changes to security agents and automations.",
+  "metaDescription": "Move agent work off your laptop. This workshop shows you how to run several cloud agents at once, check their work before you merge, and set up automations.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Build",
+  "coverImage": "/assets/img/e5cf1e1da9ad.png",
+  "detailImage": "/assets/img/caf10895d8a4.png",
+  "sourceUrl": "https://learn.grok.com/courses/cloud-agents-and-automations-building-a-self-driving-codebase",
+  "isPublic": true,
+  "openLessonCount": 2,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "open",
+      "type": "video",
+      "videos": [
+        {
+          "provider": "wistia",
+          "id": "g6cub7m7c3",
+          "title": "07-cloud-agents-and-automations.mp4",
+          "durationSeconds": 3520.8,
+          "embedUrl": "https://fast.wistia.net/embed/iframe/g6cub7m7c3?seo=true&videoFoam=true",
+          "thumbnailUrl": null,
+          "transcript": []
+        }
+      ],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}

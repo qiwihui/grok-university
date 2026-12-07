@@ -1,0 +1,31 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">연결된 앱으로 전문 Bot이 가장 자주 쓰는 도구를 대부분 다룰 수 있게 되었지만, 작업의 일부 단계는 여전히 연결된 앱이 없는 웹사이트, 포털 또는 양식을 거쳐야 합니다. 이러한 단계는 로그인 화면에서 작업을 멈추게 할 수 있으며, 이를 마치기 위해 매 클릭마다 직접 지켜보고 있을 수는 없습니다. 따라서 해당 사이트에서는 Bot이 공유 클라우드 컴퓨터와 자체 브라우저를 사용하도록 맡기고, Bot이 요청할 때만 직접 로그인 단계를 처리해 주면 작업이 끝까지 중단 없이 이어집니다.</p>
+<section class="sec" aria-labelledby="connected-app-first-computer-when-needed">
+<h2 id="connected-app-first-computer-when-needed">연결된 앱을 우선 사용하고, 필요할 때 컴퓨터 활용하기</h2>
+<p>해당 서비스에 연결된 앱이 있다면 우선적으로 사용하세요. 연결된 앱은 Bot이 도구에 구조화된 방식으로 연결할 수 있게 해 줍니다. 반면 연결된 앱이 없는 사이트나 화면을 거쳐야 하는 경우에는 Bot이 브라우저나 공유 컴퓨터를 대신 사용하도록 하세요. 그러면 Bot이 직접 사이트를 열어 사람처럼 작업하므로 연결된 앱이 없어도 작업을 완료할 수 있습니다.</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/57a44478c091.png" alt="공유 클라우드 컴퓨터에서 실행 중인 Bot 전용 데스크톱 창입니다." width="1920" height="1160" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Bot은 공유 컴퓨터에 있는 자체 데스크톱 창에서 사이트를 엽니다.</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="human-steps-and-shared-sessions">
+<h2 id="human-steps-and-shared-sessions">사람의 개입이 필요한 단계와 공유 세션</h2>
+<p>CAPTCHA, 2단계 인증(2FA) 또는 보안 양식 입력처럼 사람이 직접 처리해야 하는 단계도 있습니다.</p>
+<p>Bot이 요청하면 다음 순서를 따르세요:</p>
+<ol>
+<li><strong style="font-weight:600">Take over</strong>를 클릭하세요.<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/467f11d0ceb0.png" alt="Take over 버튼과 함께 사용자에게 CAPTCHA 해결을 요청하는 채팅 카드입니다." width="1000" height="750" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>사이트에서 사람의 개입이 필요하면 Bot이 Take over 카드를 표시합니다.</figcaption></figure></li>
+<li>해당 단계를 완료하세요.</li>
+<li><strong style="font-weight:600">I'm done</strong>을 클릭하세요.<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/2f6a6e98d2f6.png" alt="사용자가 제어 중임을 보여 주며 I&#x27;m done 버튼이 표시된 공유 데스크톱 제어 표시줄입니다." width="1920" height="1160" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>단계를 마친 뒤 I'm done을 선택하여 제어권을 다시 넘기세요.</figcaption></figure></li>
+</ol>
+<p>더 빠를 것 같더라도 비밀번호나 API 키를 채팅창에 붙여넣지 마세요. Bot이 요청할 때 보안 카드나 컴퓨터 화면에 직접 입력하면 민감한 정보가 대화 기록에 남지 않습니다.</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/e49c42291cb3.png" alt="메시지 스레드 외부에서 키나 자격 증명을 입력할 수 있는 채팅 내 보안 입력 카드입니다." width="1000" height="330" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>키는 채팅창이 아니라 보안 카드에 입력하세요.</figcaption></figure>
+<p>공유 컴퓨터의 사이트 로그인 상태에는 계정의 다른 Bot들도 접근할 수 있으므로, 이러한 세션을 공유 컨텍스트로 취급해야 합니다. 계정에 속한 모든 Bot이 해당 세션을 사용해도 괜찮은 사이트에만 로그인하여 공유 접근을 신중하게 관리하세요.</p>
+</section>
+<section class="sec" aria-labelledby="try-this">
+<h2 id="try-this">직접 해보기</h2>
+<ol>
+<li>작업 중 웹사이트, 포털, 양식처럼 연결된 앱이 없는 단계를 하나 선택하세요.</li>
+<li>Bot에게 해당 단계에서 공유 컴퓨터나 브라우저를 사용하도록 요청하세요.</li>
+<li>Bot이 요청할 때 로그인이나 CAPTCHA 단계를 직접 완료하고, 민감한 정보는 채팅에 입력하지 마세요.</li>
+</ol>
+</section>
+</main>
+</div>

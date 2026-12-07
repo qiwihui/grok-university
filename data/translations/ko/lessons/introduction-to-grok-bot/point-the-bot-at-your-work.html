@@ -1,0 +1,32 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">만든 Bot은 자신이 맡은 역할을 알고 있지만, 그 일에 필요한 자료는 여전히 Slack, 이메일, Drive, 캘린더에 흩어져 있습니다. 내용을 손으로 복사해 채팅창에 붙여 넣으면 사용자가 중간 전달자가 되고, Bot은 사용자가 기억해서 붙여 넣은 내용만 볼 수 있습니다. 따라서 도구를 한 번만 연결해 두고 Bot에게 자료를 어디서 찾고 완성된 작업물을 어디에 저장해야 하는지 알려 주세요. 그러면 모든 요청이 빈 채팅창이 아니라 실제 업무 맥락에서 시작됩니다.</p>
+<section class="sec" aria-labelledby="connect-the-tools-the-job-needs">
+<h2 id="connect-the-tools-the-job-needs">업무에 필요한 도구 연결하기</h2>
+<p>만든 Bot에게 Slack, 이메일, 캘린더, Drive, GitHub처럼 담당 업무와 맞닿아 있는 도구를 연결해 달라고 요청하세요. 고른 업무를 직접 처리할 때 열어 보는 앱을 떠올려 목록으로 정리해 보면, 어떤 연결이 중요한지 한눈에 알 수 있습니다. Connect 카드가 나타나면 내용을 읽고 승인하세요. 사용자가 동의한 경우에만 Bot이 접근 권한을 얻습니다.</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/4e1216680e35.png" loading="lazy" alt="도구 접근 권한 승인을 요청하는 채팅창의 Connect 카드입니다." width="1000" height="300" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Bot이 도구 접근 권한을 요청할 때마다 각 Connect 카드를 검토하고 승인하세요.</figcaption></figure>
+<p>각 연결을 완료하면 Bot이 이후 모든 요청에서 사용할 수 있는 연결된 앱이 추가됩니다. 이렇게 한 번만 연결해 두면 더 이상 채팅창에 내용을 붙여 넣지 않아도, Bot이 이미 업무가 쌓여 있는 도구에서 필요한 자료를 직접 가져옵니다.</p>
+</section>
+<section class="sec" aria-labelledby="point-at-sources-and-a-landing-place">
+<h2 id="point-at-sources-and-a-landing-place">참고 자료와 결과물 저장 위치 지정하기</h2>
+<p>다음으로 Bot이 읽어야 할 Drive 폴더를 공유하거나 원본 Docs를 첨부하세요. 참고 자료를 미리 지정해 두면 Bot이 사용자가 실제로 참고하는 자료를 바탕으로 시작하므로, 추측이 아닌 실제 업무 내용을 반영한 초안을 작성합니다.</p>
+<p>그런 다음 완성된 초안이 저장될 폴더를 지정하세요. 미리 정리한 기대 기준에 결과물이 놓일 위치가 이미 담겨 있으므로 그 내용을 브리프에 그대로 반영하면 작업물이 채팅 기록 속으로 묻히지 않습니다. 저장 위치가 고정되어 있으면 어디를 확인해야 할지 항상 명확하므로 검토하기도 한결 수월해집니다.</p>
+<p>업무에 사용자 노트북에 있는 파일이 필요하다면 Settings &gt; Computer &gt; Your computer에서 Execution on this computer를 설정하세요. 기본값에서는 Bot이 해당 컴퓨터에서 명령을 실행하기 전에 매번 사용자에게 확인을 구하며, 이 설정을 Always allow 또는 Never allow로 변경해 내 기기에 대한 제어 수준을 직접 정할 수 있습니다.</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/d81a2f515dac.png" loading="lazy" alt="Execution on this computer의 3가지 선택지가 표시된 Settings Computer Your computer 화면입니다." width="900" height="301" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Execution on this computer는 3가지 권한 선택지를 제공합니다.</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="put-standing-preferences-in-the-brief">
+<h2 id="put-standing-preferences-in-the-brief">브리프에 지속적인 선호 사항 담기</h2>
+<p>마지막으로 지속적인 선호 사항을 채팅으로 Bot에게 보내고 기억해 달라고 요청하세요. 원하는 어조와 형식을 알려 주고, 기대 기준에 적어 둔 승인 조건을 참고해 어떤 작업에서 먼저 승인을 받아야 하는지 구체적으로 밝혀 주세요. 이 내용들이 Bot의 작업 기준이 되며, Settings &gt; Permissions에 추가한 Always Ask 규칙은 조건에 맞는 작업을 항상 중단시킵니다.</p>
+<p>Bot이 모든 요청에 이 규칙을 적용하기 때문에 매번 다시 알려 주지 않아도 이후 작업 결과가 원하는 방향에 가깝게 유지됩니다. 덕분에 같은 수정을 반복하는 대신 내용의 완성도를 검토하는 데 시간을 쓸 수 있습니다.</p>
+</section>
+<section class="sec" aria-labelledby="try-this">
+<h2 id="try-this">직접 해보기</h2>
+<ol>
+<li>만든 Bot에게 고른 업무에 필요한 도구 2가지를 연결해 달라고 요청한 뒤, 각 Connect 카드를 승인하세요.</li>
+<li>그 업무를 위해 Bot이 읽어야 할 Drive 폴더나 원본 Doc을 공유하세요.</li>
+<li>완성된 초안이 저장될 위치와 외부 변경 작업 중 먼저 승인이 필요한 항목을 지정하세요.</li>
+<li>원하는 어조와 형식을 브리프에 추가해 이후 모든 요청에 반영되도록 하세요.</li>
+</ol>
+</section>
+</main>
+</div>

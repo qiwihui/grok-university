@@ -1,0 +1,153 @@
+{
+  "slug": "introduction-to-grok-bot",
+  "title": "Introduction to Grok Bot",
+  "description": "Put Grok Bot to work on real tasks, from your first focused bot and connected apps to skills, routines, approvals, and safe team habits.",
+  "metaDescription": "Knowledge workers who move work across many apps such as Slack, email, Docs, calendars, and follow-ups. They want a teammate for real multi-step jobs, not only chat answers.",
+  "kind": "courseGroup",
+  "contentType": "eLearning",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/3ab674f6c5c8.png",
+  "detailImage": "/assets/img/04f5657e976a.png",
+  "sourceUrl": "https://learn.grok.com/courses/introduction-to-grok-bot",
+  "isPublic": true,
+  "openLessonCount": 16,
+  "gatedLessonCount": 1,
+  "lessons": [
+    {
+      "slug": "meet-grok-bot",
+      "title": "Meet Grok Bot",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "set-up-your-primary-bot",
+      "title": "Set up your primary bot",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "decide-when-to-use-a-focused-bot",
+      "title": "Decide when to use a focused bot",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "create-a-focused-bot",
+      "title": "Create a focused bot",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "point-the-bot-at-your-work",
+      "title": "Point the bot at your work",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "finish-one-real-task-end-to-end",
+      "title": "Finish one real task end to end",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "write-standing-preferences-that-stick",
+      "title": "Write standing preferences that stick",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "turn-a-workflow-into-a-skill",
+      "title": "Turn a workflow into a skill",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "create-a-routine-that-runs-alone",
+      "title": "Create a routine that runs alone",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "build-a-small-specialist-roster",
+      "title": "Build a small specialist roster",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "add-connected-apps-and-accounts",
+      "title": "Add connected apps and accounts",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "finish-jobs-without-a-connected-app",
+      "title": "Finish jobs without a connected app",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "keep-work-moving-from-mobile",
+      "title": "Keep work moving from mobile",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "set-allow-and-ask-rules",
+      "title": "Set allow and ask rules",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "test-a-workflow-before-you-trust-it",
+      "title": "Test a workflow before you trust it",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "share-a-bot-with-your-team",
+      "title": "Share a Bot with your team",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "quiz",
+      "title": "Quiz",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    }
+  ]
+}

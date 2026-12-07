@@ -1,0 +1,230 @@
+{
+  "items": {
+    "ai-adoption-maturity-model": {
+      "title": "AI 应用成熟度模型",
+      "description": "与 AI 协作的 5 个阶段：从行内代码补全到编排智能体团队。",
+      "lessonTitles": {
+        "main": "AI 应用成熟度模型"
+      }
+    },
+    "ai-durable-skills-framework": {
+      "title": "AI 持久能力框架",
+      "description": "与 AI 工具和智能体协作所需的核心能力，以及在 AI 参与工作时保持清晰思考的方法。",
+      "lessonTitles": {
+        "main": "AI 持久能力框架"
+      }
+    },
+    "ai-foundations": {
+      "title": "AI 基础原理",
+      "description": "了解 AI 模型如何生成回复，掌握模型选型、识别幻觉、评估 Token 成本、管理上下文以及向智能体委派任务。",
+      "lessonTitles": {
+        "intro-to-ai-models": "AI 模型入门",
+        "spotting-hallucinations": "识别模型幻觉",
+        "how-usage-is-measured": "用量与计费方式",
+        "what-the-model-can-see": "模型可见的上下文范围",
+        "letting-the-model-act": "让模型执行操作",
+        "tools-in-a-loop": "循环中的工具调用",
+        "quiz": "测验"
+      }
+    },
+    "cloud-agents-and-automations-building-a-self-driving-codebase": {
+      "title": "云端智能体与自动化工作流",
+      "description": "将智能体工作迁移至云端：涵盖并行运行智能体、审查代码变更，以及安全智能体与自动化流程。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "coding-agents": {
+      "title": "编程智能体",
+      "description": "系统学习 AI 模型与编程智能体的工作原理，从 Token 与上下文到代码库探索、功能开发、缺陷修复与测试验证。",
+      "lessonTitles": {
+        "working-with-agents": "与智能体协同工作",
+        "understanding-your-codebase": "理解代码库结构",
+        "developing-features": "开发新功能",
+        "finding-and-fixing-bugs": "定位与修复缺陷",
+        "reviewing-and-testing-code": "代码审查与测试",
+        "customizing-agents": "定制智能体",
+        "putting-it-all-together": "综合实战"
+      }
+    },
+    "directing-agents": {
+      "title": "多智能体调度实战",
+      "description": "在 Grok Build 中同时调度多个智能体：从为每个智能体提供精准上下文，到共享规则、连接工具与拆解任务。",
+      "lessonTitles": {
+        "choose-the-work-youll-hand-to-your-agents": "挑选适合交给智能体的工作",
+        "check-what-fills-your-agents-context-window": "排查占满上下文窗口的内容",
+        "point-each-agent-at-the-context-it-needs": "为每个智能体指定所需上下文",
+        "start-a-new-agent-when-context-grows": "上下文膨胀时开启新智能体",
+        "choose-between-a-rule-and-a-skill": "区分规则与技能的适用场景",
+        "turn-an-instruction-you-repeat-into-a-skill": "将重复指令封装为技能",
+        "share-a-skill-with-your-team-from-the-repo": "通过代码仓库与团队共享技能",
+        "connect-only-the-mcp-servers-your-workflow-needs": "按需连接工作流所需的 MCP 服务",
+        "package-your-teams-tool-workflow-as-a-plugin": "将团队工具工作流打包为插件",
+        "choose-how-to-split-a-task-across-agents": "选择跨智能体的任务拆分方式",
+        "set-up-a-plan-and-subagents-before-you-launch": "启动前配置执行计划与子智能体",
+        "run-a-task-with-multitask-and-review-the-result": "使用 /multitask 运行任务并审查结果",
+        "quiz": "测验"
+      }
+    },
+    "getting-started-with-grok-build": {
+      "title": "Grok Build 快速入门",
+      "description": "将真实编程任务交给 Grok Build：从选择工作模式、启用 Auto 到审查代码变更与配置规则。",
+      "lessonTitles": {
+        "what-is-grok-build": "认识 Grok Build",
+        "find-the-work-an-agent-can-do-for-you": "识别适合智能体代劳的工作",
+        "open-a-codebase-you-know-in-grok-build": "在 Grok Build 中打开熟悉的代码库",
+        "choose-ai-assisted-or-agent-first-work": "选择 AI 辅助或智能体主导模式",
+        "give-the-agent-what-it-needs-to-do-good-work": "为智能体提供完成任务所需的条件",
+        "match-the-mode-to-the-task": "根据任务匹配工作模式",
+        "review-steer-and-rewind-the-agents-changes": "审查、引导并回退智能体的修改",
+        "let-auto-pick-the-model-for-each-task": "让 Auto 为每项任务自动选型",
+        "set-rules-so-the-agent-follows-your-standards": "设置规则让智能体遵循团队规范",
+        "connect-tools-with-mcp-and-track-work-in-canvas": "通过 MCP 连接工具并在 Canvas 中追踪任务",
+        "work-within-your-organizations-controls": "在组织管控策略内开展工作",
+        "complete-a-real-task-from-prompt-to-approved-changes": "完成端到端真实任务：从提示词到通过变更",
+        "quiz": "测验"
+      }
+    },
+    "grok-bot-best-practices": {
+      "title": "Grok Bot 最佳实践",
+      "description": "高效使用 Grok Bot 完成实际工作的 20 条实用技巧。",
+      "lessonTitles": {
+        "main": "Grok Bot 最佳实践"
+      }
+    },
+    "grok-bot-for-admins": {
+      "title": "管理员指南：Grok Bot 部署与管控",
+      "description": "在组织内安全落地 Grok Bot：涵盖 MCP 与网络护栏、云端虚拟机安全、Team Bots 以及预算上限。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "grok-bot-for-customer-support": {
+      "title": "Grok Bot 客户支持实战",
+      "description": "让 Grok Bot 承接客服工单：从回复与标记工单，到告警例程、审批退款及修复帮助中心文档。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "grok-bot-for-enterprise-teams": {
+      "title": "Grok Bot 企业团队应用",
+      "description": "让 Grok Bot 智能体助手跨部门上岗：从教授浏览器操作与自动化例程，到语音客服通话与代码修复。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "grok-bot-for-financial-services": {
+      "title": "Grok Bot 金融服务应用",
+      "description": "借助 Grok Bot 构建合规可控的分析师工作流：从个人投研机器人到管理员统一管控的 Team Bots，覆盖敞口分析、合规审查与投委会（IC）备忘录。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "grok-bot-for-gtm-from-prospecting-to-customer-calls": {
+      "title": "Grok Bot 市场与销售增长（GTM）实战",
+      "description": "用 Grok Bot 统筹每周销售工作：从收件箱整理与通话准备，到潜客挖掘、业绩预测、客户规划及向机器人传授工作流。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "grok-bot-for-marketing": {
+      "title": "Grok Bot 市场营销实战",
+      "description": "如果你从事市场营销且已在委派单个机器人处理任务，现在可以将一次发布拆解给多个专精机器人协作。",
+      "lessonTitles": {
+        "set-up-your-chief-of-staff-first": "优先配置幕僚长（Chief of Staff）机器人",
+        "split-your-launch-into-bot-jobs": "将发布流程拆分为机器人分工",
+        "connect-your-marketing-stack-to-bots": "将营销技术栈接入机器人",
+        "add-and-customize-1-marketing-template": "添加并定制 1 个营销模板",
+        "try-it-start-your-chief-of-staff": "动手实践：启动幕僚长机器人",
+        "find-positioning-gaps-against-competitors": "对标竞品梳理定位差异",
+        "turn-doc-comments-into-a-revised-brief": "将文档批注转化为修订版简报",
+        "build-the-page-and-paused-ad-shell": "搭建落地页与待投放广告框架",
+        "make-the-call-from-a-campaign-readout": "基于营销活动复盘数据做出决策",
+        "try-it-find-your-positioning-gaps": "动手实践：梳理竞品定位差异",
+        "try-it-revise-a-real-brief": "动手实践：修订真实项目简报",
+        "run-campaigns-through-1-project-manager-bot": "通过 1 个项目经理机器人统筹营销活动",
+        "triage-your-ops-queue-with-bots": "用机器人分拣运营待办队列",
+        "guard-spend-publishing-and-sends": "把控预算支出、内容发布与外发权限",
+        "try-it-hand-off-1-real-campaign": "动手实践：交接 1 个真实营销活动",
+        "quiz": "测验"
+      }
+    },
+    "grok-build-for-admins": {
+      "title": "管理员指南：Grok Build 部署与管控",
+      "description": "为企业配置安全的智能体管控策略：从登录认证与团队管理，到模型与费用限制、智能体权限及用量数据。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "introduction-to-grok-bot": {
+      "title": "Grok Bot 入门",
+      "description": "让 Grok Bot 投入实际任务：从首个专精机器人与关联应用，到技能封装、自动例程、审批机制与团队安全协作习惯。",
+      "lessonTitles": {
+        "meet-grok-bot": "认识 Grok Bot",
+        "set-up-your-primary-bot": "配置你的主机器人",
+        "decide-when-to-use-a-focused-bot": "判断何时使用专精机器人",
+        "create-a-focused-bot": "创建专精机器人",
+        "point-the-bot-at-your-work": "将机器人指向具体工作内容",
+        "finish-one-real-task-end-to-end": "端到端完成一项真实任务",
+        "write-standing-preferences-that-stick": "编写长期生效的常驻偏好",
+        "turn-a-workflow-into-a-skill": "将工作流转化为技能",
+        "create-a-routine-that-runs-alone": "创建可独立运行的自动化例程",
+        "build-a-small-specialist-roster": "组建小型专精机器人阵容",
+        "add-connected-apps-and-accounts": "绑定第三方应用与账号",
+        "finish-jobs-without-a-connected-app": "在未接入应用的情况下完成任务",
+        "keep-work-moving-from-mobile": "在移动端持续推进工作",
+        "set-allow-and-ask-rules": "设置自动放行与确认询问规则",
+        "test-a-workflow-before-you-trust-it": "充分验证后再托付工作流",
+        "share-a-bot-with-your-team": "与团队共享机器人",
+        "quiz": "测验"
+      }
+    },
+    "meet-grok-bot-your-team-of-ai-agents": {
+      "title": "认识 Grok Bot：你的 AI 智能体团队",
+      "description": "学习与 Grok Bot 智能体团队协作：从任务路由与添加技能，到自动化例程、操作权限设置与工程角色分工。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "model-selection-token-efficiency": {
+      "title": "模型选型与 Token 效率优化",
+      "description": "降低单次智能体运行成本：从影响 Token 消耗的关键因素，到模型选型、推理强度设置、Auto 模式与基于事实的提示词设计。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "rules-skills-and-mcps": {
+      "title": "规则、技能与 MCP 协议",
+      "description": "精准引导智能体输出：从确定规则存放位置到编写规则、管理技能，以及连接模型上下文协议（MCP）服务器。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "ship-code-at-scale-with-grok-bot-and-cursor": {
+      "title": "借助 Grok Bot 与 Cursor 规模化交付代码",
+      "description": "摆脱低效的工程交接，迈向多人协作线程：从共享复现环境的 Team Bots 与云端环境，到代码定义的 BDK 机器人。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    },
+    "spacexsi-for-higher-education": {
+      "title": "SpaceXSI 高等教育应用",
+      "description": "在校园场景中综合运用 Grok Bot、Grok Voice 与 Grok Build：从学生收件箱分拣、电话接听受理，到 ADA 无障碍审计与网站修复。",
+      "lessonTitles": {
+        "watch-the-recording": "观看回放",
+        "session-notes": "研讨会纪要"
+      }
+    }
+  }
+}

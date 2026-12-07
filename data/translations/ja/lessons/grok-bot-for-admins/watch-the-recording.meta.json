@@ -1,0 +1,17 @@
+{
+  "courseSlug": "grok-bot-for-admins",
+  "lessonSlug": "watch-the-recording",
+  "title": "録画を視聴する",
+  "type": "video",
+  "videos": [
+    {
+      "provider": "wistia",
+      "id": "bc31j0340i",
+      "title": "grok-bot-for-admins.mp4",
+      "durationSeconds": 1774.9,
+      "embedUrl": "https://fast.wistia.net/embed/iframe/bc31j0340i?seo=true&videoFoam=true",
+      "thumbnailUrl": null,
+      "transcript": []
+    }
+  ]
+}

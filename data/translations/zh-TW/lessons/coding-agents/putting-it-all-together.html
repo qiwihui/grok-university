@@ -1,0 +1,71 @@
+<div id="putting-it-all-together-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="putting-it-all-together-watch" aria-selected="true">觀看影片！</li><li tabindex="0" role="tab" aria-controls="putting-it-all-together-read" aria-selected="false">閱讀文章！</li></ul><main>
+<div id="putting-it-all-together-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/ylToliwzdm02SrI74zoGntAgKlSuO6fElGjwmQWd2s7c?accent-color=%23EB5600&player=mux-player" title="融會貫通" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="putting-it-all-together-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>恭喜你，你已經學會如何與程式設計代理協作。</p>
+<p>你現在知道如何運用代理來理解程式碼庫、快速開發功能、搜尋程式碼並找出錯誤、更有效率地審查程式碼，以及依你的需求自訂代理。本章將透過一個完整範例，示範如何將這些技巧整合運用。</p>
+<h3>端對端完整範例</h3>
+<p>假設你加入了一個營運電商平台的團隊，需要在結帳流程中新增折扣碼功能。你對這個程式碼庫還不熟悉，而這項功能必須在本週末前上線。</p>
+<p>這是非常寫實的情境。你必須先探索再實作、先規劃再寫程式、先測試再上線，並在合併前先進行審查。</p>
+<h3>步驟 1：理解程式碼庫</h3>
+<p>在動手修改任何內容前，先探索結帳流程。利用代理建立心智地圖。</p>
+<p><strong>Ask 模式範例：探索結帳流程</strong></p>
+<blockquote>
+<p>我需要在我們的結帳流程中加入折扣碼。在我做任何修改之前，請帶我走一遍結帳是如何運作的。涉及哪些元件、API 路由和服務？請向我展示從購物車到付款確認的資料流。</p>
+</blockquote>
+<p>提出後續問題以補齊細節：</p>
+<p><strong>Ask 模式範例：找出折扣該放在哪裡</strong></p>
+<blockquote>
+<p><code>src/services/PricingService.ts</code> 中的價格計算是如何運作的？我們是在哪裡計算訂單總金額的？在這個流程中，折扣應該套用在哪個環節？</p>
+</blockquote>
+<p>這結合了<a href="https://cursor.com/learn/understanding-your-codebase">理解程式碼庫</a>一章介紹的搜尋技巧來追蹤結帳流程，接著彙整它所找到的資訊。</p>
+<h3>步驟 2：規劃功能</h3>
+<p>現在你已經理解程式碼庫了，接著建立計畫。切換到 Plan 模式（<code>Shift+Tab</code>）並列出工作大綱：</p>
+<p><strong>Plans：discount-codes.md</strong></p>
+<blockquote>
+<p><strong>折扣碼</strong></p>
+<p><strong>概述</strong></p>
+<p>在結帳流程中加入折扣碼支援。使用者輸入折扣碼後，系統會進行驗證，並在計算稅金前將折扣套用至訂單總金額。</p>
+<p><strong>實作方式</strong></p>
+<ul>
+<li>新增包含驗證邏輯（到期日、使用次數限制）的 DiscountService</li>
+<li>修改 PricingService.calculateTotal() 以接收選填的折扣參數</li>
+<li>在 OrderSummary 元件中新增折扣碼輸入欄位</li>
+<li>新增 /api/discount/validate 端點</li>
+</ul>
+<p>6 項任務</p>
+<ul>
+<li>建立 discount_codes 資料表遷移</li>
+<li>建立包含 applyDiscount() 的 DiscountService</li>
+<li>在 PricingService.calculateTotal() 中加入折扣計算步驟</li>
+<li>在 OrderSummary 元件中新增折扣碼輸入介面</li>
+<li>新增 /api/discount/validate 路由</li>
+<li>為所有折扣類型與邊界情況撰寫測試</li>
+</ul>
+</blockquote>
+<p>審查這份計畫。移除對第一次迭代來說過於龐大的步驟，專注在核心流程：套用折扣碼、計算折扣，並在摘要中顯示。接著點擊 <strong>Build</strong>，建立這個功能的第一個版本。</p>
+<h3>步驟 3：對失敗的邊界情況進行除錯</h3>
+<p>建置完成後，有一個測試持續失敗：同時疊加百分比折扣與固定金額折扣時，計算出的總金額不正確。同一組折扣會因為套用順序不同而產生不同的結果。</p>
+<p>使用 Debug 模式，或請代理調查根本原因：</p>
+<p><strong>代理範例：對根本原因進行除錯</strong></p>
+<blockquote>
+<p>折扣疊加測試失敗了。同一組折扣會因為套用順序不同而產生不同的總金額。請找出原因並修復 <code>src/services/DiscountService.ts</code> 中的折扣套用順序，同時顯示每一步處理前後的數值給我看。</p>
+</blockquote>
+<p>這運用了「尋找與修復錯誤」章節中的除錯原則：不要只修表面症狀，要找出根本原因。</p>
+<h3>步驟 4：審查與測試</h3>
+<p>在推送程式碼之前，先進行一次自我審查：</p>
+<p><strong>Ask 模式範例：推送前的自我審查</strong></p>
+<blockquote>
+<p>請審查我為折扣碼功能所做的所有變更。檢查是否有錯誤、遺漏的錯誤處理、邊界情況，以及是否與現有模式一致。程式碼審查者可能會指出哪些問題？</p>
+</blockquote>
+<p>如果你有設定雲端代理，可以啟動幾個代理來測試你可能遺漏的邊界情況：折扣碼中的 Unicode 字元、大額折扣數值，或同時併發使用同一組折扣碼。雲端代理會回報它們涵蓋的測試案例以及需要加強測試的地方，讓你在合併前補齊測試缺口。</p>
+<h3>步驟 5：撰寫規則</h3>
+<p>你在開發這項功能的過程中學到了一件事：計算折扣時，一律應該先套用百分比折扣，再套用固定金額折扣，這樣無論輸入順序為何，結果都會保持一致。把這項經驗寫進規則中，讓代理下次就知道該怎麼做：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown"># Pricing rules
+
+- Apply percentage discounts before fixed-amount discounts
+- Order total must never go below $0
+- See src/services/PricingService.ts for the canonical calculation pattern</code></pre>
+<p>這樣就完成了一個完整循環。你經歷了探索、規劃、建置、測試、除錯、審查，並將知識沉澱下來以利未來使用。</p>
+<h3>持續打造</h3>
+<p>最好的學習方式，就是把你在這裡學到的東西拿去實際應用。</p>
+<p>工具與模型正在快速進步，具體的做法也會隨著時間演進。但這項核心技能——學習如何與程式設計代理協作——將會持續產生複利效應，並正成為軟體工程中最重要的能力之一。</p>
+<p>透過不斷挑戰程式設計代理的能力極限，隨著最新工具與模型的推出，你也能從中獲得最大價值。祝你好運，保持好奇心！</p></div></main></div>

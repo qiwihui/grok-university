@@ -1,0 +1,135 @@
+<div id="customizing-agents-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="customizing-agents-watch" aria-selected="true">動画を見る</li><li tabindex="0" role="tab" aria-controls="customizing-agents-read" aria-selected="false">記事を読む</li></ul><main>
+<div id="customizing-agents-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/Ng6xPtNXdh3zDLOV0058YTfPOPCQmlWkpLsPi8IXk7HY?accent-color=%23EB5600&player=mux-player" title="エージェントのカスタマイズ" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="customizing-agents-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>コーディングエージェントは、カスタマイズしなくても非常に優秀です。ソフトウェアエンジニアリングの実証済みアプローチを深く理解しており、概ね正しい判断を下します。</p>
+<p>ただし、あなたのチームが好むソフトウェアの書き方やよく使うツール、ビジネスの背景までは把握していません。そこでカスタマイズが重要になります。エージェントを調整することで、より効果的に機能させ、より高品質な出力を得られるようになります。</p>
+<p>Cursor では、新しいチームメンバーをオンボーディングする流れに対応した 2 層のカスタマイズ機能を提供しています。常に把握しておくべき事項のための<strong>ルール（Rules）</strong>と、必要なときに参照できる専門知識のための<strong>スキル（Skills）</strong>です。</p>
+<h3>ルール：静的コンテキスト</h3>
+<p><a href="https://cursor.com/docs/rules">ルール（Rules）</a>は <code>.cursor/rules/</code> に保存される Markdown ファイルで、すべての会話の開始時にエージェントが参照します。エージェントがコードを扱う際の振る舞いを形作る、常時適用される指示だと考えてください。</p>
+<p>優れたルールファイルは短く具体的で、例をそのままコピーするのではなく参照先を指し示します。</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown"># Commands
+
+- `npm run build`: Build the project
+- `npm run typecheck`: Run the typechecker
+- `npm run test`: Run tests (prefer single test files for speed)
+
+# Code style
+
+- Use ES modules (import/export), not CommonJS (require)
+- Destructure imports: `import { foo } from 'bar'`
+- See `components/Button.tsx` for canonical component structure
+
+# Workflow
+
+- Always typecheck after making a series of code changes
+- API routes go in `app/api/` following existing patterns</code></pre>
+<p>ルールは次のような用途で最も効果を発揮します。</p>
+<ul>
+<li>エージェントが知っておくべきビルドコマンドやテストコマンド</li>
+<li>エージェントに従ってほしいコード規約</li>
+<li>コードベース内の標準的な実装例へのポインター</li>
+<li>ガードレール（変更してはならないファイル、避けるべきパターン）</li>
+</ul>
+<h4>ルールで避けるべきこと</h4>
+<ul>
+<li><strong>スタイルガイド全体をコピーしない。</strong>代わりにリンターを使用してください。ルールはツールを置き換えるものではなく、補完するものであるべきです。</li>
+<li><strong>あらゆるコマンドを記載しない。</strong>エージェントは一般的なツールをすでに理解しています。プロジェクト固有のコマンドのみを追加してください。</li>
+<li><strong>シンプルに始める。</strong>ルールはすべての会話に含まれるため、積み重なっていきます。エージェントが同じミスを繰り返すのに気づいたときにのみルールを追加し、短く保ってください。</li>
+</ul>
+<p>ルールを Git にコミットして、チーム全体で共有知を活用できるようにしましょう。</p>
+<h3>スキル：動的コンテキスト</h3>
+<p><a href="https://cursor.com/docs/skills">スキル（Skills）</a>は、専門知識やワークフローによってエージェントの能力を拡張します。ルールとは異なり、スキルは<a href="https://cursor.com/blog/dynamic-context-discovery">動的に読み込まれます</a>。エージェントは目の前のタスクに応じて、いつスキルを使うかを判断します。</p>
+<p>スキルは <code>SKILL.md</code> ファイルで定義され、ドメイン知識やカスタムワークフロー、エージェントが実行できるスクリプトやコードを含めることができます。</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">---
+description: Deploy to staging. Use when the user asks to deploy, ship, or push to staging.
+---
+
+# Deploy to staging
+
+## Steps
+
+1. Run `npm run build` and confirm it succeeds
+2. Run `npm run test` and confirm all tests pass
+3. Run `npm run deploy:staging`
+4. Verify the deployment by checking https://staging.example.com/health
+5. Report the deployment status and URL</code></pre>
+<p>ルールとスキルの主な違いは次のとおりです。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ルール（Rules）</th>
+<th>スキル（Skills）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>読み込みタイミング</strong></td>
+<td>すべての会話</td>
+<td>関連するときのみ</td>
+</tr>
+<tr>
+<td><strong>目的</strong></td>
+<td>常時適用の規約</td>
+<td>専門的なワークフロー</td>
+</tr>
+<tr>
+<td><strong>コンテキスト消費</strong></td>
+<td>常にコンテキスト領域を使用</td>
+<td>呼び出されたときのみ全コンテキストを使用</td>
+</tr>
+<tr>
+<td><strong>適した用途</strong></td>
+<td>エージェントが常に知っておくべきこと</td>
+<td>指示されたときにエージェントが実行できること</td>
+</tr>
+</tbody>
+</table>
+<h3>MCP：外部ツールとの接続</h3>
+<p><a href="https://cursor.com/docs/mcp">MCP（Model Context Protocol）</a>を使うと、エージェントを外部ツールに接続して関連コンテキストを取得できます。MCP サーバーは、エージェントがオンデマンドで利用できるコンテキストやアクションを公開します。</p>
+<p>たとえば、エージェントを次のようなツールに接続できます。</p>
+<ul>
+<li><strong>Slack</strong>：メッセージの読み取りや更新情報の投稿</li>
+<li><strong>Datadog</strong>：本番ログの調査</li>
+<li><strong>Sentry</strong>：エラー詳細やスタックトレースの参照</li>
+<li><strong>データベース</strong>：データの直接クエリ</li>
+<li><strong>Figma</strong>：デザイントークンやコンポーネント仕様の取得</li>
+</ul>
+<p>利用しているツール向けのサーバーは、<a href="https://cursor.com/marketplace">Marketplace</a> で探すことができます。</p>
+<h4>エージェントの機能としての CLI ツール</h4>
+<p>MCP 以外にも、エージェントはターミナルにインストールされているあらゆる CLI ツールを実行できます。<code>gh</code>、<code>aws</code>、<code>kubectl</code>、<code>docker</code> といったツールは追加設定なしで動作し、エージェントが直接実行できます。</p>
+<p>ルールを通じて、役立つツールをエージェントに案内しておきましょう。</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">- Use `gh` for all GitHub operations (issues, PRs, CI checks)
+- Use `aws s3` for file storage operations</code></pre>
+<p>これはデバッグ時にも役立ちます。CI のステータスを確認したり Issue を調べたりするためにブラウザへ切り替える代わりに、エージェントに「<code>gh</code> を使ってこの PR で CI が失敗した理由を確認して」と頼むことができます。エージェントがコマンドを実行し、出力を読み取って、それに基づいた対応を行います。</p>
+<h3>再利用可能なワークフローの保存</h3>
+<p>エージェントの入力欄で <code>/</code> を使って、必要なときにスキルを呼び出すこともできます。これにより、スキルが名前で起動できる再利用可能なワークフローになり、1 日に何度も実行するタスクに最適です。</p>
+<p>たとえば、コミット、プッシュ、プルリクエストの作成を行う <code>/pr</code> スキルは次のようになります。</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">---
+description: Create a pull request for the current changes.
+---
+
+1. Look at the staged and unstaged changes with `git diff`
+2. Write a clear commit message based on what changed
+3. Commit and push to the current branch
+4. Use `gh pr create` to open a pull request with title/description
+5. Return the PR URL when done</code></pre>
+<p>他にも、スキルとして定義すると便利なワークフローがあります。</p>
+<ul>
+<li><code>/fix-issue [number]</code>：<code>gh issue view</code> で Issue の詳細を取得し、関連コードを見つけてバグを修正し、PR を作成する</li>
+<li><code>/review</code>：リンターを実行し、よくある問題を確認して、注意が必要な点を要約する</li>
+<li><code>/update-deps</code>：古い依存関係を確認し、1 つずつ更新してその都度テストを実行する</li>
+</ul>
+<p>これらも Git にコミットして、チーム全員が実行できるようにしておきましょう。</p>
+<h3>導入前と導入後</h3>
+<p>実際の運用でカスタマイズがどのように機能するかを見てみましょう。Next.js、Tailwind、Vitest を使用しているチームを例に考えます。</p>
+<p><strong>ルール導入前：</strong>エージェントは（学習データでより一般的なため）テストに <code>jest</code> を使用し、CSS Modules でコンポーネントを作成し、API ルートをさまざまな場所に配置してしまいます。</p>
+<p><strong>3 つのルールを追加した後：</strong></p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">- Tests use Vitest, not Jest. See `src/__tests__/example.test.ts` for patterns.
+- Style with Tailwind utility classes. No CSS modules or styled-components.
+- API routes go in `app/api/[resource]/route.ts` following existing patterns.</code></pre>
+<p>これでエージェントはデフォルトでチームの規約に従うようになります。会話のたびに同じミスを修正する必要はもうありません。</p>
+<h3>よくある失敗パターン：ルールの過剰設計</h3>
+<p>あらゆることにルールを書きたくなるかもしれませんが、そこは抑えましょう。ルールが多すぎると不要なコンテキストを消費し、エージェントを混乱させる恐れがあります。</p>
+<p>ルールは最小限かつ高品質に保ってください。チームで継続的に更新する共有成果物として扱うべきです。たまにしか必要にならないものは、代わりにスキルに入れましょう。</p>
+<h3>次のステップ</h3>
+<p>これでチームのパターンに合わせてエージェントをカスタマイズできました。最終章では、このコースで学んだすべてを応用するエンドツーエンドの例を通じて、これまでの内容を一つにまとめます。</p></div></main></div>

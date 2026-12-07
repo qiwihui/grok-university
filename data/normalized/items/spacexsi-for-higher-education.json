@@ -1,0 +1,43 @@
+{
+  "slug": "spacexsi-for-higher-education",
+  "title": "SpaceXSI for Higher Education",
+  "description": "Use Grok Bot, Grok Voice, and Grok Build across campus, from student inbox triage and phone intake to ADA audits and website fixes.",
+  "metaDescription": "Save staff time across campus with AI teammates. This workshop shows you bots for student inquiries, weekly ADA audits, grant reports, and website fixes.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/6f590c14b92f.png",
+  "detailImage": "/assets/img/04f5657e976a.png",
+  "sourceUrl": "https://learn.grok.com/courses/spacexsi-for-higher-education",
+  "isPublic": true,
+  "openLessonCount": 2,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "open",
+      "type": "video",
+      "videos": [
+        {
+          "provider": "wistia",
+          "id": "1szky34xq5",
+          "title": "spacexsi-for-higher-education.mp4",
+          "durationSeconds": 3507.9,
+          "embedUrl": "https://fast.wistia.net/embed/iframe/1szky34xq5?seo=true&videoFoam=true",
+          "thumbnailUrl": null,
+          "transcript": []
+        }
+      ],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}

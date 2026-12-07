@@ -1,0 +1,43 @@
+{
+  "slug": "meet-grok-bot-your-team-of-ai-agents",
+  "title": "Meet Grok Bot: Your Team of AI Agents",
+  "description": "Learn to work with a team of Grok Bot agents, from routing work and adding skills to routines, action settings, and engineering personas.",
+  "metaDescription": "Get started with Grok Bot. This workshop shows you 2 live builds: a personal chief of staff for your inbox and calendar, and a small engineering team of bots.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/d56f536e2849.png",
+  "detailImage": "/assets/img/51780875f049.png",
+  "sourceUrl": "https://learn.grok.com/courses/meet-grok-bot-your-team-of-ai-agents",
+  "isPublic": true,
+  "openLessonCount": 2,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "open",
+      "type": "video",
+      "videos": [
+        {
+          "provider": "wistia",
+          "id": "wl426ogw9w",
+          "title": "04-meet-grok-bot.mp4",
+          "durationSeconds": 3923.8,
+          "embedUrl": "https://fast.wistia.net/embed/iframe/wl426ogw9w?seo=true&videoFoam=true",
+          "thumbnailUrl": null,
+          "transcript": []
+        }
+      ],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}

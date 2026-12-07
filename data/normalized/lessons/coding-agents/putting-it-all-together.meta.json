@@ -1,0 +1,51 @@
+{
+  "courseSlug": "coding-agents",
+  "lessonSlug": "putting-it-all-together",
+  "title": "Putting it all together",
+  "type": "text",
+  "videos": [
+    {
+      "provider": "mux",
+      "id": "ylToliwzdm02SrI74zoGntAgKlSuO6fElGjwmQWd2s7c",
+      "embedUrl": "https://player.mux.com/ylToliwzdm02SrI74zoGntAgKlSuO6fElGjwmQWd2s7c?accent-color=%23EB5600",
+      "transcript": [
+        {
+          "start": "00:00",
+          "text": "Okay, congratulations. You've learned how to work with coding agents. You now know how you can use agents to understand your codebase create features quickly, search and find bugs, review code, and customize agents to your needs. Now I want to put all the pieces together that we've learned so far."
+        },
+        {
+          "start": "00:25",
+          "text": "So let's just imagine for a minute that you've joined a team that runs an ecommerce platform and in your first week, you're tasked with adding discount codes to the checkout. Now this codebase is unfamiliar. You just joined. So before we write any code, the first thing you need to do is to understand the codebase. So you might prompt something like I need to add discount codes to our checkout flow before I make any changes."
+        },
+        {
+          "start": "00:49",
+          "text": "Can you walk me through how the checkout works now? What services are involved? Can you show me the data flow and you might read that output and then ask some follow up questions to fill in the gaps? How does the pricing calculation work, and where exactly do we compute that order total. And if you look at the output you notice that this combines grep and semantic search that we talked about earlier in the course."
+        },
+        {
+          "start": "01:11",
+          "text": "To go trace the specific parts of the codebase and help you understand how it works. Now that you understand the codebase, we can create a plan and start developing the feature. So we're going to shift tab into that plan. And we can look at what is generated. Now this is where again we review the plan. We remove steps that are maybe too ambitious for this first iteration. And we kind of focus on the core thing that we're trying to do, which is applying this code to calculate the discount and show it in the summary."
+        },
+        {
+          "start": "01:38",
+          "text": "And then when we're ready, we can click build and we can create the first version of that feature. After the plan is finished, we notice there's one test that keeps failing. When you give a set of discounts, it gives different results depending on the order that they arrive in. This is a pretty tricky bug, and it's a good opportunity for us to switch into Debug Mode and to have the agent investigate the root cause."
+        },
+        {
+          "start": "02:00",
+          "text": "This is going to use all of the debugging principles that we talked about back in the Finding and Fixing Bugs chapter, to help us get to the root cause and find a fix. After pushing my code to GitHub and opening a PR, I can use AI code review tools to do another round of reviews to make sure there are no more regressions before I merge the code in, And now that this code is merged and the feature is complete, we learned something that we want to apply back to our shared knowledge our whole team can benefit from."
+        },
+        {
+          "start": "02:26",
+          "text": "So we go back to our rules file and we can add in a specific note for something we learned, and we can commit it to get so that in the future, if anyone else is trying to work with discount codes and it can benefit from the shared knowledge. hopefully this example was helpful to cover everything we talked about in the course so far. But honestly, my best advice is to take what you've learned today and go apply it."
+        },
+        {
+          "start": "02:48",
+          "text": "Go build something for real. The tools and the models are improving so rapidly that all of the specifics will change over time, but this core skill that you're learning of how to work with a coding agent is quickly becoming one of the most important parts of software engineering. By pushing the limits of what these coding agents can do, you're going to get the most out of the latest tools and models as they improve."
+        },
+        {
+          "start": "03:10",
+          "text": "So good luck, stay curious, and keep building."
+        }
+      ]
+    }
+  ]
+}

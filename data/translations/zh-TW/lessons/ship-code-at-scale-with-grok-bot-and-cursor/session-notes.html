@@ -1,0 +1,9 @@
+<h3 id="key-takeaways">重點摘要</h3>
+<ul>
+<li><strong>將耗時兩天的錯誤接力壓縮成 90 分鐘的討論串。</strong>當分流 Bot 驗證回報並去除重複、問題重現 Team Bot 貼出淺色／深色模式截圖，且設計師在同一個 Slack 討論串中捕捉到邊界情境時，修正就能一次合併，不必在工單與後續 PR 之間來回反覆。</li>
+<li><strong>循著信任曲線三階段推進：探索、分享、程式碼化。</strong>先從個人的 Grok Bot 起步，在沙盒化的 VM 上探索繁雜的任務；待工作流程驗證有效後，將其發布為 Team Bot；最後再於 Bot Development Kit（BDK）中把高流量的確定性工作流程程式碼化。</li>
+<li><strong>加入以白話撰寫的技能，將學到的經驗固化下來。</strong>當 Ryan 的 Grafana 問題重現 Bot 最初嘗試在 Grafana 的公開 playground 重現 Bug 時，只靠一行技能指令，就教會它一律改在 Cursor 預熱好的 Cloud Agent Environment 中進行本機建置。</li>
+<li><strong>開放式的 VM 探索交給 Grok Bot；需要經過評估測試把關的精準度則用 BDK。</strong>重現棘手的 VPN 設定適合交給 Grok Bot 彈性的 Linux VM；而每天將數百筆警報分派到 8 個以上微服務，則適合採用以程式碼定義的 BDK Bot，搭配信心分數與 <code>npm run eval</code> 測試套件（例如在部署前達到 48/50 的分派準確率）。</li>
+<li><strong>BDK 在 Cursor SDK 之上扮演如同「Bot 界的 Rails」的角色。</strong>它將工具、技能、MCP 與主機連線、子代理人（subagents）、Slack／Teams 頻道、長時間的人工介入等待（human-in-the-loop）、機密資訊（secrets），以及 Cursor 中 <code>Deployed agents</code> 底下的工作階段追蹤可觀測性整合在一起。</li>
+<li><strong>串連各自專精的 Bot，而非使用單一龐大架構。</strong>將負責分派儲存庫的 BDK Bot 與各儲存庫專屬的問題重現 Bot 搭配使用，就能順暢擴展到前端、後端與行動端儲存庫。</li>
+</ul>

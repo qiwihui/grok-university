@@ -1,0 +1,230 @@
+{
+  "items": {
+    "ai-adoption-maturity-model": {
+      "title": "AI 도입 성숙도 모델",
+      "description": "인라인 제안부터 에이전트 팀 오케스트레이션까지, AI와 협업하는 5단계를 살펴봅니다.",
+      "lessonTitles": {
+        "main": "AI 도입 성숙도 모델"
+      }
+    },
+    "ai-durable-skills-framework": {
+      "title": "AI 지속 가능 역량 프레임워크",
+      "description": "AI 도구와 에이전트를 효과적으로 활용하고, AI가 업무에 포함될 때 명확하게 사고하기 위해 필요한 핵심 역량을 정리합니다.",
+      "lessonTitles": {
+        "main": "AI 지속 가능 역량 프레임워크"
+      }
+    },
+    "ai-foundations": {
+      "title": "AI 기초",
+      "description": "AI 모델이 응답을 생성하는 원리부터 모델 선택, 할루시네이션 파악, 토큰 비용 이해, 컨텍스트 관리, 에이전트에게 작업 위임하기까지 다룹니다.",
+      "lessonTitles": {
+        "intro-to-ai-models": "AI 모델 입문",
+        "spotting-hallucinations": "할루시네이션 파악하기",
+        "how-usage-is-measured": "사용량 측정 방식",
+        "what-the-model-can-see": "모델이 볼 수 있는 정보",
+        "letting-the-model-act": "모델이 직접 행동하도록 하기",
+        "tools-in-a-loop": "루프 안에서 도구 활용하기",
+        "quiz": "퀴즈"
+      }
+    },
+    "cloud-agents-and-automations-building-a-self-driving-codebase": {
+      "title": "클라우드 에이전트와 자동화",
+      "description": "에이전트 병렬 실행과 변경 사항 검토부터 보안 에이전트 및 자동화까지, 에이전트 작업을 클라우드로 확장하는 방법을 다룹니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "coding-agents": {
+      "title": "코딩 에이전트",
+      "description": "토큰과 컨텍스트의 개념부터 코드베이스 탐색, 기능 개발, 버그 수정, 테스트까지 AI 모델과 코딩 에이전트의 작동 방식을 배웁니다.",
+      "lessonTitles": {
+        "working-with-agents": "에이전트와 함께 작업하기",
+        "understanding-your-codebase": "코드베이스 이해하기",
+        "developing-features": "기능 개발하기",
+        "finding-and-fixing-bugs": "버그 찾기 및 수정하기",
+        "reviewing-and-testing-code": "코드 리뷰 및 테스트하기",
+        "customizing-agents": "에이전트 커스터마이징",
+        "putting-it-all-together": "실전 종합 적용"
+      }
+    },
+    "directing-agents": {
+      "title": "에이전트 지휘하기",
+      "description": "각 에이전트에 적절한 컨텍스트를 제공하는 것부터 규칙 공유, 도구 연결, 작업 분할까지 Grok Build에서 여러 에이전트를 동시에 지휘하는 방법을 익힙니다.",
+      "lessonTitles": {
+        "choose-the-work-youll-hand-to-your-agents": "에이전트에게 맡길 작업 고르기",
+        "check-what-fills-your-agents-context-window": "에이전트의 컨텍스트 윈도우를 채우는 요소 확인하기",
+        "point-each-agent-at-the-context-it-needs": "각 에이전트에 필요한 컨텍스트 지정하기",
+        "start-a-new-agent-when-context-grows": "컨텍스트가 커지면 새 에이전트 시작하기",
+        "choose-between-a-rule-and-a-skill": "규칙(Rule)과 스킬(Skill) 중 선택하기",
+        "turn-an-instruction-you-repeat-into-a-skill": "반복되는 지시를 스킬로 만들기",
+        "share-a-skill-with-your-team-from-the-repo": "저장소에서 팀과 스킬 공유하기",
+        "connect-only-the-mcp-servers-your-workflow-needs": "워크플로에 필요한 MCP 서버만 연결하기",
+        "package-your-teams-tool-workflow-as-a-plugin": "팀의 도구 워크플로를 플러그인으로 패키징하기",
+        "choose-how-to-split-a-task-across-agents": "여러 에이전트에 작업을 나누는 방식 정하기",
+        "set-up-a-plan-and-subagents-before-you-launch": "실행 전 계획과 서브에이전트 설정하기",
+        "run-a-task-with-multitask-and-review-the-result": "/multitask로 작업 실행하고 결과 검토하기",
+        "quiz": "퀴즈"
+      }
+    },
+    "getting-started-with-grok-build": {
+      "title": "Grok Build 시작하기",
+      "description": "모드 선택과 Auto 활용부터 변경 사항 리뷰 및 규칙 설정까지, 실제 코딩 작업을 Grok Build에 맡기는 방법을 알아봅니다.",
+      "lessonTitles": {
+        "what-is-grok-build": "Grok Build 소개",
+        "find-the-work-an-agent-can-do-for-you": "에이전트가 대신할 수 있는 작업 찾기",
+        "open-a-codebase-you-know-in-grok-build": "익숙한 코드베이스를 Grok Build에서 열기",
+        "choose-ai-assisted-or-agent-first-work": "AI 보조 작업과 에이전트 중심 작업 중 선택하기",
+        "give-the-agent-what-it-needs-to-do-good-work": "에이전트가 좋은 결과를 내도록 필요한 정보 제공하기",
+        "match-the-mode-to-the-task": "작업에 맞는 모드 선택하기",
+        "review-steer-and-rewind-the-agents-changes": "에이전트의 변경 사항 검토, 방향 수정 및 되돌리기",
+        "let-auto-pick-the-model-for-each-task": "작업별로 Auto가 모델을 선택하도록 하기",
+        "set-rules-so-the-agent-follows-your-standards": "에이전트가 팀 표준을 따르도록 규칙 설정하기",
+        "connect-tools-with-mcp-and-track-work-in-canvas": "MCP로 도구를 연결하고 Canvas에서 작업 추적하기",
+        "work-within-your-organizations-controls": "조직의 제어 정책 범위 안에서 작업하기",
+        "complete-a-real-task-from-prompt-to-approved-changes": "프롬프트부터 변경 승인까지 실제 작업 완료하기",
+        "quiz": "퀴즈"
+      }
+    },
+    "grok-bot-best-practices": {
+      "title": "Grok Bot 모범 사례",
+      "description": "Grok Bot으로 실제 업무를 효과적으로 처리하는 20가지 실용적인 팁을 소개합니다.",
+      "lessonTitles": {
+        "main": "Grok Bot 모범 사례"
+      }
+    },
+    "grok-bot-for-admins": {
+      "title": "관리자를 위한 Grok Bot",
+      "description": "MCP 및 네트워크 가드레일부터 클라우드 VM 보안, Team Bots, 지출 한도 설정까지 조직 전반에 Grok Bot을 안전하게 도입하는 방법을 다룹니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "grok-bot-for-customer-support": {
+      "title": "고객 지원을 위한 Grok Bot",
+      "description": "문의 응답 및 분류부터 알림 루틴, 승인된 환불 처리, 도움말 문서 수정까지 Grok Bot에게 고객 지원 티켓 업무를 맡기는 방법을 살펴봅니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "grok-bot-for-enterprise-teams": {
+      "title": "엔터프라이즈 팀을 위한 Grok Bot",
+      "description": "브라우저 작업과 루틴 학습부터 음성 지원 통화 및 코드 수정까지, 부서 전반에서 Grok Bot 팀원을 활용하는 방법을 알아봅니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "grok-bot-for-financial-services": {
+      "title": "금융 서비스를 위한 Grok Bot",
+      "description": "개인 리서치 봇부터 익스포저·컴플라이언스·투자심의위원회(IC) 메모를 다루는 관리자 소유 Team Bots까지, 거버넌스가 적용된 애널리스트 워크플로를 구축합니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "grok-bot-for-gtm-from-prospecting-to-customer-calls": {
+      "title": "GTM을 위한 Grok Bot",
+      "description": "받은편지함 관리와 통화 준비부터 잠재 고객 발굴, 매출 예측, 계정 플래닝, 그리고 봇에게 워크플로 가르치기까지 Grok Bot으로 영업 주간을 운영하는 방법을 배웁니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "grok-bot-for-marketing": {
+      "title": "마케팅을 위한 Grok Bot",
+      "description": "마케팅 업무에서 이미 하나의 봇에게 일을 위임하고 있다면, 이제 제품 출시 작업을 여러 전문 봇에게 나누어 맡겨볼 수 있습니다.",
+      "lessonTitles": {
+        "set-up-your-chief-of-staff-first": "먼저 총괄 비서(Chief of Staff) 봇 설정하기",
+        "split-your-launch-into-bot-jobs": "출시 작업을 봇별 역할로 나누기",
+        "connect-your-marketing-stack-to-bots": "마케팅 스택을 봇에 연결하기",
+        "add-and-customize-1-marketing-template": "마케팅 템플릿 1개 추가 및 커스터마이징하기",
+        "try-it-start-your-chief-of-staff": "실습: 총괄 비서 봇 시작하기",
+        "find-positioning-gaps-against-competitors": "경쟁사 대비 포지셔닝 갭 찾기",
+        "turn-doc-comments-into-a-revised-brief": "문서 댓글을 반영해 브리프 수정하기",
+        "build-the-page-and-paused-ad-shell": "랜딩 페이지와 일시 중지된 광고 초안 만들기",
+        "make-the-call-from-a-campaign-readout": "캠페인 성과 리포트를 바탕으로 의사결정하기",
+        "try-it-find-your-positioning-gaps": "실습: 포지셔닝 갭 찾기",
+        "try-it-revise-a-real-brief": "실습: 실제 브리프 수정하기",
+        "run-campaigns-through-1-project-manager-bot": "프로젝트 매니저 봇 1개로 캠페인 운영하기",
+        "triage-your-ops-queue-with-bots": "봇으로 운영 대기열(Ops Queue) 분류하기",
+        "guard-spend-publishing-and-sends": "예산 지출, 게시 및 발송 안전장치 설정하기",
+        "try-it-hand-off-1-real-campaign": "실습: 실제 캠페인 1건 위임하기",
+        "quiz": "퀴즈"
+      }
+    },
+    "grok-build-for-admins": {
+      "title": "관리자를 위한 Grok Build",
+      "description": "로그인 및 팀 설정부터 모델·지출 한도, 에이전트 권한, 사용량 데이터까지 기업을 위한 안전한 에이전트 제어 환경을 구축합니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "introduction-to-grok-bot": {
+      "title": "Grok Bot 입문",
+      "description": "첫 번째 전담 봇 구성과 앱 연결부터 스킬, 루틴, 승인 절차, 안전한 팀 협업 습관까지 Grok Bot을 실제 업무에 바로 투입하는 방법을 익힙니다.",
+      "lessonTitles": {
+        "meet-grok-bot": "Grok Bot 만나보기",
+        "set-up-your-primary-bot": "기본 봇 설정하기",
+        "decide-when-to-use-a-focused-bot": "전담 봇을 언제 사용할지 결정하기",
+        "create-a-focused-bot": "전담 봇 만들기",
+        "point-the-bot-at-your-work": "봇에 작업 대상 지정하기",
+        "finish-one-real-task-end-to-end": "실제 작업 1건을 처음부터 끝까지 완료하기",
+        "write-standing-preferences-that-stick": "꾸준히 유지되는 기본 선호 설정 작성하기",
+        "turn-a-workflow-into-a-skill": "워크플로를 스킬로 전환하기",
+        "create-a-routine-that-runs-alone": "자동으로 실행되는 루틴 만들기",
+        "build-a-small-specialist-roster": "소규모 전문 봇 팀 구성하기",
+        "add-connected-apps-and-accounts": "연동 앱 및 계정 추가하기",
+        "finish-jobs-without-a-connected-app": "연동 앱 없이 작업 완료하기",
+        "keep-work-moving-from-mobile": "모바일에서 업무 이어가기",
+        "set-allow-and-ask-rules": "허용(Allow) 및 확인(Ask) 규칙 설정하기",
+        "test-a-workflow-before-you-trust-it": "신뢰하기 전에 워크플로 테스트하기",
+        "share-a-bot-with-your-team": "팀과 봇 공유하기",
+        "quiz": "퀴즈"
+      }
+    },
+    "meet-grok-bot-your-team-of-ai-agents": {
+      "title": "Grok Bot 만나보기: 나만의 AI 에이전트 팀",
+      "description": "작업 라우팅과 스킬 추가부터 루틴, 액션 설정, 엔지니어링 페르소나까지 Grok Bot 에이전트 팀과 협업하는 방법을 배웁니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "model-selection-token-efficiency": {
+      "title": "모델 선택과 토큰 효율성",
+      "description": "토큰 비용을 유발하는 요인부터 모델 선택, 추론 강도(Effort) 조절, Auto 활용, 근거 기반 프롬프트 작성까지 에이전트 실행 비용을 줄이는 방법을 알아봅니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "rules-skills-and-mcps": {
+      "title": "규칙, 스킬, 그리고 MCP",
+      "description": "규칙을 배치할 위치 선택부터 규칙 작성, 스킬 관리, Model Context Protocol(MCP) 서버 연결까지 에이전트의 결과물을 정교하게 제어하는 방법을 다룹니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "ship-code-at-scale-with-grok-bot-and-cursor": {
+      "title": "Grok Bot과 Cursor로 대규모 코드 배포하기",
+      "description": "느린 엔지니어링 인수인계에서 벗어나 공유 재현 환경의 Team Bots, 클라우드 환경, 코드로 정의하는 BDK 봇을 활용한 멀티플레이어 스레드로 전환하는 방법을 살펴봅니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    },
+    "spacexsi-for-higher-education": {
+      "title": "고등 교육을 위한 SpaceXSI",
+      "description": "학생 문의함 분류와 전화 접수부터 ADA 접근성 감사 및 웹사이트 수정까지 캠퍼스 전반에서 Grok Bot, Grok Voice, Grok Build를 활용하는 방법을 다룹니다.",
+      "lessonTitles": {
+        "watch-the-recording": "녹화 영상 보기",
+        "session-notes": "세션 노트"
+      }
+    }
+  }
+}

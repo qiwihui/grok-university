@@ -1,0 +1,230 @@
+{
+  "items": {
+    "ai-adoption-maturity-model": {
+      "title": "AI 導入成熟度模型",
+      "description": "與 AI 協作的 5 個階段：從行內程式碼建議，一路進階到編排調度代理團隊。",
+      "lessonTitles": {
+        "main": "AI 導入成熟度模型"
+      }
+    },
+    "ai-durable-skills-framework": {
+      "title": "AI 長效技能架構",
+      "description": "與 AI 工具和代理協作所需的關鍵能力，以及在 AI 參與工作時如何保持清晰思考。",
+      "lessonTitles": {
+        "main": "AI 長效技能架構"
+      }
+    },
+    "ai-foundations": {
+      "title": "AI 基礎入門",
+      "description": "了解 AI 模型如何產生回覆，進而學會挑選模型、辨識幻覺、掌握 Token 成本、管理上下文，並將工作交辦給代理。",
+      "lessonTitles": {
+        "intro-to-ai-models": "AI 模型簡介",
+        "spotting-hallucinations": "辨識 AI 幻覺",
+        "how-usage-is-measured": "用量如何計算",
+        "what-the-model-can-see": "模型能看到哪些內容",
+        "letting-the-model-act": "讓模型採取行動",
+        "tools-in-a-loop": "迴圈中的工具呼叫",
+        "quiz": "測驗"
+      }
+    },
+    "cloud-agents-and-automations-building-a-self-driving-codebase": {
+      "title": "雲端代理與自動化流程",
+      "description": "將代理工作搬上雲端：從平行執行多個代理與審查變更，到導入安全代理與自動化流程。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "coding-agents": {
+      "title": "程式設計代理",
+      "description": "深入了解 AI 模型與程式設計代理的運作原理：從 Token 與上下文開始，到探索程式碼庫、開發功能、修復錯誤與進行測試。",
+      "lessonTitles": {
+        "working-with-agents": "與代理協作",
+        "understanding-your-codebase": "理解你的程式碼庫",
+        "developing-features": "開發新功能",
+        "finding-and-fixing-bugs": "找出並修復錯誤",
+        "reviewing-and-testing-code": "審查與測試程式碼",
+        "customizing-agents": "自訂代理",
+        "putting-it-all-together": "綜合實戰應用"
+      }
+    },
+    "directing-agents": {
+      "title": "指揮多個代理協作",
+      "description": "在 Grok Build 中同時指揮多個代理：從為每個代理提供正確上下文，到共用規則、連接工具與拆解任務。",
+      "lessonTitles": {
+        "choose-the-work-youll-hand-to-your-agents": "挑選適合交辦給代理的工作",
+        "check-what-fills-your-agents-context-window": "檢查是什麼佔滿了代理的上下文視窗",
+        "point-each-agent-at-the-context-it-needs": "引導每個代理取得所需的上下文",
+        "start-a-new-agent-when-context-grows": "當上下文膨脹時啟動新的代理",
+        "choose-between-a-rule-and-a-skill": "在規則與技能之間做選擇",
+        "turn-an-instruction-you-repeat-into-a-skill": "將重複使用的指令轉換為技能",
+        "share-a-skill-with-your-team-from-the-repo": "透過儲存庫與團隊共用技能",
+        "connect-only-the-mcp-servers-your-workflow-needs": "僅連接工作流程所需的 MCP 伺服器",
+        "package-your-teams-tool-workflow-as-a-plugin": "將團隊的工具工作流程打包為外掛程式",
+        "choose-how-to-split-a-task-across-agents": "決定如何將任務拆解給多個代理",
+        "set-up-a-plan-and-subagents-before-you-launch": "在啟動前先設定計畫與子代理",
+        "run-a-task-with-multitask-and-review-the-result": "使用 /multitask 執行任務並審查結果",
+        "quiz": "測驗"
+      }
+    },
+    "getting-started-with-grok-build": {
+      "title": "Grok Build 快速入門",
+      "description": "將實際程式設計工作交給 Grok Build：從選擇模式與使用 Auto，到審查程式碼變更與設定規則。",
+      "lessonTitles": {
+        "what-is-grok-build": "什麼是 Grok Build",
+        "find-the-work-an-agent-can-do-for-you": "找出代理能為你代勞的工作",
+        "open-a-codebase-you-know-in-grok-build": "在 Grok Build 中開啟熟悉的程式碼庫",
+        "choose-ai-assisted-or-agent-first-work": "選擇 AI 輔助或代理優先的工作方式",
+        "give-the-agent-what-it-needs-to-do-good-work": "提供代理完成優質工作所需的資訊",
+        "match-the-mode-to-the-task": "為任務挑選合適的模式",
+        "review-steer-and-rewind-the-agents-changes": "審查、引導並回復代理的變更",
+        "let-auto-pick-the-model-for-each-task": "讓 Auto 為每項任務挑選合適的模型",
+        "set-rules-so-the-agent-follows-your-standards": "設定規則讓代理遵循你的開發規範",
+        "connect-tools-with-mcp-and-track-work-in-canvas": "透過 MCP 連接工具並在 Canvas 中追蹤工作",
+        "work-within-your-organizations-controls": "在組織的管控規範內運作",
+        "complete-a-real-task-from-prompt-to-approved-changes": "完成一項真實任務：從提示詞到核准變更",
+        "quiz": "測驗"
+      }
+    },
+    "grok-bot-best-practices": {
+      "title": "Grok Bot 最佳實務",
+      "description": "使用 Grok Bot 高效完成實際工作的 20 個實用技巧。",
+      "lessonTitles": {
+        "main": "Grok Bot 最佳實務"
+      }
+    },
+    "grok-bot-for-admins": {
+      "title": "Grok Bot 管理員指南",
+      "description": "在組織中安全導入 Grok Bot：從 MCP 與網路防護機制，到雲端虛擬機安全、團隊機器人與費用上限設定。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "grok-bot-for-customer-support": {
+      "title": "Grok Bot 客戶支援應用",
+      "description": "讓 Grok Bot 接手客服工單：從回覆與標記工單，到告警例行任務、核准退款與修正說明中心文章。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "grok-bot-for-enterprise-teams": {
+      "title": "Grok Bot 企業團隊應用",
+      "description": "讓 Grok Bot 成為跨部門的數位隊友：從教導瀏覽器任務與例行作業，到語音客服通話與程式碼修復。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "grok-bot-for-financial-services": {
+      "title": "Grok Bot 金融服務應用",
+      "description": "運用 Grok Bot 打造受控管的分析師工作流程：從個人研究機器人，到管理員控管的團隊機器人，用於風險曝險分析、法遵審查與投資委員會備忘錄。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "grok-bot-for-gtm-from-prospecting-to-customer-calls": {
+      "title": "Grok Bot 市場推廣（GTM）應用",
+      "description": "用 Grok Bot 管理每週銷售節奏：從收件匣整理與通話準備，到開發潛在客戶、業績預測、客戶經營規劃，以及教導機器人你的工作流程。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "grok-bot-for-marketing": {
+      "title": "Grok Bot 行銷實戰",
+      "description": "如果你從事行銷工作且已經習慣交辦任務給單一機器人，就能進一步將產品上市計畫分工給多位專家機器人。",
+      "lessonTitles": {
+        "set-up-your-chief-of-staff-first": "先設定你的幕僚長機器人",
+        "split-your-launch-into-bot-jobs": "將上市計畫拆解為各機器人的工作項目",
+        "connect-your-marketing-stack-to-bots": "將你的行銷工具堆疊連接至機器人",
+        "add-and-customize-1-marketing-template": "新增並自訂 1 個行銷範本",
+        "try-it-start-your-chief-of-staff": "實作練習：啟動你的幕僚長機器人",
+        "find-positioning-gaps-against-competitors": "找出相較於競品的定位落差",
+        "turn-doc-comments-into-a-revised-brief": "將文件留言轉化為修訂後的企劃簡報",
+        "build-the-page-and-paused-ad-shell": "建立頁面與暫停狀態的廣告草稿架構",
+        "make-the-call-from-a-campaign-readout": "依據行銷活動成效報告做出決策",
+        "try-it-find-your-positioning-gaps": "實作練習：找出你的定位落差",
+        "try-it-revise-a-real-brief": "實作練習：修訂一份真實的企劃簡報",
+        "run-campaigns-through-1-project-manager-bot": "透過 1 個專案經理機器人統籌行銷活動",
+        "triage-your-ops-queue-with-bots": "使用機器人分流處理營運待辦佇列",
+        "guard-spend-publishing-and-sends": "把關廣告支出、內容發布與訊息發送",
+        "try-it-hand-off-1-real-campaign": "實作練習：交辦 1 個真實的行銷活動",
+        "quiz": "測驗"
+      }
+    },
+    "grok-build-for-admins": {
+      "title": "Grok Build 管理員指南",
+      "description": "為公司建立安全的代理管控機制：從登入與團隊設定，到模型與費用上限、代理權限與用量數據。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "introduction-to-grok-bot": {
+      "title": "Grok Bot 導論",
+      "description": "讓 Grok Bot 投入實際工作：從你的第一個專責機器人與連接應用程式，到技能、例行任務、核准機制與安全的團隊協作習慣。",
+      "lessonTitles": {
+        "meet-grok-bot": "認識 Grok Bot",
+        "set-up-your-primary-bot": "設定你的主要機器人",
+        "decide-when-to-use-a-focused-bot": "判斷何時該使用專責機器人",
+        "create-a-focused-bot": "建立一個專責機器人",
+        "point-the-bot-at-your-work": "讓機器人對準你的工作內容",
+        "finish-one-real-task-end-to-end": "從頭到尾完成一項真實任務",
+        "write-standing-preferences-that-stick": "撰寫能長期生效的常駐偏好設定",
+        "turn-a-workflow-into-a-skill": "將工作流程轉換為技能",
+        "create-a-routine-that-runs-alone": "建立可獨立自動執行的例行任務",
+        "build-a-small-specialist-roster": "組建一支精簡的專家機器人團隊",
+        "add-connected-apps-and-accounts": "新增已連接的應用程式與帳號",
+        "finish-jobs-without-a-connected-app": "在沒有已連接應用程式的情況下完成工作",
+        "keep-work-moving-from-mobile": "透過行動裝置持續推進工作",
+        "set-allow-and-ask-rules": "設定「允許」與「詢問」規則",
+        "test-a-workflow-before-you-trust-it": "在完全信任前先測試工作流程",
+        "share-a-bot-with-your-team": "與團隊共用機器人",
+        "quiz": "測驗"
+      }
+    },
+    "meet-grok-bot-your-team-of-ai-agents": {
+      "title": "認識 Grok Bot：你的 AI 代理團隊",
+      "description": "學習與 Grok Bot 代理團隊協作：從工作分派與新增技能，到例行任務、動作權限設定與工程角色設定。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "model-selection-token-efficiency": {
+      "title": "模型選擇與 Token 效率",
+      "description": "降低每次執行代理的成本：從影響 Token 費用的關鍵因素，到選擇合適的模型、推論強度（Effort Level）、Auto 模式與具依據的提示詞。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "rules-skills-and-mcps": {
+      "title": "規則、技能與 MCP",
+      "description": "引導代理產出理想的結果：從決定規則該放在哪裡，到撰寫規則、管理技能以及連接 Model Context Protocol（MCP）伺服器。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "ship-code-at-scale-with-grok-bot-and-cursor": {
+      "title": "用 Grok Bot 與 Cursor 規模化交付程式碼",
+      "description": "擺脫緩慢的工程交接，邁向多人協作討論串：從共用問題重現的團隊機器人與雲端環境，到以程式碼定義的 BDK 機器人。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    },
+    "spacexsi-for-higher-education": {
+      "title": "SpaceXSI 高等教育解決方案",
+      "description": "在校園各單位運用 Grok Bot、Grok Voice 與 Grok Build：從學生收件匣分流與電話受理，到 ADA 無障礙稽核與網站修復。",
+      "lessonTitles": {
+        "watch-the-recording": "觀看錄影",
+        "session-notes": "場次筆記"
+      }
+    }
+  }
+}

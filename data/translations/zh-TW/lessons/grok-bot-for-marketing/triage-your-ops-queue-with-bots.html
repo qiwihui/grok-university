@@ -1,0 +1,24 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">各種雜訊常會掩蓋真正重要的請求，例如到達頁面（landing page）修改、素材索取，或是詢問某個頁面是否已上線的訊息；以往總要等到你終於讀到該對話串時才會開始擬草稿。收件匣接收者（Inbox Receiver）能自動讀取待辦佇列，將每則對話分類為「任務（task）」、「僅供參考（FYI）」或「忽略（ignore）」，並將清單傳送給你先前設定好的幕僚長（Chief of Staff）。只要把分類處理設為例行任務，在你打開請求之前草稿就已經準備好了，而且在你點頭同意之前，不會有任何訊息回覆給請求者。</p>
+<section class="sec">
+<h2>設定接收者 Bot</h2>
+<p>Inbox Receiver 會讀取你的電子郵件、行事曆、簡訊與團隊聊天室中的新項目。在對話中請它建立一個每個平日上午 9:00 與下午 1:00 執行的例行任務，並限制它只能讀取與摘要，不得回覆、封存或刪除任何訊息。請將以下提示詞傳送給接收者 Bot：</p>
+
+<p>每個平日上午 9:00 與下午 1:00，讀取我電子郵件、行事曆、簡訊與團隊聊天室中的所有新項目。將每則新對話串以單行摘要傳送給幕僚長（Chief of Staff），並標註你認為它屬於任務、僅供參考（FYI），或是應忽略的項目。絕對不要回覆任何人，也絕對不要封存或刪除。</p>
+<p>在接收者 Bot 儲存該例行任務前，畫面會跳出一張詢問卡片「Allow Inbox Receiver to save a routine?（允許 Inbox Receiver 儲存例行任務嗎？）」，並顯示「Paused by your Ask first rule（已依你的先詢問規則暫停）」。點擊「Allow（允許）」即可儲存。之後這個例行任務就會在每個平日上午 9:00 與下午 1:00 左右（前後約 15 分鐘內）自動執行。</p>
+<figure class="photo" style="max-width:min(100%,580px) !important"><img src="/assets/img/eb95f1e63187.png" alt="Inbox Receiver 對話畫面，顯示依 Task（任務）、FYI（僅供參考）與 Ignore（忽略）分類的範例對話串，以及一張詢問是否允許 Inbox Receiver 儲存例行任務的核准卡片，附有 Not now 與 Allow 按鈕。" width="580" height="620" data-image="rhh7vf8nfdua"><figcaption>在儲存平日例行任務之前，接收者 Bot 會先向你請求允許。</figcaption></figure><figure class="photo" style="max-width:min(100%,665px) !important"><img src="/assets/img/8bd13b01ad17.png" alt="Inbox Receiver 對話畫面，顯示「Created routine」（已建立例行任務）標籤，以及說明分類作業將於平日美東時間上午 9 點與下午 1 點左右執行，且絕不回覆、封存或刪除的回覆訊息，接著詢問要連結哪個電子郵件帳號。" width="665" height="335" data-image="q0reiiqvxxx5"><figcaption>此例行任務會在每個平日上午 9:00 與下午 1:00 左右執行，且僅會讀取你的郵件。</figcaption></figure><figure class="photo" style="max-width:min(100%,306px) !important"><img src="/assets/img/c31672b83c4b.png" alt="Inbox Receiver 面板，在 Upcoming（即將執行）下方顯示已開啟的 Weekday email triage 例行任務。" width="306" height="515" data-image="j93d7k6wzmmo"><figcaption>分類處理例行任務會顯示在接收者 Bot 面板的「Upcoming（即將執行）」下方。</figcaption></figure>
+</section>
+<section class="sec">
+<h2>讓你的幕僚長分派任務</h2>
+<p>接著告訴你的幕僚長（Chief of Staff）該如何處理接收者 Bot 傳來的每則對話串：</p>
+<figure class="photo" style="max-width:min(100%,670px) !important"><img src="/assets/img/1b0ca9712210.png" alt="Chief of Staff（幕僚長）對話畫面，顯示來自 Inbox Receiver 的訊息，在 Task（任務）、FYI（僅供參考）與 Ignore（忽略）分類下列出範例對話串。" width="670" height="488" data-image="9a0vsfcu9liu"><figcaption>你的幕僚長會收到每則對話串的單行摘要，並已分為任務、僅供參考或忽略。</figcaption></figure>
+<p>當接收者 Bot 傳訊給你時，讀取每則完整對話串並判斷屬於：任務、僅供參考（FYI）或忽略。針對每項任務，明確指出交付成果，並將任務連同上下文一併交給負責該項目的專職 Bot。當專職 Bot 回傳草稿時，將草稿傳給我。在我點頭同意之前，任何內容都不得發布，也不可回覆給請求者。</p>
+<p>你的幕僚長會將每項任務分派給 1 個能夠完成它的專職 Bot。例如，到達頁面的修改請求就會交給網站營運 Bot，由它檢查品牌規範與目前的頁面內容。</p>
+<figure class="photo" style="max-width:min(100%,480px) !important"><img src="/assets/img/51fd7b6e9151.png" alt="由上至下的流程圖：Inbox Receiver 將每則對話串分類為任務、FYI 或忽略；Chief of Staff 將任務傳送給負責的專職 Bot；專職 Bot 回傳草稿；由你把關：在你說好之前不會有任何訊息回覆給請求者。" width="480" height="440" data-image="rwcuihtkog0b"><figcaption>每項任務會從 Inbox Receiver 流向你的幕僚長，再交由專職 Bot 處理，最後草稿會等待你的同意。</figcaption></figure>
+</section>
+<section class="sec">
+<h2>先審查每一份草稿</h2>
+<p>當某項任務需要回覆時，在對話中請你的幕僚長指派對應的專職 Bot 擬定草稿。幕僚長會向你展示草稿，並詢問是否沒問題，同時提供「Approve as written（依目前內容核准）」與「Make changes first（先進行修改）」兩個選項。在任何內容發布或寄回給請求者之前，請先審查每一份草稿。你處理每項請求的起點都是一份已就緒的草稿，而實際回覆仍會等你點頭才送出。</p>
+<figure class="photo" style="max-width:min(100%,996px) !important"><img src="/assets/img/6cf0200b12eb.png" alt="Chief of Staff 對話畫面。學員要求擬定回覆草稿，Chief of Staff 聯繫 Product Marketer 後展示電子郵件草稿並詢問是否沒問題，附有 Approve as written 與 Make changes first 選項。" width="996" height="988" data-image="iv4y98wv2voz"><figcaption>專職 Bot 完成的草稿會回到你這裡，在你核准之前，不會有任何內容送給請求者。</figcaption></figure></section></main>
+</div>

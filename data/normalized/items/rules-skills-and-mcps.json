@@ -1,0 +1,43 @@
+{
+  "slug": "rules-skills-and-mcps",
+  "title": "Rules, Skills, and MCPs",
+  "description": "Steer what agents produce, from choosing where a rule belongs to writing rules, managing skills, and connecting Model Context Protocol servers.",
+  "metaDescription": "Get more predictable agent results. This workshop shows you how to put your standards into rules, skills, hooks, and connected tools once, so every run starts from them.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Build",
+  "coverImage": "/assets/img/a8c77a508ca4.png",
+  "detailImage": "/assets/img/a5f253d998d5.png",
+  "sourceUrl": "https://learn.grok.com/courses/rules-skills-and-mcps",
+  "isPublic": true,
+  "openLessonCount": 2,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "open",
+      "type": "video",
+      "videos": [
+        {
+          "provider": "wistia",
+          "id": "km0mpemgls",
+          "title": "06-rules-skills-and-mcps.curated.mp4",
+          "durationSeconds": 1620.0,
+          "embedUrl": "https://fast.wistia.net/embed/iframe/km0mpemgls?seo=true&videoFoam=true",
+          "thumbnailUrl": null,
+          "transcript": []
+        }
+      ],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}

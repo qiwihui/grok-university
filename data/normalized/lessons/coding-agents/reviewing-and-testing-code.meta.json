@@ -1,0 +1,93 @@
+{
+  "courseSlug": "coding-agents",
+  "lessonSlug": "reviewing-and-testing-code",
+  "title": "Reviewing and testing code",
+  "type": "text",
+  "videos": [
+    {
+      "provider": "mux",
+      "id": "H9pe4ol02Gwai6JMWA849qbPQuguzO902ak003HPpJWesI",
+      "embedUrl": "https://player.mux.com/H9pe4ol02Gwai6JMWA849qbPQuguzO902ak003HPpJWesI?accent-color=%23EB5600",
+      "transcript": [
+        {
+          "start": "00:00",
+          "text": "Coding agents can write a lot of code, which means they can also produce tech debt or introduce an accidental bug. Your standards for what gets merged should be the same, whether it was written by an agent or written by hand. This AI generated code can look correct, but just be slightly wrong. It might follow all your existing patterns, compile past test, yet still have an issue somewhere in your codebase."
+        },
+        {
+          "start": "00:24",
+          "text": "This is why code review is so, so important. You need to put the right process in place to keep a high quality codebase and catch issues before they reach production. It's your job as an engineer to invest in making code review successful. [Intro] Before we ask anyone else to look at our code, we should do a thorough self review ourselves."
+        },
+        {
+          "start": "00:50",
+          "text": "So inside Cursor building off our last chapter. I went ahead and clicked Find Issues to ask the agent to go through the code that we just generated, and it did find an issue. Actually, it said that for the list of models in our sidebar, we're using plain strings instead of the translated messages. So if we're reviewing these docs in another language, it would show the English versions."
+        },
+        {
+          "start": "01:12",
+          "text": "So I think this is actually a bug. I agree with this. I'm going to click fix with agent, and it will actually tag in the specific line of the change. And we can ask the agent to go and fix this issue. I'm doing all of these checks and balances locally. Before I ask anyone on my team to go and take a look at the PR. If you've been writing a lot of code with the agent, it can be hard to review and understand a big chunk of code."
+        },
+        {
+          "start": "01:36",
+          "text": "So one tip that I recommend is to ask the agent. I will just go into voice mode here, take my working changes and break these down into smaller, more semantic commits and then push this change and create a new PR for me. I find that when you break it down into more semantic commits, it's much easier for a human reviewer to step through the commits and understand things if they have more questions and the agent actually does a pretty decent job of separating out"
+        },
+        {
+          "start": "02:04",
+          "text": "more of the boilerplate parts and the commits that are actually more relevant to review. So we're going to push this up to a PR on GitHub, and we're going to start the process of sending over to our team to review these changes. All right, so we have the PR open on GitHub. And before I send to anyone else on my team, I like to do two things. First one is I review the code myself on the PR, which is just a good best practice in general."
+        },
+        {
+          "start": "02:28",
+          "text": "But secondly, I use I code review tools to do yet another pass and make sure that I haven't introduced any regressions or logic errors. And Cursor is able to review my PR and comment if it finds any errors. Using a product we have called Bugbot. There's a number of tools that can do this, and they're very, very helpful for another line of defense against introducing regressions."
+        },
+        {
+          "start": "02:50",
+          "text": "Okay, so it looks like Bugbot did find two issues with our pull request. The first one is a logic bug that it classifies as medium severity, where this info icon was clipped. And then the second one is this duplicated function across two files. And for this one, this is the type of thing that would definitely be caught in code review, where a human would notice this. And it's great that we can fix this ahead of time."
+        },
+        {
+          "start": "03:11",
+          "text": "Before we ask anyone on our team to take a look at this pull request. Now, Cursor can also automatically fix these issues. So with just one line you can comment and push the changes directly on the PR. And if you want, you can even click and see the specific diff of the preview here. So this is super helpful. I use it all the time to make sure my code is very high quality."
+        },
+        {
+          "start": "03:31",
+          "text": "Before I ask anyone on my team to take a look. Another way that we can prevent regressions is asking the agents to help us write test. In the past, building this very thorough test coverage took quite a bit of work, and most teams would only add tests after something broke, or they had this heavy process in place for ensuring that a certain percentage of test coverage was met."
+        },
+        {
+          "start": "03:52",
+          "text": "But I found that agents make writing tests much more approachable. When you can ask the agent not only to write the test for a new feature, but also verify that they're correct. And when you get these very high quality tests, it gives you a lot more confidence to let the agent work more autonomously and make changes without introducing regressions in the future. So back inside Cursor, I'm actually going to ask the agents to let's write some new tests for the new functionality that we've added."
+        },
+        {
+          "start": "04:19",
+          "text": "For the new individual model pages, you can use our existing testing infrastructure, and in this case, I already have some tests set up in our application. But agents are also great. If you don't yet have tests set up, you can ask it to set up unit test or playwright integration tests or whatever your test framework of choice is and can help you get started building this high quality, robust system So I asked the agent in Cursor to write some new test."
+        },
+        {
+          "start": "04:44",
+          "text": "It's going and checking and seeing how we have tests set up in our application. And then it's deciding to write a few unit tests to prevent regressions in the future. Now, going forward, on every single PR that I run, this can be part of our CI process to make sure that we don't have any regressions here Another way that I ensure my code is very high quality is I use agents to test and fuzz many different variations of our application."
+        },
+        {
+          "start": "05:08",
+          "text": "So in this example, I asked the agent to go test through and make sure everything is working in the docs the search, copying pages, sharing feedback and navigating between pages, switching themes, basically everything. And it worked for almost an hour, 45 minutes and it comes back with these really high quality artifacts, videos and photos to ensure that everything works as expected."
+        },
+        {
+          "start": "05:31",
+          "text": "So when I'm building new features and I'm doing code review, I often will kick off a few agents to go and really test everything for me. as you start working more with coding agents, you can only move as fast as the slowest part of your system, and that's often waiting for a test suite to finish or running. Type or lint checks across your entire codebase or other steps in your CI pipeline. If you make improvements here, they pay off across every session you or your teammates have with the agent, so you can ask to improve things like speeding up your test suite"
+        },
+        {
+          "start": "06:00",
+          "text": "or trimming your dependency tree, optimizing your CI pipeline, making your type checks faster, or just reducing your build times. These are the kind of things that might have gotten deprioritized in the past. But when agents are going to run these commands dozens or hundreds of times a day, the savings here really, really compound. And the best part is that agents can just do this work for you."
+        },
+        {
+          "start": "06:22",
+          "text": "You can ask an agent to profile your test or audit your dependencies and strip away things that's unused. And because these are all very well scoped, verifiable task agents can do very well here. So I highly recommend doing this to speed up your entire team. You now understand how to ship new features, debug when things go wrong in review code to ensure that it's high quality."
+        },
+        {
+          "start": "06:43",
+          "text": "The last piece is making your workflow faster by customizing agents to work with your codebase."
+        }
+      ]
+    },
+    {
+      "provider": "mp4",
+      "id": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-1.mp4",
+      "embedUrl": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-1.mp4",
+      "transcript": []
+    }
+  ]
+}

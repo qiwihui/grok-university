@@ -1,0 +1,93 @@
+<div id="developing-features-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="developing-features-watch" aria-selected="true">观看视频</li><li tabindex="0" role="tab" aria-controls="developing-features-read" aria-selected="false">阅读正文</li></ul><main>
+<div id="developing-features-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/lV01vHZrA4Y8JWAbiRnCF95GhgqwQcw1H7T7bXCRFrAY?accent-color=%23EB5600&player=mux-player" title="开发功能" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="developing-features-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>现在你已经熟悉了代码库，接下来就可以着手开发新功能了。</p>
+<p>借助智能体高效交付功能的关键，在于把工作拆解为智能体能够自行验证的步骤。每次开发重要功能前先制订一份计划，再设置好相应的防护栏，让智能体能够及时发现并修正自己的错误。</p>
+<h3>从制订计划开始</h3>
+<p>在动手写代码之前，智能体就能帮你梳理清楚要构建什么。</p>
+<p>写代码前有很多决策需要提前想透。如果你对某个功能有了初步构想，也许会想先做出一个简化版本，后续再逐步迭代；又或者有一些具体的设计决策需要纳入考量。</p>
+<p>你可以让编程智能体在写代码前协助你理清这些决策。借助 Cursor 的 <a href="https://cursor.com/docs/agent/plan-mode">Plan 模式</a>，智能体会先调研你的代码库，向你提出澄清问题，再生成一份可随时编辑修改的分步计划。</p>
+<p>当你向 Plan 模式提交提示词后，智能体会先通过提问帮你明确需求：</p>
+<p><strong>Questions</strong></p>
+<blockquote>
+<p>通知偏好设置应该保存在哪里？</p>
+<ol type="1">
+<li>数据库（UserPreferences 表）</li>
+<li>localStorage（仅客户端存储）</li>
+<li>数据库加 localStorage 缓存</li>
+</ol>
+</blockquote>
+<p>在你回答之后，智能体会生成一份带里程碑的结构化计划，在构建功能的过程中可以对照检查和验证。这份计划支持编辑，如果发现哪里不对，你可以随时修改：</p>
+<p><strong>Plans: notification-preferences.md</strong></p>
+<blockquote>
+<p><strong>Notification preferences</strong></p>
+<p><strong>Overview</strong></p>
+<p>在用户设置中新增通知偏好设置页面。用户可按类别（营销信息、产品更新、安全告警）分别开关邮件、推送和应用内通知。偏好设置存入数据库，并采用乐观 UI 更新。</p>
+<p><strong>Approach</strong></p>
+<ul>
+<li>沿用 src/pages/Settings.tsx 中现有的设置页面布局</li>
+<li>在 UserPreferences 表中使用 JSONB 列保存通知配置</li>
+<li>复用 UI 组件库中现有的 Toggle 组件</li>
+</ul>
+<p>5 Tasks</p>
+<ul>
+<li>向 UserPreferences 表新增 notification_preferences 列</li>
+<li>参考 Settings.tsx 的实现模式创建 NotificationPreferences 组件</li>
+<li>在 app/api/user/notifications/route.ts 新增 API 路由</li>
+<li>使用现有的 useOptimistic Hook 接入乐观更新</li>
+<li>补充偏好开关切换与 API 参数校验的测试</li>
+</ul>
+</blockquote>
+<p>Cursor 把大型需求拆解为更小、可独立验证的步骤，从而让计划真正发挥作用。在每一步中，智能体都能衡量当前进度、确认该步顺利完成，然后再继续推进。</p>
+<h4>何时该推倒重来</h4>
+<p>有时智能体写出的内容会偏离预期。与其靠后续提示词一点点打补丁，不如回到计划本身：先回滚改动，把计划打磨得更明确，再重新运行。</p>
+<p>例如，如果你遗漏了一条关键的架构或系统设计说明，计划就可能从一开始走向错误的方向。从计划阶段重来听起来似乎有违直觉，但往往比在错误路线上修修补补要快得多。</p>
+<h3>与智能体协作开展测试驱动开发</h3>
+<p>当智能体能够自行判断代码是否正确时，它的表现最好。测试失败时，智能体能看到具体哪里出错并重新尝试。</p>
+<p>工程师使用测试驱动开发（TDD）由来已久，但在过去它未必总是最受欢迎的编码方式。有了智能体之后，先写测试变得轻松许多，而且随着代码库不断增长，这些测试会带来丰厚的回报。</p>
+<ol type="1">
+<li><strong>先写测试。</strong> 让智能体根据预期的输入和输出编写测试。明确告诉它你正在做 TDD，以免它为尚未存在的代码创建模拟函数。</li>
+<li><strong>确认测试失败。</strong> 让智能体运行测试并验证测试确实失败。此时还不需要编写功能代码。</li>
+<li><strong>提交测试。</strong> 当你对测试覆盖率和质量满意时，先提交这些测试，以此锁定智能体后续实现时必须满足的需求边界。</li>
+<li><strong>让智能体编写代码。</strong> 要求它在不修改测试的前提下让所有测试通过，并持续迭代直到全部通过。</li>
+<li><strong>提交代码。</strong> 审查输出代码，确认行为符合预期后再提交。</li>
+</ol>
+<p><strong>智能体示例：TDD：先写测试</strong></p>
+<blockquote>
+<p>为 discountCode() 函数编写测试，要求如下：</p>
+<ul>
+<li>传入有效优惠码时返回折后价格</li>
+<li>遇到过期优惠码时抛出 InvalidCodeError</li>
+<li>正确应用固定金额减免（例如 "10OFF" 表示减 $10）</li>
+<li>绝不返回负价格（最低为 $0）</li>
+</ul>
+<p>请参照 <code>src/__tests__/pricing.test.ts</code> 中的测试模式。暂不要编写函数实现。</p>
+</blockquote>
+<p>测试提交后，再让智能体编写实现代码，并明确要求它不得修改测试，必须让所有测试通过。</p>
+<p><strong>智能体示例：TDD：让测试通过</strong></p>
+<blockquote>
+<p>让 <code>src/__tests__/discountCode.test.ts</code> 中的所有测试通过。参照 <code>src/services/PricingService.ts</code> 中的服务层模式实现。不要修改测试文件。</p>
+</blockquote>
+<p>为什么这种方法如此有效？因为智能体可以运行测试、看到失败信息、调整代码并再次尝试。每一次测试运行都能为智能体提供具体反馈；如果没有测试，它就无从判断自己改写的代码是否真的生效。</p>
+<p>对于无法通过肉眼看界面来验证正确性的后端代码而言，这种方法尤为有价值。你在测试中描述清楚预期行为，智能体就会据此编写出匹配的代码。</p>
+<h3>从设计稿到代码</h3>
+<p>智能体能够处理并理解图像。你可以把截图或设计稿直接粘贴到提示词输入框中，智能体就能对照图片还原设计。</p>
+<p>这适用于以下场景：</p>
+<ul>
+<li><strong>设计稿还原</strong>：粘贴线框图或 Figma 导出图，让智能体构建对应组件</li>
+<li><strong>可视化调试</strong>：对异常的 UI 状态截图，让智能体排查原因</li>
+<li><strong>界面迭代</strong>：截取当前页面效果，说明需要修改的细节</li>
+</ul>
+<p>你还可以连接 <a href="https://cursor.com/marketplace/figma">Figma MCP 服务器</a>，让智能体直接从 Figma 文件中读取设计令牌（design token）、变量和组件规范。</p>
+<p>借助<a href="https://cursor.com/docs/agent/tools/browser">内置浏览器</a>，你可以在智能体修改代码的同时实时预览效果。智能体还能通过该浏览器跳转页面、截图并自行验证视觉输出，省去你手动把截图反复发给它的麻烦。</p>
+<h3>常见失败模式：缺乏验证地盲目构建</h3>
+<p>快速开发功能时最大的风险，就是跳过验证环节。智能体能很快生成大量代码，但没有正确性保障的高速度反而会在后续制造更多返工。</p>
+<p>以下是帮助智能体自行验证产出的具体做法：</p>
+<ul>
+<li>用<strong>测试</strong>验证逻辑与行为</li>
+<li>用<strong>类型检查</strong>确保结构正确</li>
+<li>用 <strong>Linter</strong> 统一代码风格与规范</li>
+<li>用<strong>浏览器工具或 MCP 服务器</strong>获取 UI 改动的实时反馈</li>
+</ul>
+<p>如果智能体无法验证自己的输出，你最终就得花更多时间来收拾和修正。</p>
+<h3>下一步</h3>
+<p>现在你已经成功交付了一个功能。但软件总会有 Bug，其中一些还相当棘手。在下一章中，你将学习借助智能体系统化排查并修复 Bug 的方法。</p></div></main></div>

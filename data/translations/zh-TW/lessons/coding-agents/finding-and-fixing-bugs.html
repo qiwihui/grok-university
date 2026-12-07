@@ -1,0 +1,99 @@
+<div id="finding-and-fixing-bugs-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="finding-and-fixing-bugs-watch" aria-selected="true">觀看影片</li><li tabindex="0" role="tab" aria-controls="finding-and-fixing-bugs-read" aria-selected="false">閱讀內文</li></ul><main>
+<div id="finding-and-fixing-bugs-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/iCgsFA1V2Th02ZdAEsdjiN1kzes01IGKwyRai9Xg3OzKo?accent-color=%23EB5600&player=mux-player" title="找出並修復 Bug" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="finding-and-fixing-bugs-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>隨著程式設計代理撰寫越來越多程式碼，工程師花在審查這些程式碼與追蹤 Bug 的時間也隨之增加。即使有程式設計代理協助，重溫有效除錯的基本原則，並找出將部分流程委派給代理以加快工作速度的方法，依然非常值得。</p>
+<h3>除錯基本原則</h3>
+<p>無論是由人類還是代理執行，良好的除錯都遵循相同的原則：</p>
+<ol type="1">
+<li><strong>建立穩定的重現方式。</strong> 如果無法重現 Bug，就無法驗證是否修復完成。請記下觸發該問題的確切步驟、輸入內容與條件。</li>
+<li><strong>精簡至最小案例。</strong> 剝除所有與該 Bug 無關的內容。重現案例越小，就越容易找出根本原因。</li>
+<li><strong>隔離變數。</strong> 一次只更動一個項目。如果一次改了三個地方後 Bug 消失了，你將不知道是哪一個變更修好了問題。</li>
+<li><strong>提出具體的假設。</strong> 針對可能的根本原因列出幾個想法。「Bug 可能出在付款程式碼裡」太過模糊；「會發生 Bug 是因為 <code>calculateTotal()</code> 沒有考慮到負數折扣」才夠具體，能進行驗證。</li>
+<li><strong>為程式碼加上檢測機制。</strong> 在你懷疑出問題的地方，針對輸入與輸出加入日誌記錄，並將預期值與實際觀察到的結果進行比對。</li>
+<li><strong>透過測試防止迴歸。</strong> 一旦找出並修復 Bug，就撰寫一個能捕捉該問題的測試，避免相同的 Bug 在未來再次出現。</li>
+</ol>
+<h3>兩種除錯方式</h3>
+<h4>快速解決簡單錯誤</h4>
+<p>對於錯誤訊息明確或原因單純的 Bug，代理通常能直接找出並修復問題。貼上錯誤訊息、提供一些發生情境的脈絡，然後讓代理開始處理。</p>
+<p><strong>代理範例：堆疊追蹤除錯</strong></p>
+<blockquote>
+<p>這個測試失敗了：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-text">TypeError: Cannot read properties of undefined (reading 'profile')
+at getProfile (src/services/UserService.ts:45)
+at UserController.show (src/controllers/UserController.ts:23)</code></pre>
+<p>當在我們新增個人資料引導流程之前建立的使用者嘗試檢視其個人資料時，就會發生這個錯誤。請找出根本原因並修復它。</p>
+</blockquote>
+<p>當錯誤訊息中已經能看出原因時，這種方式非常有效。代理可以讀取堆疊追蹤、找到對應的程式碼並進行修補。不過這種方法並非每次都管用，有時你需要採取更有系統的方法來找出根本原因。</p>
+<h4>Debug Mode：證據優先</h4>
+<p>針對更棘手的 Bug，<a href="https://cursor.com/docs/agent/debug-mode">Debug Mode</a> 採取了不同的做法。它不會直接猜測修法，而是先收集執行時期的證據。</p>
+<p><img src="/assets/img/cb2cf71d1889.jpg" alt="代理下拉選單中的 Debug Mode" data-image="9kbrhqwck9th"></p>
+<p>Debug Mode 遵循五個步驟，正好與除錯基本原則相互呼應：</p>
+<ol type="1">
+<li><strong>針對可能出錯的地方產生假設</strong></li>
+<li><strong>為你的程式碼加上</strong>針對性的日誌記錄</li>
+<li><strong>請你重現</strong>該 Bug，同時由代理收集資料</li>
+<li><strong>分析日誌</strong>以找出根本原因</li>
+<li><strong>根據你提供的證據進行精準修復</strong></li>
+</ol>
+<p><strong>Debug Mode 範例：間歇性失敗</strong></p>
+<blockquote>
+<p>部分使用者的結帳流程會間歇性失敗，沒有一致的錯誤訊息。有時訂單能順利送出，有時則會靜默失敗，使用者只會看到空白的確認頁面。</p>
+</blockquote>
+<p>Debug Mode 能協助你找出並修復最棘手的 Bug。它將我們先前介紹的基本原則應用於代理身上，教導代理成為高效的除錯者，將你原本必須手動進行的調查流程自動化。</p>
+<h3>平行執行多個模型</h3>
+<p>遇到困難的 Bug 時，不同的模型有時會發現不同的線索。除了單一代理的 Debug Mode 之外，你也可以在預設的建置模式（未選擇任何模式）下，同時對多個模型執行相同的除錯提示詞。每個模型都會在各自獨立的 Git worktree 中運作，彼此的變更不會互相干擾。</p>
+<p>工作流程如下：</p>
+<ol type="1">
+<li>切回預設建置模式（未選擇任何模式），撰寫一份清楚的除錯簡報，內容包含重現步驟與你的假設</li>
+<li>從模型選擇器中挑選多個模型</li>
+<li>送出提示詞；每個模型會在各自隔離的 worktree 中獨立運作</li>
+<li>比較每個模型提出的修復方案</li>
+<li>保留證據最充分的解決方式</li>
+</ol>
+<p>Cursor 會建議它認為最佳的解決方案，但你應該評估其推理過程，而不只看最終的解法。為了進一步確認修復的準確性，你還可以請模型驗證自己的修改，確保它是正確的解決方案。</p>
+<p><img src="/assets/img/69757dfecae1.jpg" alt="多代理評選顯示 Cursor 推薦的解決方案" data-image="01snrp5f0uc1"></p>
+<h3>將執行時期資料引入代理迴圈</h3>
+<p>代理光靠閱讀程式碼就能發現效能問題與常見 Bug，但你提供給它的執行時期證據越多，它就能深入調查得越徹底。</p>
+<h4>從一個問題開始</h4>
+<p>你不一定每次都需要先準備好日誌或效能分析工具才能開始調查。直接向代理提出一個問題，它就會分析你的程式碼以尋找常見問題。</p>
+<p><strong>代理範例：從程式碼進行效能除錯</strong></p>
+<blockquote>
+<p>訂單數量很多的使用者在載入訂單紀錄頁面時需要花 4 秒鐘。為什麼會這麼慢？</p>
+</blockquote>
+<p>在上面的範例中，代理透過閱讀程式碼就找出了一個慢查詢，完全不需要額外的日誌記錄或效能分析工具。對於部分效能問題來說，這樣就已經足夠了。</p>
+<h4>提供執行時期證據</h4>
+<p>當單靠程式碼分析不足以釐清問題時，請提供真實資料給代理。將終端機輸出、查詢日誌或其他資料貼進對話中，代理就能運用這些資料更有效地找出根本原因。</p>
+<p>例如，如果你正在調查一個緩慢的資料庫查詢，可以先對慢速的 Postgres 查詢執行 <code>EXPLAIN ANALYZE</code>，把輸出結果貼上來，代理就能將問題追溯回你的結構描述：</p>
+<p><strong>代理範例：EXPLAIN ANALYZE 除錯</strong></p>
+<blockquote>
+<p>這個查詢在正式環境需要花 1.2 秒。以下是 EXPLAIN ANALYZE 的輸出結果：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-text">Seq Scan on orders  (cost=0.00..45892.00 rows=47 width=244) (actual time=0.423..1203.112 rows=47 loops=1)
+Filter: (user_id = 'usr_abc123')
+Rows Removed by Filter: 2341856
+Planning Time: 0.089 ms
+Execution Time: 1203.298 ms</code></pre>
+<p>請找出它為什麼會進行循序掃描並修復它。</p>
+</blockquote>
+<p>相同的模式也適用於應用程式日誌、效能分析資料，或是建置與測試輸出。</p>
+<h4>使用瀏覽器進行前端除錯</h4>
+<p>針對前端問題，Cursor 的<a href="https://cursor.com/docs/agent/tools/browser">整合式瀏覽器</a>能讓代理直接存取你的網頁應用程式。它可以讀取主控台日誌、檢查網路請求並觀察 DOM，完全不需要你手動複製任何內容。</p>
+<p>請代理開啟頁面、重現問題，並檢查主控台是否有錯誤或網路分頁是否有慢速請求。代理能看到你在 DevTools 中看到的所有資訊，進而將問題追溯回你的原始碼。</p>
+<h4>透過 MCP 連接監控工具</h4>
+<p><a href="https://cursor.com/docs/mcp">MCP 伺服器</a>能賦予代理新的能力，並將它連接到正式環境的可觀測性工具。代理不必等你手動貼上資料，而是能依需求主動拉取所需資訊。</p>
+<p><strong>代理範例：由 MCP 驅動的除錯</strong></p>
+<blockquote>
+<p>自從昨天部署後，結帳錯誤突然激增。你能從 Sentry 拉取詳細資訊並檢查 Datadog 日誌，找出發生了什麼事嗎？</p>
+</blockquote>
+<p>在上面的範例中，代理透過 MCP 查詢 Sentry 並拉取相關的錯誤細節，接著將錯誤與日誌進行關聯分析、找出有問題的程式碼，並在同一個對話中提出修復方案。</p>
+<p>適合用於除錯的實用 MCP 伺服器包含：</p>
+<ul>
+<li><strong><a href="https://cursor.com/marketplace/sentry">Sentry</a></strong>：錯誤詳細資訊、堆疊追蹤與操作軌跡（breadcrumbs）</li>
+<li><strong><a href="https://cursor.com/marketplace/datadog">Datadog</a></strong>：正式環境日誌與 APM 追蹤資料</li>
+<li><strong>資料庫</strong>：查詢正式環境資料以驗證假設</li>
+<li><strong>Linear 或 GitHub Issues</strong>：將 Bug 回報與重現步驟拉進對話中</li>
+</ul>
+<p>你可以設定自動化工作流程，當正式環境應用程式觸發監控警報時，就自動啟動代理進行調查。如果錯誤率突然飆升，系統會在 Linear 建立一張工單，代理甚至在人類工程師查看之前就已經開始診斷問題。這能大幅縮短解決使用者回報錯誤的時間，甚至在使用者察覺前就先修復問題。</p>
+<h3>常見失敗模式：接受自己不理解的修復方案</h3>
+<p>如果你不理解修復方案的內容，就無法驗證它是否正確。代理可能會加上一個空值檢查（null check）讓錯誤不再出現，但底層的資料不一致問題依然存在。</p>
+<p>當代理提出修復方案時，請不斷提問直到你理解為止。為什麼那個值會是 null？是什麼變更導致了這個情況？這真的是根本原因，還是我們只是在掩蓋症狀？正如我們在<a href="/courses/ai-foundations">AI 基礎（AI Foundations）</a>中所討論的，代理有時會產生聽起來很合理的幻覺解釋。你需要建立自己的理解，並運用調查過程取得的資料，確認代理確實找出了真正的根本原因。</p>
+<h3>下一步</h3>
+<p>現在你已經了解除錯的原則，以及程式設計代理如何加快調查速度，接下來你還需要確保變更正確無誤，且不會引發新的迴歸問題。在下一章中，你將學習如何系統化地審查與測試程式碼。</p></div></main></div>

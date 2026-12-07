@@ -1,0 +1,17 @@
+{
+  "courseSlug": "grok-bot-for-financial-services",
+  "lessonSlug": "watch-the-recording",
+  "title": "녹화 영상 보기",
+  "type": "video",
+  "videos": [
+    {
+      "provider": "wistia",
+      "id": "u8zpe4uv3e",
+      "title": "grok-bot-for-financial-services.mp4",
+      "durationSeconds": 3511.0,
+      "embedUrl": "https://fast.wistia.net/embed/iframe/u8zpe4uv3e?seo=true&videoFoam=true",
+      "thumbnailUrl": null,
+      "transcript": []
+    }
+  ]
+}

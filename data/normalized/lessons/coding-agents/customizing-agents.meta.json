@@ -1,0 +1,51 @@
+{
+  "courseSlug": "coding-agents",
+  "lessonSlug": "customizing-agents",
+  "title": "Customizing agents",
+  "type": "text",
+  "videos": [
+    {
+      "provider": "mux",
+      "id": "Ng6xPtNXdh3zDLOV0058YTfPOPCQmlWkpLsPi8IXk7HY",
+      "embedUrl": "https://player.mux.com/Ng6xPtNXdh3zDLOV0058YTfPOPCQmlWkpLsPi8IXk7HY?accent-color=%23EB5600",
+      "transcript": [
+        {
+          "start": "00:00",
+          "text": "Coding agents are very intelligent without needing any customization. They have a great understanding of software engineering and generally make the correct decisions. However, they don't know how your team likes to write software or the broader context of your business. And that's where customization comes in. You can modify agents to help them be more effective and produce higher quality output."
+        },
+        {
+          "start": "00:20",
+          "text": "Cursor provides two layers of customization that map to how you'd onboard a new team. You have rules for things they should always know and skills for specialized knowledge. They can pull in whenever relevant."
+        },
+        {
+          "start": "00:41",
+          "text": "Rules are markdown files that the agent sees at the start of every conversation. You can think of them like always included instructions that shape how the agent works with your code. A great rules file is short, it's specific, and it points to examples in your codebase that you want the agent to reference. So I find rules work best for maybe the build or test commands the agent needs to know code conventions I want the agent to follow, or just pointers to the canonical patterns and our codebase."
+        },
+        {
+          "start": "01:09",
+          "text": "When I find these, I put them in a rules file, and I check this in the git so that my entire team can benefit from the shared knowledge. Now, you might be tempted to write rules for everything, but you should really resist this. Too many rules will consume just an unnecessary amount of context, and it might honestly confuse the agent. So I recommend keeping your rules very minimal and high quality."
+        },
+        {
+          "start": "01:29",
+          "text": "This is a shared artifact that you and your team are constantly updating, and they're included in every conversation. So if you only need something occasionally, you should put it in a skill instead. Skills extend when your agents can do with specialized knowledge and workflows. Unlike rules which are included all the time, skills are loaded dynamically, so the agent decides when to use them in their most basic form."
+        },
+        {
+          "start": "01:52",
+          "text": "Skills are just a markdown file, but they can also include custom assets or even scripts that an agent can run. You can also run skills like workflows. So I have a slash PR skill which tells the agent to make a commit push to a branch and open a pull request. For me, which is very, very helpful. Now, our community has created a lot of very helpful rules and skills and other capabilities to extend Cursor."
+        },
+        {
+          "start": "02:18",
+          "text": "And we've created a plugin system that allows you to easily install all of this functionality. So everything we've talked about so far rules, skills, MCP servers, subagents, these things can be nicely packaged together and shared with your team or the broader Curser community through our marketplace. So you can go inside of our app or on the web and find new plugins to install."
+        },
+        {
+          "start": "02:39",
+          "text": "My last tip for customizing agents is that you can ask them to use basically any CLI tool that's installed in your terminal. So maybe the GitHub CLI or AWS, Kubernetes, Docker, all of these things agents are pretty good at using, and you can just ask for them to use them directly. I find this very helpful, especially when I'm debugging things. Instead of having to go out to GitHub, I can just say, hey, go check why the CI failed on this PR and it uses the GitHub CLI and pulls back the information."
+        },
+        {
+          "start": "03:06",
+          "text": "So I find that really, really helpful. Okay. You've customized your agents with rules and skills or maybe plugins that you installed. And in this final chapter, we'll tie everything together that we've learned throughout the course."
+        }
+      ]
+    }
+  ]
+}

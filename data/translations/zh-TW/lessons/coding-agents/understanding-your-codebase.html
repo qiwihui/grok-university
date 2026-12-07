@@ -1,0 +1,48 @@
+<div id="understanding-your-codebase-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="understanding-your-codebase-watch" aria-selected="true">觀看影片！</li><li tabindex="0" role="tab" aria-controls="understanding-your-codebase-read" aria-selected="false">閱讀文章！</li></ul><main>
+<div id="understanding-your-codebase-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/Qd4HOPoW018byI6froV6iiMH900mm00D802ywLjMueEZWQM?accent-color=%23EB5600&player=mux-player" title="了解你的程式碼庫" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="understanding-your-codebase-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>軟體工程師最重要的工作之一，就是為程式碼庫建立心智地圖，並深入理解系統的運作方式。隨著專案規模越來越大，要找到正確的程式碼也變得越來越困難。</p>
+<p>過去，瀏覽大型程式碼庫意味著必須記住正規表達式模式，或學習專門的工具才能有效搜尋。有了程式設計代理後，你可以用自然語言描述要找的內容，讓代理使用工具幫你找出來。</p>
+<p>Cursor 為代理提供了明確的工具來進行有效搜尋，了解這些工具的運作方式，將有助於你提出更好的問題並獲得更準確的結果。</p>
+<h3>代理搜尋</h3>
+<p>尋找程式碼最精確的方式，就是搜尋完全相符的內容，無論是函式名稱、變數名稱，還是程式碼中的其他部分。</p>
+<p>代理可以使用尋找精確字串的工具 <code>grep</code>，並且能夠建立更複雜的正規表達式模式或單字邊界比對。此外，也有比 <code>grep</code> 更進步的工具，例如讓搜尋支援遞迴的 <code>ripgrep</code>。</p>
+<p>這兩種工具都很好用。不過，Cursor 透過 <a href="https://cursor.com/changelog/2-1#instant-grep-beta">Instant Grep</a> 進一步強化了 grep，在大型程式碼庫中能比 <code>ripgrep</code> 大幅提升代理搜尋的速度。</p>
+<p><video src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-2.mp4" controls=""></video></p>
+<p>你不需要設定任何東西或改變使用習慣就能使用這些工具。Cursor 會自動提供它們，當你與代理對話時，代理會在底層自動呼叫使用。</p>
+<h3>依語意搜尋</h3>
+<p>當你不知道確切的符號或文字時，代理可以依語意搜尋你的程式碼庫。它會將語意搜尋與 grep 結合，找出相關檔案並追蹤確切的參照。詳情請參閱<a href="https://cursor.com/docs/agent/tools/search">代理如何搜尋你的程式碼庫</a>。</p>
+<h3>提出好問題</h3>
+<p>你提問的方式會影響代理選擇使用哪種搜尋工具，以及搜尋結果的效果。這是一個從具體到廣泛的光譜：你可以從要求精確文字比對（例如函式名稱）開始，一路延伸到廣泛的搜尋，像是「幫我了解當使用者在我們的應用程式中送出付款時會發生什麼事」。</p>
+<p>當你確定自己在找什麼時，請從具體問題開始；當你在探索不熟悉的領域時，則可以問得更廣泛。讓我們來看幾個範例。</p>
+<p>在第一個範例中，代理會先從 grep 開始，因為提示詞要求的內容非常具體。它會搜尋 <code>import.*PaymentService</code>，找出所有參照該服務的檔案。</p>
+<p><strong>Ask 模式範例：精準搜尋</strong></p>
+<blockquote>
+<p>找出所有從我們的 PaymentService 匯入的檔案，並向我說明它們如何處理 PaymentFailedError。</p>
+</blockquote>
+<p>當你在探索不熟悉的領域時，提問可以更廣泛一些。在下一個範例中，我們針對應用程式如何處理失敗的付款提出一個概括性問題。請注意第一個工具呼叫是如何顯示為「Search codebase」的：代理先找出相關檔案，接著再用 grep 補齊細節。</p>
+<p><strong>Ask 模式範例：廣泛探索</strong></p>
+<blockquote>
+<p>我們的應用程式是如何處理失敗的付款？請帶我走一遍從結帳表單到使用者看到的錯誤訊息之間的整個錯誤處理流程。</p>
+</blockquote>
+<h3>Explore 子代理</h3>
+<p>代理還可以產生子代理，以更有效率地完成任務。</p>
+<p>系統內建了一個 <a href="https://cursor.com/docs/subagents">Explore 子代理</a>，專門協助你搜尋程式碼庫。Explore 子代理會在獨立於父代理的上下文視窗中執行，並使用速度更快的模型，因此能平行執行大量搜尋，而不會讓主對話變得臃腫。</p>
+<p>你不需要手動呼叫它。代理會在認為適合時自動使用它；不過如果你想要，也可以直接要求使用這個子代理。</p>
+<p>就像我們在<a href="https://cursor.com/learn/context">基礎課程</a>中討論過的，了解並留意你的上下文用量非常重要。如果你在程式碼庫中搜尋大量檔案，會產生可觀的上下文消耗。子代理只會回傳搜尋結果並讓主對話保持聚焦，因此能大幅改善你的上下文管理。</p>
+<h3>架構圖</h3>
+<p>對於大型或不熟悉的程式碼庫，你可以請代理產生架構圖（例如 <a href="https://cursor.com/learn/understanding-your-codebase">Mermaid 圖表</a>），幫助你視覺化程式碼庫的結構。</p>
+<p><strong>Ask 模式範例：架構圖</strong></p>
+<blockquote>
+<p>建立一張 Mermaid 圖表，呈現我們付款系統的資料流向，包含結帳表單、API 路由、付款服務與 Stripe 整合。</p>
+</blockquote>
+<p>這些圖表非常適合用於新人引導、文件撰寫以及設計審查。它們也能幫助揭露架構上的問題，例如某個服務相依於過多其他服務，或資料流走了一條意料之外的路徑。</p>
+<h3>常見失敗模式：在理解之前就急著修改</h3>
+<p>一個常見的錯誤，是在還沒先了解現有程式碼的情況下就要求代理修改程式碼。代理可能會在已經有現成工具函式的情況下又新建一個，或者採用與程式碼庫其餘部分不同的模式。</p>
+<p>在要求修改之前，先請代理進行探索：</p>
+<p><strong>Ask 模式範例：先探索再修改</strong></p>
+<blockquote>
+<p>在進行任何修改之前，請先向我說明我們現有的表單驗證是如何運作的。我們採用了哪些模式，共用的驗證器又放在哪裡？</p>
+</blockquote>
+<p>程式設計代理會照字面意思理解你的請求。在你沒有明確說明意圖的地方，它們會依自己的最佳判斷來處理。有時候這樣效果不錯；但對於需要遵循既有模式的修改，先了解程式碼庫並知道自己具體要要求什麼，將會得到更好的結果。</p>
+<h3>下一步</h3>
+<p>你現在已經能找到並理解程式碼了。在下一章中，你將學會如何從理解走向交付：規劃功能、撰寫測試，以及將設計化為實際的程式碼。</p></div></main></div>

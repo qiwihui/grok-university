@@ -1,0 +1,24 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">ランディングページの修正や素材の依頼、ページが公開されているかの確認といった本来のリクエストはノイズに埋もれがちで、スレッドをようやく読んだ時点になって初めて返信の下書きに着手することになります。Inbox Receiver はキューを読み取り、各スレッドを「タスク」「参考情報（FYI）」「無視」のいずれかに分類して、最初に設定した Chief of Staff へ一覧を送信します。ルーティンでトリアージを回しておけば、リクエストを開く前に下書きが用意された状態で待機しており、あなたが承認するまで依頼元へ返信が送られることはありません。</p>
+<section class="sec">
+<h2>Inbox Receiver を設定する</h2>
+<p>Inbox Receiver はメール、カレンダー、テキストメッセージ、チームチャットの新着項目を読み取ります。平日の午前 9:00 と午後 1:00 に実行するルーティンをチャットで依頼し、返信・アーカイブ・削除は一切行わず、読み取りと要約のみに制限してください。Inbox Receiver に次のプロンプトを送信します。</p>
+
+<p>平日の午前 9:00 と午後 1:00 に、メール、カレンダー、テキストメッセージ、チームチャットにあるすべての新着項目を読み取ってください。新しいスレッドごとに 1 行でまとめ、Chief of Staff へメッセージを送ってください。それぞれのスレッドがタスク、参考情報（FYI）、無視すべき項目のいずれであるかの判断も添えてください。相手への返信は絶対に行わないでください。アーカイブや削除も絶対に行わないでください。</p>
+<p>Inbox Receiver がルーティンを保存する前に、「Allow Inbox Receiver to save a routine?」という確認カードが表示され、「Paused by your Ask first rule」と表示されます。「Allow」をクリックして保存してください。これで、ルーティンは平日の午前 9:00 ごろと午後 1:00 ごろ（前後 15 分程度の幅あり）に実行されます。</p>
+<figure class="photo" style="max-width:min(100%,580px) !important"><img src="/assets/img/eb95f1e63187.png" alt="Task、FYI、Ignore に分類されたサンプルスレッドと、Inbox Receiver にルーティンの保存を許可するか尋ねる承認カード（「Not now」ボタンと「Allow」ボタン付き）が表示された Inbox Receiver のチャット画面。" width="580" height="620" data-image="rhh7vf8nfdua"><figcaption>平日のルーティンを保存する前に、Inbox Receiver が許可を求めます。</figcaption></figure><figure class="photo" style="max-width:min(100%,665px) !important"><img src="/assets/img/8bd13b01ad17.png" alt="「Created routine」ラベルと、トリアージが平日の東部時間午前 9 時ごろと午後 1 時ごろに実行され、返信・アーカイブ・削除は一切行わない旨の返信、さらに接続するメールアドレスを尋ねる質問が表示された Inbox Receiver のチャット画面。" width="665" height="335" data-image="q0reiiqvxxx5"><figcaption>このルーティンは平日の午前 9:00 ごろと午後 1:00 ごろに実行され、メールの読み取りのみを行います。</figcaption></figure><figure class="photo" style="max-width:min(100%,306px) !important"><img src="/assets/img/c31672b83c4b.png" alt="「Upcoming」の下に「Weekday email triage」ルーティンがオンの状態で表示されている Inbox Receiver のパネル。" width="306" height="515" data-image="j93d7k6wzmmo"><figcaption>トリアージのルーティンは Inbox Receiver パネルの「Upcoming」の下に表示されます。</figcaption></figure>
+</section>
+<section class="sec">
+<h2>Chief of Staff にタスクの振り分けを任せる</h2>
+<p>続いて、Inbox Receiver から送られてくる各スレッドの処理方法を Chief of Staff に指示します。</p>
+<figure class="photo" style="max-width:min(100%,670px) !important"><img src="/assets/img/1b0ca9712210.png" alt="Inbox Receiver からのメッセージとして、Task、FYI、Ignore の各項目に分類されたサンプルスレッド一覧が表示された Chief of Staff のチャット画面。" width="670" height="488" data-image="9a0vsfcu9liu"><figcaption>Chief of Staff には、タスク・FYI・無視に分類されたスレッドが 1 件につき 1 行で届きます。</figcaption></figure>
+<p>Inbox Receiver からメッセージが届いたら、各スレッドの全文を読み、タスク、FYI、無視のどれにあたるか判断してください。タスクの場合は成果物を特定し、背景情報とあわせて担当の専門 Bot にタスクを送信してください。専門 Bot から下書きが返ってきたら、その下書きを私に送ってください。私が承認するまで、公開や依頼元への返信は一切行わないでください。</p>
+<p>Chief of Staff は各タスクを完了できる 1 体の専門 Bot に振り分けます。たとえばランディングページの修正依頼は、ブランドガイドと現在のページを確認するウェブサイト運用 Bot に送られます。</p>
+<figure class="photo" style="max-width:min(100%,480px) !important"><img src="/assets/img/51fd7b6e9151.png" alt="上から下へのフロー図。Inbox Receiver が各スレッドをタスク、FYI、無視に分類する。Chief of Staff が担当の専門 Bot にタスクを送る。専門 Bot が下書きを返す。ユーザー：あなたが承認するまで依頼元には何も返送されない。" width="480" height="440" data-image="rwcuihtkog0b"><figcaption>各タスクは Inbox Receiver から Chief of Staff を経由して専門 Bot へと渡り、作成された下書きはあなたの承認を待ちます。</figcaption></figure>
+</section>
+<section class="sec">
+<h2>すべての下書きを事前に確認する</h2>
+<p>返信が必要なタスクについては、担当の専門 Bot に返信案を作成させるようチャットで Chief of Staff に依頼します。すると Chief of Staff が下書きを提示し、このまま進めてよいか確認してきます。選択肢には「Approve as written」と「Make changes first」が表示されます。内容が公開されたり依頼元へ送信されたりする前に、すべての下書きを必ず確認してください。各リクエストにすぐ使える下書きが用意された状態から取りかかれるうえ、返信の送信もあなたの承認を待ってから行われます。</p>
+<figure class="photo" style="max-width:min(100%,996px) !important"><img src="/assets/img/6cf0200b12eb.png" alt="Chief of Staff のチャット画面。受講者が返信の下書きを依頼すると、Chief of Staff が Product Marketer に連絡し、メールの下書きを提示したうえで「Approve as written」と「Make changes first」の選択肢とともに送信してよいか尋ねている。" width="996" height="988" data-image="iv4y98wv2voz"><figcaption>専門 Bot が作成した下書きがあなたに届き、あなたが承認するまで依頼元には何も送信されません。</figcaption></figure></section></main>
+</div>

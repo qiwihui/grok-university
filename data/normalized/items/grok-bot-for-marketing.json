@@ -1,0 +1,145 @@
+{
+  "slug": "grok-bot-for-marketing",
+  "title": "Grok Bot for Marketing",
+  "description": "If you work in marketing and already delegate to one bot, you can split a launch across specialist bots.",
+  "metaDescription": "Split a marketing launch across specialist bots in Grok Bot. Carry campaigns from research and briefs to landing pages and readouts while keeping control.",
+  "kind": "courseGroup",
+  "contentType": "eLearning",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/af0e4ee31264.png",
+  "detailImage": "/assets/img/80dbd390161f.png",
+  "sourceUrl": "https://learn.grok.com/courses/grok-bot-for-marketing",
+  "isPublic": true,
+  "openLessonCount": 15,
+  "gatedLessonCount": 1,
+  "lessons": [
+    {
+      "slug": "set-up-your-chief-of-staff-first",
+      "title": "Set up your Chief of Staff first",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "split-your-launch-into-bot-jobs",
+      "title": "Split your launch into bot jobs",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "connect-your-marketing-stack-to-bots",
+      "title": "Connect your marketing stack to bots",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "add-and-customize-1-marketing-template",
+      "title": "Add and customize 1 marketing template",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "try-it-start-your-chief-of-staff",
+      "title": "Try it: Start your Chief of Staff",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "find-positioning-gaps-against-competitors",
+      "title": "Find positioning gaps against competitors",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "turn-doc-comments-into-a-revised-brief",
+      "title": "Turn Doc comments into a revised brief",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "build-the-page-and-paused-ad-shell",
+      "title": "Build the page and paused ad shell",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "make-the-call-from-a-campaign-readout",
+      "title": "Make the call from a campaign readout",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "try-it-find-your-positioning-gaps",
+      "title": "Try it: Find your positioning gaps",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "try-it-revise-a-real-brief",
+      "title": "Try it: Revise a real brief",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "run-campaigns-through-1-project-manager-bot",
+      "title": "Run campaigns through 1 project manager bot",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "triage-your-ops-queue-with-bots",
+      "title": "Triage your ops queue with bots",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "guard-spend-publishing-and-sends",
+      "title": "Guard spend, publishing, and sends",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "try-it-hand-off-1-real-campaign",
+      "title": "Try it: Hand off 1 real campaign",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "quiz",
+      "title": "Quiz",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    }
+  ]
+}

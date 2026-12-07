@@ -1,0 +1,35 @@
+<div id="v2-intro-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="v2-watch" aria-selected="true">영상으로 보기</li><li tabindex="0" role="tab" aria-controls="v2-read" aria-selected="false">글로 읽기</li></ul><main>
+<div id="v2-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU?accent-color=%23EB5600" title="AI 모델의 작동 원리" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="v2-read" role="tabpanel" aria-expanded="false"><h2>결정론적 vs. 확률론적</h2>
+<p>AI 모델이 어떻게 작동하는지 알아보겠습니다.</p>
+<p>AI 모델은 매우 똑똑한 범용 API 엔드포인트라고 생각할 수 있습니다. 결제 처리를 위해 Stripe API를 연동하거나 문자 메시지를 보내기 위해 Twilio를 연동하는 것처럼, AI 모델을 호출해 다양한 작업을 해결할 수 있습니다.</p>
+<p>가장 큰 차이점은 <strong>매번 동일한 결과를 얻는다는 보장이 없다</strong>는 점입니다.</p>
+<p>전통적인 소프트웨어는 결정론적(deterministic)입니다. 어떤 입력이 주어졌을 때 프로그램을 다시 실행하면 동일한 출력이 나옵니다. 개발자가 정해진 실행 경로를 처리하도록 코드를 명시적으로 작성했기 때문입니다.</p>
+<p>AI 모델은 이와 다릅니다. AI 모델은 확률론적(probabilistic)입니다. 즉, 동일한 입력이 주어져도 모델이 선택할 수 있는 경로가 여러 가지라는 의미입니다.</p>
+<p><img src="/assets/img/5b128c3a4e0a.png" alt="서로 다른 두 가지 경로: 결정론적 방식과 확률론적 방식" style="max-width:100%;height:auto" data-image="uet9s3atc0wb"></p>
+<p>AI를 이해하기 위한 멘탈 모델의 첫 번째 원칙은 <strong>매번 같은 답변을 얻을 것이라 단정하지 않는 것</strong>입니다.</p>
+<p>그렇다면 AI 모델이 경로를 선택할 때 무엇을 출력할지 어떻게 결정할까요? 내부적으로 모델은 다음 두 가지를 바탕으로 응답할 다음 텍스트 조각을 예측합니다.</p>
+<ol>
+<li>모델이 “학습(train)”한 정보</li>
+<li>사용자가 모델에 입력으로 제공하는 내용, 즉 “프롬프트(prompt)”</li>
+</ol>
+<p>예를 들어 "삶의 의미는 무엇인가요? 한 단어로 답하세요."라는 프롬프트가 주어지면, 모델은 화면에 출력할 다음 단어를 예측합니다. 여기에는 두 가지 중요한 시사점이 있습니다.</p>
+<ol>
+<li>동일한 모델과 프롬프트라도 <strong>같은 질문에 대해 다른 답변을 내놓을 수 있습니다</strong></li>
+<li><strong>모델이 항상 지시를 따르는 것은 아니며</strong>, 한 단어로 답하라는 제약 조건도 어길 수 있습니다</li>
+</ol><h2>모델 선택하기</h2>
+<p>어떤 모델을 사용해야 할지 어떻게 알 수 있을까요?</p>
+<p>AI 모델은 지능 수준, 응답 속도, 비용, 전문 분야가 각각 다릅니다. 어떤 모델은 빠르고 저렴하지만, 더 깊은 사고가 필요한 고난도 기술 문제는 해결하지 못할 수 있습니다.</p>
+<p>반면 다른 모델들은 속도가 느리고 비용이 더 많이 들지만, 복잡한 작업이 주어졌을 때 훨씬 더 오래 “생각”하며 문제를 해결할 수 있습니다.</p>
+<p><img src="/assets/img/ae4860953227.png" alt="지능, 속도, 비용 기준으로 여러 모델을 비교한 AI 모델 비교 차트" style="max-width:100%;height:auto" data-image="4dh4n0ybb2u9"></p>
+<p>궁극적인 목표는 매우 똑똑하고, 극도로 빠르며, 비용도 합리적인 모델입니다. 그러한 모델이 현재 존재하는지는 구체적인 활용 사례에 따라 달라집니다.</p>
+<p>소프트웨어 개발에 있어 현재의 모델들은 다양한 코딩 작업을 매우 훌륭하게 수행합니다.</p>
+<p>거의 매달 새로운 모델이 출시되면서 AI의 최신 기술 수준은 계속해서 새롭게 정의되고 있습니다. 따라서 앞으로는 코딩, 설계 및 계획 수립 등 소프트웨어 개발의 다양한 작업을 훨씬 더 잘 해결하는 더욱 똑똑한 모델들을 기대할 수 있습니다.</p><h2>모달리티</h2>
+<p>또한 다양한 방식, 즉 여러 “모달리티(modality)”로 모델과 상호작용할 수 있습니다. 예를 들어 챗봇에 텍스트를 입력하거나, 이미지를 생성하거나, 가상 AI와 대화하거나, 프롬프트로 비디오를 생성할 수도 있습니다.</p>
+<p>모델의 품질은 빠르게 향상되고 있으므로 최신 모델 출시 동향을 주시하는 것이 중요합니다. 예를 들어 비디오 생성 모델은 불과 몇 년 전만 해도 성능이 좋지 않았지만, 이제는 매우 사실적인 수준에 이르렀습니다.</p>
+<p>소프트웨어 개발에서 다양한 모달리티는 다음과 같이 활용할 수 있습니다.</p>
+<ol>
+<li>텍스트로 만들고자 하는 제품이나 기능을 설명하고 AI와 함께 계획을 수립하기</li>
+<li>이미지로 구현하려는 UI의 목업이나 디자인을 공유하거나, 여백이나 색상이 맞지 않을 때 AI 모델에 피드백 제공하기</li>
+<li>음성으로 말한 내용을 텍스트로 변환해 AI 모델의 입력으로 전달함으로써 길고 상세한 지시사항을 직접 타이핑하는 수고 줄이기</li>
+</ol>
+<p>AI 모델을 효과적으로 사용하는 방법을 이야기하기 전에, 먼저 모델의 한계를 이해해 두면 도움이 됩니다. 다음 레슨에서 이 부분을 더 자세히 알아보겠습니다.</p></div></main></div>

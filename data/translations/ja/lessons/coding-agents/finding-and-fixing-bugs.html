@@ -1,0 +1,99 @@
+<div id="finding-and-fixing-bugs-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="finding-and-fixing-bugs-watch" aria-selected="true">動画を見る</li><li tabindex="0" role="tab" aria-controls="finding-and-fixing-bugs-read" aria-selected="false">記事を読む</li></ul><main>
+<div id="finding-and-fixing-bugs-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/iCgsFA1V2Th02ZdAEsdjiN1kzes01IGKwyRai9Xg3OzKo?accent-color=%23EB5600&player=mux-player" title="バグの発見と修正" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="finding-and-fixing-bugs-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>コーディングエージェントが書くコードが増えるにつれ、エンジニアはコードのレビューやバグの追跡により多くの時間を費やすようになっています。コーディングエージェントの助けがある場合でも、効果的なデバッグの基本を見直し、そのプロセスの一部をエージェントに委任して作業を高速化する方法を探ることには大きな価値があります。</p>
+<h3>デバッグの基本</h3>
+<p>優れたデバッグの原則は、人間が作業する場合でもエージェントが作業する場合でも同じです。</p>
+<ol type="1">
+<li><strong>確実に再現できる手順を作る。</strong>バグを再現できなければ、修正を確認することはできません。問題を引き起こす正確な手順、入力、条件を書き出しましょう。</li>
+<li><strong>最小限のケースまで絞り込む。</strong>バグに関係のない要素をすべて取り除きます。再現ケースが小さいほど、根本原因を特定しやすくなります。</li>
+<li><strong>変数を分離する。</strong>一度に変更するのは 1 つだけにします。3 つ同時に変更してバグが消えた場合、どの変更で直ったのか分からなくなります。</li>
+<li><strong>具体的な仮説を立てる。</strong>根本原因として考えられるアイデアをいくつか挙げます。「バグはおそらく決済コードにある」では曖昧すぎます。「<code>calculateTotal()</code> が負の割引を考慮していないためにバグが発生している」であれば、検証できるほど具体的です。</li>
+<li><strong>コードを計装（インストルメンテーション）する。</strong>問題があると疑われる箇所の入力と出力にログを追加します。期待値と実際に観測された値を比較しましょう。</li>
+<li><strong>テストでリグレッションを防ぐ。</strong>バグを見つけて修正したら、そのバグを検出できるテストを書きます。これにより、同じバグの再発を防げます。</li>
+</ol>
+<h3>デバッグの 2 つのアプローチ</h3>
+<h4>シンプルなエラーを素早く解決する</h4>
+<p>エラーメッセージが明確であったり、原因が単純だったりするバグについては、エージェントが直接問題を見つけて修正できることがよくあります。エラーを貼り付け、発生状況のコンテキストを少し添えて、エージェントに作業させてみましょう。</p>
+<p><strong>エージェント例：スタックトレースを用いたデバッグ</strong></p>
+<blockquote>
+<p>次のテストが失敗しています：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-text">TypeError: Cannot read properties of undefined (reading 'profile')
+at getProfile (src/services/UserService.ts:45)
+at UserController.show (src/controllers/UserController.ts:23)</code></pre>
+<p>このエラーは、プロフィールのオンボーディングフローを追加する前に作成されたユーザーが自分のプロフィールを表示しようとしたときに発生します。根本原因を特定して修正してください。</p>
+</blockquote>
+<p>この方法は、エラーメッセージから原因が見えている場合に効果的です。エージェントはスタックトレースを読み取り、該当コードを見つけてパッチを当てることができます。ただし、これが常に機能するわけではなく、根本原因を突き止めるために、より体系的なアプローチが必要になる場合もあります。</p>
+<h4>Debug Mode：証拠を優先する</h4>
+<p>より厄介なバグに対しては、<a href="https://cursor.com/docs/agent/debug-mode">Debug Mode</a> が異なるアプローチを取ります。修正案を推測するのではなく、まず実行時の証拠を収集します。</p>
+<p><img src="/assets/img/cb2cf71d1889.jpg" alt="エージェントのドロップダウンにある Debug Mode" data-image="9kbrhqwck9th"></p>
+<p>Debug Mode は、デバッグの基本に沿った次の 5 つのステップで進みます。</p>
+<ol type="1">
+<li>何が起きているのかについて<strong>仮説を生成する</strong></li>
+<li>ピンポイントのログで<strong>コードを計装する</strong></li>
+<li>データを収集する間、ユーザーにバグの<strong>再現を依頼する</strong></li>
+<li><strong>ログを分析し</strong>、根本原因を特定する</li>
+<li>収集した証拠に基づいて<strong>的を絞った修正を行う</strong></li>
+</ol>
+<p><strong>Debug Mode の例：断続的な失敗</strong></p>
+<blockquote>
+<p>一部のユーザーでチェックアウトが断続的に失敗しています。一貫したエラーメッセージはありません。注文が完了することもあれば、サイレントに失敗して確認ページが真っ白になることもあります。</p>
+</blockquote>
+<p>Debug Mode は、最も厄介なバグの発見と修正に役立ちます。先に説明したデバッグの基本を取り入れて、エージェントが効果的なデバッガーとして機能するようにし、本来なら手動で行う調査作業を自動化してくれます。</p>
+<h3>複数のモデルを並列で実行する</h3>
+<p>難しいバグでは、モデルによって異なる点に気づくことがあります。単一エージェントの Debug Mode 以外にも、デフォルトのビルドモード（モード未選択の状態）で、同じデバッグ用プロンプトを複数のモデルで同時に実行できます。各モデルはそれぞれ独立した Git worktree 内で作業するため、変更内容が互いに干渉することはありません。</p>
+<p>ワークフローは次のとおりです。</p>
+<ol type="1">
+<li>デフォルトのビルドモード（モード未選択）に戻り、再現手順と仮説を含めた明確なデバッグ指示書を作成する</li>
+<li>モデルピッカーから複数のモデルを選択する</li>
+<li>プロンプトを送信する（各モデルは独立した worktree 内で個別に作業します）</li>
+<li>各モデルが提案した修正内容を比較する</li>
+<li>最も確かな証拠に裏付けられたアプローチを採用する</li>
+</ol>
+<p>Cursor はどの解決策が最適だと判断したかを提示しますが、最終的な解決策だけでなく、その推論プロセスも評価すべきです。修正の正確性をさらに確かめるために、モデル自身に作業内容を検証させ、それが正しい解決策であることを確認してもらうこともできます。</p>
+<p><img src="/assets/img/69757dfecae1.jpg" alt="Cursor が推奨する解決策を示すマルチエージェント評価の画面" data-image="01snrp5f0uc1"></p>
+<h3>実行時データをエージェントのループに取り込む</h3>
+<p>エージェントはコードを読むだけでも、パフォーマンス上の問題やよくあるバグを発見できます。しかし、実行時の証拠を多く与えるほど、より深い調査が可能になります。</p>
+<h4>質問から始める</h4>
+<p>調査を始めるのに、必ずしもログやプロファイリングツールが必要なわけではありません。エージェントに直接質問を投げかけるだけで、よくある問題がないかコードを分析してくれます。</p>
+<p><strong>エージェント例：コードからのパフォーマンスデバッグ</strong></p>
+<blockquote>
+<p>注文履歴ページは、注文数が多いユーザーだと読み込みに 4 秒かかります。なぜ遅いのでしょうか？</p>
+</blockquote>
+<p>上記の例では、エージェントはコードを読み通すことで遅いクエリを発見しました。ログ取得もパフォーマンスプロファイリングも不要でした。パフォーマンスの問題によっては、これだけで十分な場合があります。</p>
+<h4>実行時の証拠を提供する</h4>
+<p>コード分析だけでは不十分な場合は、エージェントに実際のデータを提供します。ターミナルの出力、クエリログ、その他のデータを会話に貼り付けましょう。エージェントはそのデータを使って、より効果的に根本原因を特定できます。</p>
+<p>たとえば、遅いデータベースクエリを調査している場合、遅い Postgres クエリに対して <code>EXPLAIN ANALYZE</code> を実行して出力を貼り付ければ、エージェントはスキーマまで遡って原因を特定できます。</p>
+<p><strong>エージェント例：EXPLAIN ANALYZE を用いたデバッグ</strong></p>
+<blockquote>
+<p>このクエリは本番環境で 1.2 秒かかっています。EXPLAIN ANALYZE の出力は次のとおりです。</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-text">Seq Scan on orders  (cost=0.00..45892.00 rows=47 width=244) (actual time=0.423..1203.112 rows=47 loops=1)
+Filter: (user_id = 'usr_abc123')
+Rows Removed by Filter: 2341856
+Planning Time: 0.089 ms
+Execution Time: 1203.298 ms</code></pre>
+<p>なぜシーケンシャルスキャンになっているのかを突き止めて修正してください。</p>
+</blockquote>
+<p>同じパターンは、アプリケーションログ、プロファイリングデータ、ビルドやテストの出力にも使えます。</p>
+<h4>フロントエンドのデバッグにブラウザを使う</h4>
+<p>フロントエンドの問題では、Cursor の<a href="https://cursor.com/docs/agent/tools/browser">統合ブラウザ</a>を使うことで、エージェントが Web アプリケーションに直接アクセスできます。手動でコピーしなくても、コンソールログの読み取り、ネットワークリクエストの検査、DOM の観察が可能です。</p>
+<p>エージェントにページを開いて問題を再現させ、コンソールにエラーが出ていないか、ネットワークタブに遅いリクエストがないかを確認するよう依頼しましょう。エージェントは開発者が DevTools で見るのと同じ情報を確認でき、ソースコードまで遡って問題を特定できます。</p>
+<h4>MCP で監視ツールを接続する</h4>
+<p><a href="https://cursor.com/docs/mcp">MCP サーバー</a>を使うと、エージェントに新しい機能を持たせ、本番環境の可観測性ツールに接続できます。データを手動で貼り付ける代わりに、エージェントが必要な情報をオンデマンドで取得します。</p>
+<p><strong>エージェント例：MCP を活用したデバッグ</strong></p>
+<blockquote>
+<p>昨日のデプロイ以降、チェックアウトエラーが急増しています。Sentry から詳細を取得し、Datadog のログを確認して何が起きているか調べてもらえますか？</p>
+</blockquote>
+<p>上記の例では、エージェントが MCP 経由で Sentry にクエリを送り、関連するエラー詳細を取得します。エラーとログを突き合わせ、問題のあるコードを見つけて修正案を提示するところまで、すべて同じ会話の中で完結します。</p>
+<p>デバッグに役立つ主な MCP サーバー：</p>
+<ul>
+<li><strong><a href="https://cursor.com/marketplace/sentry">Sentry</a></strong>：エラー詳細、スタックトレース、ブレッドクラム</li>
+<li><strong><a href="https://cursor.com/marketplace/datadog">Datadog</a></strong>：本番環境のログと APM トレース</li>
+<li><strong>データベース</strong>：本番データをクエリして仮説を検証</li>
+<li><strong>Linear または GitHub Issues</strong>：バグレポートと再現手順を会話に取り込む</li>
+</ul>
+<p>本番環境の監視アラートをきっかけに、エージェントの調査を自動起動するワークフローも構築できます。エラー率が急上昇すると Linear にチケットが作成され、人間が確認する前からエージェントが原因の診断を始めます。これにより、顧客から報告されたエラーの解決時間を短縮したり、顧客が気づく前に問題を修正したりすることも可能になります。</p>
+<h3>よくある失敗パターン：理解していない修正を受け入れてしまう</h3>
+<p>修正内容を理解していなければ、それが正しいかどうかを検証することはできません。エージェントが null チェックを追加してエラーを見かけ上消したとしても、根本的なデータの不整合は残ったままかもしれません。</p>
+<p>エージェントが修正を提案したら、自分が理解できるまで質問しましょう。なぜその値が null になるのか？この原因となった変更は何だったのか？これは根本原因なのか、それとも症状を隠しているだけなのか？<a href="/courses/ai-foundations">AI Foundations</a> で取り上げたように、エージェントはもっともらしい説明をハルシネーションとして生成することがあります。調査で得たデータを用いて自分の理解を深め、エージェントが真の根本原因を特定したことを確認することが大切です。</p>
+<h3>次のステップ</h3>
+<p>これでデバッグの基本と、コーディングエージェントが調査をどのように高速化できるかを理解できました。次は、変更内容が正しく、リグレッションを引き起こさないことを確認する必要があります。次のチャプターでは、コードを体系的にレビューしてテストする方法を学びます。</p></div></main></div>

@@ -1,0 +1,47 @@
+{
+  "courseSlug": "coding-agents",
+  "lessonSlug": "working-with-agents",
+  "title": "Working with agents",
+  "type": "text",
+  "videos": [
+    {
+      "provider": "mux",
+      "id": "C8ftGIr29uOeF7UQuVDwWXFCR2as8sNcikqlJ00tW3FI",
+      "embedUrl": "https://player.mux.com/C8ftGIr29uOeF7UQuVDwWXFCR2as8sNcikqlJ00tW3FI?accent-color=%23EB5600",
+      "transcript": [
+        {
+          "start": "00:00",
+          "text": "Developers are now writing a lot of code with agents instead of typing every line by hand. They now talk to an agent and have it write the code for them. In the last course, we learned the core behavior behind agents, giving them these powerful tools and letting them run autonomously in a loop. In this course, we're going to cover strategies to work effectively with coding agents to build software."
+        },
+        {
+          "start": "00:21",
+          "text": "Let's get started. Cursor is an AI editor with a built in coding agent. This agent runs inside what's called a harness, which is made up of three things. First are the instructions that you give to the model so the system prompt, or any rules that guide its behavior."
+        },
+        {
+          "start": "00:44",
+          "text": "The second are the tools that you provide to the model. So maybe to edit files or to search your codebase or to run terminal commands. And the third is the model that the harness uses. So you get to pick as a user between many different frontier models inside of cursor. Now these coding agents can take on very ambitious tasks based on the goals that you give them."
+        },
+        {
+          "start": "01:04",
+          "text": "And every harness is slightly different. You don't really need to think about those details. Cursor is going to take care of that for you. What's more important is that you learn how to effectively use these models, which starts with the prompts that you give them. Let's compare two different approaches for how we might talk to or prompt these models. You could write a very simple prompt like this. But the agent is going to have to guess what layout you wanted, or the components you want to use, or the styling approach."
+        },
+        {
+          "start": "01:30",
+          "text": "And this might work, but often you need to be much more specific with the intent you provide the models. If you compare that to a much more detailed prompt that can reference existing patterns in your code base, or maybe you provide additional information like logs, you have a much higher chance of getting a high quality output from the model. Now we're going to talk about this much more in depth when we go into developing new features and using plan mode, but it's important to note that the intent you provide the models through prompting really makes a difference in the quality that you get out."
+        },
+        {
+          "start": "01:59",
+          "text": "As you work with an agent, your conversation builds up context. So the messages you send back and forth, the tool calls that the agent makes, or the file contents that get read. And this context is kind of like the agent's working memory. It's very powerful, but it does have some limitations. So you want to be mindful of how much context the agent is using. And I typically recommend if you're starting a new feature, you should probably start a new conversation with the agent."
+        },
+        {
+          "start": "02:24",
+          "text": "Or if you see the agent kind of going off track and making mistakes, that's also a good sign to start a new conversation. The latest models are getting very good at finding the right context for you, and when you give them these very high quality tools, like being able to search over to the code base, it can pull in all the relevant files as needed. So if you know the exact file, you can tag it and include it in the prompt."
+        },
+        {
+          "start": "02:47",
+          "text": "But otherwise, the agents are getting pretty good at being able to find the right files for you. Okay. Now you have a better understanding of how to work with agents, how to think about what makes a good prompt and how to manage your context effectively. In the next chapter, we're going to go much deeper on how agents actually search your code base and help you better understand the code in the architecture that you're working with."
+        }
+      ]
+    }
+  ]
+}

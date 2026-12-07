@@ -1,0 +1,43 @@
+{
+  "slug": "model-selection-token-efficiency",
+  "title": "Model Selection and Token Efficiency",
+  "description": "Spend less on each agent run, from what drives token cost to choosing models, effort levels, Auto, and grounded prompts.",
+  "metaDescription": "Spend less on each agent run without slowing down. This workshop shows you what drives cost and how to pick the right model, use Auto, and write focused prompts.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Build",
+  "coverImage": "/assets/img/8b25411397fc.png",
+  "detailImage": "/assets/img/30ec55374250.png",
+  "sourceUrl": "https://learn.grok.com/courses/model-selection-token-efficiency",
+  "isPublic": true,
+  "openLessonCount": 2,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "open",
+      "type": "video",
+      "videos": [
+        {
+          "provider": "wistia",
+          "id": "a23zcwvmho",
+          "title": "05-model-selection-token-efficiency.mp4",
+          "durationSeconds": 3461.4,
+          "embedUrl": "https://fast.wistia.net/embed/iframe/a23zcwvmho?seo=true&videoFoam=true",
+          "thumbnailUrl": null,
+          "transcript": []
+        }
+      ],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}

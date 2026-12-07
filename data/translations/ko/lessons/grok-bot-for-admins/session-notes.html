@@ -1,0 +1,11 @@
+<h3 id="key-takeaways">핵심 요약</h3>
+<ul>
+<li><strong>씬 클라이언트, 클라우드 실행, 데이터 비보존 정책.</strong> 데스크톱과 모바일 앱은 씬 클라이언트(thin client)로 동작합니다. 봇은 사용자별로 격리된 Linux VM 내부의 클라우드 환경에서 실행되며, 에이전트 하네스(agent harness)는 제로데이 데이터 보존(zero-day data retention) 정책이 적용된 상태로 모델을 호출합니다.</li>
+<li><strong>도구, 로컬 접근, 네트워크 아웃바운드(egress)를 사전에 통제합니다.</strong> 관리자는 Grok Build의 MCP 카탈로그를 재사용하고, Google Drive의 삭제 작업처럼 파괴적인 특정 MCP 도구를 비활성화할 수 있습니다. 필요에 따라 로컬 파일 실행을 끄고, 브라우저 및 터미널 VM 트래픽과 MCP 호출 모두에 네트워크 허용 목록(allowlist)을 적용할 수 있습니다.</li>
+<li><strong>결정론적 훅과 모델 기반 Auto-review를 다층으로 구성합니다.</strong> Team Rules는 모든 봇의 시스템 프롬프트에 상시 정책을 주입하고, Auto-review는 민감한 단계가 실행되기 전에 응답·MCP 호출·컴퓨터 작업을 평가합니다. 또한 Inference Hooks(얼리 액세스)를 통해 Palo Alto Networks나 Zscaler 같은 보안 게이트웨이가 모델 추론 전에 프롬프트를 허용하거나 거부할 수 있습니다.</li>
+<li><strong>자사 보안 스택으로 VM을 부트스트랩합니다.</strong> 팀 설정 스크립트는 VM 부팅 시 봇에게 노출되지 않는 관리자 전용 시크릿을 사용해 실행되므로 사내 VPN이나 CrowdStrike 같은 EDR 에이전트를 설치할 수 있습니다. 이후 보존 정책과 Admin API를 통해 비활성 상태인 VM을 일괄 재시작, 초기화하거나 자동 삭제할 수 있습니다.</li>
+<li><strong>사람과 봇의 작업을 모두 감사합니다.</strong> 감사 로그(Audit logs)는 관리자와 사용자 이벤트를 기록하며, OpenTelemetry 자동 내보내기 기능은 봇의 전체 프롬프트, 응답, MCP 도구 호출 내역을 수집기(collector)로 스트리밍합니다.</li>
+<li><strong>파일럿 그룹으로 먼저 도입한 뒤 기본 Team Bot을 배포합니다.</strong> Enterprise 플랜에서는 활성화하기 전까지 Grok Bot이 꺼져 있습니다. 파일럿 그룹이나 SCIM 그룹(Grok Build 시트 보유자는 이미 접근 권한이 있습니다)으로 시작해 각 부서 리드와 협업하여 공유 Team Bot을 구축하고, 특정 부서의 기본 봇으로 지정하세요.</li>
+<li><strong>Team Bot은 공유 채널 메모리와 개인 DM 메모리를 분리합니다.</strong> Slack 채널에서 Team Bot은 공유 메모리를 업데이트합니다. 반면 다이렉트 메시지(DM)나 Grok Bot 앱에서는 사용자별 메모리를 유지하며, 서비스 계정에 명시적으로 바인딩되지 않은 경우 호출자 본인의 도구 권한을 기본으로 사용합니다.</li>
+<li><strong>비용과 함께 자동화 수준을 측정합니다.</strong> 사용량 분석(Usage analytics)은 작업을 부서 및 자동화 단계(비자동화 Q&amp;A, 사람 승인 기반 반자동화, 완전 자동화 루틴)별로 분류하며, 팀·그룹·사용자 단위 지출 한도와 함께 관리할 수 있습니다.</li>
+</ul>

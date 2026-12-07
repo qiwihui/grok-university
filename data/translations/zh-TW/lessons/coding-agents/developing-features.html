@@ -1,0 +1,93 @@
+<div id="developing-features-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="developing-features-watch" aria-selected="true">觀看影片！</li><li tabindex="0" role="tab" aria-controls="developing-features-read" aria-selected="false">閱讀文章！</li></ul><main>
+<div id="developing-features-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/lV01vHZrA4Y8JWAbiRnCF95GhgqwQcw1H7T7bXCRFrAY?accent-color=%23EB5600&player=mux-player" title="開發功能" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="developing-features-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>既然你已經了解程式碼庫了，現在就該動手打造新功能了。</p>
+<p>使用代理順利交付功能的關鍵，在於將工作拆分成代理能自行驗證的步驟。每個主要功能都先從計畫開始，接著建立合適的防護機制，讓代理能夠發現並修正自己的錯誤。</p>
+<h3>從計畫開始</h3>
+<p>在開始寫程式碼之前，代理就能協助你先釐清要打造什麼。</p>
+<p>動手寫程式前，有許多決策需要事先思考清楚。如果你有一個功能點子，或許會想先做一個簡單版本，之後再逐步迭代；又或者有些特定的設計決策需要先納入考量。</p>
+<p>你可以善用程式設計代理，在寫程式碼前幫你推敲這些決策。透過 Cursor 的 <a href="https://cursor.com/docs/agent/plan-mode">Plan 模式</a>，代理會研究你的程式碼庫、向你提出釐清需求的問題，並產出一份可編輯、可修改的逐步計畫。</p>
+<p>當你向 Plan 模式送出提示詞時，代理會先提問以協助釐清需求：</p>
+<p><strong>問題</strong></p>
+<blockquote>
+<p>通知偏好設定應該儲存在哪裡？</p>
+<ol type="1">
+<li>資料庫（UserPreferences 資料表）</li>
+<li>localStorage（僅限用戶端）</li>
+<li>資料庫搭配 localStorage 快取</li>
+</ol>
+</blockquote>
+<p>在你回答之後，代理會產生一份結構化的計畫，其中包含它在打造功能過程中可以檢視與驗證的里程碑。這份計畫是可以編輯的，如果發現哪裡不對勁，你可以隨時修改：</p>
+<p><strong>計畫：notification-preferences.md</strong></p>
+<blockquote>
+<p><strong>通知偏好設定</strong></p>
+<p><strong>概觀</strong></p>
+<p>在使用者設定中新增通知偏好設定頁面。使用者可以依類別（行銷資訊、產品更新、安全性警示）切換電子郵件、推播與應用程式內通知。偏好設定將儲存在資料庫中，並搭配樂觀 UI 更新。</p>
+<p><strong>實作方式</strong></p>
+<ul>
+<li>沿用 src/pages/Settings.tsx 中現有的設定頁面版面配置</li>
+<li>使用 UserPreferences 資料表，並以 JSONB 欄位儲存通知設定</li>
+<li>重複使用 UI 元件庫中現有的 Toggle 元件</li>
+</ul>
+<p>5 項任務</p>
+<ul>
+<li>在 UserPreferences 資料表中新增 notification_preferences 欄位</li>
+<li>參照 Settings.tsx 的模式建立 NotificationPreferences 元件</li>
+<li>在 app/api/user/notifications/route.ts 新增 API 路由</li>
+<li>使用現有的 useOptimistic hook 串接樂觀更新</li>
+<li>新增偏好切換與 API 驗證的測試</li>
+</ul>
+</blockquote>
+<p>Cursor 會將大型需求拆分成更小、可獨立驗證的步驟，讓計畫真正發揮作用。在每個步驟中，代理都能衡量進度、確認該步驟是否順利完成，然後再繼續往下走。</p>
+<h4>何時該重來</h4>
+<p>有時候代理做出來的成果會偏離預期。這時與其靠後續提示詞不斷修補，不如回到計畫本身：還原變更、先把計畫修改得更明確，再重新執行一次。</p>
+<p>舉例來說，如果你漏掉了一項關鍵的架構或系統設計說明，計畫就可能會引導出錯誤的實作。從計畫重新開始看似違反直覺，但通常比在錯誤方向上一直打補丁來得更快。</p>
+<h3>與代理一起進行測試驅動開發</h3>
+<p>當代理能夠判斷自己的程式碼是否正確時，表現會最好。測試失敗時，代理就能看出哪裡出錯並再次嘗試。</p>
+<p>工程師使用測試驅動開發（TDD）已經行之有年，但過去不見得是最普遍的寫程式方式。有了代理之後，先寫測試變得容易許多，而且隨著程式碼庫成長，這些測試會帶來很大的回報。</p>
+<ol type="1">
+<li><strong>先寫測試。</strong>請代理根據預期的輸入與輸出撰寫測試。務必明確說明你正在進行 TDD，避免它為尚未存在的程式碼建立模擬函式。</li>
+<li><strong>確認測試失敗。</strong>告訴代理執行測試並驗證它們確實失敗。在這個階段你還不是要寫功能程式碼。</li>
+<li><strong>提交測試。</strong>當你對測試覆蓋率與品質感到滿意時，將測試提交（commit）。這能鎖定需求，讓代理據此進行實作。</li>
+<li><strong>請代理撰寫程式碼。</strong>告訴它不要修改測試，並讓所有測試通過。持續迭代直到全部通過為止。</li>
+<li><strong>提交程式碼。</strong>檢視輸出結果、確認運作符合預期，然後提交。</li>
+</ol>
+<p><strong>代理範例：TDD：先寫測試</strong></p>
+<blockquote>
+<p>為一個 discountCode() 函式撰寫測試，需求如下：</p>
+<ul>
+<li>提供有效折扣碼時回傳折價後的價格</li>
+<li>針對過期折扣碼擲出 InvalidCodeError</li>
+<li>正確套用固定金額折扣（例如「10OFF」= 折抵 $10）</li>
+<li>絕不回傳負數價格（最低為 $0）</li>
+</ul>
+<p>請遵循 <code>src/__tests__/pricing.test.ts</code> 中的測試模式。先不要實作這個函式。</p>
+</blockquote>
+<p>測試提交後，就可以請代理開始寫程式碼。請明確指示它不得修改測試，必須讓所有測試通過。</p>
+<p><strong>代理範例：TDD：讓測試通過</strong></p>
+<blockquote>
+<p>讓 <code>src/__tests__/discountCode.test.ts</code> 中的所有測試通過。請遵循 <code>src/services/PricingService.ts</code> 中的服務模式，不要修改測試。</p>
+</blockquote>
+<p>為什麼這種做法這麼有效？因為代理可以執行測試、看到失敗訊息、調整程式碼，然後再試一次。每一次測試執行都會給代理具體的回饋；如果沒有測試，它就無從得知自己修改的程式碼到底能不能動。</p>
+<p>這套方法對於無法透過螢幕畫面直接確認正確性的後端程式碼尤其有價值。你在測試中描述預期行為，代理就會寫出符合要求的程式碼。</p>
+<h3>從設計到程式碼</h3>
+<p>代理能夠處理並理解圖片。你可以直接將螢幕截圖或設計稿貼進提示詞輸入框，代理就能根據你的圖片來對齊設計。</p>
+<p>這種方式適用於：</p>
+<ul>
+<li><strong>設計稿（Mockup）</strong>：貼上線框稿或 Figma 匯出圖，請代理建置該元件</li>
+<li><strong>視覺除錯</strong>：截下非預期的 UI 狀態畫面，請代理協助調查問題</li>
+<li><strong>反覆迭代</strong>：截下目前的畫面結果，說明需要調整哪些地方</li>
+</ul>
+<p>你也可以連接 <a href="https://cursor.com/marketplace/figma">Figma MCP 伺服器</a>，讓代理直接從 Figma 檔案拉取設計權杖（design tokens）、變數與元件規格。</p>
+<p><a href="https://cursor.com/docs/agent/tools/browser">內建瀏覽器</a>則能讓你在代理修改程式碼的同時即時預覽變更。透過這個瀏覽器，代理可以瀏覽頁面、截圖並自行驗證視覺輸出結果，省去你手動把截圖來回貼給代理的麻煩。</p>
+<h3>常見失敗模式：沒有驗證就直接建置</h3>
+<p>快速開發功能時最大的風險，就是跳過驗證步驟。代理能快速產生大量程式碼，但只有速度卻沒有正確性，往後反而會製造更多返工。</p>
+<p>以下提供幾個具體方式，幫助代理驗證自己的工作成果：</p>
+<ul>
+<li><strong>測試</strong>：驗證邏輯與行為</li>
+<li><strong>型別檢查</strong>：確保結構正確性</li>
+<li><strong>Linter</strong>：強制執行程式碼風格與模式規範</li>
+<li><strong>瀏覽器工具或 MCP 伺服器</strong>：取得 UI 變更的視覺回饋</li>
+</ul>
+<p>如果代理無法驗證自己的輸出，最後只會讓你花更多時間在收拾修正上。</p>
+<h3>下一步</h3>
+<p>你已經交付了一個功能。但軟體難免會有 bug，其中有些還相當棘手。在下一章中，你將學習如何透過有系統的方法，與代理一起找出並修復 bug。</p></div></main></div>

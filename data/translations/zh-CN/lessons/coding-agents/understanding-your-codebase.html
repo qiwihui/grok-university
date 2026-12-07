@@ -1,0 +1,48 @@
+<div id="understanding-your-codebase-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="understanding-your-codebase-watch" aria-selected="true">观看视频</li><li tabindex="0" role="tab" aria-controls="understanding-your-codebase-read" aria-selected="false">阅读正文</li></ul><main>
+<div id="understanding-your-codebase-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/Qd4HOPoW018byI6froV6iiMH900mm00D802ywLjMueEZWQM?accent-color=%23EB5600&player=mux-player" title="理解代码库结构" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="understanding-your-codebase-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>软件工程师最重要的工作之一，就是在脑海中构建代码库的全局图谱，并深入理解系统的运行机制。随着项目规模不断扩大，准确定位所需代码会变得越来越困难。</p>
+<p>过去，梳理大型代码库往往意味着要记住各种正则表达式，或者学习专用工具才能高效搜索。如今借助编程智能体，你可以直接用自然语言描述要查找的内容，让智能体调用工具为你完成检索。</p>
+<p>Cursor 为智能体配备了专用的高效搜索工具。了解这些工具的工作机制，有助于你提出更精准的问题，从而获得更准确的结果。</p>
+<h3>智能体搜索</h3>
+<p>查找某段代码最精确的方式是进行精确匹配，无论是函数名、变量名，还是其他代码片段。</p>
+<p>智能体可以使用 <code>grep</code> 工具查找精确字符串，并且能够编写复杂的正则表达式或词边界匹配规则。此外，业界也出现了 <code>ripgrep</code> 等在 <code>grep</code> 基础上改进的工具，支持递归搜索。</p>
+<p>这些工具本身已经非常高效，而 Cursor 通过 <a href="https://cursor.com/changelog/2-1#instant-grep-beta">Instant Grep</a> 进一步强化了 grep 能力，在大型代码库中将智能体的搜索速度提升到远超 <code>ripgrep</code> 的水平。</p>
+<p><video src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-2.mp4" controls=""></video></p>
+<p>你无需修改任何配置，也不必改变使用习惯。Cursor 会自动提供这些工具，当你与智能体对话时，它会在底层自动调用。</p>
+<h3>按语义搜索</h3>
+<p>当你不清楚精确的符号名或文本内容时，智能体可以按语义搜索你的代码库，并将其与 grep 结合使用，先定位相关文件，再追踪精确的引用位置。详见<a href="https://cursor.com/docs/agent/tools/search">智能体如何搜索代码库</a>。</p>
+<h3>提出好问题</h3>
+<p>你的提问方式会直接影响智能体选择哪种搜索工具，以及最终检索效果的好坏。提问范围可以从高度具体到宽泛探索：既可以要求精确匹配某个函数名，也可以发起全局性的提问，例如“帮我理解用户在我们的应用中提交支付后发生了什么”。</p>
+<p>知道要找什么时从具体入手；探索陌生领域时从宽泛入手。下面来看几个示例。</p>
+<p>在第一个示例中，由于提示词要求查找具体目标，智能体会先使用 grep，搜索 <code>import.*PaymentService</code> 以找出所有引用该服务的文件。</p>
+<p><strong>Ask 模式示例：定向搜索</strong></p>
+<blockquote>
+<p>找出所有导入了 PaymentService 的文件，并说明它们是如何处理 PaymentFailedError 的。</p>
+</blockquote>
+<p>当你探索陌生区域时，提问应当更宽泛。在下一个示例中，我们询问的是应用如何处理支付失败的整体流程。注意第一次工具调用是“Search codebase”（搜索代码库）：智能体会先找出相关文件，随后再通过 grep 补充细节。</p>
+<p><strong>Ask 模式示例：宽泛探索</strong></p>
+<blockquote>
+<p>我们的应用是如何处理支付失败的？请从结账表单开始，完整梳理到用户最终看到错误提示的整个错误处理流程。</p>
+</blockquote>
+<h3>Explore 子智能体</h3>
+<p>智能体还可以派生子智能体，以更高效地完成任务。</p>
+<p>系统内置了一个 <a href="https://cursor.com/docs/subagents">Explore 子智能体</a>，专门协助你检索代码库。Explore 子智能体在独立于父级智能体的上下文窗口中运行，并使用速度更快的模型，因此能够并行执行大量搜索而不会让主对话变得臃肿。</p>
+<p>你无需手动调用它，智能体会在判断合适时自动启用；不过如果你愿意，也可以在对话中直接指定使用该子智能体。</p>
+<p>正如我们在<a href="https://cursor.com/learn/context">基础课程</a>中提到的，理解并留意上下文占用量非常重要。在代码库中检索大量文件会生成庞大的上下文。子智能体只返回最终检索结论，能够让主对话保持聚焦，从而显著改善上下文管理。</p>
+<h3>架构图</h3>
+<p>面对大型或陌生的代码库，你可以让智能体生成架构图（例如 <a href="https://cursor.com/learn/understanding-your-codebase">Mermaid 图表</a>），帮助你直观地可视化整个代码库。</p>
+<p><strong>Ask 模式示例：架构图</strong></p>
+<blockquote>
+<p>创建一个 Mermaid 图表，展示支付系统的数据流向，涵盖结账表单、API 路由、支付服务以及 Stripe 集成。</p>
+</blockquote>
+<p>这类图表非常适合用于新人上手、编写文档以及设计评审，同时也能帮你发现架构隐患——例如某个服务依赖了过多其他服务，或者某条数据流向出现了异常路径。</p>
+<h3>常见反模式：未理解先修改</h3>
+<p>一个常见错误是还没弄清现有代码如何运作，就让智能体直接修改代码。这可能导致智能体在已有可用工具函数的情况下重复造轮子，或引入与代码库其余部分不一致的实现模式。</p>
+<p>在要求修改代码之前，先让智能体探索代码库：</p>
+<p><strong>Ask 模式示例：先探索再修改</strong></p>
+<blockquote>
+<p>在做任何修改之前，先向我展示现有的表单校验是如何实现的。我们使用了哪些模式，共享校验器都放在哪里？</p>
+</blockquote>
+<p>编程智能体会严格按照字面意思执行你的请求。在你没有明确说明意图的地方，它会自行做出最合理的判断。有时这没问题，但对于需要遵循现有规范的修改，先理解代码库并明确提出具体要求，才能获得更理想的结果。</p>
+<h3>下一步</h3>
+<p>现在你已经能够定位并理解代码了。在下一章中，你将学习如何从理解代码迈向实际交付：规划功能、编写测试，并将设计方案转化为代码。</p></div></main></div>

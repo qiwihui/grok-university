@@ -1,0 +1,93 @@
+<div id="developing-features-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="developing-features-watch" aria-selected="true">Watch it!</li><li tabindex="0" role="tab" aria-controls="developing-features-read" aria-selected="false">Read it!</li></ul><main>
+<div id="developing-features-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/lV01vHZrA4Y8JWAbiRnCF95GhgqwQcw1H7T7bXCRFrAY?accent-color=%23EB5600&player=mux-player" title="Developing features" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="developing-features-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>Now that you understand the codebase, it's time to build something new.</p>
+<p>The key to shipping features with agents is to break the work into steps the agent can verify on its own. Start every major feature with a plan, then set up the right guardrails so the agent can catch and fix its own mistakes.</p>
+<h3>Start with a plan</h3>
+<p>Agents can help you think through what to build before you start writing code.</p>
+<p>There are many decisions you need to think through before writing code. If you have an idea for a feature, you might want to build a simple version first and iterate on it later. Or maybe there are specific design decisions to take into consideration.</p>
+<p>You can use coding agents to help you think through these decisions before you write code. With Cursor's <a href="https://cursor.com/docs/agent/plan-mode">Plan Mode</a>, the agent will research your codebase, ask you clarifying questions, and produce a step-by-step plan you can edit and modify.</p>
+<p>When you submit a prompt to plan mode, the agent asks you questions to help figure out the requirements first:</p>
+<p><strong>Questions</strong></p>
+<blockquote>
+<p>Where should notification preferences be stored?</p>
+<ol type="1">
+<li>Database (UserPreferences table)</li>
+<li>localStorage (client-only)</li>
+<li>Database with localStorage cache</li>
+</ol>
+</blockquote>
+<p>Once you answer, the agent generates a structured plan with milestones it can review and verify as it builds the feature. This plan is editable, so you can make changes if something looks off:</p>
+<p><strong>Plans: notification-preferences.md</strong></p>
+<blockquote>
+<p><strong>Notification preferences</strong></p>
+<p><strong>Overview</strong></p>
+<p>Add a notification preferences page to user settings. Users can toggle email, push, and in-app notifications per category (marketing, product updates, security alerts). Preferences stored in the database with optimistic UI updates.</p>
+<p><strong>Approach</strong></p>
+<ul>
+<li>Follow the existing settings page layout in src/pages/Settings.tsx</li>
+<li>Use the UserPreferences table with a JSONB column for notification config</li>
+<li>Reuse our existing Toggle component from the UI library</li>
+</ul>
+<p>5 Tasks</p>
+<ul>
+<li>Add notification_preferences column to UserPreferences table</li>
+<li>Create NotificationPreferences component following Settings.tsx patterns</li>
+<li>Add API route at app/api/user/notifications/route.ts</li>
+<li>Wire up optimistic updates using our existing useOptimistic hook</li>
+<li>Add tests for preference toggling and API validation</li>
+</ul>
+</blockquote>
+<p>Cursor makes plans useful by breaking larger requests into smaller, independently verifiable steps. At each step, the agent can measure its progress, confirm the step completed successfully, and move on.</p>
+<h4>When to start over</h4>
+<p>Sometimes the agent builds something that misses the mark. Instead of trying to fix it through follow-up prompts, go back to the plan. Revert the changes and refine the plan to be more specific before running it again.</p>
+<p>For example, if you missed a key architecture or system design note, the plan might build the wrong thing. Starting over from the plan feels counterintuitive, but it's often faster than patching an approach that started with the wrong direction.</p>
+<h3>Test-driven development with agents</h3>
+<p>Agents do their best work when they can tell whether their code is correct. When a test fails, the agent can see what went wrong and try again.</p>
+<p>Engineers have used test-driven development for a long time, but it wasn't always the most popular way of writing code. With agents, it's much easier to write tests first, and those tests pay off as your codebase grows.</p>
+<ol type="1">
+<li><strong>Write tests first.</strong> Ask the agent to write tests based on the expected inputs and outputs. Be explicit you're doing TDD, so it doesn't create mock functions for code that doesn't exist yet.</li>
+<li><strong>Confirm the tests fail.</strong> Tell the agent to run the tests and verify they fail. You're not trying to write feature code at this point.</li>
+<li><strong>Commit the tests.</strong> When you're satisfied with the test coverage and quality, commit them. This locks in your requirements for the agent to build against.</li>
+<li><strong>Ask the agent to write code.</strong> Tell it to make all tests pass without modifying the tests. Keep iterating until everything passes.</li>
+<li><strong>Commit the code.</strong> Review the output, confirm it behaves as expected, and commit.</li>
+</ol>
+<p><strong>Agent example: TDD: write tests first</strong></p>
+<blockquote>
+<p>Write tests for a discountCode() function that:</p>
+<ul>
+<li>Returns the discounted price when given a valid code</li>
+<li>Throws InvalidCodeError for expired codes</li>
+<li>Applies fixed-amount discounts correctly (e.g., "10OFF" = $10 off)</li>
+<li>Never returns a negative price (floor at $0)</li>
+</ul>
+<p>Follow the test patterns in <code>src/__tests__/pricing.test.ts</code>. Do NOT write the function yet.</p>
+</blockquote>
+<p>Once the tests are committed, tell the agent to write the code. Be explicit that it should make all tests pass without modifying the tests.</p>
+<p><strong>Agent example: TDD: make the tests pass</strong></p>
+<blockquote>
+<p>Make all tests in <code>src/__tests__/discountCode.test.ts</code> pass. Follow the service patterns in <code>src/services/PricingService.ts</code>. Do NOT modify the tests.</p>
+</blockquote>
+<p>Why does this work so well? Because the agent can run tests, see failures, adjust its code, and try again. Each test run gives the agent concrete feedback. Without tests, it has no way to know if the code changes it made work.</p>
+<p>This approach is especially valuable for backend code where you can't verify correctness by looking at a screen. You describe the expected behavior in your tests, and the agent writes the code to match.</p>
+<h3>Design to code</h3>
+<p>Agents can process and understand images. You can paste a screenshot or mockup directly into the prompt input, and the agent can match the design based on your image.</p>
+<p>This works for:</p>
+<ul>
+<li><strong>Mockups</strong>: Paste a wireframe or Figma export and ask the agent to build the component</li>
+<li><strong>Visual debugging</strong>: Screenshot an unexpected UI state and ask the agent to investigate</li>
+<li><strong>Iteration</strong>: Take a screenshot of the current result and describe what needs to change</li>
+</ul>
+<p>You can also connect the <a href="https://cursor.com/marketplace/figma">Figma MCP server</a> so the agent can pull design tokens, variables, and component specs directly from your Figma files.</p>
+<p>The <a href="https://cursor.com/docs/agent/tools/browser">integrated browser</a> lets you preview changes as the agent makes them. With this browser, the agent can navigate pages, take screenshots, and verify its own visual output. This saves you from manually passing screenshots back to the agent.</p>
+<h3>Common failure pattern: building without verification</h3>
+<p>The biggest risk when building features quickly is skipping verification. Agents can generate a lot of code fast, but speed without correctness can create more work down the road.</p>
+<p>Here's a concrete list of ways to help the agent verify its work:</p>
+<ul>
+<li><strong>Tests</strong> for logic and behavior</li>
+<li><strong>Type checking</strong> for structural correctness</li>
+<li><strong>Linters</strong> to enforce code style and patterns</li>
+<li><strong>Browser tools or MCP servers</strong> to pull feedback on UI changes</li>
+</ul>
+<p>If the agent can't verify its output, you'll end up spending more time making corrections.</p>
+<h3>What's next</h3>
+<p>You've shipped a feature. But software has bugs, and some of them are tricky. In the next chapter, you'll learn systematic approaches to finding and fixing bugs with agents.</p></div></main></div>

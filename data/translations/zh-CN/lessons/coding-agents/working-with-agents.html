@@ -1,0 +1,50 @@
+<div class="note"><p><em><a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener">Cursor 现已更名为 Grok Build。</a></em>核心应用体验保持不变，本课程中的全部内容同样直接适用于 Grok Build。如果在旧版课程、截图、录屏或链接中看到 Cursor，均指代 Grok Build，且诸如 <code>.cursor/</code> 等配置路径仍按原样生效。</p></div>
+<div id="working-with-agents-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="working-with-agents-watch" aria-selected="true">观看视频</li><li tabindex="0" role="tab" aria-controls="working-with-agents-read" aria-selected="false">阅读正文</li></ul><main>
+<div id="working-with-agents-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/C8ftGIr29uOeF7UQuVDwWXFCR2as8sNcikqlJ00tW3FI?accent-color=%23EB5600&player=mux-player" title="与智能体协同工作" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="working-with-agents-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>如今，开发者正在借助智能体编写<em>大量</em>代码。他们不再逐行手敲，而是通过与智能体对话，让智能体代为完成编码。</p>
+<p>在基础（Foundations）课程中，我们学习了智能体背后的核心运行机制：为它们提供强大的工具，并让它们在循环中自主执行。在本课程中，我们将介绍在构建软件时如何与编程智能体高效协作的策略。</p>
+<h3>什么是智能体运行框架（harness）？</h3>
+<p>Cursor 是一款内置编程智能体的 AI 编辑器。该智能体运行在所谓的“运行框架（harness）”中，它由三部分组成：</p>
+<ol type="1">
+<li><strong>指令（Instructions）</strong>：用于引导智能体行为的系统提示词与规则</li>
+<li><strong>工具（Tools）</strong>：文件编辑、代码库搜索、终端命令执行等能力</li>
+<li><strong>模型（Model）</strong>：你为当前任务选用的智能体模型</li>
+</ol>
+<p>编程智能体能够根据你设定的目标协助完成任务。不同运行框架在行为上会略有差异，这取决于它的调优方式以及你所选用的模型。</p>
+<p>有些模型在训练中更倾向于频繁调用 shell 命令，另一些模型则需要更明确的指令。在 Cursor 中，我们的目标是支持每一种<a href="https://cursor.com/docs/models-and-pricing">前沿模型</a>，并尽可能<a href="https://cursor.com/blog/codex-model-harness">优化运行框架</a>，包括它们所能调用的各类<a href="https://cursor.com/docs/agent/tools/search">工具</a>。</p>
+<h3>编写有效的提示词</h3>
+<p>与智能体协作的第一步，就是你向它发出的提示词。不妨对比以下两种写法：</p>
+<p><strong>智能体示例：模糊的提示词</strong></p>
+<blockquote>
+<p>添加一个用户设置页面</p>
+</blockquote>
+<p>此时智能体只能靠猜测来完成一切：你想要怎样的页面布局、使用哪些组件、采用什么样式方案等等。有时这样也能跑通，但大多数情况下，你需要更准确地表达自己的意图。</p>
+<p>再对比下面这条更详尽、且引用了代码库现有模式的提示词：</p>
+<p><strong>智能体示例：带有明确约束的提示词</strong></p>
+<blockquote>
+<p>添加一个用户设置页面。</p>
+<p>布局模式请参考 <code>src/app/profile/page.tsx</code> 中现有的个人资料页面，并使用 <code>src/components/ui/Form.tsx</code> 中的同款表单组件。设置项应包括：</p>
+<ul>
+<li>显示名称（文本输入框）</li>
+<li>邮件通知（开关）</li>
+<li>主题偏好（下拉菜单：浅色、深色、跟随系统）</li>
+</ul>
+<p>使用现有的 useUserPreferences hook 保存设置，并遵循 <code>src/app/api/user/profile/route.ts</code> 中的 API 路由模式。</p>
+</blockquote>
+<p>第二条提示词要好得多，因为它给出了扎根于当前代码库的具体指令：明确指定了现有文件、组件以及清晰的需求范围。这样智能体会遵循你已有的规范，而不是自行凭空发明一套新做法。</p>
+<p>在后续学习如何<a href="https://cursor.com/learn/creating-features">开发新功能</a>以及跨多个文件规划大型变更时，我们还会进一步展开这一部分内容。</p>
+<h3>管理上下文</h3>
+<p>在与智能体协作的过程中，对话会不断积累<a href="https://cursor.com/learn/context">上下文</a>，包括消息往来、工具调用和读取到的文件内容等。这些上下文就是智能体的工作记忆，而它是有容量上限的。</p>
+<p>请留意智能体当前占用的上下文规模。当你切换到新任务时，或者发现智能体开始接连出错时，应及时开启新对话。</p>
+<p>如果你仍在推进同一个功能，且智能体在前序消息中已经掌握了有价值的上下文，那么继续当前对话是值得的。但如果智能体开始反复兜圈子，即便功能只做到一半，也应该果断新开对话。你可以引用之前的对话，让智能体读取历史聊天记录。</p>
+<p><img src="/assets/img/c9ce599b0292.jpg" alt="引用过往对话以导入此前会话中的上下文" data-image="oqw4yp8ohe0e"></p>
+<p><strong>智能体示例：引用过往对话</strong></p>
+<blockquote>
+<p>继续推进 <code>Red auth refactor</code> 中的鉴权重构。我已经处理完关于 JWT 过期处理的评审意见。现在请更新 refresh token 轮换逻辑，使其在使用后将旧 token 置为失效。</p>
+</blockquote>
+<p>最新一代模型已经非常擅长帮你自动定位上下文。借助<a href="https://cursor.com/docs/agent/tools/search">代码库搜索</a>，智能体可以按需拉取相关文件。如果你明确知道具体文件，可以直接引用；否则，只需给出大致描述，让智能体自行找出合适的文件即可。</p>
+<h3>常见失败模式：范围蔓延</h3>
+<p>最常见的失误之一，是在没有规划的情况下要求智能体一次性完成过大的改动。你可能会发现智能体顺手改了不相干的地方、编辑了你并不想动的文件，或者逐渐偏离核心目标。</p>
+<p>一旦出现这种情况，请停下来思考是否可以把任务拆分为更小的步骤。如果你正在规划一个较为复杂的功能，我们会在<a href="https://cursor.com/learn/creating-features">开发新功能</a>一章中介绍如何编写扎实的计划与规格说明。有了明确的计划并启动第一轮对话后，后续通过更小粒度的多轮对话逐步迭代，往往会推进得更快。</p>
+<h3>下一步</h3>
+<p>你已经了解了智能体运行框架的工作方式、如何构思高效的提示词，以及如何管理上下文。在下一章中，我们将深入探讨智能体是如何实际搜索代码库的，并帮助你更好地理解正在开发的代码与架构。</p></div></main></div>

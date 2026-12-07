@@ -1,0 +1,121 @@
+{
+  "slug": "getting-started-with-grok-build",
+  "title": "Getting Started With Grok Build",
+  "description": "Hand real coding work to Grok Build, from picking a mode and using Auto to reviewing changes and setting rules.",
+  "metaDescription": "Hand real coding work to an agent in Grok Build. You pick the right mode, use Auto, review changes, and set rules so it follows your standards.",
+  "kind": "courseGroup",
+  "contentType": "eLearning",
+  "productArea": "Grok Build",
+  "coverImage": "/assets/img/a960339db2e1.png",
+  "detailImage": "/assets/img/38867e137377.png",
+  "sourceUrl": "https://learn.grok.com/courses/getting-started-with-grok-build",
+  "isPublic": true,
+  "openLessonCount": 12,
+  "gatedLessonCount": 1,
+  "lessons": [
+    {
+      "slug": "what-is-grok-build",
+      "title": "What is Grok Build",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "find-the-work-an-agent-can-do-for-you",
+      "title": "Find the work an agent can do for you",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "open-a-codebase-you-know-in-grok-build",
+      "title": "Open a codebase you know in Grok Build",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "choose-ai-assisted-or-agent-first-work",
+      "title": "Choose AI-assisted or agent-first work",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "give-the-agent-what-it-needs-to-do-good-work",
+      "title": "Give the agent what it needs to do good work",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "match-the-mode-to-the-task",
+      "title": "Match the mode to the task",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "review-steer-and-rewind-the-agents-changes",
+      "title": "Review, steer, and rewind the agent's changes",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "let-auto-pick-the-model-for-each-task",
+      "title": "Let Auto pick the model for each task",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "set-rules-so-the-agent-follows-your-standards",
+      "title": "Set rules so the agent follows your standards",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "connect-tools-with-mcp-and-track-work-in-canvas",
+      "title": "Connect tools with MCP and track work in Canvas",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "work-within-your-organizations-controls",
+      "title": "Work within your organization's controls",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "complete-a-real-task-from-prompt-to-approved-changes",
+      "title": "Complete a real task from prompt to approved changes",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "quiz",
+      "title": "Quiz",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    }
+  ]
+}

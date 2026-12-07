@@ -1,0 +1,33 @@
+{
+  "slug": "grok-bot-for-enterprise-teams",
+  "title": "Grok Bot for Enterprise Teams",
+  "description": "Put Grok Bot teammates to work across departments, from teaching browser tasks and routines to voice support calls and code fixes.",
+  "metaDescription": "Put AI teammates to work across departments. This workshop shows you how to build a team of bots, teach browser tasks, handle voice calls, and ship code fixes.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/9e6164cd5af7.png",
+  "detailImage": "/assets/img/04f5657e976a.png",
+  "sourceUrl": "https://learn.grok.com/courses/grok-bot-for-enterprise-teams",
+  "isPublic": false,
+  "openLessonCount": 0,
+  "gatedLessonCount": 2,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    }
+  ]
+}

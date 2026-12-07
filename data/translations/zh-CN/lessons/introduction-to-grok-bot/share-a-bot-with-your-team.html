@@ -1,0 +1,42 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">当你把一套工作流测试到足够可靠后，这套经过验证的做法同样可以帮到身边的同事。想获得同样成果的同事需要的是一次安全顺畅的首次运行，而不是一份聊天记录——聊天记录只能反映某一次发生了什么，却无法说明如何稳定复现。因此，把支撑这一成果的 Bot 整理好并分享出去，就能让同事不必从零摸索，直接拿到同样的结果。</p>
+<section class="sec" aria-labelledby="what-to-include">
+<h2 id="what-to-include">需要包含的内容</h2>
+<p>写明职责（job）、输入（inputs）、输出（outputs）、需要人工审批的触发规则，以及数据源存放位置和草稿输出位置。每一项都在提前回答同事原本会来问你的问题，让他们能独立完成首次运行。</p>
+<p>同时附上一份简短的首次运行清单（first-run checklist），因为按顺序排列的几个步骤能帮同事一次跑通。只要第一次用得顺手，他们就更有可能持续沿用这套做法，并根据自己的工作场景加以调整。</p>
+</section>
+<section class="sec" aria-labelledby="what-not-to-share">
+<h2 id="what-not-to-share">不要共享的内容</h2>
+<p>务必移除密钥（secrets）、私人账号会话以及过于宽松的允许规则，因为 Bot 里的所有配置都会同步给每位使用者。你添加的已连接应用和密钥对所有与该 Bot 对话的人都会以相同方式生效，因此共享前请逐一检查，移除不应让同事使用的项。而在同事自己的对话中，Bot 在使用其个人账号前会先征询同意，且该连接绝不会提供给其他人使用。</p>
+<p>如果 Bot 会执行外发操作，在共享前请先将其设为“仅创建草稿”（draft-only），让同事在熟悉 Bot 行为模式的过程中安全完成首次运行。这样一来，未经他们亲自审核，任何内容都不会发出。</p>
+</section>
+<section class="sec" aria-labelledby="share-the-bot-with-a-teammate">
+<h2 id="share-the-bot-with-a-teammate">将 Bot 共享给一位同事</h2>
+<p>补充好首次运行清单、移除敏感密钥并将外发操作设为仅创建草稿后，即可将 Bot 共享给 1 位同事：</p>
+<ol>
+<li>在对话窗口顶部，点击 <strong style="font-weight:600">Private</strong>（私密）。<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/97adfe982d40.png" loading="lazy" alt="对话顶栏右上角显示 Private（私密）按钮。" width="1000" height="140" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>点击对话顶部的 Private（私密）按钮即可打开共享设置。</figcaption></figure></li>
+<li>在「Share this Bot」（共享此 Bot）面板中，针对「Who has access」（谁有访问权限），点击 <strong style="font-weight:600">People you invite</strong>（受邀人员）。<figure class="photo" style="max-width:min(100%,500px)"><img src="/assets/img/29645f244cd4.png" loading="lazy" alt="Share this Bot（共享此 Bot）面板展示共享控制选项。" width="500" height="480" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>「Share this Bot」（共享此 Bot）面板用于管理同事的访问权限。</figcaption></figure><figure class="photo" style="max-width:min(100%,500px)"><img src="/assets/img/8b31b9a3467c.png" loading="lazy" alt="Share this Bot（共享此 Bot）面板中 Who has access（谁有访问权限）下已选中 People you invite（受邀人员）。" width="500" height="620" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>在「Who has access」（谁有访问权限）下选择 People you invite（受邀人员）。</figcaption></figure></li>
+<li>点击 <strong style="font-weight:600">Add people or groups</strong>（添加人员或群组），然后在列表中点击你的同事。<figure class="photo" style="max-width:min(100%,500px)"><img src="/assets/img/f5e3c720fc7a.png" loading="lazy" alt="Share this Bot（共享此 Bot）面板展示 Add people or groups（添加人员或群组）及同事列表。" width="500" height="620" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>选择 Add people or groups（添加人员或群组）并挑选你的同事。</figcaption></figure></li>
+</ol>
+<p>接下来，你的同事只需：</p>
+<ol>
+<li>点击 <strong style="font-weight:600">+</strong>。</li>
+<li>点击 <strong style="font-weight:600">Browse Team Bots</strong>（浏览团队 Bot）。<figure class="photo" style="max-width:min(100%,560px)"><img src="/assets/img/981f01a3c18a.png" loading="lazy" alt="加号按钮菜单，显示 Browse Team Bots（浏览团队 Bot）。" width="560" height="280" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>你的同事打开加号菜单并选择 Browse Team Bots（浏览团队 Bot）。</figcaption></figure></li>
+<li>找到该 Bot 并点击 <strong style="font-weight:600">Add</strong>（添加）。<figure class="photo" style="max-width:min(100%,639px)"><img src="/assets/img/60802fe37a54.png" loading="lazy" alt="Team Bots（团队 Bot）对话框列出已共享的 Bot，每个条目旁均设有 Add（添加）按钮。" width="639" height="561" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>你的同事找到该 Bot 并点击 Add（添加）。</figcaption></figure></li>
+</ol>
+</section>
+<section class="sec" aria-labelledby="keep-exploring-role-patterns">
+<h2 id="keep-exploring-role-patterns">继续探索更多角色模式</h2>
+<p>等同事用你共享的 Bot 完成首次运行后，可以把他们指引到 <a href="https://x.ai/bot/guides" style="color:#0C64C1;text-decoration:underline">Grok Bot 指南</a>，探索更多角色模式。这些指南能为他们各自的工作提供新思路，让你共享的模式成为一个起点，而不是唯一的固定模板。</p>
+</section>
+<section class="sec" aria-labelledby="try-this">
+<h2 id="try-this">动手试试</h2>
+<ol>
+<li>为你选定的工作更新对应 Bot 的工作说明（brief），涵盖职责、输入、输出、需要人工审批的规则，以及数据源存放位置和草稿输出位置。</li>
+<li>补充一份简短的首次运行清单，并移除所有密钥及不安全的允许规则。</li>
+<li>将仅创建草稿版本的 Bot 共享给一位同事，并请对方反馈首次运行的体验。</li>
+</ol>
+</section>
+</main>
+</div>

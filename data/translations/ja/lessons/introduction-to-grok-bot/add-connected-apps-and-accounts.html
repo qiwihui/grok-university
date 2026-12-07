@@ -1,0 +1,36 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">2 体の専門 Bot を編成すると、各 Bot は担当ジョブに必要なツールへアクセスするようになりますが、そのジョブが常に 1 つのアカウント内で完結するとは限りません。業務と個人の環境をまたいだり、複数の Slack や Drive を使ったりしている場合、情報がある場所の一部しか Bot が参照できなければ調査は途中で止まってしまいます。そのため、ジョブに必要な連携アプリを追加し、必要に応じて Gmail のような複数アカウント対応アプリに 2 つ目のアカウントを追加しておきましょう。そうすることで、各 Bot が開始した調査を最後までやり切れるようになります。</p>
+<section class="sec" aria-labelledby="connect-what-the-jobs-need">
+<h2 id="connect-what-the-jobs-need">ジョブに必要なものを連携する</h2>
+<p>まずは、2 体の専門 Bot が最もよく使うツールとつながる、効果の高い連携アプリから始めましょう。連携先を絞っておくことで各ジョブの情報源が明確になるため、2 つ目のアカウントはジョブで本当に必要な場合にのみ追加してください。追加する手順は次のとおりです。</p>
+<ol>
+<li>グリッドアイコンをクリックします。<figure class="photo" style="max-width:min(100%,115px)"><img src="/assets/img/8bee78df30a6.png" loading="lazy" alt="Connect Apps を開くグリッドアイコンが強調表示されたサイドバーの左下。" width="115" height="190" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>左下のグリッドアイコンをクリックすると Connect Apps が開きます。</figcaption></figure></li>
+<li>アプリをクリックします。<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/fe65dd29793e.png" loading="lazy" alt="利用可能なアプリとインストール済みのアプリが表示された Connect Apps ウィンドウ。" width="900" height="701" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Connect Apps には、利用可能な連携とインストール済みの連携が一覧表示されます。</figcaption></figure></li>
+<li><strong style="font-weight:600">Connect</strong> をクリックします。</li>
+</ol>
+<p>アプリを一度連携すると、その接続は各 Bot で共有されるため、専門 Bot ごとに同じ設定を繰り返す必要はありません。そのため、新しく Bot を追加したときも、すでに連携済みのツールをそのまま使って作業を始められます。</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/0722e7048064.png" loading="lazy" alt="「Add Another Account」ボタンが表示されたアプリアカウントパネル。" width="900" height="411" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>ジョブで 2 つ目のアカウントが必要な場合は、「Add Another Account」を選択します。</figcaption></figure>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/5c82feb38bac.png" loading="lazy" alt="2 つ目のアカウントにラベルを付けて「Connect」を選択するダイアログ。" width="900" height="431" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>2 つ目のアカウントにラベルを付け、「Connect」を選択します。</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="troubleshoot-without-secrets">
+<h2 id="troubleshoot-without-secrets">機密情報を入力せずにトラブルシューティングする</h2>
+<p>Connect カードでの接続に失敗した場合は、次の手順で対処します。</p>
+<ol>
+<li>Connect Apps を開きます。</li>
+<li>アプリのアカウントにサインインエラーが表示されている場合は、<strong style="font-weight:600">Connect</strong> をクリックします。<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/d4d406966a27.png" loading="lazy" alt="「Accounts」セクションと「Connect」ボタンが表示されたインストール済みアプリページ。" width="900" height="701" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>インストール済みアプリページの「Accounts」セクションを確認して再接続します。</figcaption></figure></li>
+<li>それでも失敗する場合は、アカウントを削除してから再度接続します。</li>
+</ol>
+<p>手早く解決したくなっても、接続のためにパスワード、API キー、トークンをチャットに貼り付けることは絶対に避けてください。チャットメッセージは機密情報を扱う安全な場所ではないため、毎回必ず Connect カードまたはセキュアな入力画面を使用してください。</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/22fec4cfaf97.png" loading="lazy" alt="アプリの接続を安全に承認するためのチャット内の Connect カード。" width="1000" height="301" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>認証情報をチャットに貼り付けるのではなく、Connect カードを使用してください。</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="try-this">
+<h2 id="try-this">試してみましょう</h2>
+<ol>
+<li>2 体の専門 Bot に必要な連携アプリをリストアップします。</li>
+<li>不足している効果の高い連携アプリを追加し、ジョブで本当に必要な場合のみ 2 つ目のアカウントを追加します。</li>
+<li>各接続を複数の Bot で利用できることを確認します。</li>
+</ol>
+</section>
+</main>
+</div>

@@ -1,0 +1,9 @@
+<h3 id="key-takeaways">핵심 요약</h3>
+<ul>
+<li><strong>이틀 걸리던 버그 릴레이를 90분 스레드로 줄이세요.</strong> 트리아지 봇이 리포트를 검증하고 중복을 제거하면, 재현용 Team Bot이 라이트/다크 모드 스크린샷을 올리고 디자이너가 같은 Slack 스레드에서 엣지 케이스를 짚어냅니다. 덕분에 티켓과 후속 PR을 오가며 시간을 끌지 않고 한 번에 수정 사항을 병합할 수 있습니다.</li>
+<li><strong>탐색, 공유, 코드화의 3단계로 신뢰 곡선을 올라가세요.</strong> 먼저 개인용 Grok Bot으로 샌드박스 VM에서 복잡하고 정형화되지 않은 작업을 탐색하고, 워크플로가 검증되면 Team Bot으로 게시한 뒤, 대규모로 반복되는 결정론적 워크플로는 Bot Development Kit(BDK)로 코드화하세요.</li>
+<li><strong>자연어 스킬을 추가해 시행착오에서 얻은 교훈을 고정하세요.</strong> Ryan의 Grafana 재현 봇이 처음에는 Grafana의 공개 플레이그라운드를 대상으로 버그를 재현하려 했을 때, 한 줄짜리 스킬을 추가해 항상 Cursor의 사전 준비된(prewarmed) Cloud Agent Environment 내부에서 로컬로 빌드하도록 학습시켰습니다.</li>
+<li><strong>열린 형태의 VM 탐색에는 Grok Bot을, eval로 검증된 정밀도가 필요할 때는 BDK를 사용하세요.</strong> 까다로운 VPN 설정을 재현하는 작업은 Grok Bot의 유연한 Linux VM에 잘 맞고, 매일 수백 건씩 쏟아지는 알림을 8개 이상의 마이크로서비스로 라우팅하는 작업은 신뢰도 점수와 <code>npm run eval</code> 테스트 스위트(예: 배포 전 48/50 라우팅 정확도)를 갖춘 코드 기반 BDK 봇에 적합합니다.</li>
+<li><strong>BDK는 Cursor SDK 위에서 “봇을 위한 Rails”처럼 동작합니다.</strong> 도구, 스킬, MCP 및 호스트 연결, 서브에이전트, Slack/Teams 채널, 장시간 대기가 필요한 HITL(human-in-the-loop) 승인 절차, 시크릿, 그리고 Cursor의 <code>Deployed agents</code>에서 제공하는 세션 트레이스 관측성까지 하나로 패키징해 제공합니다.</li>
+<li><strong>하나의 거대한 모놀리스 대신 역할이 좁은 전문 봇들을 연결하세요.</strong> 저장소를 라우팅하는 BDK 봇과 저장소별 재현 봇을 짝지어 구성하면 프론트엔드, 백엔드, 모바일 저장소 전반으로 깔끔하게 확장할 수 있습니다.</li>
+</ul>

@@ -1,0 +1,33 @@
+{
+  "slug": "grok-build-for-admins",
+  "title": "Grok Build for Admins",
+  "description": "Set up safe agent controls for your company, from sign-in and teams to model and spend limits, agent permissions, and usage data.",
+  "metaDescription": "Give your teams' agents more freedom safely. This workshop shows you how to set up sign-in, teams, model and spend limits, agent permissions, and usage data.",
+  "kind": "courseGroup",
+  "contentType": "Recorded webinar",
+  "productArea": "Grok Build",
+  "coverImage": "/assets/img/22fa6ce87c15.png",
+  "detailImage": "/assets/img/19593fb4ea8d.png",
+  "sourceUrl": "https://learn.grok.com/courses/grok-build-for-admins",
+  "isPublic": false,
+  "openLessonCount": 0,
+  "gatedLessonCount": 2,
+  "lessons": [
+    {
+      "slug": "watch-the-recording",
+      "title": "Watch the recording",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    },
+    {
+      "slug": "session-notes",
+      "title": "Session notes",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    }
+  ]
+}

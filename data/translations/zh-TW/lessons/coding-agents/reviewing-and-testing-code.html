@@ -1,0 +1,123 @@
+<div id="reviewing-and-testing-code-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="reviewing-and-testing-code-watch" aria-selected="true">觀看影片</li><li tabindex="0" role="tab" aria-controls="reviewing-and-testing-code-read" aria-selected="false">閱讀內文</li></ul><main>
+<div id="reviewing-and-testing-code-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/H9pe4ol02Gwai6JMWA849qbPQuguzO902ak003HPpJWesI?accent-color=%23EB5600&player=mux-player" title="審查與測試程式碼" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="reviewing-and-testing-code-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>程式設計代理能產出大量的程式碼，而這也意味著它們可能產生技術債。開發速度快固然很好，但你仍須維持高品質標準。無論程式碼是手寫還是由代理撰寫，你對於可合併內容的標準都應該一致。</p>
+<p>AI 產生的程式碼表面上看起來可能沒問題，卻存在細微的錯誤。它可能遵循現有模式、能夠編譯並通過你寫的測試，但仍可能漏掉邊界情況、帶有安全漏洞，或重複了程式碼庫中已存在的邏輯。</p>
+<p>這就是為什麼程式碼審查如此重要。你必須建立合適的流程，以確保程式碼庫的高品質，並在問題進入正式環境前就先攔截。身為工程師，投入心力讓程式碼審查順利運作是你的職責。</p>
+<h3>自我審查</h3>
+<p>在請其他人檢視你的程式碼之前，應該先進行自我審查。</p>
+<p><strong>觀察代理的運作過程。</strong>差異檢視（diff view）會在變更發生時即時顯示內容。如果你發現代理走錯了方向，請點擊 <strong>Stop</strong> 或按下 <code>Cmd Shift Backspace</code> / <code>Ctrl Shift Backspace</code> 來取消並重新引導它，不需要等到它執行結束。如果是較大幅度的方向修正，請還原變更並先完善規劃，再重新執行，正如我們在<a href="https://cursor.com/learn/creating-features#when-to-start-over">開發新功能</a>章節所介紹的做法。</p>
+<p><strong>請代理一次審查所有變更。</strong>在提示詞中標記 <a href="https://cursor.com/docs/agent/prompting"><code>@Branch</code></a>，將目前分支的完整 diff 提供給代理。你可以說「審查這個分支上的變更」或「我現在正在處理什麼？」，為代理提供充足的上下文，藉此找出跨越多個檔案的問題。</p>
+<p>舉例來說，你可以請代理審查它自己的工作成果：</p>
+<p><strong>Ask 模式範例：自我審查</strong></p>
+<blockquote>
+<p>審查我在折扣碼功能中所做的變更。檢查是否有錯誤、缺少錯誤處理，以及任何不符合 <code>src/services/PricingService.ts</code> 現有模式的地方。</p>
+</blockquote>
+<p><strong>Ask 模式範例：預先設想審查者的疑問</strong></p>
+<blockquote>
+<p>審查者對這些變更會有什麼疑問？我應該在 PR 說明中補充哪些上下文？</p>
+</blockquote>
+<h3>為同儕審查做準備</h3>
+<p>代理一次可能會產生大量的程式碼變更，這往往會形成一個包含數百行修改的巨大提交，讓任何人都很難進行審查。</p>
+<p>我們建議使用小型、語意化且說明清楚的提交紀錄。每個提交都代表一個邏輯單元上的變更，這樣人類審查者就能逐步檢視提交歷史，而不必一次硬啃整片程式碼修改。</p>
+<p>手動整理這類提交紀錄十分繁瑣，但代理非常擅長處理這種事。例如：</p>
+<ol type="1">
+<li>自由地建置功能，在反覆迭代期間不用擔心提交紀錄是否整潔。</li>
+<li>等一切運作正常後，再請代理將提交歷史重新整理成易於審查的片段。</li>
+<li>代理會重設回 <code>main</code>、通讀所有變更，並規劃一套合理的順序，建立帶有清楚說明的乾淨提交。</li>
+<li>它會驗證最終的 diff 是否與原始變更相符，確保沒有任何修改遺失。</li>
+</ol>
+<p>使用這個提示詞建立一個 <a href="https://cursor.com/docs/skills">skill</a>，讓團隊中的任何人都能在完成功能後執行 <code>/rework-commits</code>：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">Create a skill file at .cursor/skills/rework-commits/SKILL.md with this content:
+
+# Split branch into reviewable commits
+
+Rework a branch into a sequence of small, semantic commits for review.
+
+## Important
+
+- Prepend `GIT_EDITOR=true` to all git commands you run, especially ones looking at diffs, so you avoid getting blocked
+
+## Instructions
+
+1. **Check for uncommitted changes**: Abort if there are any.
+2. **Check rebase status**: Verify the branch is rebased on top of `main`. Abort if not.
+3. **Save recovery point**: Tell the user the current commit hash in case we need to `git reset --hard` to it later.
+4. **Save the original diff**: Save the full git diff to `/tmp/original-diff.patch` before making changes.
+5. **Reset to main**: Run `git reset main` to unstage all changes.
+6. **Plan the commits**: Read through ALL changes carefully. Plan a logical breakdown into small, sequential, semantic commits. Write a TODO for each in `/tmp/split-todos.md`. Order: database/schema changes first, backend second, frontend last.
+7. **Create the commits**: Work through the TODOs one by one. Write excellent commit descriptions for human reviewers.
+8. **Validate**: Compare the current diff against `/tmp/original-diff.patch` to ensure no changes were lost or altered.
+9. **Cleanup**: Delete temporary files once validation passes.
+
+## Notes
+
+- If validation fails, tell the user and provide the original commit hash for recovery
+- Each commit should be self-contained and represent a logical unit of work
+- Commit messages should explain the "why" behind the changes</code></pre>
+<h3>Agent Review</h3>
+<p>代理完成任務後，點擊 <strong>Review</strong> 再點擊 <strong>Find Issues</strong>，即可執行專屬的程式碼審查。代理會逐行分析提出的修改並標記潛在問題。</p>
+<p>針對所有本機變更，開啟 Source Control 分頁並執行 <a href="https://cursor.com/docs/agent/agent-review">Agent Review</a>，與你的主分支進行比對。這能捕捉整組變更中的潛在問題。</p>
+<p><video src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-1.mp4" controls=""></video></p>
+<p>這與手動提示代理審查你的變更相似，而我們已為此精心設計了結構化的提示詞，讓審查效果更佳。</p>
+<h3>用於 Pull Request 的 Bugbot</h3>
+<p><a href="https://cursor.com/docs/bugbot">Bugbot</a> 會與你的原始碼控制平台整合，自動審查 pull request。這類直接在 PR 上提供回饋的工具正變得越來越多。</p>
+<p>當你推送變更時，Bugbot 就會審查 PR。它會讀取變更的完整上下文，包括修改的程式碼如何與程式碼庫其餘部分相連，並尋找可能會流入正式環境的錯誤。不同於只捕捉格式問題的 linter，Bugbot 能找出邏輯錯誤，例如空指標例外、競爭條件、缺少錯誤處理以及安全性問題。</p>
+<p>當 Bugbot 發現問題時，它也能提出修正方案。啟用 <a href="https://cursor.com/docs/bugbot#autofix">autofix</a> 後，你可以直接從 pull request 的留言中提交該修正。</p>
+<p>你也可以透過提供<a href="https://cursor.com/docs/bugbot">額外規則</a>來自訂 Bugbot，這部分我們會在下一節關於自訂代理的內容中進一步說明。</p>
+<h3>可驗證的目標</h3>
+<p>為了協助確保程式碼的正確性，你需要為代理提供明確的訊號來驗證它自己的工作成果：</p>
+<ul>
+<li><strong>測試</strong>能捕捉行為上的迴歸問題</li>
+<li><strong>型別檢查</strong>能捕捉結構性錯誤</li>
+<li><strong>Linting</strong> 能捕捉風格與模式上的違規</li>
+</ul>
+<p>你部署的這類檢查越多，就越能放心地把工作委派給代理。我們建議在搭配代理使用時，採用具型別的語言並配合測試涵蓋率與 linting 規則。</p>
+<h3>讓代理為你撰寫測試</h3>
+<p>過去，建立完整的測試涵蓋率需要付出相當大的心力。大多數團隊只會在某個功能出問題後才補寫測試，或設有繁重的流程來確保達到特定百分比的涵蓋率。</p>
+<p>代理讓撰寫測試變得親民許多。你可以請代理撰寫測試，然後再驗證測試是否正確。代理也可以透過<a href="https://cursor.com/docs/agent/tools/browser">瀏覽器</a>為你進行手動測試，檢查原本需要人工確認的 UI 狀態或流程。</p>
+<p><strong>代理範例：由代理撰寫的測試</strong></p>
+<blockquote>
+<p>為折扣碼 API 端點撰寫整合測試，並為結帳折扣流程撰寫端對端（e2e）測試。請參考我們現有的測試模式並保持一致。</p>
+</blockquote>
+<p>這點之所以重要，是因為高品質的測試能讓你更有信心讓代理自主運作，並在進行修改時不會引入迴歸問題。</p>
+<p>適合用來產生測試的提示詞：</p>
+<ul>
+<li>「規劃如何為我們的結帳流程取得 e2e 測試涵蓋率。我們應該測試哪些情境？」</li>
+<li>「為付款 API 建立整合測試。使用我們在 <code>src/__tests__/</code> 中現有的測試基礎架構。」</li>
+<li>「我們目前針對折扣功能的測試，還漏掉了哪些邊界情況？」</li>
+<li>「為我們在 <code>PaymentService.ts</code> 中修復的錯誤撰寫迴歸測試。」</li>
+</ul>
+<p>代理也可以幫你從零開始建置測試基礎架構。如果你的網頁應用程式尚未設定 Playwright，可以請代理設定專案、撰寫設定檔並建立你的第一個測試。</p>
+<h3>雲端代理</h3>
+<p>到目前為止，你使用的都是在編輯器中本機執行的代理。<a href="https://cursor.com/docs/cloud-agent">雲端代理（Cloud agents）</a>則是在遠端沙盒中執行，代表你可以蓋上筆電，等一下再回來查看結果。</p>
+<p>它們的運作方式如下：</p>
+<ol type="1">
+<li>描述任務並提供相關上下文</li>
+<li>代理複製（clone）你的儲存庫並建立分支</li>
+<li>它會自行獨立運作，完成後開啟一個 pull request</li>
+<li>完成時你會收到通知（透過 <a href="https://cursor.com/docs/integrations/slack">Slack</a>、電子郵件或<a href="https://cursor.com/agents">網頁介面</a>）</li>
+<li>審查變更並在準備好時進行合併</li>
+</ol>
+<p>雲端代理特別適合那些你原本會放進待辦清單的任務：處理其他工作時順帶發現的錯誤修復、補充現有程式碼的測試涵蓋率、文件更新或重構作業。</p>
+<h3>使用雲端代理進行大規模測試</h3>
+<p>一種強大的應用模式，是利用雲端代理平行測試多種不同的變體情境。你可以同時啟動多個雲端代理，在整個應用程式中嘗試各種邊界情況、錯誤條件與輸入組合。</p>
+<p>舉例來說，假設你新增了一項折扣碼功能。你可以啟動多個雲端代理來測試每種折扣類型、嘗試無效輸入、測試疊加折扣等組合，並驗證極端邊界值下的行為。</p>
+<p>每個雲端代理都會建立一個包含其測試案例與結果的分支。接著你可以將失敗案例彙整成可重現的本機測試案例，並在合併前修正它們。</p>
+<h3>加速你的回饋迴圈</h3>
+<p>當你開始同時與更多程式設計代理協作時，瓶頸就會轉移到系統中最慢的那個環節。這通常是等待測試套件跑完、在整個程式碼庫執行型別與 linting 檢查，或是 CI 管線中的其他步驟。</p>
+<p>每一次與代理的對話都會付出這些成本。如果你的測試需要跑 10 分鐘，而你平行啟動了 10 個代理，加起來就會耗掉將近兩小時的等待時間。只要讓測試速度提升 50%，每次就能省下將近一小時。</p>
+<p>這些改善會在每一次工作階段、每一個分支與每一個代理上不斷帶來回報。以下是一些具高槓桿效益的改進範例：</p>
+<ul>
+<li>加快測試套件執行速度</li>
+<li>精簡相依性樹狀結構</li>
+<li>最佳化 CI 管線</li>
+<li>加速型別檢查</li>
+<li>縮短建置時間</li>
+</ul>
+<p>這些都是團隊平常容易延後處理的任務，但當代理每天要執行這些指令數十次甚至上百次時，省下來的時間會產生複利效應。花一小時投資在加速測試上，長期下來能省下數百小時。</p>
+<p>最棒的是，代理可以直接幫你完成這些事。你可以請代理分析你的測試效能，找出最慢的測試來修正；也可以請它稽核相依套件並移除未使用的項目。這些任務範圍明確、產出清楚且可驗證，正好是代理最擅長發揮的地方。</p>
+<h3>常見的失敗模式</h3>
+<p>測試通過並不保證程式碼能正確運作。測試本身有可能在檢查錯誤的行為；代理也可能寫出只適用於正常路徑（happy path）、卻未考慮所有邊界情況的程式碼。</p>
+<p>務必親自理解程式碼的變更。如果變更範圍大到讓你難以安心審查，請考慮將它拆分成較小的片段，這樣無論對你還是對代理來說都更容易審查。</p>
+<h3>接下來</h3>
+<p>現在你已經了解如何交付新功能、在出錯時進行除錯，以及審查程式碼以確保其高品質。最後一塊拼圖，是透過自訂代理來適配你專屬的程式碼庫，讓你的工作流程變得更快。</p></div></main></div>

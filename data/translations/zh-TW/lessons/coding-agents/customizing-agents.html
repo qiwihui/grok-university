@@ -1,0 +1,135 @@
+<div id="customizing-agents-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="customizing-agents-watch" aria-selected="true">觀看影片</li><li tabindex="0" role="tab" aria-controls="customizing-agents-read" aria-selected="false">閱讀內文</li></ul><main>
+<div id="customizing-agents-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/Ng6xPtNXdh3zDLOV0058YTfPOPCQmlWkpLsPi8IXk7HY?accent-color=%23EB5600&player=mux-player" title="自訂代理" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="customizing-agents-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>程式設計代理即使不經過任何自訂設定，本身就已經非常聰明。它們對經過驗證的軟體工程做法有著極佳的理解，通常也能做出正確的決策。</p>
+<p>不過，它們並不知道你的團隊習慣怎麼寫程式、偏好使用哪些工具，也不了解你的業務背景。這正是自訂設定派上用場的地方。你可以調整代理的設定，讓它們更有效率，並產出品質更高的結果。</p>
+<p>Cursor 提供了兩層自訂機制，對應到你帶領新隊友融入團隊的方式：一是<strong>規則（Rules）</strong>，用來存放代理隨時都該知道的事項；二是<strong>技能（Skills）</strong>，用來存放相關時才需載入的專業知識。</p>
+<h3>規則：靜態上下文</h3>
+<p><a href="https://cursor.com/docs/rules">規則（Rules）</a>是存放在 <code>.cursor/rules/</code> 目錄下的 Markdown 檔案，代理在每段對話開始時都會讀取。你可以把它們想像成永遠包含在內的指示，用來塑造代理處理你程式碼的方式。</p>
+<p>一份好的規則檔案應該簡短、具體，並指向範例而非直接複製整段內容：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown"># Commands
+
+- `npm run build`: Build the project
+- `npm run typecheck`: Run the typechecker
+- `npm run test`: Run tests (prefer single test files for speed)
+
+# Code style
+
+- Use ES modules (import/export), not CommonJS (require)
+- Destructure imports: `import { foo } from 'bar'`
+- See `components/Button.tsx` for canonical component structure
+
+# Workflow
+
+- Always typecheck after making a series of code changes
+- API routes go in `app/api/` following existing patterns</code></pre>
+<p>規則最適合用於：</p>
+<ul>
+<li>代理應該知道的建置與測試指令</li>
+<li>代理應該遵循的程式碼慣例</li>
+<li>指向程式碼庫中標準範例的指標</li>
+<li>防護護欄（不可修改的檔案、應避免的模式）</li>
+</ul>
+<h4>規則中應避免的事項</h4>
+<ul>
+<li><strong>不要複製整份風格指南。</strong>請改用 Linter。規則應該用來輔助現有工具，而不是取代它們。</li>
+<li><strong>不要把所有指令都寫進去。</strong>代理原本就認識常見工具，只需加入專案專用的指令即可。</li>
+<li><strong>從簡單開始。</strong>規則會在每次對話中載入，數量一多就會累積佔用空間。只有在發現代理重複犯同樣的錯時才新增規則，並保持內容精簡。</li>
+</ul>
+<p>把規則提交到 Git 中，讓整個團隊都能受惠於這份共享知識。</p>
+<h3>技能：動態上下文</h3>
+<p><a href="https://cursor.com/docs/skills">技能（Skills）</a>能透過專業知識與工作流程來擴展代理的能力。與規則不同，技能是<a href="https://cursor.com/blog/dynamic-context-discovery">動態載入</a>的，代理會根據手邊的任務自行決定何時使用它們。</p>
+<p>技能定義在 <code>SKILL.md</code> 檔案中，內容可包含領域知識、自訂工作流程，以及讓代理執行的腳本與程式碼。</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">---
+description: Deploy to staging. Use when the user asks to deploy, ship, or push to staging.
+---
+
+# Deploy to staging
+
+## Steps
+
+1. Run `npm run build` and confirm it succeeds
+2. Run `npm run test` and confirm all tests pass
+3. Run `npm run deploy:staging`
+4. Verify the deployment by checking https://staging.example.com/health
+5. Report the deployment status and URL</code></pre>
+<p>規則與技能的主要差異如下：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>規則（Rules）</th>
+<th>技能（Skills）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>載入時機</strong></td>
+<td>每次對話皆載入</td>
+<td>僅在相關時載入</td>
+</tr>
+<tr>
+<td><strong>用途</strong></td>
+<td>常駐的開發慣例</td>
+<td>專門的工作流程</td>
+</tr>
+<tr>
+<td><strong>上下文成本</strong></td>
+<td>永遠佔用上下文空間</td>
+<td>僅在呼叫時佔用完整上下文</td>
+</tr>
+<tr>
+<td><strong>最適用於</strong></td>
+<td>代理隨時都該知道的事項</td>
+<td>代理受託時能執行的工作</td>
+</tr>
+</tbody>
+</table>
+<h3>MCP：連接外部工具</h3>
+<p><a href="https://cursor.com/docs/mcp">MCP（Model Context Protocol）</a>讓代理能連接外部工具並拉取相關上下文。MCP 伺服器會對外提供這些上下文與操作介面，讓代理隨需呼叫。</p>
+<p>舉例來說，你可以將代理連接到：</p>
+<ul>
+<li><strong>Slack</strong>：讀取訊息並發佈更新</li>
+<li><strong>Datadog</strong>：調查正式環境的日誌</li>
+<li><strong>Sentry</strong>：查詢錯誤詳情與堆疊追蹤</li>
+<li><strong>資料庫</strong>：直接查詢資料</li>
+<li><strong>Figma</strong>：讀取設計 Token 與元件規格</li>
+</ul>
+<p>你可以瀏覽 <a href="https://cursor.com/marketplace">Marketplace</a>，尋找你所使用工具的對應伺服器。</p>
+<h4>將 CLI 工具作為代理能力</h4>
+<p>除了 MCP 之外，代理還能執行你終端機裡已安裝的任何 CLI 工具。像是 <code>gh</code>、<code>aws</code>、<code>kubectl</code> 和 <code>docker</code> 等工具不需要額外設定，代理就能直接執行。</p>
+<p>透過規則引導代理使用實用的工具：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">- Use `gh` for all GitHub operations (issues, PRs, CI checks)
+- Use `aws s3` for file storage operations</code></pre>
+<p>這在除錯時也非常實用。你不需要切換到瀏覽器去查看 CI 狀態或查詢 Issue，只要直接對代理說：「用 <code>gh</code> 檢查這個 PR 的 CI 為什麼失敗了。」它就會執行指令、讀取輸出結果，並據此採取行動。</p>
+<h3>儲存可重複使用的工作流程</h3>
+<p>你也可以在代理輸入框中使用 <code>/</code> 來隨需呼叫技能。這能把技能變成可依名稱觸發的可重複使用工作流程，非常適合每天會重複執行許多次的任務。</p>
+<p>例如，建立一個用來 commit、push 並開啟 Pull Request 的 <code>/pr</code> 技能：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">---
+description: Create a pull request for the current changes.
+---
+
+1. Look at the staged and unstaged changes with `git diff`
+2. Write a clear commit message based on what changed
+3. Commit and push to the current branch
+4. Use `gh pr create` to open a pull request with title/description
+5. Return the PR URL when done</code></pre>
+<p>其他也很適合做成技能的工作流程包括：</p>
+<ul>
+<li><code>/fix-issue [number]</code>：使用 <code>gh issue view</code> 取得 Issue 詳情、找出相關程式碼、修復錯誤並開啟 PR</li>
+<li><code>/review</code>：執行 Linter、檢查常見問題，並摘要需要注意的項目</li>
+<li><code>/update-deps</code>：檢查過時的相依套件並逐一更新，每次更新後執行測試</li>
+</ul>
+<p>把這些技能提交到 Git 中，讓整個團隊都能執行它們。</p>
+<h3>前後對比</h3>
+<p>以下是自訂設定在實務上的成效。假設有一個使用 Next.js、Tailwind 和 Vitest 的團隊：</p>
+<p><strong>加入規則之前：</strong>代理預設使用 <code>jest</code> 進行測試（因為訓練資料中更常見）、使用 CSS modules 建立元件，並且把 API 路由隨意放在不同位置。</p>
+<p><strong>加入三條規則之後：</strong></p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">- Tests use Vitest, not Jest. See `src/__tests__/example.test.ts` for patterns.
+- Style with Tailwind utility classes. No CSS modules or styled-components.
+- API routes go in `app/api/[resource]/route.ts` following existing patterns.</code></pre>
+<p>現在代理預設就會遵循團隊的開發慣例，不必在每次對話中都重複糾正相同的錯誤。</p>
+<h3>常見失敗模式：過度設計規則</h3>
+<p>你可能會想為所有事情都寫一條規則，但請克制這個衝動。過多的規則會消耗不必要的上下文空間，還可能讓代理感到混淆。</p>
+<p>讓規則保持精簡且高品質。它們應該是團隊持續更新的共享產出。如果你只需要偶爾用到某些內容，請改放到技能中。</p>
+<h3>下一步</h3>
+<p>你已經學會自訂代理，使其符合團隊的開發模式。在最後一章中，你將會透過一個端到端的實戰範例，將這門課程所學的一切融會貫通。</p></div></main></div>

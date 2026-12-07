@@ -1,0 +1,25 @@
+{
+  "slug": "ai-durable-skills-framework",
+  "title": "AI Durable Skills Framework",
+  "description": "The skills you need to work with AI tools and agents, and to think clearly when AI is part of the work.",
+  "metaDescription": "The skills you need to work with AI tools and agents, and to think clearly when AI is part of the work.",
+  "kind": "article",
+  "contentType": "Article",
+  "productArea": "AI Fluency",
+  "coverImage": "/assets/img/bc2c3caee083.png",
+  "detailImage": "/assets/img/5cd1cee5de60.png",
+  "sourceUrl": "https://learn.grok.com/learn/article/ai-durable-skills-framework",
+  "isPublic": true,
+  "openLessonCount": 1,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "main",
+      "title": "AI Durable Skills Framework",
+      "access": "open",
+      "type": "article",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}

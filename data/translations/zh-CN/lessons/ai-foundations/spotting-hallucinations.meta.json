@@ -1,0 +1,17 @@
+{
+  "courseSlug": "ai-foundations",
+  "lessonSlug": "spotting-hallucinations",
+  "title": "识别模型幻觉",
+  "type": "video",
+  "videos": [
+    {
+      "provider": "wistia",
+      "id": "0d03k6oln2",
+      "title": "video.mp4",
+      "durationSeconds": 401.5,
+      "embedUrl": "https://fast.wistia.net/embed/iframe/0d03k6oln2?seo=true&videoFoam=true",
+      "thumbnailUrl": null,
+      "transcript": []
+    }
+  ]
+}

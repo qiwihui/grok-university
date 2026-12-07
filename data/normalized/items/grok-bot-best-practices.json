@@ -1,0 +1,25 @@
+{
+  "slug": "grok-bot-best-practices",
+  "title": "Grok Bot Best Practices",
+  "description": "20 practical tips for getting real work done with Grok Bot.",
+  "metaDescription": "20 practical tips for getting real work done with Grok Bot.",
+  "kind": "article",
+  "contentType": "Article",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/48f7c5ebdbcf.png",
+  "detailImage": "/assets/img/48f7c5ebdbcf.png",
+  "sourceUrl": "https://learn.grok.com/learn/article/grok-bot-best-practices",
+  "isPublic": true,
+  "openLessonCount": 1,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "main",
+      "title": "Grok Bot Best Practices",
+      "access": "open",
+      "type": "article",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}

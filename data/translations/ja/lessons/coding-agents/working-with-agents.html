@@ -1,0 +1,50 @@
+<div class="note"><p><em><a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener">Cursor は現在 Grok Build になりました。</a></em>コアとなるアプリ体験はこれまでと変わらず、本コースのすべての内容は Grok Build にそのまま適用されます。以前のレッスン、スクリーンショット、録画、またはリンクに Cursor という表記がある場合も、それは Grok Build を指しており、<code>.cursor/</code> などの設定パスも記載どおりに機能します。</p></div>
+<div id="working-with-agents-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="working-with-agents-watch" aria-selected="true">動画を見る</li><li tabindex="0" role="tab" aria-controls="working-with-agents-read" aria-selected="false">記事を読む</li></ul><main>
+<div id="working-with-agents-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/C8ftGIr29uOeF7UQuVDwWXFCR2as8sNcikqlJ00tW3FI?accent-color=%23EB5600&player=mux-player" title="エージェントとの協働" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="working-with-agents-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>現在、開発者はエージェントを使って<em>非常に多くの</em>コードを書くようになっています。すべての行を手入力する代わりに、エージェントと対話してコードを書いてもらうスタイルです。</p>
+<p>基礎（Foundations）コースでは、強力なツールを与えてループ内で自律的に実行させるという、エージェントの基本的な動作を学びました。このコースでは、ソフトウェアを構築する際にコーディングエージェントと効果的に協働するための戦略を解説します。</p>
+<h3>エージェントハーネスとは？</h3>
+<p>Cursor はコーディングエージェントを内蔵した AI エディタです。このエージェントは「ハーネス（harness）」と呼ばれる仕組みの中で動作し、次の 3 つの要素で構成されています。</p>
+<ol type="1">
+<li><strong>指示（Instructions）</strong>：振る舞いを導くシステムプロンプトとルール</li>
+<li><strong>ツール（Tools）</strong>：ファイル編集、コードベース検索、ターミナル実行などの機能</li>
+<li><strong>モデル（Model）</strong>：タスクに対して選択するエージェントモデル</li>
+</ol>
+<p>コーディングエージェントは、ユーザーが与えた目標に基づいてタスクの達成を支援します。ハーネスごとの挙動は、その調整方法や使用するモデルによって少しずつ異なります。</p>
+<p>モデルによっては、シェルコマンドをより頻繁に呼び出すようにトレーニングされているものもあれば、より明確な指示を必要とするものもあります。Cursor では、あらゆる<a href="https://cursor.com/docs/models-and-pricing">フロンティアモデル</a>をサポートし、モデルがアクセスできる<a href="https://cursor.com/docs/agent/tools/search">ツール</a>を含め、<a href="https://cursor.com/blog/codex-model-harness">ハーネスを可能な限り最適化する</a>ことを目指しています。</p>
+<h3>効果的なプロンプトの書き方</h3>
+<p>エージェントとの協働の第一歩は、エージェントに与えるプロンプトです。次の 2 つのアプローチを比較してみましょう。</p>
+<p><strong>エージェント例：曖昧なプロンプト</strong></p>
+<blockquote>
+<p>ユーザー設定ページを追加して</p>
+</blockquote>
+<p>この場合、エージェントは望むレイアウト、使用するコンポーネント、スタイリング手法など、あらゆる要素を推測しなければなりません。これでもうまくいく場合はありますが、多くの場合、意図をより具体的に伝える必要があります。</p>
+<p>これに対し、コードベース内の既存パターンを参照した、より詳細なプロンプトと比べてみましょう。</p>
+<p><strong>エージェント例：制約を明示したプロンプト</strong></p>
+<blockquote>
+<p>ユーザー設定ページを追加してください。</p>
+<p>レイアウトパターンは <code>src/app/profile/page.tsx</code> にある既存のプロフィールページを参照し、<code>src/components/ui/Form.tsx</code> と同じフォームコンポーネントを使用してください。設定項目には以下を含めます：</p>
+<ul>
+<li>表示名（テキスト入力）</li>
+<li>メール通知（トグル）</li>
+<li>テーマ設定（ドロップダウン：light、dark、system）</li>
+</ul>
+<p>設定の保存には既存の useUserPreferences フックを使用し、API ルートのパターンは <code>src/app/api/user/profile/route.ts</code> に合わせてください。</p>
+</blockquote>
+<p>2 つ目のプロンプトは、既存のファイルやコンポーネント、明確なスコープといったコードベースに基づく具体的な指示をエージェントに与えているため、はるかに優れています。これにより、エージェントは新しいパターンを勝手に作り出すのではなく、既存のパターンに従って実装します。</p>
+<p>この点については、<a href="https://cursor.com/learn/creating-features">新機能の作成</a>や複数ファイルにまたがる大規模な変更を計画する方法を学ぶ際にさらに詳しく解説します。</p>
+<h3>コンテキストの管理</h3>
+<p>エージェントと作業を進めるにつれて、会話にはメッセージ、ツール呼び出し、ファイルの内容などの<a href="https://cursor.com/learn/context">コンテキスト</a>が蓄積されていきます。このコンテキストはエージェントのワーキングメモリであり、一定の制限があります。</p>
+<p>エージェントがどれだけのコンテキストを使用しているかを意識しましょう。新しいタスクに切り替えるときや、エージェントがミスをし始めたときは、新しい会話を開始してください。</p>
+<p>同じ機能の開発を続けていて、以前のメッセージにエージェントにとって有用なコンテキストが含まれている場合は、その会話を継続する価値があります。しかし、エージェントが同じところを堂々巡りしている場合は、機能の実装途中であっても新しくやり直してください。過去の会話を参照することで、エージェントにそのチャット履歴を読み取らせることもできます。</p>
+<p><img src="/assets/img/c9ce599b0292.jpg" alt="過去のチャットを参照して以前の会話からコンテキストを取り込む" data-image="oqw4yp8ohe0e"></p>
+<p><strong>エージェント例：過去の会話を参照する</strong></p>
+<blockquote>
+<p><code>Red auth refactor</code> から認証のリファクタリングを続けてください。JWT の有効期限処理に関するレビューの指摘は対応済みです。次は、使用時に古いトークンを無効化するようにリフレッシュトークンのローテーションを更新してください。</p>
+</blockquote>
+<p>最新のモデルは、必要なコンテキストを自力で見つけ出す能力が非常に高くなっています。<a href="https://cursor.com/docs/agent/tools/search">コードベース検索</a>を使えば、エージェントは必要に応じて関連ファイルを取り込むことができます。具体的なファイルがわかっている場合はタグ付けし、そうでない場合は大まかな説明を与えて適切なファイルをエージェントに見つけさせましょう。</p>
+<h3>よくある失敗パターン：スコープクリープ</h3>
+<p>最もよくある失敗の 1 つは、計画を立てずに大きすぎる変更を一度に依頼してしまうことです。その結果、エージェントが無関係な変更を加えたり、意図しないファイルを編集したり、焦点を失ったりすることがあります。</p>
+<p>こうした兆候が見られたら一度立ち止まり、タスクをより小さな単位に分割できないか検討してください。規模の大きな機能を計画している場合は、<a href="https://cursor.com/learn/creating-features">機能の作成</a>でしっかりとしたプランと仕様を作る方法を解説します。プランがまとまって最初の会話を開始した後は、小規模なフォローアップの会話を重ねて反復していく方が、多くの場合より迅速に進められます。</p>
+<h3>次のステップ</h3>
+<p>ここまでで、エージェントハーネスの仕組み、効果的なプロンプトを書くための考え方、そしてコンテキストを管理する方法を学びました。次のチャプターでは、エージェントが実際にどのようにコードベースを検索し、扱っているコードとアーキテクチャの理解をどう支援してくれるのかをさらに詳しく見ていきます。</p></div></main></div>

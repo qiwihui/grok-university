@@ -1,0 +1,71 @@
+<div id="putting-it-all-together-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="putting-it-all-together-watch" aria-selected="true">Watch it!</li><li tabindex="0" role="tab" aria-controls="putting-it-all-together-read" aria-selected="false">Read it!</li></ul><main>
+<div id="putting-it-all-together-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/ylToliwzdm02SrI74zoGntAgKlSuO6fElGjwmQWd2s7c?accent-color=%23EB5600&player=mux-player" title="Putting it all together" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="putting-it-all-together-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>Congratulations, you've learned how to work with coding agents.</p>
+<p>You now know how to use agents to understand codebases, create features quickly, search through your code and find bugs, review code more efficiently, and customize agents to your needs. This chapter shows an example of putting all of those pieces together.</p>
+<h3>An end-to-end example</h3>
+<p>You've joined a team that runs an ecommerce platform. You need to add discount codes to the checkout flow. The codebase is unfamiliar, and the feature needs to ship by end of week.</p>
+<p>This is a realistic situation. You need to explore before you build, plan before you code, test before you ship, and review before you merge.</p>
+<h3>Step 1: Understand the codebase</h3>
+<p>Before touching anything, explore the checkout flow. Use the agent to build a mental map.</p>
+<p><strong>Ask mode example: Explore the checkout flow</strong></p>
+<blockquote>
+<p>I need to add discount codes to our checkout flow. Before I make any changes, walk me through how checkout works. What components, API routes, and services are involved? Show me the data flow from the cart to payment confirmation.</p>
+</blockquote>
+<p>Ask follow-up questions to fill gaps:</p>
+<p><strong>Ask mode example: Find where discounts fit</strong></p>
+<blockquote>
+<p>How does our pricing calculation work in <code>src/services/PricingService.ts</code>? Where do we compute the order total, and where would a discount be applied in that flow?</p>
+</blockquote>
+<p>This combines the search techniques from <a href="https://cursor.com/learn/understanding-your-codebase">understanding your codebase</a> to trace the checkout flow, then summarizes what it finds.</p>
+<h3>Step 2: Plan the feature</h3>
+<p>Now that you understand the codebase, create a plan. Switch to Plan Mode (<code>Shift+Tab</code>) and outline the work:</p>
+<p><strong>Plans: discount-codes.md</strong></p>
+<blockquote>
+<p><strong>Discount codes</strong></p>
+<p><strong>Overview</strong></p>
+<p>Add discount code support to checkout. Users enter a code, the system validates it, and the discount is applied to the order total before tax.</p>
+<p><strong>Approach</strong></p>
+<ul>
+<li>Add DiscountService with validation logic (expiry, usage limits)</li>
+<li>Modify PricingService.calculateTotal() to accept optional discount</li>
+<li>Add discount code input to OrderSummary component</li>
+<li>Add /api/discount/validate endpoint</li>
+</ul>
+<p>6 Tasks</p>
+<ul>
+<li>Create discount_codes table migration</li>
+<li>Create DiscountService with applyDiscount()</li>
+<li>Add discount step to PricingService.calculateTotal()</li>
+<li>Add code input UI to OrderSummary component</li>
+<li>Add /api/discount/validate route</li>
+<li>Write tests for all discount types and edge cases</li>
+</ul>
+</blockquote>
+<p>Review the plan. Remove steps that are too ambitious for the first iteration. Focus on the core flow: apply a code, calculate the discount, show it in the summary. Then click <strong>Build</strong> to create the first version of this feature.</p>
+<h3>Step 3: Debug a failing edge case</h3>
+<p>After the build, one test keeps failing: stacking a percentage discount with a fixed-amount discount produces the wrong total. The same set of discounts gives different results depending on the order they arrive.</p>
+<p>Use Debug Mode or ask the agent to investigate the root cause:</p>
+<p><strong>Agent example: Debug the root cause</strong></p>
+<blockquote>
+<p>The discount stacking test is failing. The same discounts produce different totals depending on application order. Find out why and fix the ordering of discount application in <code>src/services/DiscountService.ts</code>. Show me the before and after values at each step.</p>
+</blockquote>
+<p>This applies the debugging principles from the Finding and Fixing Bugs chapter: don't fix symptoms, find the cause.</p>
+<h3>Step 4: Review and test</h3>
+<p>Before pushing, run a self-review:</p>
+<p><strong>Ask mode example: Self-review before pushing</strong></p>
+<blockquote>
+<p>Review all the changes I've made for the discount code feature. Check for bugs, missing error handling, edge cases, and consistency with existing patterns. What would a code reviewer flag?</p>
+</blockquote>
+<p>If you have cloud agents set up, launch a few to test edge cases you might have missed: unicode characters in discount codes, large discount values, or concurrent code usage. Cloud agents report back with the cases they covered and areas that need more testing, so you can fill gaps before merging.</p>
+<h3>Step 5: Write a rule</h3>
+<p>You learned something during this feature: discount calculations should always apply percentage discounts before fixed-amount discounts so results are consistent regardless of input order. Capture this in a rule so the agent knows for next time:</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown"># Pricing rules
+
+- Apply percentage discounts before fixed-amount discounts
+- Order total must never go below $0
+- See src/services/PricingService.ts for the canonical calculation pattern</code></pre>
+<p>This completes the loop. You explored, planned, built, tested, debugged, reviewed, and captured knowledge for the future.</p>
+<h3>Keep building</h3>
+<p>The best way to learn is to take what you've learned here and apply it.</p>
+<p>The tools and models are improving rapidly and the specific practices will evolve over time. But this core skill, learning how to work collaboratively with coding agents, will keep compounding. It's becoming one of the most important skills in software engineering.</p>
+<p>By pushing the limits of what coding agents can do, you'll get the most out of the latest tools and models as they ship. Good luck and stay curious!</p></div></main></div>

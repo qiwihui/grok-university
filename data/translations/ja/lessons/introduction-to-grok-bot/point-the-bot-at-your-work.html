@@ -1,0 +1,32 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">作成した Bot は自身の役割を理解していますが、その業務に使う資料はまだ Slack、メール、Drive、カレンダーの中にあります。手動で一部をチャットにコピーしていては、あなた自身が仲介役になってしまい、Bot が把握できるのもあなたが忘れずに貼り付けた内容だけになります。そこで、最初にこれらのツールを接続し、参照元の場所と完了した成果物の保存先を Bot に伝えておきましょう。そうすれば、毎回白紙のチャットから始めるのではなく、実際の業務コンテキストを踏まえて依頼を開始できます。</p>
+<section class="sec" aria-labelledby="connect-the-tools-the-job-needs">
+<h2 id="connect-the-tools-the-job-needs">業務に必要なツールを接続する</h2>
+<p>作成した Bot に対して、Slack、メール、カレンダー、Drive、GitHub など、担当業務で扱うツールを接続するよう依頼してください。選んだ業務について考え、自分で完結させるときに開くアプリを書き出してみると、どの接続が重要かがわかります。「Connect」カードが表示されたら、内容を確認して承認します。これにより、あなたが同意した場合にのみ Bot にアクセス権が付与されます。</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/4e1216680e35.png" loading="lazy" alt="ツールへのアクセス承認をユーザーに求めるチャット内の Connect カード。" width="1000" height="300" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Bot がツールへのアクセスを求めたら、各「Connect」カードを確認して承認します。</figcaption></figure>
+<p>接続を完了するたびに、Bot はそれ以降のあらゆる依頼で使える連携アプリを手に入れます。最初に一度接続しておけば、チャットに内容を貼り付ける手間がなくなり、すでに業務が行われているツールから Bot が必要な情報を直接取得できるようになります。</p>
+</section>
+<section class="sec" aria-labelledby="point-at-sources-and-a-landing-place">
+<h2 id="point-at-sources-and-a-landing-place">参照元と出力先を指定する</h2>
+<p>次に、Bot が読むべき Drive フォルダを共有するか、参照元のドキュメントを添付します。最初に参照元を指定しておけば、Bot はあなたと同じ資料をもとに作業を始められるため、推測ではなく実際の業務に即した下書きを作成できます。</p>
+<p>続いて、完成した下書きを保存するフォルダを指定します。あらかじめ整理した期待事項の中に成果物の置き場所が書かれているはずなので、その内容をブリーフに引き継ぎましょう。そうすれば、成果物がチャット履歴の中に埋もれてしまうことはありません。また、出力先を固定しておけば、どこを見ればよいかが常に明確なため、レビューも簡単になります。</p>
+<p>業務で自分のノートパソコン上のファイルが必要な場合は、「Settings &gt; Computer &gt; Your computer」にある「Execution on this computer」を設定します。初期設定では、Bot がその端末上でコマンドを実行する前に毎回確認を求めますが、必要に応じて「Always allow」または「Never allow」に変更し、自分のマシンに対する制御レベルを決められます。</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/d81a2f515dac.png" loading="lazy" alt="「Execution on this computer」の 3 つの選択肢が表示された「Settings」＞「Computer」＞「Your computer」画面。" width="900" height="301" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>「Execution on this computer」では 3 つの権限オプションを選択できます。</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="put-standing-preferences-in-the-brief">
+<h2 id="put-standing-preferences-in-the-brief">常設のルールや好みをブリーフに入れる</h2>
+<p>最後に、常設のルールや好みをチャットで Bot に送り、覚えておくよう伝えます。希望するトーンや形式を伝え、期待事項にまとめた承認条件をもとに、事前にあなたの承認が必要な操作を明記してください。これらの指示が Bot の行動指針となり、「Settings &gt; Permissions」の「Always Ask」ルールは条件に一致する操作を確実に停止させます。</p>
+<p>Bot は以降のすべての依頼にそれらのルールを適用するため、毎回リマインダーを送らなくても、望む形に近い成果物が維持されます。その結果、同じ修正を繰り返すのではなく、内容の本質を見直すことにレビュー時間を使えます。</p>
+</section>
+<section class="sec" aria-labelledby="try-this">
+<h2 id="try-this">試してみましょう</h2>
+<ol>
+<li>作成した Bot に、選んだ業務で必要なツールを 2 つ接続するよう依頼し、それぞれの「Connect」カードを承認しましょう。</li>
+<li>その業務で Bot が参照すべき Drive フォルダまたはソースドキュメントを共有しましょう。</li>
+<li>完成した下書きの保存先と、事前に承認が必要な外部への変更内容を指定しましょう。</li>
+<li>以降のすべての依頼で守られるよう、希望するトーンと形式をブリーフに追加しましょう。</li>
+</ol>
+</section>
+</main>
+</div>

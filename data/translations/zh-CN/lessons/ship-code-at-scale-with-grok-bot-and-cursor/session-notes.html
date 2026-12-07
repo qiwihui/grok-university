@@ -1,0 +1,9 @@
+<h3 id="key-takeaways">核心要点</h3>
+<ul>
+<li><strong>将长达两天的 Bug 接力压缩为 90 分钟的协同讨论串。</strong>当分诊机器人完成问题验证与去重、复现 Team Bot 贴出浅色/深色模式截图，且设计师在同一条 Slack 讨论串中指出边界情况时，修复代码即可一次合入，不必在工单与后续 PR 之间来回流转。</li>
+<li><strong>分三阶段沿信任曲线演进：探索、共享、代码固化。</strong>先借助个人 Grok Bot 在沙盒虚拟机上探索复杂零散的任务；工作流跑通后将其发布为 Team Bot 供团队复用；再将高频且确定性强的流程固化到 Bot Development Kit（BDK）中。</li>
+<li><strong>用自然语言技能（skill）沉淀经验教训。</strong>起初，Ryan 的 Grafana 复现机器人会尝试在 Grafana 公共演练场上复现 Bug；只需添加一行技能指令，就能让它始终在 Cursor 预热的 Cloud Agent Environment 中进行本地构建。</li>
+<li><strong>开放式虚拟机探索用 Grok Bot，经评测验证的高精度路由用 BDK。</strong>复现复杂的 VPN 环境配置适合交由 Grok Bot 灵活的 Linux 虚拟机处理；而在 8 个以上微服务间分发每日数百条告警，则更适合采用代码定义的 BDK 机器人——配合置信度评分和 <code>npm run eval</code> 测试套件（例如上线前达到 48/50 的路由准确率）。</li>
+<li><strong>BDK 堪称构建在 Cursor SDK 之上的“机器人界 Rails”。</strong>它将工具、技能、MCP 与主机连接、子智能体、Slack/Teams 频道、长周期人工介入（human-in-the-loop）等待、密钥管理，以及 Cursor 中 <code>Deployed agents</code> 下的会话链路可观测性整合为完整框架。</li>
+<li><strong>串联专精型机器人，而非打造单一巨无霸。</strong>将负责仓库路由的 BDK 机器人与各仓库专属的复现机器人串联协作，能够清晰平滑地扩展至前端、后端和移动端各个代码库。</li>
+</ul>

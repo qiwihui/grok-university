@@ -1,0 +1,11 @@
+<h3 id="key-takeaways">核心要点</h3>
+<ul>
+<li><strong>瘦客户端、云端执行、零数据留存。</strong>桌面端与移动端应用仅作为瘦客户端运行；Bot 在云端为每位用户分配的独立隔离 Linux 虚拟机中执行，同时智能体运行框架以零天数据留存策略调用模型。</li>
+<li><strong>提前管控工具、本地访问权限与网络出站。</strong>管理员可复用 Grok Build 的 MCP 目录，禁用特定的破坏性 MCP 工具（例如 Google Drive 中的删除操作），按需关闭本地文件执行权限，并在浏览器/终端虚拟机流量与 MCP 调用层面统一强制执行网络白名单。</li>
+<li><strong>将确定性 Hook 与基于模型的 Auto-review 分层结合。</strong>Team Rules 会将常驻策略注入每个 Bot 的系统提示词；Auto-review 会在敏感操作执行前评估响应内容、MCP 调用及电脑操作；Inference Hooks（抢先体验）则允许 Palo Alto Networks 或 Zscaler 等安全网关在模型推理前放行或拦截提示词。</li>
+<li><strong>使用自有安全组件初始化虚拟机。</strong>团队初始化脚本会在虚拟机启动时运行，并使用对 Bot 不可见的仅管理员可见密钥，以便安装企业 VPN 或 CrowdStrike 等 EDR 代理；之后可通过留存策略和 Admin API 批量重启、擦除虚拟机，或在闲置后自动删除。</li>
+<li><strong>同时审计人员操作与 Bot 行为。</strong>审计日志会记录管理员与用户的操作事件，而 OpenTelemetry 自动导出功能则会将完整的 Bot 提示词、响应内容及 MCP 工具调用流式传输到你的收集器。</li>
+<li><strong>先通过试点组灰度上线，再推送默认 Team Bots。</strong>企业版默认关闭 Grok Bot，需手动启用；建议先从试点组或 SCIM 组起步（拥有 Grok Build 席位的成员已具备访问权限），联合职能负责人共建共享 Team Bots，并将其设为特定部门的默认 Bot。</li>
+<li><strong>Team Bots 将共享频道记忆与个人私信记忆严格隔离。</strong>在 Slack 频道中，Team Bot 会更新共享记忆；在私信或 Grok Bot 应用内，则会保留每位用户的独立记忆，并默认沿用调用者本人的工具权限，除非显式绑定了服务账号。</li>
+<li><strong>结合费用支出度量自动化程度。</strong>用量分析会按部门与自动化层级（未自动化的问答、人工审批的半自动化，以及全自动化的例行任务）对工作进行分类，并与团队、群组及用户级支出上限配套使用。</li>
+</ul>

@@ -1,0 +1,42 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">신뢰할 수 있을 때까지 워크플로를 충분히 테스트했다면, 이렇게 검증된 패턴은 함께 일하는 동료들에게도 큰 도움이 됩니다. 같은 결과를 얻고자 하는 동료에게 필요한 것은 단순한 채팅 기록이 아니라 안전한 첫 실행입니다. 채팅 기록은 한 번 일어난 일만 보여 줄 뿐, 이를 어떻게 반복하는지는 알려 주지 않기 때문입니다. 따라서 좋은 결과를 만든 Bot을 잘 정리해 공유하면 동료가 처음부터 다시 시작하지 않고도 동일한 성과를 낼 수 있습니다.</p>
+<section class="sec" aria-labelledby="what-to-include">
+<h2 id="what-to-include">포함해야 할 내용</h2>
+<p>담당 업무, 입력값, 출력값, 사람의 승인이 필요한 규칙, 그리고 원본 자료 위치와 초안이 저장되는 위치를 포함하세요. 각 항목은 동료가 따로 물어봐야 할 질문에 미리 답을 주므로, 동료가 혼자서도 첫 실행을 무리 없이 마칠 수 있습니다.</p>
+<p>간단한 첫 실행 체크리스트도 함께 추가하세요. 순서대로 정리된 몇 가지 단계만 있어도 동료가 첫 시도에서 성공할 확률이 높아집니다. 첫 실행이 잘 작동하면 동료도 이 패턴을 계속 활용하고 자신의 업무에 맞게 응용할 가능성이 훨씬 커집니다.</p>
+</section>
+<section class="sec" aria-labelledby="what-not-to-share">
+<h2 id="what-not-to-share">공유하지 말아야 할 내용</h2>
+<p>시크릿(비밀 키), 개인 계정 세션, 안전하지 않은 허용 규칙은 제외하세요. Bot에 포함된 내용은 그 Bot을 사용하는 모든 사람에게 그대로 전달되기 때문입니다. 추가한 연결된 앱과 시크릿은 Bot과 대화하는 모든 사용자에게 동일하게 작동하므로, 공유하기 전에 각각 확인해 동료가 사용해서는 안 되는 항목은 제거하세요. 동료의 개인 채팅에서는 Bot이 동료의 개인 계정을 사용하기 전에 먼저 확인을 요청하며, 해당 연결은 다른 사람에게 절대 공유되지 않습니다.</p>
+<p>Bot이 외부 발송이나 외부 변경 작업을 수행하는 경우, 공유하기 전에 초안 전용(draft-only)으로 설정해 두세요. 이렇게 하면 동료가 Bot의 동작 방식을 익히는 동안 첫 실행을 안전하게 진행할 수 있으며, 직접 검토하기 전에는 아무것도 외부로 나가지 않습니다.</p>
+</section>
+<section class="sec" aria-labelledby="share-the-bot-with-a-teammate">
+<h2 id="share-the-bot-with-a-teammate">동료와 Bot 공유하기</h2>
+<p>체크리스트를 추가하고 시크릿을 제거한 뒤 외부 작업을 초안 전용(draft-only)으로 설정했다면, 이제 1명의 동료에게만 접근 권한이 주어지도록 Bot을 공유하세요:</p>
+<ol>
+<li>채팅 상단에서 <strong style="font-weight:600">Private</strong>을 클릭하세요.<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/97adfe982d40.png" loading="lazy" alt="오른쪽 상단에 Private 버튼이 표시된 채팅 헤더입니다." width="1000" height="140" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>채팅 상단의 Private 버튼을 누르면 공유 설정이 열립니다.</figcaption></figure></li>
+<li>Share this Bot 패널의 Who has access에서 <strong style="font-weight:600">People you invite</strong>를 클릭하세요.<figure class="photo" style="max-width:min(100%,500px)"><img src="/assets/img/29645f244cd4.png" loading="lazy" alt="공유 제어 옵션이 표시된 Share this Bot 패널입니다." width="500" height="480" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Share this Bot 패널에서 동료의 접근 권한을 제어합니다.</figcaption></figure><figure class="photo" style="max-width:min(100%,500px)"><img src="/assets/img/8b31b9a3467c.png" loading="lazy" alt="Who has access 아래에 People you invite가 선택된 Share this Bot 패널입니다." width="500" height="620" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Who has access 아래에서 People you invite를 선택하세요.</figcaption></figure></li>
+<li><strong style="font-weight:600">Add people or groups</strong>를 클릭한 다음 목록에서 동료를 클릭하세요.<figure class="photo" style="max-width:min(100%,500px)"><img src="/assets/img/f5e3c720fc7a.png" loading="lazy" alt="Add people or groups와 동료 목록이 표시된 Share this Bot 패널입니다." width="500" height="620" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Add people or groups를 선택하고 동료를 고르세요.</figcaption></figure></li>
+</ol>
+<p>이후 동료는 다음 순서로 진행합니다:</p>
+<ol>
+<li><strong style="font-weight:600">+</strong>를 클릭합니다.</li>
+<li><strong style="font-weight:600">Browse Team Bots</strong>를 클릭합니다.<figure class="photo" style="max-width:min(100%,560px)"><img src="/assets/img/981f01a3c18a.png" loading="lazy" alt="Browse Team Bots가 표시된 플러스 버튼 메뉴입니다." width="560" height="280" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>동료가 플러스 메뉴를 열고 Browse Team Bots를 선택합니다.</figcaption></figure></li>
+<li>해당 Bot을 찾아 <strong style="font-weight:600">Add</strong>를 클릭합니다.<figure class="photo" style="max-width:min(100%,639px)"><img src="/assets/img/60802fe37a54.png" loading="lazy" alt="공유된 Bot 목록과 각 항목 옆의 Add 버튼이 표시된 Team Bots 대화 상자입니다." width="639" height="561" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>동료가 해당 Bot을 찾아 Add를 선택합니다.</figcaption></figure></li>
+</ol>
+</section>
+<section class="sec" aria-labelledby="keep-exploring-role-patterns">
+<h2 id="keep-exploring-role-patterns">역할별 패턴 계속 살펴보기</h2>
+<p>동료가 공유한 Bot으로 첫 실행을 마쳤다면, 더 많은 역할별 패턴을 살펴볼 수 있도록 <a href="https://x.ai/bot/guides" style="color:#0C64C1;text-decoration:underline">Grok Bot Guides</a>를 안내해 주세요. 가이드에서 각자의 업무에 맞는 새로운 아이디어를 얻을 수 있으므로, 공유한 패턴이 유일한 방식이 아니라 좋은 출발점이 되어 줍니다.</p>
+</section>
+<section class="sec" aria-labelledby="try-this">
+<h2 id="try-this">직접 해보기</h2>
+<ol>
+<li>선택한 업무에 맞게 Bot의 브리프를 업데이트하여 담당 업무, 입력값, 출력값, 사람의 승인이 필요한 규칙, 원본 자료와 초안 저장 위치를 모두 포함하도록 하세요.</li>
+<li>간단한 첫 실행 체크리스트를 추가하고, 시크릿과 안전하지 않은 허용 규칙은 제거하세요.</li>
+<li>초안 전용(draft-only)으로 설정한 Bot을 동료와 공유하고 첫 실행에 대한 피드백을 받아 보세요.</li>
+</ol>
+</section>
+</main>
+</div>

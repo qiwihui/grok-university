@@ -1,0 +1,50 @@
+<div class="note"><p><em><a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener">Cursor 現已更名為 Grok Build。</a></em>核心應用程式體驗與先前一致，本課程的所有內容皆直接適用於 Grok Build。若你在舊版課程、截圖、錄影或連結中看到 Cursor，皆是指 Grok Build，而像是 <code>.cursor/</code> 等設定路徑仍可照常使用。</p></div>
+<div id="working-with-agents-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="working-with-agents-watch" aria-selected="true">觀看影片</li><li tabindex="0" role="tab" aria-controls="working-with-agents-read" aria-selected="false">閱讀內文</li></ul><main>
+<div id="working-with-agents-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/C8ftGIr29uOeF7UQuVDwWXFCR2as8sNcikqlJ00tW3FI?accent-color=%23EB5600&player=mux-player" title="與代理協作" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="working-with-agents-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>開發者現在透過代理撰寫<em>大量</em>程式碼。他們不再每一行都自己手打，而是與代理對話，讓代理代為寫程式。</p>
+<p>在基礎入門課程中，我們學到了代理背後的運作核心：提供強大的工具給代理，讓它在迴圈中自主執行任務。在本課程中，我們將介紹在開發軟體時，如何有效與程式設計代理協作的策略。</p>
+<h3>什麼是代理執行框架（agent harness）？</h3>
+<p>Cursor 是一款內建程式設計代理的 AI 編輯器。這個代理會在所謂的「執行框架（harness）」中運作，由三個部分組成：</p>
+<ol type="1">
+<li><strong>指示（Instructions）</strong>：引導模型行為的系統提示詞與規則</li>
+<li><strong>工具（Tools）</strong>：編輯檔案、搜尋程式碼庫、執行終端機指令等能力</li>
+<li><strong>模型（Model）</strong>：你為這項任務選擇的代理模型</li>
+</ol>
+<p>程式設計代理會根據你設定的目標協助你完成任務。根據調校方式與所選模型的不同，每個執行框架的行為表現也會略有差異。</p>
+<p>有些模型在訓練時更常主動呼叫 Shell 指令，有些則需要更明確的指令引導。在 Cursor 中，我們的目標是支援每一款<a href="https://cursor.com/docs/models-and-pricing">前沿模型</a>，並盡可能最佳化整體<a href="https://cursor.com/blog/codex-model-harness">執行框架</a>，包含代理能存取的各種<a href="https://cursor.com/docs/agent/tools/search">工具</a>。</p>
+<h3>撰寫有效的提示詞</h3>
+<p>與代理協作的第一步，就是你下達給它的提示詞。試著比較以下兩種不同的做法：</p>
+<p><strong>代理範例：模糊的提示詞</strong></p>
+<blockquote>
+<p>新增一個使用者設定頁面</p>
+</blockquote>
+<p>在這種情況下，代理必須自己猜測一切細節：你想要的版面配置、使用的元件、樣式設計方式等等。這樣有時能行得通，但通常你需要更具體地表達你的意圖。</p>
+<p>現在，將它與一個更詳細、且明確引用程式碼庫現有模式的提示詞做比較：</p>
+<p><strong>代理範例：明確受限的提示詞</strong></p>
+<blockquote>
+<p>新增一個使用者設定頁面。</p>
+<p>請參考 <code>src/app/profile/page.tsx</code> 中現有的個人資料頁面版面配置模式，並使用 <code>src/components/ui/Form.tsx</code> 裡的相同表單元件。設定項目應包含：</p>
+<ul>
+<li>顯示名稱（文字輸入框）</li>
+<li>電子郵件通知（開關）</li>
+<li>佈景主題偏好（下拉式選單：淺色、深色、跟隨系統）</li>
+</ul>
+<p>使用我們現有的 useUserPreferences hook 來儲存設定，並遵循與 <code>src/app/api/user/profile/route.ts</code> 相同的 API 路由模式。</p>
+</blockquote>
+<p>第二個提示詞效果好得多，因為它根據你的程式碼庫提供了具體指令：指定了現有檔案、元件以及明確的修改範圍。代理會依循你既有的設計模式，而不是自己憑空發明一套新做法。</p>
+<p>當我們學習如何<a href="https://cursor.com/learn/creating-features">開發新功能</a>並規劃跨多個檔案的較大型變更時，會更深入探討這個主題。</p>
+<h3>管理你的上下文</h3>
+<p>當你與代理協作時，對話過程會不斷累積<a href="https://cursor.com/learn/context">上下文</a>，包括訊息、工具呼叫、檔案內容等等。這個上下文就像是代理的工作記憶，但它的容量有限。</p>
+<p>請多加留意代理目前使用了多少上下文。當你要切換到新任務，或發現代理開始出錯時，就應該開啟一段新對話。</p>
+<p>如果你仍在處理同一個功能，且代理在先前的訊息中已經累積了有用的上下文，那麼繼續同一段對話會很有幫助；但如果代理一直陷入鬼打牆，即使功能開發到一半，也應該重新開始新對話。你可以引用舊對話，讓代理直接讀取先前的對話紀錄。</p>
+<p><img src="/assets/img/c9ce599b0292.jpg" alt="引用過去的對話，帶入先前討論的上下文" data-image="oqw4yp8ohe0e"></p>
+<p><strong>代理範例：引用過去的對話</strong></p>
+<blockquote>
+<p>繼續 <code>Red auth refactor</code> 中的身分驗證重構。我已經處理完關於 JWT 過期處理的審查回饋了。現在請更新 Refresh Token 輪替機制，在使用後使舊的 Token 失效。</p>
+</blockquote>
+<p>最新的模型已經非常擅長幫你尋找所需的上下文。透過<a href="https://cursor.com/docs/agent/tools/search">程式碼庫搜尋</a>功能，代理可以依需求自動帶入相關檔案。如果你明確知道目標檔案，可以直接標記它；否則，只要給代理一個大致的描述，讓它自己去找出正確的檔案即可。</p>
+<h3>常見失敗模式：範圍蔓延（scope creep）</h3>
+<p>最常見的錯誤之一，就是在沒有事先規劃的情況下要求過於龐大的變更。這時你可能會發現代理開始做無關的修改、編輯到你不想動的檔案，或是逐漸偏離重點。</p>
+<p>如果發現這種情況，請先停下來思考能否將任務拆分為更小的步驟。若你正在規劃較具規模的功能，我們會在<a href="https://cursor.com/learn/creating-features">開發功能</a>單元中介紹如何建立紮實的計畫與規格。一旦你擬定好計畫並完成第一輪對話的啟動後，後續透過較小型的跟進對話來逐步迭代，通常會快上許多。</p>
+<h3>接下來</h3>
+<p>你已經了解了代理執行框架的運作方式、如何構思有效的提示詞，以及如何管理上下文。在下一章中，我們將深入探討代理如何搜尋你的程式碼庫，並協助你更全面地掌握目前正在開發的程式碼與整體架構。</p></div></main></div>

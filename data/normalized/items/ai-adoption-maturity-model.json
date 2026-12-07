@@ -1,0 +1,25 @@
+{
+  "slug": "ai-adoption-maturity-model",
+  "title": "AI Adoption Maturity Model",
+  "description": "5 levels of working with AI, from inline suggestions to orchestrating a team of agents.",
+  "metaDescription": "5 levels of working with AI, from inline suggestions to orchestrating a team of agents.",
+  "kind": "article",
+  "contentType": "Article",
+  "productArea": "AI Fluency",
+  "coverImage": "/assets/img/2e5f2fa720b4.png",
+  "detailImage": "/assets/img/9f2d52ef1c1e.png",
+  "sourceUrl": "https://learn.grok.com/learn/article/ai-adoption-maturity-model",
+  "isPublic": true,
+  "openLessonCount": 1,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "main",
+      "title": "AI Adoption Maturity Model",
+      "access": "open",
+      "type": "article",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}

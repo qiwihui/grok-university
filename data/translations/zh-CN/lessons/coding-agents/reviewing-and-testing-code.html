@@ -1,0 +1,123 @@
+<div id="reviewing-and-testing-code-tabs" class="tab-container"><ul role="tablist"><li tabindex="0" role="tab" aria-controls="reviewing-and-testing-code-watch" aria-selected="true">观看视频</li><li tabindex="0" role="tab" aria-controls="reviewing-and-testing-code-read" aria-selected="false">阅读正文</li></ul><main>
+<div id="reviewing-and-testing-code-watch" role="tabpanel" aria-expanded="true"><figure style="margin:0;width:100%"><iframe src="https://player.mux.com/H9pe4ol02Gwai6JMWA849qbPQuguzO902ak003HPpJWesI?accent-color=%23EB5600&player=mux-player" title="审查与测试代码" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border:0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe></figure></div><div id="reviewing-and-testing-code-read" role="tabpanel" aria-expanded="false" style="padding-top:6px!important">
+<p>编程智能体能生成大量代码，而这也意味着它们可能制造技术债务。快速推进固然很好，但你仍需守住质量底线。无论是手写的代码还是智能体编写的代码，合并的标准都应当保持一致。</p>
+<p>AI 生成的代码可能表面看起来正确，实则存在细微错误。它也许遵循了现有模式，能顺利编译并通过你编写的测试，却仍可能遗漏边界情况、存在安全隐患，或者与代码库中已有的逻辑重复。</p>
+<p>正因如此，代码审查才如此重要。你需要建立合适的流程，以确保代码库的高质量，并在问题进入生产环境之前将其拦截。作为工程师，投入精力让代码审查发挥实效是你的职责所在。</p>
+<h3>自查</h3>
+<p>在请他人查看你的代码之前，你应当先自行审查一遍。</p>
+<p><strong>观察智能体的工作过程。</strong>diff 视图会实时展示发生的改动。如果你发现智能体偏离了正确方向，点击 <strong>Stop</strong> 或按下 <code>Cmd Shift Backspace</code> / <code>Ctrl Shift Backspace</code> 即可取消并重新引导，无需等到它全部执行完毕。如果需要进行较大幅度的方向调整，请先撤销更改并完善计划，然后再重新运行，正如我们在<a href="https://cursor.com/learn/creating-features#when-to-start-over">开发功能</a>一节中所介绍的那样。</p>
+<p><strong>让智能体一次性审查所有改动。</strong>在提示词中使用 <a href="https://cursor.com/docs/agent/prompting"><code>@Branch</code></a>，将当前分支的完整 diff 提供给智能体。你可以用类似“审查此分支上的改动”或“我目前正在处理什么？”的指令，为智能体提供充足的上下文，从而跨多个不同文件排查出潜在问题。</p>
+<p>例如，你可以让智能体审查它自己完成的工作：</p>
+<p><strong>Ask 模式示例：自查</strong></p>
+<blockquote>
+<p>审查我在折扣码功能中所做的改动。排查其中的 bug、缺失的错误处理，以及任何与 <code>src/services/PricingService.ts</code> 中的模式不一致之处。</p>
+</blockquote>
+<p><strong>Ask 模式示例：预判审查者的问题</strong></p>
+<blockquote>
+<p>审查者可能会对这些改动提出哪些问题？我应该在 PR 描述中补充哪些上下文？</p>
+</blockquote>
+<h3>为同行评审做好准备</h3>
+<p>智能体一次可能会产生大量代码改动，最终形成一个包含数百行变更的巨大提交。这样的提交对任何人来说都很难审查。</p>
+<p>我们建议采用粒度小、语义清晰且描述明确的提交。每个提交仅代表一个逻辑变更。这样，人类审查者就可以顺着提交历史逐步查看，而不必面对一整片铺天盖地的代码改动。</p>
+<p>手动整理提交历史十分繁琐，但智能体很擅长处理这类工作。例如：</p>
+<ol type="1">
+<li>放手构建功能。在迭代过程中不必过于纠结提交规范。</li>
+<li>一切跑通后，让智能体将提交历史重新整理为易于审查的片段。</li>
+<li>智能体会重置回 <code>main</code> 分支，通读所有改动，并规划出一条清晰的逻辑顺序，生成带有详细说明的干净提交。</li>
+<li>它会校验最终的 diff 是否与原始改动完全一致，确保你的任何更改都不会丢失。</li>
+</ol>
+<p>使用以下提示词创建一个 <a href="https://cursor.com/docs/skills">skill</a>，让团队里的每位成员在完成功能开发后都能运行 <code>/rework-commits</code>：</p>
+<pre style="background:#0D1117;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;padding:16px;border-radius:6px;overflow-x:auto;white-space:pre;margin:0 0 16px"><code class="language-markdown">Create a skill file at .cursor/skills/rework-commits/SKILL.md with this content:
+
+# Split branch into reviewable commits
+
+Rework a branch into a sequence of small, semantic commits for review.
+
+## Important
+
+- Prepend `GIT_EDITOR=true` to all git commands you run, especially ones looking at diffs, so you avoid getting blocked
+
+## Instructions
+
+1. **Check for uncommitted changes**: Abort if there are any.
+2. **Check rebase status**: Verify the branch is rebased on top of `main`. Abort if not.
+3. **Save recovery point**: Tell the user the current commit hash in case we need to `git reset --hard` to it later.
+4. **Save the original diff**: Save the full git diff to `/tmp/original-diff.patch` before making changes.
+5. **Reset to main**: Run `git reset main` to unstage all changes.
+6. **Plan the commits**: Read through ALL changes carefully. Plan a logical breakdown into small, sequential, semantic commits. Write a TODO for each in `/tmp/split-todos.md`. Order: database/schema changes first, backend second, frontend last.
+7. **Create the commits**: Work through the TODOs one by one. Write excellent commit descriptions for human reviewers.
+8. **Validate**: Compare the current diff against `/tmp/original-diff.patch` to ensure no changes were lost or altered.
+9. **Cleanup**: Delete temporary files once validation passes.
+
+## Notes
+
+- If validation fails, tell the user and provide the original commit hash for recovery
+- Each commit should be self-contained and represent a logical unit of work
+- Commit messages should explain the "why" behind the changes</code></pre>
+<h3>Agent Review</h3>
+<p>智能体完成任务后，依次点击 <strong>Review</strong> 和 <strong>Find Issues</strong>，即可运行专门的代码审查。智能体会逐行分析拟议的编辑，并标出潜在问题。</p>
+<p>如需检查所有本地改动，请打开 Source Control（源代码管理）标签页并运行 <a href="https://cursor.com/docs/agent/agent-review">Agent Review</a>，将其与你的主分支进行对比。这有助于在全量改动中发现问题。</p>
+<p><video src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/changelog/changelog-2-1-1.mp4" controls=""></video></p>
+<p>这与手动提示智能体审查你的改动类似。我们已经为你精心设计并结构化了底层提示词，以确保审查效果。</p>
+<h3>用于 Pull Request 的 Bugbot</h3>
+<p><a href="https://cursor.com/docs/bugbot">Bugbot</a> 可与你的源代码管理平台集成，自动审查 Pull Request。这类能够在 PR 上直接给出反馈的工具正变得越来越普及。</p>
+<p>当你推送代码时，Bugbot 会对 PR 进行审查。它会通读你改动的完整上下文——包括修改后的代码如何与代码库的其他部分相连——并查找可能流入生产环境的 bug。与只检查格式问题的 Linter 不同，Bugbot 能够发现诸如空指针异常、竞态条件、缺失错误处理以及安全漏洞之类的逻辑错误。</p>
+<p>当 Bugbot 发现问题时，它还可以给出修复建议。开启 <a href="https://cursor.com/docs/bugbot#autofix">autofix</a> 后，你可以直接从 Pull Request 的评论中提交修复。</p>
+<p>你还可以通过提供<a href="https://cursor.com/docs/bugbot">额外规则</a>来定制 Bugbot，这一点我们将在下一节“定制智能体”中详细介绍。</p>
+<h3>可验证的目标</h3>
+<p>为了帮助确保代码的正确性，你需要为智能体提供明确的信号来验证它自己的工作：</p>
+<ul>
+<li><strong>测试（Tests）</strong>用于捕获行为层面的回归问题</li>
+<li><strong>类型检查（Type checking）</strong>用于捕获结构性错误</li>
+<li><strong>Lint 检查（Linting）</strong>用于捕获代码风格与模式违规</li>
+</ul>
+<p>你配置的这类检查越多，就越能放心地将工作委派给智能体。我们建议在使用智能体时，搭配使用强类型语言、测试覆盖率保障以及 Linting 规则。</p>
+<h3>让智能体为你编写测试</h3>
+<p>过去，搭建完善的测试覆盖率需要耗费大量精力。大多数团队往往只在出故障后才补写测试，或者不得不通过繁琐的流程来保证达到一定的覆盖率指标。</p>
+<p>智能体让编写测试变得平易近人得多。你可以让智能体编写测试，随后验证这些测试是否正确。智能体还可以通过<a href="https://cursor.com/docs/agent/tools/browser">浏览器</a>为你执行手动测试，检查原本需要人工核验的 UI 状态或交互流程。</p>
+<p><strong>智能体示例：由智能体编写的测试</strong></p>
+<blockquote>
+<p>为折扣码 API 接口编写集成测试，并为结账折扣流程编写端到端（e2e）测试。请参考并沿用我们现有的测试模式。</p>
+</blockquote>
+<p>这一点之所以关键，是因为高质量的测试能让你更有信心放手让智能体自主工作，并在后续修改代码时不至于引入回归问题。</p>
+<p>适合用于生成测试的优质提示词：</p>
+<ul>
+<li>“规划如何为我们的结账流程补齐端到端测试覆盖。我们应该测试哪些场景？”</li>
+<li>“为支付 API 搭建集成测试。复用 <code>src/__tests__/</code> 中现有的测试基础设施。”</li>
+<li>“针对折扣功能，我们当前的测试还有哪些边界情况尚未覆盖？”</li>
+<li>“为我们刚刚在 <code>PaymentService.ts</code> 中修复的 bug 编写回归测试。”</li>
+</ul>
+<p>智能体还可以帮你从零搭建测试基础设施。如果你的 Web 应用尚未配置 Playwright，可以让智能体初始化项目、编写配置文件，并创建你的第一个测试。</p>
+<h3>云端智能体（Cloud agents）</h3>
+<p>到目前为止，你使用的都是在本地编辑器中运行的智能体。而 <a href="https://cursor.com/docs/cloud-agent">Cloud agents</a> 运行在远程沙盒中，这意味着你可以合上笔记本电脑，稍后再回来查看结果。</p>
+<p>其工作流程如下：</p>
+<ol type="1">
+<li>描述任务并提供相关上下文</li>
+<li>智能体克隆你的仓库并创建一个分支</li>
+<li>它独立自主地开展工作，完成后自动发起一个 Pull Request</li>
+<li>任务完成时你会收到通知（通过 <a href="https://cursor.com/docs/integrations/slack">Slack</a>、电子邮件或 <a href="https://cursor.com/agents">Web 界面</a>）</li>
+<li>审查改动，确认无误后合并</li>
+</ol>
+<p>Cloud agents 非常适合那些原本会被你记进待办清单的任务：例如开发其他功能时顺带发现的 bug 修复、为现有代码补充测试覆盖、更新文档或代码重构。</p>
+<h3>使用云端智能体进行大规模测试</h3>
+<p>一种非常高效的模式，是利用 Cloud agents 并行测试大量不同变体。你可以同时启动多个 Cloud agents，在应用中测试各种边界情况、异常条件以及输入组合。</p>
+<p>例如，假设你新增了一个折扣码功能。你可以启动多个 Cloud agents，分别测试每一种折扣类型、尝试非法输入、测试叠加折扣等组合场景，并验证边界极值下的系统行为。</p>
+<p>每个 Cloud agent 都会创建一个包含其测试用例和结果的分支。随后你可以把发现的失败案例汇总成可在本地稳定复现的测试用例，并在合并前逐一修复。</p>
+<h3>加快反馈循环</h3>
+<p>当你开始同时与更多编程智能体协作时，整体瓶颈就会转移到系统中最慢的环节。这通常是等待测试套件跑完、在整个代码库上运行类型检查与 Lint 检查，或是 CI 流水线中的其他步骤。</p>
+<p>你与智能体的每一次对话都在承担这些时间成本。如果跑一次测试需要 10 分钟，而你并行启动了 10 个智能体，加起来就是将近两小时的等待时间。只要把测试速度提升 50%，每次就能省下将近一个小时。</p>
+<p>这些改进会在每一次会话、每一个分支以及每一个智能体上持续产生回报。以下是一些高杠杆的优化方向：</p>
+<ul>
+<li>加快测试套件的运行速度</li>
+<li>精简依赖树</li>
+<li>优化 CI 流水线</li>
+<li>提升类型检查速度</li>
+<li>缩短构建时间</li>
+</ul>
+<p>这类任务在过去常常被团队排在低优先级，但当智能体每天要运行这些命令几十甚至上百次时，节省下来的时间会产生显著的复利效应。在加速测试上投入一小时，长期下来能省下数百小时。</p>
+<p>最棒的是，这些工作智能体就能帮你完成。你可以让智能体对测试进行性能剖析，找出耗时最长的用例并加以优化；也可以让它审计项目依赖并移除未使用的包。这些都是范围明确、输出可验证的任务，恰好是智能体最擅长的领域。</p>
+<h3>常见失败模式</h3>
+<p>测试全部通过并不保证代码一定正确。测试本身可能就在校验错误的行为，智能体编写的代码也可能只在正常路径（happy path）下工作，而未考虑所有的边界情况。</p>
+<p>真正理解代码改动至关重要。如果单次改动大到难以从容审查，不妨考虑将其拆分为更小的片段——这不仅方便你审查，也同样更便于智能体处理。</p>
+<h3>下一步</h3>
+<p>现在你已经掌握了如何交付新功能、在出错时进行调试，以及通过审查代码来保证高质量。最后一块拼图，则是通过定制智能体来契合你的特定代码库，从而进一步提升工作流效率。</p></div></main></div>

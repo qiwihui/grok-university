@@ -1,0 +1,31 @@
+<div class="sxai-lesson ti-lesson">
+<main>
+<p class="lede">連携アプリによって専門 Bot がよく使うツールの多くはカバーできましたが、ジョブのステップの中には、連携アプリが用意されていないウェブサイト、ポータル、フォームを経由するものも残ります。そうしたステップはログイン画面でジョブが止まる原因になりがちですが、完了させるためにクリックを 1 つずつ見守る必要はありません。対象サイトには Bot に共有クラウドコンピュータとそのブラウザを使わせ、Bot から求められたときだけサインイン操作を自分で行うことで、ジョブを最後までスムーズに進められます。</p>
+<section class="sec" aria-labelledby="connected-app-first-computer-when-needed">
+<h2 id="connected-app-first-computer-when-needed">基本は連携アプリを使い、必要なときにコンピュータを使う</h2>
+<p>サービスに対応する連携アプリがある場合は、ツールへの構造化された接続が利用できるため、そちらを優先してください。一方、連携アプリのないサイトや画面を経由する場合は、代わりに Bot にブラウザまたは共有コンピュータを使わせます。すると Bot がサイトを開き、人間と同じように操作して進めるため、連携アプリがなくてもジョブを完了できます。</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/57a44478c091.png" alt="共有クラウドコンピュータ上で動作している Bot 専用のデスクトップウィンドウ。" width="1920" height="1160" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>Bot は共有コンピュータ上の専用デスクトップウィンドウでサイトを開きます。</figcaption></figure>
+</section>
+<section class="sec" aria-labelledby="human-steps-and-shared-sessions">
+<h2 id="human-steps-and-shared-sessions">人間による操作と共有セッション</h2>
+<p>CAPTCHA、二要素認証、セキュアなフォームなど、人間による対応が必要なステップもあります。</p>
+<p>Bot から操作を求められたときは、次の手順で進めます。</p>
+<ol>
+<li><strong style="font-weight:600">Take over</strong> をクリックします。<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/467f11d0ceb0.png" alt="「Take over」ボタンとともに CAPTCHA の解決をユーザーに求めるチャットカード。" width="1000" height="750" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>サイトで人間による操作が必要になると、Bot は「Take over」カードを表示します。</figcaption></figure></li>
+<li>必要な操作を完了します。</li>
+<li><strong style="font-weight:600">I&#x27;m done</strong> をクリックします。<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/2f6a6e98d2f6.png" alt="ユーザーが操作中であることを示し、「I&#x27;m done」ボタンが表示されている共有デスクトップのコントロールバー。" width="1920" height="1160" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>操作を終えたら「I&#x27;m done」を選択し、制御を Bot に戻します。</figcaption></figure></li>
+</ol>
+<p>そのほうが早く思えても、パスワードや API キーをチャットに貼り付けることは絶対に避けてください。Bot から求められた際に専用カードやコンピュータ上で入力すれば、機密情報が会話履歴に残ることはありません。</p>
+<figure class="photo" style="max-width:min(100%,760px)"><img src="/assets/img/e49c42291cb3.png" alt="メッセージスレッドの外でキーや認証情報を入力するためのチャット内のセキュア入力カード。" width="1000" height="330" style="display:block;max-width:100%;height:auto;border:1px solid #E8E8E8;border-radius:6px;background:#FFFFFF"><figcaption>キーはチャット内ではなくセキュアカードに入力します。</figcaption></figure>
+<p>共有コンピュータ上のサイトログインには他の Bot からもアクセスできるため、それらのセッションは共有コンテキストとして扱ってください。アカウント上のすべての Bot がそのセッションを利用しても問題ないサイトにのみサインインすることで、共有アクセスを意図どおりに管理できます。</p>
+</section>
+<section class="sec" aria-labelledby="try-this">
+<h2 id="try-this">試してみましょう</h2>
+<ol>
+<li>ウェブサイト、ポータル、フォームなど、連携アプリがないジョブ内のステップを 1 つ選びます。</li>
+<li>そのステップで共有コンピュータまたはブラウザを使うよう Bot に依頼します。</li>
+<li>Bot から求められたらサインインや CAPTCHA のステップを自分で完了し、機密情報はチャットに入力しないようにします。</li>
+</ol>
+</section>
+</main>
+</div>

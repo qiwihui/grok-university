@@ -1,0 +1,121 @@
+{
+  "slug": "directing-agents",
+  "title": "Directing Agents",
+  "description": "Direct several agents at once in Grok Build, from giving each the right context to sharing rules, connecting tools, and splitting tasks.",
+  "metaDescription": "Direct several agents at once in Grok Build. You give each agent the right context, share skills and rules with your team, and split one task across agents.",
+  "kind": "courseGroup",
+  "contentType": "eLearning",
+  "productArea": "Grok Build",
+  "coverImage": "/assets/img/d1b5dbeed4d5.png",
+  "detailImage": "/assets/img/ac212bc5fa72.png",
+  "sourceUrl": "https://learn.grok.com/courses/directing-agents",
+  "isPublic": true,
+  "openLessonCount": 12,
+  "gatedLessonCount": 1,
+  "lessons": [
+    {
+      "slug": "choose-the-work-youll-hand-to-your-agents",
+      "title": "Choose the work you'll hand to your agents",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "check-what-fills-your-agents-context-window",
+      "title": "Check what fills your agent's context window",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "point-each-agent-at-the-context-it-needs",
+      "title": "Point each agent at the context it needs",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "start-a-new-agent-when-context-grows",
+      "title": "Start a new agent when context grows",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "choose-between-a-rule-and-a-skill",
+      "title": "Choose between a rule and a skill",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "turn-an-instruction-you-repeat-into-a-skill",
+      "title": "Turn an instruction you repeat into a skill",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "share-a-skill-with-your-team-from-the-repo",
+      "title": "Share a skill with your team from the repo",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "connect-only-the-mcp-servers-your-workflow-needs",
+      "title": "Connect only the MCP servers your workflow needs",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "package-your-teams-tool-workflow-as-a-plugin",
+      "title": "Package your team's tool workflow as a plugin",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "choose-how-to-split-a-task-across-agents",
+      "title": "Choose how to split a task across agents",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "set-up-a-plan-and-subagents-before-you-launch",
+      "title": "Set up a plan and subagents before you launch",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "run-a-task-with-multitask-and-review-the-result",
+      "title": "Run a task with /multitask and review the result",
+      "access": "open",
+      "type": "text",
+      "videos": [],
+      "hasHtml": true
+    },
+    {
+      "slug": "quiz",
+      "title": "Quiz",
+      "access": "gated",
+      "type": "gated",
+      "videos": [],
+      "hasHtml": false
+    }
+  ]
+}

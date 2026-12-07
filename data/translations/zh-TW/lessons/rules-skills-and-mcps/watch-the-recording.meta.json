@@ -1,0 +1,17 @@
+{
+  "courseSlug": "rules-skills-and-mcps",
+  "lessonSlug": "watch-the-recording",
+  "title": "觀看錄影",
+  "type": "video",
+  "videos": [
+    {
+      "provider": "wistia",
+      "id": "km0mpemgls",
+      "title": "06-rules-skills-and-mcps.curated.mp4",
+      "durationSeconds": 1620.0,
+      "embedUrl": "https://fast.wistia.net/embed/iframe/km0mpemgls?seo=true&videoFoam=true",
+      "thumbnailUrl": null,
+      "transcript": []
+    }
+  ]
+}
