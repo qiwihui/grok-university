@@ -1,0 +1,21 @@
+{
+  "slug": "rules-skills-and-mcps",
+  "tags": [
+    "Product: Grok Build",
+    "Format: Recorded webinar",
+    "Function: Engineering",
+    "Level: Directing"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop shows how to shape what Cursor agents produce with four kinds of customization: rules, skills, hooks, and Model Context Protocol (MCP) servers. The presenter explains each one and the team, project, and user levels where rules apply. He then builds a SvelteKit to-do app live in plan mode, so you can watch his own rules, skills, and hooks steer the result, and checks it against a screenshot from an earlier run. The argument running through it is that agents are non-deterministic, so you put your standards into rules, skills, hooks, and connected tools once, and every run, and every agent you scale to, starts from them.</p><p>This session will help you:</p><ul><li><strong>Choose the level</strong> (team, project, or user) where a rule belongs.</li><li><strong>Choose whether a rule, skill, hook, or MCP server</strong> meets a given requirement.</li><li><strong>Apply the session's rule-writing guidance</strong> to revise a project rule.</li><li><strong>Choose how to manage a repo's skills</strong> so the agent loads the right ones.</li><li><strong>Choose how to keep a long agent build running</strong> without your input.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Developers who use Cursor agents and want more predictable results, and admins who set team-wide rules. The presenter frames it as \"how you can get the most out of your AI agents.\"</p>"
+    }
+  ]
+}

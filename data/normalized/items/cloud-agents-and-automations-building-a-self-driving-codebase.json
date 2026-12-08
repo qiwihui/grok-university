@@ -39,5 +39,24 @@
       "videos": [],
       "hasHtml": true
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>A recorded workshop: what a cloud agent is (a virtual machine with your code, dependencies, and secrets), a live demo running three tickets in parallel and checking the work before merge, automations (two built-in security agents, a custom test gap reviewer, and an incident triage automation from alert to fix PR), then environment setup and Q&amp;A. Watch the recording, then review the session notes.</p><p>This session will help you:</p><ul><li>Choose which work to hand to cloud agents and how to split it across local and parallel agents.</li><li>Choose how to get reliable validation evidence for a cloud agent's change before you merge it.</li><li>Choose the built-in security agent that meets a security review requirement.</li><li>Configure a custom automation's trigger, instructions, memories, and tools for a workflow.</li><li>Apply the crawl, walk, run approach to a new automation.</li><li>Identify the environment setting that closes a gap between local and cloud agent runs.</li><li>Apply the one-task-per-conversation guidance to a day of agent work.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Engineers who already work with local agents in the IDE or the Agents Window and want agent work to keep going while they're away. Product managers and designers who launch cloud agents from Slack will also find it useful.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Build",
+    "Format: Recorded webinar",
+    "Function: Engineering",
+    "Level: Delegating",
+    "Level: Orchestrating"
   ]
 }

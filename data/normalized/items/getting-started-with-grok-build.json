@@ -117,5 +117,29 @@
       "videos": [],
       "hasHtml": false
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>Hand real coding work to Grok Build, from picking a mode and using Auto to reviewing changes and setting rules.</p><p>This course will help you:</p><ul><li>Find the work an agent can take off your plate, so you spend more of your day on decisions only you can make.</li><li>Write requests an agent can finish, so the work comes close to what you'd approve on the first try.</li><li>Choose Ask, Plan, Debug, or Multitask mode—or use the default build mode with no mode selected—so the agent does the kind of work the task needs.</li><li>Review, steer, and rewind an agent's changes, so a wrong turn never costs you a full redo.</li><li>Save rules, so the agent follows your standards without reminders.</li><li>Complete a real task in your own project with an agent, so you finish with a reviewed change you trust.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>This course serves developers and technical leads who are new to Grok Build.</p>"
+    },
+    {
+      "id": "spxbadg",
+      "label": "Earn Your Badge",
+      "html": "<p>Earns the course badge: Getting Started With Grok Build</p><p>Pass the quiz to earn it.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Build",
+    "Format: Course",
+    "Function: Engineering",
+    "Level: Directing",
+    "Level: Delegating"
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "slug": "ship-code-at-scale-with-grok-bot-and-cursor",
+  "tags": [
+    "Product: Grok Bot",
+    "Format: Recorded webinar",
+    "Function: Engineering",
+    "Level: Delegating",
+    "Level: Orchestrating"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop shows how engineering teams replace linear ticket handoffs with engineers, designers, Grok Bots, and Cursor cloud agents collaborating in one Slack thread. It opens with a real UI bug that went from report to merged pull request in 90 minutes, then walks a three-stage trust curve: exploring in a personal bot, sharing a Team Bot, and codifying deterministic bots in the Bot Development Kit (BDK). In a live multi-repo Grafana demo, the presenter steers a reproduction bot with plain-English skills and a prewarmed cloud agent environment, shares it with the team, and compares it side by side with code-defined BDK bots backed by routing evals and trace logs. The argument running through it is that flexible Grok Bots fit open-ended reproduction and exploration on a virtual machine, while code-defined BDK bots fit high-volume routing and workflows that need evals and predictable behavior.</p><p>This session will help you:</p><ul><li><strong>Replace linear ticket relays with multiplayer threads</strong> where triage bots, repro bots, designers, and engineers iterate together.</li><li><strong>Apply plain-English skills and cloud agent environments</strong> so a bot reproduces issues locally instead of hitting public endpoints.</li><li><strong>Choose when to promote a personal bot</strong> into a shared Team Bot for your engineering org.</li><li><strong>Choose between a Grok Bot and a code-defined BDK bot</strong> based on whether a workflow needs open-ended exploration or eval-tested precision.</li><li><strong>Configure eval suites and trace observability</strong> for a multi-repo routing bot in the BDK.</li><li><strong>Select the enterprise admin controls</strong> that govern local execution, template sharing, network egress, and MCP allowlists.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Software engineers, platform teams, and engineering leaders who already use coding agents in single repositories and want to scale triage, bug reproduction, and review workflows across many repositories and teammates.</p>"
+    }
+  ]
+}

@@ -141,5 +141,26 @@
       "videos": [],
       "hasHtml": false
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>Let specialist bots carry real campaign work from research to readout while you keep the calls on messaging and spend.</p><p>This course will help you:</p><ul><li>Split your launch across bots, with your Chief of Staff as primary.</li><li>Find positioning gaps and hand them to your product marketing bot.</li><li>Turn Doc comments into a revised brief, landing outline, and sourced ads.</li><li>Ship a landing page and paused ad shell, live only on your yes.</li><li>Make the scale, cut, or test call from a weekly chat readout.</li><li>Run whole campaigns through 1 project manager bot, approval stops intact.</li><li>Clear your ops queue with a draft ready for each real request.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Marketers in product marketing, performance marketing, content, web, or marketing operations who already brief and delegate to a single bot. They want specialist bots to carry real campaign work while they keep the calls on messaging and spend.</p>"
+    },
+    {
+      "id": "spxbadg",
+      "label": "Earn Your Badge",
+      "html": "<p>Earns the course badge: Grok Bot for Marketing</p><p>Pass the quiz to earn it.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Bot",
+    "Level: Directing"
   ]
 }

@@ -50,6 +50,37 @@ REQUIRED_UI_KEYS = [
     "noResults",
     "gatedBadge",
     "durationMinutes",
+    "navCatalog",
+    "navDashboard",
+    "dashboardTitle",
+    "dashboardSubtitle",
+    "statInProgress",
+    "statCompleted",
+    "statLessonsDone",
+    "statSaved",
+    "tabInProgress",
+    "tabSaved",
+    "tabCompleted",
+    "tabAll",
+    "continueLearning",
+    "recommendedStart",
+    "startCourse",
+    "resumeCourse",
+    "reviewCourse",
+    "courseOverview",
+    "saveCourse",
+    "savedCourse",
+    "exportProgress",
+    "importProgress",
+    "resetProgress",
+    "resetConfirm",
+    "emptyInProgress",
+    "emptySaved",
+    "emptyCompleted",
+    "totalVideosLabel",
+    "audienceLabel",
+    "aboutCourseLabel",
+    "quizGatedNote",
 ]
 
 LANG_SCRIPT_RE = {
@@ -192,10 +223,62 @@ def check_lesson(lang: str, slug: str, lesson_slug: str) -> list[str]:
     return errs
 
 
+def check_overview(lang: str, slug: str) -> list[str]:
+    errs: list[str] = []
+    src_p = DATA_NORM / "overviews" / f"{slug}.json"
+    dst_p = DATA_TRANS / lang / "overviews" / f"{slug}.json"
+    if not src_p.is_file():
+        return [f"source overview missing: {slug}"]
+    src = json.loads(src_p.read_text("utf-8"))
+    if not dst_p.is_file():
+        return [f"[{lang}] overview/{slug}: missing json"]
+    try:
+        dst = json.loads(dst_p.read_text("utf-8"))
+    except Exception as exc:
+        return [f"[{lang}] overview/{slug}: invalid json ({exc})"]
+
+    if dst.get("slug") != slug:
+        errs.append(f"[{lang}] overview/{slug}: slug mismatch")
+
+    src_tabs = src.get("tabs") or []
+    dst_tabs = dst.get("tabs") or []
+    if len(src_tabs) != len(dst_tabs):
+        errs.append(f"[{lang}] overview/{slug}: tabs count mismatch ({len(dst_tabs)} != {len(src_tabs)})")
+        return errs
+
+    for st, dt in zip(src_tabs, dst_tabs):
+        if st.get("id") != dt.get("id"):
+            errs.append(f"[{lang}] overview/{slug}: tab id mismatch ({dt.get('id')} != {st.get('id')})")
+        if not isinstance(dt.get("label"), str) or not dt["label"].strip():
+            errs.append(f"[{lang}] overview/{slug}: empty tab label for {st.get('id')}")
+        elif not LANG_SCRIPT_RE[lang].search(dt["label"]):
+            errs.append(f"[{lang}] overview/{slug}: tab label missing {lang} script ({dt['label']})")
+        d_html = dt.get("html") or ""
+        s_html = st.get("html") or ""
+        if d_html.strip().startswith("```") or d_html.strip().endswith("```"):
+            errs.append(f"[{lang}] overview/{slug}: tab {st.get('id')} wrapped in fences")
+        src_pt = plain_text(s_html)
+        dst_pt = plain_text(d_html)
+        if not LANG_SCRIPT_RE[lang].search(dst_pt):
+            errs.append(f"[{lang}] overview/{slug}: tab {st.get('id')} missing {lang} script")
+        if len(src_pt) >= 60:
+            ratio = len(dst_pt) / max(1, len(src_pt))
+            if ratio < MIN_LEN_RATIO[lang]:
+                errs.append(f"[{lang}] overview/{slug}: tab {st.get('id')} too short (ratio={ratio:.2f})")
+
+    src_tags = src.get("tags") or []
+    dst_tags = dst.get("tags") or []
+    if len(src_tags) != len(dst_tags):
+        errs.append(f"[{lang}] overview/{slug}: tags count mismatch ({len(dst_tags)} != {len(src_tags)})")
+
+    return errs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-single", nargs=3, metavar=("LANG", "SLUG", "LESSON_SLUG"))
     parser.add_argument("--check-catalog", metavar="LANG")
+    parser.add_argument("--check-overview", nargs=2, metavar=("LANG", "SLUG"))
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -216,12 +299,20 @@ def main() -> int:
             return 1
         return 0
 
+    if args.check_overview:
+        lang, slug = args.check_overview
+        errs = check_overview(lang, slug)
+        if errs:
+            print("\n".join(errs))
+            return 1
+        return 0
+
     all_errors: list[str] = []
     # Check UI for all 5 langs
     for lang in ALL_LANGS:
         all_errors.extend(check_ui(lang))
 
-    # Check catalog & every open lesson for all 4 target langs
+    # Check catalog, every overview, & every open lesson for all 4 target langs
     open_lessons: list[tuple[str, str]] = []
     for it in norm_catalog["items"]:
         slug = it["slug"]
@@ -229,15 +320,22 @@ def main() -> int:
             if lt.get("access") == "open":
                 open_lessons.append((slug, lt["slug"]))
 
+    overview_slugs = sorted(p.stem for p in (DATA_NORM / "overviews").glob("*.json")) if (DATA_NORM / "overviews").is_dir() else []
+
     for lang in TARGET_LANGS:
         all_errors.extend(check_catalog(lang, norm_catalog))
+        for oslug in overview_slugs:
+            all_errors.extend(check_overview(lang, oslug))
         for slug, lslug in open_lessons:
             all_errors.extend(check_lesson(lang, slug, lslug))
 
     if args.json:
         print(json.dumps({"ok": len(all_errors) == 0, "errorCount": len(all_errors), "errors": all_errors}, ensure_ascii=False, indent=2))
     else:
-        print(f"Checked {len(ALL_LANGS)} UI files, {len(TARGET_LANGS)} catalogs, and {len(TARGET_LANGS) * len(open_lessons)} lesson translations.")
+        print(
+            f"Checked {len(ALL_LANGS)} UI files, {len(TARGET_LANGS)} catalogs, "
+            f"{len(TARGET_LANGS) * len(overview_slugs)} overviews, and {len(TARGET_LANGS) * len(open_lessons)} lesson translations."
+        )
         print(f"Errors: {len(all_errors)}")
         for e in all_errors[:40]:
             print(" -", e)

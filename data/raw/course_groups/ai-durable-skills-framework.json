@@ -1,0 +1,727 @@
+{
+  "courseGroups": [
+    {
+      "rating": 93.33333333333333,
+      "allowRescheduling": false,
+      "isTemplate": false,
+      "asset": "https://media.thoughtindustries.com/thoughtindustries/image/upload/v1/course-uploads/42a39400-2a4d-4832-9f8f-d98f7eeb4b5b/959glec7tyki-SpaceXSI_AI_Durable_Skills_Framework_Learn_Card_Black_800x385.png",
+      "assetAltText": "",
+      "authors": null,
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "contentType": "Article",
+      "courses": [
+        "eb5d0cdb-a2fc-446b-9f15-e2287a39e35f"
+      ],
+      "createdAt": "2026-10-28T17:18:46.994Z",
+      "customFields": {
+        "product-area": [
+          "AI Fluency"
+        ]
+      },
+      "description": "The skills you need to work with AI tools and agents, and to think clearly when AI is part of the work.",
+      "detailAsset": "https://media.thoughtindustries.com/thoughtindustries/image/upload/v1/course-uploads/42a39400-2a4d-4832-9f8f-d98f7eeb4b5b/w7e48l5pmfny-SpaceAILogo.png",
+      "detailAssetAltText": "",
+      "displayCourse": "eb5d0cdb-a2fc-446b-9f15-e2287a39e35f",
+      "externalDetailUrl": null,
+      "externalPurchaseUrl": null,
+      "id": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "isbn": null,
+      "kind": "article",
+      "label": null,
+      "layout": null,
+      "metaDescription": "The skills you need to work with AI tools and agents, and to think clearly when AI is part of the work.",
+      "metaTitle": "AI Durable Skills Framework",
+      "parentCourseGroup": null,
+      "relatedCourseGroups": [],
+      "relatedQuery": null,
+      "relatedQueryLimit": null,
+      "relatedQuerySignature": null,
+      "relatedQuerySort": null,
+      "relatedShowDescription": false,
+      "relatedShowImageAsset": false,
+      "ribbon": null,
+      "slug": "ai-durable-skills-framework",
+      "source": null,
+      "tabsBlock": null,
+      "tags": [
+        "a97dd0dd-ae6a-41ec-b589-4c3d9a6d18a9"
+      ],
+      "title": "AI Durable Skills Framework",
+      "updatedAt": "2026-12-08T08:54:46.695Z",
+      "videoAsset": null,
+      "publishDate": null,
+      "copyright": null,
+      "categories": null,
+      "archived": false,
+      "authoringClient": null,
+      "language": "en",
+      "originalSlug": null,
+      "sku": null,
+      "status": "draft",
+      "assetLibraryId": null,
+      "detailAssetLibraryId": null,
+      "testimonials": [
+        "08d1e2c6-1e2d-41dc-bc0c-2d4242f72792",
+        "1fc6fbe1-26fc-48b8-8bdd-77402b81a051",
+        "2844a6dc-6558-4bf9-98c2-77344182807d",
+        "320ac68d-53ac-4097-b636-fe3ecf832194",
+        "44bbf961-8253-4e87-b003-bd62520dac33",
+        "46265b72-24d3-4ced-959b-c53c4fbbc2ec",
+        "4b48596a-6553-4fe3-864e-405b7122b371",
+        "546ed2fb-b55f-425b-adf2-5da79c57412c",
+        "55868a20-df7a-4123-8732-115efd80887d",
+        "746c9376-9b93-4e8c-880e-e8acf480207c",
+        "784294fa-f608-482a-b4e3-c6ced29ababf",
+        "7ca72da4-8fe8-4596-bbac-196e505d8db2",
+        "88d79ca2-042d-4e57-a619-8e19a083311c",
+        "8f2f0d80-e279-4b50-a37e-41f902431c41",
+        "9105f8c4-11dc-4957-baf2-5f52b1308479",
+        "b583fe3e-5c7e-4a1d-b2f1-f66298245770",
+        "bec0e319-9685-4652-947e-725f1dc25412",
+        "c1167657-3497-4b10-8e11-64068845bb86",
+        "cc890f2b-32d8-499e-971b-3f9059893097",
+        "d273fd5d-5b54-4414-b9fe-dcb9cdb84874",
+        "d711fe08-2e14-416f-a3fa-2d7a1ebe5b5b",
+        "dc8e5d8f-910d-44ac-9c39-501f137cb802",
+        "ef9b76c3-6e0f-48f8-a408-4ed10882cec6",
+        "f816b673-8b21-4bd4-b2fb-17073a351b6e",
+        "f86af92e-2c0b-4c99-983e-b17364aa2ad5",
+        "facfcd2f-4532-450a-887f-7608c3eae5b9",
+        "fd9c8eec-53c1-4905-a5e6-41003099f370"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "accessDays": null,
+      "askLearnerPassword": false,
+      "client": null,
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "completionTimePerPage": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "courseStartDate": "2026-10-28T17:18:46.979Z",
+      "createdAt": "2026-10-28T17:18:46.980Z",
+      "description": null,
+      "discussionsEnabled": false,
+      "enrollmentEndDate": null,
+      "enrollmentStartDate": "2026-10-28T17:18:46.979Z",
+      "forceLinearProgress": false,
+      "galleryEnabled": false,
+      "id": "eb5d0cdb-a2fc-446b-9f15-e2287a39e35f",
+      "instructorAccessEnabled": false,
+      "instructorAccessPriceInCents": null,
+      "linkedWorkbookEnabled": false,
+      "parentCourse": null,
+      "priceInCents": null,
+      "resourcesEnabled": false,
+      "sections": [
+        "c79d2f61-a51c-49da-b346-371bce3db297"
+      ],
+      "showProgress": false,
+      "showSyllabusWhileUnenrolled": false,
+      "slug": "ai-durable-skills-framework",
+      "status": "published",
+      "suggestedRetailPriceInCents": null,
+      "superquizEnabled": false,
+      "syllabusTitlesEnabled": false,
+      "title": "AI Durable Skills Framework",
+      "topicGroup": null,
+      "updatedAt": "2026-12-08T08:59:34.328Z",
+      "workbookEnabled": false,
+      "prerequisiteCourses": [],
+      "topicGroupMigrated": false,
+      "totalTime": null,
+      "appearanceBlock": null,
+      "appearanceHash": null,
+      "availableToPublic": true,
+      "certificateQuiz": null,
+      "certificateTemplateBlock": null,
+      "confirmationBlock": null,
+      "courseEndDate": null,
+      "deleted": false,
+      "displayMap": false,
+      "finalAssessment": null,
+      "freeWithRegistration": true,
+      "fulfillmentCenter": null,
+      "futurePublishDate": null,
+      "gracePeriodEndDate": null,
+      "location": null,
+      "paywallsBlock": null,
+      "sampleLesson": null,
+      "scormCollectUserDetails": false,
+      "seatsLimit": null,
+      "sessionIsTitled": false,
+      "sku": null,
+      "taxCategory": null,
+      "taxable": false,
+      "termsBlock": null,
+      "purchasable": false,
+      "allowRepurchase": false,
+      "alternativePricingRef": null,
+      "alternativePricingType": null,
+      "awardClaimingBlock": null,
+      "balanceRequirement": null,
+      "bulkPurchasingEnabled": false,
+      "discussionDisplayType": null,
+      "displayResults": false,
+      "embeddedEnabled": false,
+      "lastTierPriceInCents": null,
+      "layout": null,
+      "linkedWorkbookSkipEnabled": false,
+      "meetings": null,
+      "meetingsOverviewEnabled": false,
+      "recurrenceRule": null,
+      "prerequisiteLearningPaths": [],
+      "roster": false,
+      "seatPackages": null,
+      "seatTiers": null,
+      "backgroundAsset": null,
+      "instructors": null,
+      "legacyCohort": null,
+      "publishedAt": null,
+      "video": null,
+      "allowLiking": false,
+      "backgroundAssetTiled": false,
+      "hasChildren": false,
+      "webinarBlock": null,
+      "restartProgressEnabled": false,
+      "rosterSubmittedDate": null,
+      "webinarWebexSessionTemplate": null,
+      "customFields": null,
+      "needAddress": false,
+      "waitlistingEnabled": false,
+      "seatsLimitMet": false,
+      "waitlistCount": null,
+      "waitlistingTriggered": false,
+      "seatsAllocatedCount": 403,
+      "webinarTimeZone": null,
+      "managerTopicGroup": null,
+      "language": null,
+      "seatsLimitEnabled": false,
+      "annotationsEnabled": false,
+      "dueDate": null,
+      "dueDateDays": null,
+      "scrollingLessonsEnabled": false
+    }
+  ],
+  "bundles": [],
+  "meta": {
+    "currentPage": 1,
+    "total": 1,
+    "hasMore": false
+  },
+  "users": [],
+  "sections": [
+    {
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "course": "eb5d0cdb-a2fc-446b-9f15-e2287a39e35f",
+      "createdAt": "2026-10-28T17:18:47.017Z",
+      "generated": false,
+      "id": "c79d2f61-a51c-49da-b346-371bce3db297",
+      "lessons": [
+        "e62b8d5c-658b-4392-bac8-ca29b3e2bffa"
+      ],
+      "slug": "main",
+      "status": "published",
+      "title": "Main",
+      "updatedAt": "2026-12-01T15:27:44.822Z",
+      "parentSection": null,
+      "releaseAt": null,
+      "importId": null
+    }
+  ],
+  "lessons": [
+    {
+      "id": "e62b8d5c-658b-4392-bac8-ca29b3e2bffa",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "accessLevel": "studentsOnly",
+      "primaryType": null,
+      "section": "c79d2f61-a51c-49da-b346-371bce3db297",
+      "slug": "main",
+      "timeLength": null,
+      "title": "Main",
+      "topics": [],
+      "importedBy": null,
+      "backupExportId": null,
+      "tableImportId": null,
+      "createdAt": "2026-10-28T17:18:47.034Z",
+      "updatedAt": "2026-10-28T17:18:47.034Z",
+      "importId": null
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "08d1e2c6-1e2d-41dc-bc0c-2d4242f72792",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "0af81385-7b61-468e-92b5-9e0c1e8650cc",
+        "asset": null,
+        "firstInitial": "J.",
+        "lastInitial": "M."
+      },
+      "createdAt": "2026-12-08T06:46:45.570Z",
+      "updatedAt": "2026-12-08T06:46:45.580Z",
+      "importId": null
+    },
+    {
+      "id": "1fc6fbe1-26fc-48b8-8bdd-77402b81a051",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "d031db43-9d7d-4122-9ba6-2bb00bbc142a",
+        "asset": null,
+        "firstInitial": "S.",
+        "lastInitial": "V."
+      },
+      "createdAt": "2026-12-08T07:28:13.982Z",
+      "updatedAt": "2026-12-08T07:28:13.993Z",
+      "importId": null
+    },
+    {
+      "id": "2844a6dc-6558-4bf9-98c2-77344182807d",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "5a91a390-c278-4fc1-a3ff-79e49c249f1d",
+        "asset": null,
+        "firstInitial": "D.",
+        "lastInitial": "D."
+      },
+      "createdAt": "2026-12-08T01:55:58.942Z",
+      "updatedAt": "2026-12-08T01:55:58.950Z",
+      "importId": null
+    },
+    {
+      "id": "320ac68d-53ac-4097-b636-fe3ecf832194",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "d3d67091-ed02-409d-9f66-e68f649c6ed9",
+        "asset": null,
+        "firstInitial": "D.",
+        "lastInitial": "S."
+      },
+      "createdAt": "2026-12-07T14:10:50.979Z",
+      "updatedAt": "2026-12-07T14:10:50.989Z",
+      "importId": null
+    },
+    {
+      "id": "44bbf961-8253-4e87-b003-bd62520dac33",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "ba95ccd2-56e0-49bd-85cd-be6addd4245d",
+        "asset": null,
+        "firstInitial": "K.",
+        "lastInitial": "G."
+      },
+      "createdAt": "2026-12-08T08:35:36.507Z",
+      "updatedAt": "2026-12-08T08:35:36.517Z",
+      "importId": null
+    },
+    {
+      "id": "46265b72-24d3-4ced-959b-c53c4fbbc2ec",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "20350f58-b5b4-4dbf-8394-f47cd33abfba",
+        "asset": "https://media.thoughtindustries.com/thoughtindustries/image/upload/v1796669864/spacexaisandbox/ifcrb06thlswllymv6hd.jpg",
+        "firstInitial": "M.",
+        "lastInitial": "A."
+      },
+      "createdAt": "2026-12-07T19:01:41.869Z",
+      "updatedAt": "2026-12-07T19:01:41.881Z",
+      "importId": null
+    },
+    {
+      "id": "4b48596a-6553-4fe3-864e-405b7122b371",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "0deae66b-7213-434d-a38b-f3840f33aca9",
+        "asset": null,
+        "firstInitial": "r.",
+        "lastInitial": "l."
+      },
+      "createdAt": "2026-12-07T17:29:45.451Z",
+      "updatedAt": "2026-12-07T17:29:45.460Z",
+      "importId": null
+    },
+    {
+      "id": "546ed2fb-b55f-425b-adf2-5da79c57412c",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 80,
+      "user": {
+        "id": "a5de31d7-759a-43d2-92b6-b8927385832c",
+        "asset": null,
+        "firstInitial": "O.",
+        "lastInitial": "N."
+      },
+      "createdAt": "2026-12-07T18:24:46.428Z",
+      "updatedAt": "2026-12-07T18:24:46.439Z",
+      "importId": null
+    },
+    {
+      "id": "55868a20-df7a-4123-8732-115efd80887d",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 80,
+      "user": {
+        "id": "5399984c-156e-481d-80f9-4fa4fb47b9f2",
+        "asset": null,
+        "firstInitial": "E.",
+        "lastInitial": "M."
+      },
+      "createdAt": "2026-12-08T08:54:46.678Z",
+      "updatedAt": "2026-12-08T08:54:46.687Z",
+      "importId": null
+    },
+    {
+      "id": "746c9376-9b93-4e8c-880e-e8acf480207c",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "12e680c2-3aca-405d-89f5-a80b1f782d3c",
+        "asset": null,
+        "firstInitial": "R.",
+        "lastInitial": "C."
+      },
+      "createdAt": "2026-12-07T12:08:01.352Z",
+      "updatedAt": "2026-12-07T12:08:01.375Z",
+      "importId": null
+    },
+    {
+      "id": "784294fa-f608-482a-b4e3-c6ced29ababf",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 60,
+      "user": {
+        "id": "b1e491f4-c7cc-483f-a8e0-bc7dc40d4cea",
+        "asset": null,
+        "firstInitial": "C.",
+        "lastInitial": "T."
+      },
+      "createdAt": "2026-12-08T00:16:08.695Z",
+      "updatedAt": "2026-12-08T00:16:08.706Z",
+      "importId": null
+    },
+    {
+      "id": "7ca72da4-8fe8-4596-bbac-196e505d8db2",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "be355016-d14d-4c3b-9c18-5d8f772c293e",
+        "asset": null,
+        "firstInitial": "B.",
+        "lastInitial": "W."
+      },
+      "createdAt": "2026-12-07T17:11:46.889Z",
+      "updatedAt": "2026-12-07T17:11:46.899Z",
+      "importId": null
+    },
+    {
+      "id": "88d79ca2-042d-4e57-a619-8e19a083311c",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "363bd03d-f5b6-4d24-9800-a35b3ea8a028",
+        "asset": null,
+        "firstInitial": "S.",
+        "lastInitial": "L."
+      },
+      "createdAt": "2026-12-07T21:35:40.940Z",
+      "updatedAt": "2026-12-07T21:35:40.948Z",
+      "importId": null
+    },
+    {
+      "id": "8f2f0d80-e279-4b50-a37e-41f902431c41",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "184ecbbc-444b-4b0b-87ba-d16508253ea6",
+        "asset": null,
+        "firstInitial": "广.",
+        "lastInitial": "冯."
+      },
+      "createdAt": "2026-12-08T06:10:40.362Z",
+      "updatedAt": "2026-12-08T06:10:40.375Z",
+      "importId": null
+    },
+    {
+      "id": "9105f8c4-11dc-4957-baf2-5f52b1308479",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "89fc9f01-78e9-4027-b9e6-da8433c56876",
+        "asset": "https://media.thoughtindustries.com/thoughtindustries/image/upload/v1796629025/spacexaisandbox/mbzfvhsciylvlq7dl9bh.jpg",
+        "firstInitial": "M.",
+        "lastInitial": "H."
+      },
+      "createdAt": "2026-12-07T08:53:47.385Z",
+      "updatedAt": "2026-12-07T08:53:47.396Z",
+      "importId": null
+    },
+    {
+      "id": "b583fe3e-5c7e-4a1d-b2f1-f66298245770",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "3c265c93-50dc-4a8e-aab1-ffb16114bb8f",
+        "asset": null,
+        "firstInitial": "H.",
+        "lastInitial": "J."
+      },
+      "createdAt": "2026-12-08T03:49:42.564Z",
+      "updatedAt": "2026-12-08T03:49:42.571Z",
+      "importId": null
+    },
+    {
+      "id": "bec0e319-9685-4652-947e-725f1dc25412",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "4d0593a1-9de2-40a2-9ce9-6a58c4d313ea",
+        "asset": null,
+        "firstInitial": "J.",
+        "lastInitial": "R."
+      },
+      "createdAt": "2026-12-07T21:32:17.736Z",
+      "updatedAt": "2026-12-07T21:32:17.750Z",
+      "importId": null
+    },
+    {
+      "id": "c1167657-3497-4b10-8e11-64068845bb86",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "f64b7389-2204-4e4e-ab88-737cf0384a57",
+        "asset": null,
+        "firstInitial": "T.",
+        "lastInitial": "S."
+      },
+      "createdAt": "2026-12-07T15:44:11.110Z",
+      "updatedAt": "2026-12-07T15:44:11.117Z",
+      "importId": null
+    },
+    {
+      "id": "cc890f2b-32d8-499e-971b-3f9059893097",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "f7041b62-2be1-47c8-b6ee-3f2817f46415",
+        "asset": null,
+        "firstInitial": "J.",
+        "lastInitial": "L."
+      },
+      "createdAt": "2026-12-07T20:25:34.195Z",
+      "updatedAt": "2026-12-07T20:25:34.213Z",
+      "importId": null
+    },
+    {
+      "id": "d273fd5d-5b54-4414-b9fe-dcb9cdb84874",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "bd259274-aacb-4433-b172-4c27eb5bbad1",
+        "asset": null,
+        "firstInitial": "N.",
+        "lastInitial": "T."
+      },
+      "createdAt": "2026-12-07T12:28:06.972Z",
+      "updatedAt": "2026-12-07T12:28:06.983Z",
+      "importId": null
+    },
+    {
+      "id": "d711fe08-2e14-416f-a3fa-2d7a1ebe5b5b",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "3d9a94a7-9869-45e8-92c2-e96e1bfb6588",
+        "asset": null,
+        "firstInitial": "z.",
+        "lastInitial": "z."
+      },
+      "createdAt": "2026-12-08T03:31:43.612Z",
+      "updatedAt": "2026-12-08T03:31:43.619Z",
+      "importId": null
+    },
+    {
+      "id": "dc8e5d8f-910d-44ac-9c39-501f137cb802",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "ecc3513d-12c5-418e-bcd0-816cf7fd6b9c",
+        "asset": null,
+        "firstInitial": "p.",
+        "lastInitial": "o."
+      },
+      "createdAt": "2026-12-07T10:45:45.386Z",
+      "updatedAt": "2026-12-07T10:45:45.398Z",
+      "importId": null
+    },
+    {
+      "id": "ef9b76c3-6e0f-48f8-a408-4ed10882cec6",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "93024590-a96d-4cf5-8e50-ddae4de1bdbc",
+        "asset": null,
+        "firstInitial": "D.",
+        "lastInitial": "C."
+      },
+      "createdAt": "2026-12-08T02:41:14.136Z",
+      "updatedAt": "2026-12-08T02:41:14.145Z",
+      "importId": null
+    },
+    {
+      "id": "f816b673-8b21-4bd4-b2fb-17073a351b6e",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 80,
+      "user": {
+        "id": "a2e2a411-f20f-46ae-aef5-f3ddb21bf1fb",
+        "asset": null,
+        "firstInitial": "J.",
+        "lastInitial": "G."
+      },
+      "createdAt": "2026-12-07T15:39:23.060Z",
+      "updatedAt": "2026-12-07T15:39:23.072Z",
+      "importId": null
+    },
+    {
+      "id": "f86af92e-2c0b-4c99-983e-b17364aa2ad5",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 40,
+      "user": {
+        "id": "d60bc2ee-fff0-4c35-80a4-d2ccc7c51c1c",
+        "asset": null,
+        "firstInitial": "S.",
+        "lastInitial": "D."
+      },
+      "createdAt": "2026-12-08T01:36:53.855Z",
+      "updatedAt": "2026-12-08T01:36:53.866Z",
+      "importId": null
+    },
+    {
+      "id": "facfcd2f-4532-450a-887f-7608c3eae5b9",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 100,
+      "user": {
+        "id": "8e7b2618-7017-466a-a74a-3dd9dde9f3c2",
+        "asset": null,
+        "firstInitial": "J.",
+        "lastInitial": "B."
+      },
+      "createdAt": "2026-12-08T03:31:39.341Z",
+      "updatedAt": "2026-12-08T03:31:39.353Z",
+      "importId": null
+    },
+    {
+      "id": "fd9c8eec-53c1-4905-a5e6-41003099f370",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "6541a9aa-5f9a-4f91-bf1a-d3d50a03493a",
+      "rating": 80,
+      "user": {
+        "id": "8e8589bc-9369-46e0-a4bb-c6a5e4d12405",
+        "asset": null,
+        "firstInitial": "S.",
+        "lastInitial": "G."
+      },
+      "createdAt": "2026-12-07T13:05:49.211Z",
+      "updatedAt": "2026-12-07T13:05:49.222Z",
+      "importId": null
+    }
+  ],
+  "tags": [
+    {
+      "id": "a97dd0dd-ae6a-41ec-b589-4c3d9a6d18a9",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "importId": null,
+      "label": "Product: AI Fluency",
+      "description": null,
+      "updatedAt": "2026-10-15T04:45:36.630Z",
+      "createdAt": "2026-10-15T04:45:36.630Z",
+      "isFolder": false,
+      "idx": null,
+      "archived": false
+    }
+  ]
+}

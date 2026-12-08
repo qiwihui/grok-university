@@ -39,5 +39,23 @@
       "videos": [],
       "hasHtml": true
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop introduces Grok Bot, a team of always-on agents that work for you, through two live demos. The first builds a personal chief of staff bot that delegates to inbox, calendar, and to-do bots. The second runs an engineering team of persona bots (tech lead, backend, frontend, quality assurance or QA, and on-call) that start a feature together; a finished pull request from an earlier run shows the end result. Along the way it shows plugins, skills, Teach a task, routines, and the action settings that decide when a bot must ask first. The argument running through it is a shift from asking an agent to do tasks to delegating to persona bots that act like colleagues. In her framing, each bot has persistent memory, access to your tools, and its own computer, so work continues after you close your laptop.</p><p>This session will help you:</p><ul><li><strong>Choose how to route work</strong> through a team of bots.</li><li><strong>Choose a plugin, a skill, or Teach a task</strong> to give a bot a capability it lacks.</li><li><strong>Configure a routine</strong> with the trigger that fits the job.</li><li><strong>Predict how a bot carries a correction</strong> into its later work.</li><li><strong>Configure action settings</strong> so a bot asks before a specific sensitive action.</li><li><strong>Apply the persona model</strong> when assigning work to engineering bots.</li><li><strong>Choose where to follow a bot's code changes</strong> as it works.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Anyone starting with Grok Bot. The presenter frames the first demo as how \"anybody could use\" Grok Bot and the second as engineering, product, and development focused. She invites people who already have it installed to follow along.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Bot",
+    "Format: Recorded webinar",
+    "Function: All functions",
+    "Level: Tasking"
   ]
 }

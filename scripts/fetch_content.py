@@ -234,13 +234,83 @@ def extract_media_from_html(body: str) -> tuple[list[str], list[str], list[str]]
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cookie", default=os.environ.get("GROK_LEARN_COOKIE", ""), help="Optional session cookie for gated items")
+    parser.add_argument("--overviews-only", action="store_true", help="Only fetch/enrich courseGroups overviews and tags without overwriting raw courses/catalog")
     args = parser.parse_args()
     cookie = args.cookie.strip() or None
 
     IMG_DIR.mkdir(parents=True, exist_ok=True)
     (DATA_RAW / "courses").mkdir(parents=True, exist_ok=True)
+    (DATA_RAW / "course_groups").mkdir(parents=True, exist_ok=True)
     (DATA_NORM / "items").mkdir(parents=True, exist_ok=True)
     (DATA_NORM / "lessons").mkdir(parents=True, exist_ok=True)
+    (DATA_NORM / "overviews").mkdir(parents=True, exist_ok=True)
+
+    if args.overviews_only:
+        norm_cat = json.loads((DATA_NORM / "catalog.json").read_text("utf-8"))
+        slugs = [it["slug"] for it in norm_cat["items"]]
+
+        def fetch_cg(slug: str) -> tuple[str, dict]:
+            data = fetch_json(f"{BASE_URL}/learn/courseGroups?slug={urllib.parse.quote(slug)}", cookie=cookie)
+            atomic_write_json(DATA_RAW / "course_groups" / f"{slug}.json", strip_user_state(data))
+            return slug, data
+
+        raw_cgs: dict[str, dict] = {}
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+            for slug, data in pool.map(fetch_cg, slugs):
+                raw_cgs[slug] = data
+
+        # Collect and download any new images found inside courseTabs
+        extra_imgs: set[str] = set()
+        for data in raw_cgs.values():
+            for t in data.get("courseTabs") or []:
+                _, _, imgs = extract_media_from_html(t.get("body") or "")
+                extra_imgs.update(imgs)
+        img_map: dict[str, str] = {}
+        if extra_imgs:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+                for orig, local in pool.map(download_image, sorted(extra_imgs)):
+                    if local:
+                        img_map[orig] = local
+
+        overviews_written = 0
+        total_tabs = 0
+        for slug in slugs:
+            cg_data = raw_cgs[slug]
+            tabs_by_id = {t["id"]: t for t in (cg_data.get("courseTabs") or []) if t.get("id")}
+            tab_order = ((cg_data.get("tabsBlocks") or [{}])[0].get("tabs")) or list(tabs_by_id.keys())
+            overview_tabs = []
+            for tid in tab_order:
+                t = tabs_by_id.get(tid)
+                if not t:
+                    continue
+                body = t.get("body") or ""
+                for orig, local in img_map.items():
+                    body = body.replace(orig, local)
+                if body.strip():
+                    overview_tabs.append({"id": tid, "label": t.get("label") or tid, "html": body})
+            tags = [t.get("label") for t in (cg_data.get("tags") or []) if t.get("label")]
+
+            item_path = DATA_NORM / "items" / f"{slug}.json"
+            item_doc = json.loads(item_path.read_text("utf-8"))
+            item_doc["overviewTabs"] = overview_tabs
+            item_doc["tags"] = tags
+            atomic_write_json(item_path, item_doc)
+
+            if overview_tabs:
+                atomic_write_json(
+                    DATA_NORM / "overviews" / f"{slug}.json",
+                    {"slug": slug, "tags": tags, "tabs": overview_tabs},
+                )
+                overviews_written += 1
+                total_tabs += len(overview_tabs)
+
+        print(json.dumps({
+            "overviews_written": overviews_written,
+            "total_tabs": total_tabs,
+            "extra_images": len(img_map),
+            "catalog_stats": norm_cat["stats"],
+        }, indent=2))
+        return
 
     # 1. Fetch catalog pages
     raw_pages = []

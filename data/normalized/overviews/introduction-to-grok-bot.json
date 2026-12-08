@@ -1,0 +1,27 @@
+{
+  "slug": "introduction-to-grok-bot",
+  "tags": [
+    "Product: Grok Bot",
+    "Format: Course",
+    "Function: All functions",
+    "Level: Directing",
+    "Level: Delegating"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>A teammate for real multi-step jobs across the tools you already use.</p><p>This course will help you:</p><ul><li>Use Grok Bot to help do your job across the tools you already use.</li><li>Decide when to use a focused bot instead of a one-off chat.</li><li>Create a focused bot and connect it to where your work already lives.</li><li>Run a full task from a clear ask to a reviewed deliverable.</li><li>Save preferences, skills, and routines so repeat work does not restart blank.</li><li>Keep jobs moving with connected apps, the shared computer, and mobile.</li><li>Set allow and block rules, review approvals, and share safe habits with your team.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Knowledge workers who move work across many apps such as Slack, email, Docs, calendars, and follow-ups. They want a teammate for real multi-step jobs, not only chat answers.</p>"
+    },
+    {
+      "id": "spxbadg",
+      "label": "Earn Your Badge",
+      "html": "<p>Earns the course badge: Introduction to Grok Bot</p><p>Pass the quiz to earn it.</p>"
+    }
+  ]
+}

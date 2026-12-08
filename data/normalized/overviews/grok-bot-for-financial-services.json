@@ -1,0 +1,22 @@
+{
+  "slug": "grok-bot-for-financial-services",
+  "tags": [
+    "Product: Grok Bot",
+    "Format: Recorded webinar",
+    "Function: All functions",
+    "Level: Directing",
+    "Level: Delegating"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop shows how financial services firms build teams of analyst bots in Grok Bot while keeping regulated workflows standardized. It maps use cases across wealth, asset management, banking, insurance, and hedge funds, then draws the line between an individual’s personal bots and admin-owned Team Bots, followed by enterprise controls for regulated firms. Most of the session is a wealth management demo triggered by a bond credit-rating review: a managing director’s personal bots coordinate with governed Team Bots for client exposure and communications policy to draft advisor notes, an investment committee memo, a slide deck, and a daily 7 a.m. routine, closing with Q&amp;A on internal data connections and memory. The argument running through it is that regulated firms scale AI safely when admin-governed Team Bots own official data and compliance rules while personal bots assemble the deliverables.</p><p>This session will help you:</p><ul><li><strong>Choose whether a workflow belongs in a personal bot</strong> or an admin-governed Team Bot.</li><li><strong>Configure Team Bots for regulated steps</strong> such as verified portfolio exposure lookups and compliant client language.</li><li><strong>Apply information barriers across Team Bots</strong> so restricted groups do not share context.</li><li><strong>Combine public filings, internal ledgers, and policy checks</strong> into a tied-out investment committee memo and deck.</li><li><strong>Configure a scheduled monitoring routine</strong> that surfaces client impact only when holdings cross a threshold.</li><li><strong>Apply memory and connector practices</strong> that keep bots grounded in authoritative internal systems.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Front-, middle-, and back-office teams, advisors, analysts, and technology or compliance leads at banks, wealth and asset managers, hedge funds, and insurers who want autonomous analyst workflows under firm-wide guardrails.</p>"
+    }
+  ]
+}

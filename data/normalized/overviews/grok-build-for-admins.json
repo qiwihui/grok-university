@@ -1,0 +1,22 @@
+{
+  "slug": "grok-build-for-admins",
+  "tags": [
+    "Product: Grok Build",
+    "Format: Recorded webinar",
+    "Function: Engineering",
+    "Level: Delegating",
+    "Admin: Yes"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop shows enterprise admins how to govern agent work in Cursor and Grok Bot. It walks through the controls in this order: identity and devices, then how the organization is split into teams and groups, then which models people can use and what they can spend, then what agents are allowed to do locally, in the cloud, and in Grok Bot. It closes with where to find audit and usage data. The argument running through it is that agents need more autonomy as a company matures with AI, and admins can only grant that autonomy once guardrails make it safe.</p><p>This session will help you:</p><ul><li><strong>Choose the baseline control</strong> (privacy mode, SSO, SCIM, or MDM allowed team IDs) that meets an identity or device requirement.</li><li><strong>Apply the most-permissive rule</strong> to a user's team and group settings.</li><li><strong>Choose the model, variant, router, or spend control</strong> that meets a cost requirement.</li><li><strong>Identify which guardrail</strong> (run mode, sandbox, MCP controls, or hooks) enforces a given requirement.</li><li><strong>Choose the cloud agent or automation control</strong> that meets a network, repo, or billing requirement.</li><li><strong>Choose the Grok Bot admin control</strong> that enforces a given policy.</li><li><strong>Select the observability source</strong> that answers an admin or security question.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Admins setting up or tightening a Cursor or Grok Bot enterprise account. The presenter frames it for \"current and future admins\" and anyone interested in governance.</p>"
+    }
+  ]
+}

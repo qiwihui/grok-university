@@ -481,5 +481,21 @@
       ],
       "hasHtml": true
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This course will help you:</p><ul><li>Work with an agent by giving it clear tasks and the right context.</li><li>Use an agent to build a mental map of an unfamiliar codebase.</li><li>Break a feature into steps an agent can build and you can check.</li><li>Find and fix bugs with an agent's help.</li><li>Review and test agent-written code so quality stays high.</li><li>Customize agents with rules and skills so they follow your standards.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Developers who are starting to write code with AI agents and want a clear mental model of how models and agents work, plus practical habits for using them across the whole workflow.</p>"
+    }
+  ],
+  "tags": [
+    "Level: Directing",
+    "Format: Course"
   ]
 }

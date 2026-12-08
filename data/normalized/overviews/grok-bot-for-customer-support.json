@@ -1,0 +1,21 @@
+{
+  "slug": "grok-bot-for-customer-support",
+  "tags": [
+    "Product: Grok Bot",
+    "Format: Recorded webinar",
+    "Function: Customer support",
+    "Level: Directing"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop shows how a support team can hand ticket work to Grok Bot, an AI coworker with its own computer that keeps working after you send a message. It opens with why Grok Bot suits support work, then covers four use cases: answering tickets, alerting on tickets that need attention, answering teammates' internal questions, and improving itself. Most of the session is a live demo with a pretend airline. A small team of bots answers tickets from a Notion knowledge base, hands off what it can't answer, issues refunds in Stripe or denies them, alerts in Slack, and adds a missing answer to the knowledge base. The argument running through it is that you can trust a bot with customers gradually: start simple and read-only, keep a person approving the risky steps, and add writes as confidence grows and more bots as the work grows.</p><p>This session will help you:</p><ul><li><strong>Choose how to fill a missing integration</strong> so Grok Bot fits your support stack.</li><li><strong>Select how much control to give a bot</strong> that replies to customers or takes actions.</li><li><strong>Configure an alerting routine</strong> that keeps your team informed around the clock.</li><li><strong>Predict how a reply bot handles a request,</strong> given its knowledge base, its instructions, and who is asking.</li><li><strong>Choose the steps that close a knowledge-base gap</strong> and get a waiting ticket answered.</li><li><strong>Choose how many bots to start with</strong> and when to split work across specialists.</li><li><strong>Select the change that lowers the cost</strong> of answering simple tickets.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Support teams who want to try Grok Bot on their ticket queue. David pitches the demo at people who work in a support org and notes that you don't need to be an engineer to use bots well. A short Grok Bot overview at the start covers viewers who missed the earlier livestream sessions.</p>"
+    }
+  ]
+}

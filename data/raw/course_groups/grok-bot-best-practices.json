@@ -1,0 +1,511 @@
+{
+  "courseGroups": [
+    {
+      "rating": 97.33333333333333,
+      "allowRescheduling": false,
+      "isTemplate": false,
+      "asset": "https://media.thoughtindustries.com/thoughtindustries/image/upload/v1/course-uploads/42a39400-2a4d-4832-9f8f-d98f7eeb4b5b/ghzzxbf95b5y-SpaceXSI_Grok_Bot_Best_Practices_Learn_Card_Black_3200x1540.png",
+      "assetAltText": "",
+      "authors": null,
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "contentType": "Article",
+      "courses": [
+        "17be74fd-a7a8-4cda-b4fc-a22cbfbe729f"
+      ],
+      "createdAt": "2026-12-02T17:24:58.385Z",
+      "customFields": {
+        "product-area": [
+          "Grok Bot"
+        ]
+      },
+      "description": "20 practical tips for getting real work done with Grok Bot.",
+      "detailAsset": null,
+      "detailAssetAltText": "",
+      "displayCourse": "17be74fd-a7a8-4cda-b4fc-a22cbfbe729f",
+      "externalDetailUrl": null,
+      "externalPurchaseUrl": null,
+      "id": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "isbn": null,
+      "kind": "article",
+      "label": null,
+      "layout": null,
+      "metaDescription": null,
+      "metaTitle": null,
+      "parentCourseGroup": null,
+      "relatedCourseGroups": [],
+      "relatedQuery": null,
+      "relatedQueryLimit": null,
+      "relatedQuerySignature": null,
+      "relatedQuerySort": null,
+      "relatedShowDescription": false,
+      "relatedShowImageAsset": false,
+      "ribbon": null,
+      "slug": "grok-bot-best-practices",
+      "source": null,
+      "tabsBlock": null,
+      "tags": [
+        "febd640e-5a3b-4678-b2b5-e53439e055ef"
+      ],
+      "title": "Grok Bot Best Practices",
+      "updatedAt": "2026-12-08T08:06:08.698Z",
+      "videoAsset": null,
+      "publishDate": null,
+      "copyright": null,
+      "categories": null,
+      "archived": false,
+      "authoringClient": null,
+      "language": "en",
+      "originalSlug": null,
+      "sku": null,
+      "status": "draft",
+      "assetLibraryId": null,
+      "detailAssetLibraryId": null,
+      "testimonials": [
+        "08d32fa0-c43a-48ed-bb59-19cb81462caa",
+        "20338b85-fb51-422b-b534-7c13334b9e2b",
+        "22dcacea-9d72-41db-a751-992cbfe4f4b5",
+        "2bfe5a85-4b9c-4525-9fe4-f75f18f05cdf",
+        "2f3e4133-117c-4e9e-a87d-2824d2c79a3d",
+        "450f6c40-3741-4d29-81b6-1d090160bc88",
+        "45aad534-c320-49cc-bd6e-2be8bda5e624",
+        "68f29286-c632-4001-a558-248d98d71892",
+        "865f96c8-7c4a-45ee-90b1-eab4bcf52b7b",
+        "b18cf41e-f42a-4070-9b9e-1c64421f3ae3",
+        "cb131c89-fc8e-4828-a247-5fc818c060d9",
+        "cc546920-5bf5-4a13-90f7-aaee8ca899c0",
+        "cd2dde0d-d03d-4698-bef5-b678a0501484",
+        "f54d1ba0-6a32-406e-96bf-5c761cecfaef",
+        "ff08f50c-5702-485e-bea6-d6cd47060c75"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "accessDays": null,
+      "askLearnerPassword": false,
+      "client": null,
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "completionTimePerPage": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "courseStartDate": "2026-12-02T17:24:58.371Z",
+      "createdAt": "2026-12-02T17:24:58.372Z",
+      "description": null,
+      "discussionsEnabled": false,
+      "enrollmentEndDate": null,
+      "enrollmentStartDate": "2026-12-02T17:24:58.371Z",
+      "forceLinearProgress": false,
+      "galleryEnabled": false,
+      "id": "17be74fd-a7a8-4cda-b4fc-a22cbfbe729f",
+      "instructorAccessEnabled": false,
+      "instructorAccessPriceInCents": null,
+      "linkedWorkbookEnabled": false,
+      "parentCourse": null,
+      "priceInCents": null,
+      "resourcesEnabled": false,
+      "sections": [
+        "6f82ff07-08e8-49ec-80e0-47803cca1403"
+      ],
+      "showProgress": true,
+      "showSyllabusWhileUnenrolled": false,
+      "slug": "grok-bot-best-practices",
+      "status": "published",
+      "suggestedRetailPriceInCents": null,
+      "superquizEnabled": false,
+      "syllabusTitlesEnabled": false,
+      "title": "Grok Bot Best Practices",
+      "topicGroup": null,
+      "updatedAt": "2026-12-08T09:00:51.861Z",
+      "workbookEnabled": false,
+      "prerequisiteCourses": [],
+      "topicGroupMigrated": false,
+      "totalTime": null,
+      "appearanceBlock": null,
+      "appearanceHash": null,
+      "availableToPublic": true,
+      "certificateQuiz": null,
+      "certificateTemplateBlock": null,
+      "confirmationBlock": null,
+      "courseEndDate": null,
+      "deleted": false,
+      "displayMap": false,
+      "finalAssessment": null,
+      "freeWithRegistration": false,
+      "fulfillmentCenter": null,
+      "futurePublishDate": null,
+      "gracePeriodEndDate": null,
+      "location": null,
+      "paywallsBlock": null,
+      "sampleLesson": null,
+      "scormCollectUserDetails": false,
+      "seatsLimit": null,
+      "sessionIsTitled": false,
+      "sku": null,
+      "taxCategory": null,
+      "taxable": false,
+      "termsBlock": null,
+      "purchasable": false,
+      "allowRepurchase": false,
+      "alternativePricingRef": null,
+      "alternativePricingType": null,
+      "awardClaimingBlock": null,
+      "balanceRequirement": null,
+      "bulkPurchasingEnabled": false,
+      "discussionDisplayType": null,
+      "displayResults": false,
+      "embeddedEnabled": false,
+      "lastTierPriceInCents": null,
+      "layout": null,
+      "linkedWorkbookSkipEnabled": false,
+      "meetings": null,
+      "meetingsOverviewEnabled": false,
+      "recurrenceRule": null,
+      "prerequisiteLearningPaths": [],
+      "roster": false,
+      "seatPackages": [],
+      "seatTiers": [],
+      "backgroundAsset": null,
+      "instructors": null,
+      "legacyCohort": null,
+      "publishedAt": null,
+      "video": null,
+      "allowLiking": false,
+      "backgroundAssetTiled": false,
+      "hasChildren": false,
+      "webinarBlock": null,
+      "restartProgressEnabled": false,
+      "rosterSubmittedDate": null,
+      "webinarWebexSessionTemplate": null,
+      "customFields": null,
+      "needAddress": false,
+      "waitlistingEnabled": false,
+      "seatsLimitMet": false,
+      "waitlistCount": null,
+      "waitlistingTriggered": false,
+      "seatsAllocatedCount": 301,
+      "webinarTimeZone": null,
+      "managerTopicGroup": null,
+      "language": null,
+      "seatsLimitEnabled": false,
+      "annotationsEnabled": false,
+      "dueDate": null,
+      "dueDateDays": null,
+      "scrollingLessonsEnabled": false
+    }
+  ],
+  "bundles": [],
+  "meta": {
+    "currentPage": 1,
+    "total": 1,
+    "hasMore": false
+  },
+  "users": [],
+  "sections": [
+    {
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "course": "17be74fd-a7a8-4cda-b4fc-a22cbfbe729f",
+      "createdAt": "2026-12-02T17:24:58.408Z",
+      "generated": false,
+      "id": "6f82ff07-08e8-49ec-80e0-47803cca1403",
+      "lessons": [
+        "2e013362-c812-4685-a8ea-38833c633c98"
+      ],
+      "slug": "main",
+      "status": "published",
+      "title": "Main",
+      "updatedAt": "2026-12-03T19:39:39.619Z",
+      "parentSection": null,
+      "releaseAt": null,
+      "importId": null
+    }
+  ],
+  "lessons": [
+    {
+      "id": "2e013362-c812-4685-a8ea-38833c633c98",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "accessLevel": "studentsOnly",
+      "primaryType": null,
+      "section": "6f82ff07-08e8-49ec-80e0-47803cca1403",
+      "slug": "main",
+      "timeLength": null,
+      "title": "Main",
+      "topics": [],
+      "importedBy": null,
+      "backupExportId": null,
+      "tableImportId": null,
+      "createdAt": "2026-12-02T17:24:58.424Z",
+      "updatedAt": "2026-12-02T17:24:58.424Z",
+      "importId": null
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "08d32fa0-c43a-48ed-bb59-19cb81462caa",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "50c7739f-1c1d-42ad-a602-8c97d55e7339",
+        "asset": null,
+        "firstInitial": "N.",
+        "lastInitial": "V."
+      },
+      "createdAt": "2026-12-07T13:01:46.344Z",
+      "updatedAt": "2026-12-07T13:01:46.354Z",
+      "importId": null
+    },
+    {
+      "id": "20338b85-fb51-422b-b534-7c13334b9e2b",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "9740142f-386c-4c2e-bb7e-b1402d8ca53b",
+        "asset": null,
+        "firstInitial": "a.",
+        "lastInitial": "S."
+      },
+      "createdAt": "2026-12-07T20:40:42.661Z",
+      "updatedAt": "2026-12-07T20:40:42.670Z",
+      "importId": null
+    },
+    {
+      "id": "22dcacea-9d72-41db-a751-992cbfe4f4b5",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 80,
+      "user": {
+        "id": "009f769b-764d-49d6-957e-9bafc50df32a",
+        "asset": null,
+        "firstInitial": "M.",
+        "lastInitial": "D."
+      },
+      "createdAt": "2026-12-07T23:55:36.208Z",
+      "updatedAt": "2026-12-07T23:55:36.216Z",
+      "importId": null
+    },
+    {
+      "id": "2bfe5a85-4b9c-4525-9fe4-f75f18f05cdf",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "fa396447-68ec-4488-abf2-ec1fd63db9a3",
+        "asset": null,
+        "firstInitial": "A.",
+        "lastInitial": "v."
+      },
+      "createdAt": "2026-12-07T14:53:11.824Z",
+      "updatedAt": "2026-12-07T14:53:11.836Z",
+      "importId": null
+    },
+    {
+      "id": "2f3e4133-117c-4e9e-a87d-2824d2c79a3d",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "46386371-8c0f-4c28-beec-8d7b5abb3d82",
+        "asset": null,
+        "firstInitial": "S.",
+        "lastInitial": "J."
+      },
+      "createdAt": "2026-12-07T22:57:57.575Z",
+      "updatedAt": "2026-12-07T22:57:57.586Z",
+      "importId": null
+    },
+    {
+      "id": "450f6c40-3741-4d29-81b6-1d090160bc88",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "30e879fd-58c4-40d5-bf03-a6e9828f8360",
+        "asset": null,
+        "firstInitial": "A.",
+        "lastInitial": "K."
+      },
+      "createdAt": "2026-12-08T08:06:08.676Z",
+      "updatedAt": "2026-12-08T08:06:08.685Z",
+      "importId": null
+    },
+    {
+      "id": "45aad534-c320-49cc-bd6e-2be8bda5e624",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "f05ca781-54d8-4baf-83ad-ca85e55973d1",
+        "asset": null,
+        "firstInitial": "R.",
+        "lastInitial": "L."
+      },
+      "createdAt": "2026-12-08T02:41:01.489Z",
+      "updatedAt": "2026-12-08T02:41:01.500Z",
+      "importId": null
+    },
+    {
+      "id": "68f29286-c632-4001-a558-248d98d71892",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "994f04ec-0a7e-4e92-b792-ac9f7eeea754",
+        "asset": null,
+        "firstInitial": "F.",
+        "lastInitial": "C."
+      },
+      "createdAt": "2026-12-07T19:56:32.625Z",
+      "updatedAt": "2026-12-07T19:56:32.637Z",
+      "importId": null
+    },
+    {
+      "id": "865f96c8-7c4a-45ee-90b1-eab4bcf52b7b",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "cf19d8e9-7f87-45ee-884a-d7814bf11543",
+        "asset": null,
+        "firstInitial": "D.",
+        "lastInitial": "L."
+      },
+      "createdAt": "2026-12-07T23:31:44.993Z",
+      "updatedAt": "2026-12-07T23:31:45.004Z",
+      "importId": null
+    },
+    {
+      "id": "b18cf41e-f42a-4070-9b9e-1c64421f3ae3",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "a76357a3-eb22-4200-96fa-b1432cf8cf72",
+        "asset": "https://media.thoughtindustries.com/thoughtindustries/image/upload/v1796662767/spacexaisandbox/jxiselmfo8xahmsm4w0k.jpg",
+        "firstInitial": "M.",
+        "lastInitial": "W."
+      },
+      "createdAt": "2026-12-08T01:00:07.408Z",
+      "updatedAt": "2026-12-08T01:00:07.424Z",
+      "importId": null
+    },
+    {
+      "id": "cb131c89-fc8e-4828-a247-5fc818c060d9",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "881e1d8b-8d08-4917-b6b3-10ef879938b0",
+        "asset": null,
+        "firstInitial": "J.",
+        "lastInitial": "F."
+      },
+      "createdAt": "2026-12-08T05:47:38.506Z",
+      "updatedAt": "2026-12-08T05:47:38.517Z",
+      "importId": null
+    },
+    {
+      "id": "cc546920-5bf5-4a13-90f7-aaee8ca899c0",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "a5d3d45c-b39e-4a77-855a-eb5d4dcf0b23",
+        "asset": null,
+        "firstInitial": "W.",
+        "lastInitial": "A."
+      },
+      "createdAt": "2026-12-08T08:00:32.225Z",
+      "updatedAt": "2026-12-08T08:00:32.236Z",
+      "importId": null
+    },
+    {
+      "id": "cd2dde0d-d03d-4698-bef5-b678a0501484",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "4f0c15e9-a4b1-4cc4-ac6c-a22feb26a6ad",
+        "asset": "https://media.thoughtindustries.com/thoughtindustries/image/upload/v1796649265/spacexaisandbox/l9kxc7c7repk8nvuj3me.jpg",
+        "firstInitial": "R.",
+        "lastInitial": "E."
+      },
+      "createdAt": "2026-12-07T13:45:24.201Z",
+      "updatedAt": "2026-12-07T13:45:24.212Z",
+      "importId": null
+    },
+    {
+      "id": "f54d1ba0-6a32-406e-96bf-5c761cecfaef",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 80,
+      "user": {
+        "id": "ac60a275-3d8a-4d93-a7a9-8745e886f3e3",
+        "asset": null,
+        "firstInitial": "P.",
+        "lastInitial": "W."
+      },
+      "createdAt": "2026-12-05T12:32:36.531Z",
+      "updatedAt": "2026-12-05T12:32:36.546Z",
+      "importId": null
+    },
+    {
+      "id": "ff08f50c-5702-485e-bea6-d6cd47060c75",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "approved": true,
+      "body": null,
+      "courseGroup": "3d549087-eae9-40dd-bfc2-f92000dc4cb9",
+      "rating": 100,
+      "user": {
+        "id": "060d50db-b2c6-4c2d-bfcf-7e6b9f8941dd",
+        "asset": null,
+        "firstInitial": "J.",
+        "lastInitial": "T."
+      },
+      "createdAt": "2026-12-07T16:06:48.853Z",
+      "updatedAt": "2026-12-07T16:06:48.873Z",
+      "importId": null
+    }
+  ],
+  "tags": [
+    {
+      "id": "febd640e-5a3b-4678-b2b5-e53439e055ef",
+      "company": "42a39400-2a4d-4832-9f8f-d98f7eeb4b5b",
+      "importId": null,
+      "label": "Product: Grok Bot",
+      "description": null,
+      "updatedAt": "2026-10-15T04:44:30.321Z",
+      "createdAt": "2026-10-15T04:44:30.321Z",
+      "isFolder": false,
+      "idx": null,
+      "archived": false
+    }
+  ]
+}

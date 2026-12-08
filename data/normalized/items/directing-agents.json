@@ -117,5 +117,28 @@
       "videos": [],
       "hasHtml": false
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This course will help you:</p><ul><li>Choose your next agent task from a recent win, so every new habit pays off in your own repository.</li><li>Give each agent only the context it needs, so it finds the right files on the first try.</li><li>Turn an instruction you repeat into a shared project skill and rules, so you stop re-explaining your standards.</li><li>Connect only the MCP servers your workflow needs, so every agent uses your tools the same way.</li><li>Split 1 task across parallel agents and review 1 combined result, so you stop waiting on each step.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>This course serves developers who use Grok Build every day. Tech leads and engineering managers get the most from the team practice on shared skills, rules, and plugins.</p>"
+    },
+    {
+      "id": "spxbadg",
+      "label": "Earn Your Badge",
+      "html": "<p>Earns the course badge: Directing Agents</p><p>Pass the quiz to earn it.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Build",
+    "Format: Course",
+    "Level: Directing",
+    "Function: Engineering"
   ]
 }

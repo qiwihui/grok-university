@@ -1,0 +1,21 @@
+{
+  "slug": "spacexsi-for-higher-education",
+  "tags": [
+    "產品：Grok Bot",
+    "形式：線上研討會錄影",
+    "職能：所有職能",
+    "層級：指導執行"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "課程說明",
+      "html": "<p>這場工作坊展示大專院校各部門團隊如何整合運用 Grok 模型、Grok Bot、Grok Voice API 與 Grok Build。在簡要介紹 SpaceXSI 平台後，講者會在一個範例大學入口網站中進行實作，透過學生事務管理機器人分流家長與學生來信，並平行委派給助學金、招生、無障礙支援與補助計畫機器人處理。現場示範涵蓋視覺與程式碼層級的 ADA 網站合規稽核、每月補助報告、服務台 Webhook、由 Grok Voice 以英語和西班牙語接聽的宿舍報修電話，以及回傳網站修復截圖的 Grok Build 雲端代理。貫穿全場的核心觀點在於：只要為機器人配備專屬電腦並連接校內工具，精簡的大學團隊無需額外人力，就能從容因應學生支援需求與週期性的合規作業。</p><p>本場次將協助你：</p><ul><li><strong>評估 Grok、Grok Bot、Grok Build 與 Grok Voice API 的適用場景</strong>，規劃在各校內部門中的分工。</li><li><strong>規劃管理機器人（manager bot）的架構</strong>，將任務平行委派給助學金、無障礙支援與補助報告機器人。</li><li><strong>針對敏感回覆設定核准規則</strong>，確保涉及助學金或學生紀錄的訊息必須經由教職員審核。</li><li><strong>設定週期性合規檢查作業</strong>，同時檢測實際渲染頁面與前端程式碼中的 ADA 無障礙問題。</li><li><strong>在機器人需要學習校內專屬入口網站的操作時，運用遠端桌面控制或「教授任務（Teach a task）」功能</strong>。</li><li><strong>將網頁表單與 Grok Voice 來電連接至 Grok Build 雲端代理</strong>，讓回報的網站問題能直接轉化為經過審查的提取請求（pull request）。</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "適合對象",
+      "html": "<p>希望在各部門間節省作業時間的大專院校教職員、行政人員、學生事務團隊與校園資訊主管。講者也提到，同步參與學習的學生同樣能將這套機器人工作流程應用於自己的專題與課業研究中。</p>"
+    }
+  ]
+}

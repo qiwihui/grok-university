@@ -39,5 +39,23 @@
       "videos": [],
       "hasHtml": true
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop shows how campus teams use Grok models, Grok Bot, the Grok Voice API, and Grok Build together across university departments. After a brief tour of the SpaceXSI platform, the presenter works inside a sample university portal with a student services manager bot that triages parent and student emails and delegates in parallel to financial aid, admissions, accessibility, and grant bots. Live demos walk through a visual and code-level ADA website audit, a monthly grant report, a help-desk webhook, a housing repair phone call handled in English and Spanish by Grok Voice, and Grok Build cloud agents that return screenshots of website fixes. The argument running through it is that giving bots their own computers and connected campus tools lets small university teams keep up with student support and recurring compliance work without extra headcount.</p><p>This session will help you:</p><ul><li><strong>Choose where Grok, Grok Bot, Grok Build, and the Grok Voice API fit</strong> across campus departments.</li><li><strong>Organize a manager bot</strong> that delegates parallel work to financial aid, accessibility, and grant-reporting bots.</li><li><strong>Configure approval rules on sensitive replies</strong> so messages about financial aid or student records require staff review.</li><li><strong>Configure a recurring compliance routine</strong> that inspects both rendered pages and front-end code for ADA issues.</li><li><strong>Apply remote desktop control or Teach a task</strong> when a bot needs to learn an internal campus portal.</li><li><strong>Connect web forms and Grok Voice calls to Grok Build cloud agents</strong> so reported website issues come back as reviewed pull requests.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>University and college staff, administrators, student services teams, and campus IT leaders looking to save time across departments. The presenter notes that students following along can apply the same bot workflows to their own projects and studies.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Bot",
+    "Format: Recorded webinar",
+    "Function: All functions",
+    "Level: Directing"
   ]
 }

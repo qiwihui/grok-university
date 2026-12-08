@@ -1,0 +1,22 @@
+{
+  "slug": "grok-bot-for-admins",
+  "tags": [
+    "產品：Grok Bot",
+    "形式：錄播研討會",
+    "職能：所有職能",
+    "層級：授權委派",
+    "管理員：是"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "課程說明",
+      "html": "<p>這場工作坊將帶領企業管理員深入了解 Grok Bot 在雲端的運作方式，以及如何搭配合適的防護機制進行部署推廣。開場先簡短介紹端到端的機器人工作流程，接著說明架構的三個組成部分：精簡桌面與行動用戶端、每位使用者專屬隔離的 Linux 虛擬機，以及零資料保留的代理執行架構（agent harness）。隨後內容涵蓋 MCP 工具權限、本機執行、網路允許清單、團隊規則、Auto-review、Inference Hooks、用於 VPN 與 EDR 工具的虛擬機設定腳本、OpenTelemetry 匯出、搭配 SCIM 群組與預設團隊機器人（Team Bots）的分階段推廣，以及用量與支出分析，最後則是 Q&amp;A 問答時間。貫穿整場的核心理念是：只要事先訂定明確的工具、網路與審查政策，管理員就能放心地將共用機器人交給非工程團隊，安全執行真實的工作流程。</p><p>本場次將協助你：</p><ul><li><strong>釐清 Grok Bot 如何分配運作工作</strong>於精簡用戶端、每位使用者專屬雲端虛擬機與代理執行架構之間。</li><li><strong>選擇合適的防護機制</strong>（MCP 工具控管、本機執行、網路允許清單、團隊規則、Auto-review 或 Inference Hooks）來落實政策。</li><li><strong>設定雲端虛擬機安全性與資料保留</strong>，包含開機設定腳本、批次虛擬機操作、OpenTelemetry 匯出與 Admin API。</li><li><strong>規劃團隊推廣順序</strong>，從試點或 SCIM 群組逐步擴展至全組織邀請與部門預設的團隊機器人（Team Bots）。</li><li><strong>掌握團隊機器人（Team Bot）如何處理記憶與權限</strong>，包含在共用 Slack 頻道與私訊中的運作差異。</li><li><strong>選用適當的用量或支出控管機制</strong>，以追蹤自動化程度並強制執行團隊、群組或使用者的額度上限。</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "適合對象",
+      "html": "<p>負責在組織內推廣或治理 Grok Bot 的 IT 管理員、資安團隊與工作區擁有者。講者重點聚焦於企業級控管、試點推廣，以及與部門主管合作推動共用團隊機器人（Team Bots）。</p>"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "grok-bot-for-admins",
+  "tags": [
+    "产品：Grok Bot",
+    "形式：录播研讨会",
+    "职能：全职能",
+    "级别：任务委派",
+    "管理员：是"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "课程说明",
+      "html": "<p>本研讨会面向企业管理员，系统讲解 Grok Bot 在云端的工作原理以及如何在完善的护栏下落地部署。开篇简要演示端到端的机器人工作流，随后剖析架构的三个核心组成部分：桌面端与移动端瘦客户端、每位用户专属的隔离 Linux 虚拟机，以及零数据留存的智能体运行框架（agent harness）。在此基础上，课程深入涵盖 MCP 工具权限、本地执行、网络允许列表、团队规则、Auto-review、Inference Hooks、用于配置 VPN 与 EDR 工具的虚拟机初始化脚本、OpenTelemetry 导出、基于 SCIM 分组与默认 Team Bots 的分阶段上线，以及用量与费用分析，最后设有 Q&amp;A 问答环节。贯穿全场的观点是：预先制定清晰的工具、网络与审查策略，管理员即可放心地为非工程团队提供共享机器人，安全运行真实业务工作流。</p><p>本场分享将帮助你：</p><ul><li><strong>理清 Grok Bot 的职责划分</strong>，掌握瘦客户端、每用户云端虚拟机与智能体运行框架之间的协作方式。</li><li><strong>选择合适的护栏机制</strong>（MCP 工具管控、本地执行、网络允许列表、团队规则、Auto-review 或 Inference Hooks）以落地安全策略。</li><li><strong>配置云端虚拟机安全与数据留存</strong>，熟练运用启动初始化脚本、批量虚拟机操作、OpenTelemetry 导出及 Admin API。</li><li><strong>规划团队分阶段上线路径</strong>，从试点或 SCIM 分组逐步扩展至全组织邀请与部门默认 Team Bots。</li><li><strong>预判 Team Bot 的记忆与权限处理机制</strong>，掌握其在共享 Slack 频道与私信中的行为边界。</li><li><strong>选用恰当的用量与预算控制方案</strong>，追踪自动化水平并对团队、分组或个人实施限额管控。</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "适合人群",
+      "html": "<p>面向在组织内推行或治理 Grok Bot 的 IT 管理员、安全团队及工作区负责人。主讲人重点聚焦企业级管控、试点上线以及与各部门负责人协作共建共享 Team Bots。</p>"
+    }
+  ]
+}

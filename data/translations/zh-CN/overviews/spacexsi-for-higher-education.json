@@ -1,0 +1,21 @@
+{
+  "slug": "spacexsi-for-higher-education",
+  "tags": [
+    "产品：Grok Bot",
+    "形式：录播研讨会",
+    "职能：所有职能",
+    "级别：指导"
+  ],
+  "tabs": [
+    {
+      "id": "spxdesc",
+      "label": "课程简介",
+      "html": "<p>本场研讨会展示高校各部门的校园团队如何协同使用 Grok 模型、Grok Bot、Grok Voice API 和 Grok Build。在简要介绍 SpaceXSI 平台后，主讲人在一个示例高校门户中展开演示：由学生服务管理 Bot 负责分拣家长与学生邮件，并并行委派给助学金、招生、无障碍合规和经费资助机器人处理。现场演示涵盖了视觉与代码级的 ADA 网站无障碍审计、月度资助经费报告、服务台 Webhook、由 Grok Voice 以英语和西班牙语接听处理的宿舍报修电话，以及能返回网站修复截图的 Grok Build 云端智能体。贯穿全程的核心观点是：为机器人配备独立电脑并连接校园工具，能让精干的高校团队在不增加人手的情况下，高效承接学生支持和周期性合规工作。</p><p>本节课程将帮助你：</p><ul><li><strong>明确 Grok、Grok Bot、Grok Build 与 Grok Voice API 在校园各部门的适用定位</strong>。</li><li><strong>组织协调管理 Bot</strong>，向助学金、无障碍合规和经费报告机器人并行委派工作。</li><li><strong>为敏感回复配置审批规则</strong>，使涉及助学金或学生档案的信息必须经教职人员审核。</li><li><strong>配置周期性合规例程</strong>，同时检查渲染页面与前端代码中的 ADA 问题。</li><li><strong>使用远程桌面控制或 Teach a task</strong>，帮助机器人学习内部校园门户的操作流程。</li><li><strong>将 Web 表单和 Grok Voice 通话接入 Grok Build 云端智能体</strong>，让上报的网站问题最终以经过审查的 Pull Request 形式交付。</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "适合人群",
+      "html": "<p>希望在各部门间节省时间的高校教职员工、行政管理人员、学生服务团队以及校园 IT 负责人。主讲人也指出，跟随学习的学生同样可以将这套机器人工作流应用到自己的项目与学业中。</p>"
+    }
+  ]
+}

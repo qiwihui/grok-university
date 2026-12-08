@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify built static site in dist/ for link integrity, embeds, assets, and HTTP 200 responses."""
+"""Verify built static site in dist/ for link integrity, dashboards, overviews, assets, and HTTP 200 responses."""
 
 from __future__ import annotations
 
@@ -40,10 +40,21 @@ def verify_files() -> list[str]:
     for lang in LANGS:
         if not (DIST / lang / "index.html").is_file():
             errs.append(f"missing catalog page: /{lang}/index.html")
+        dash_p = DIST / lang / "dashboard" / "index.html"
+        if not dash_p.is_file():
+            errs.append(f"missing dashboard page: /{lang}/dashboard/index.html")
+        elif 'id="groku-manifest"' not in dash_p.read_text("utf-8"):
+            errs.append(f"dashboard missing groku-manifest: /{lang}/dashboard/index.html")
+
         for it in norm_cat["items"]:
             slug = it["slug"]
-            if not (DIST / lang / slug / "index.html").is_file():
+            course_p = DIST / lang / slug / "index.html"
+            if not course_p.is_file():
                 errs.append(f"missing course page: /{lang}/{slug}/index.html")
+            elif it["kind"] != "article":
+                ctxt = course_p.read_text("utf-8")
+                if "course-overview-hero" not in ctxt:
+                    errs.append(f"course page missing overview hero: /{lang}/{slug}/index.html")
             for lt in it["lessonTitles"]:
                 if lt["access"] == "open":
                     lp = DIST / lang / slug / lt["slug"] / "index.html"
@@ -55,13 +66,16 @@ def verify_files() -> list[str]:
         txt = hf.read_text("utf-8")
         if "<title>" not in txt:
             errs.append(f"{hf}: missing <title>")
-        for href in re.findall(r'href="(/[^"#?]+)"', txt):
+        for raw_href in re.findall(r'href="(/[^"]*)"', txt):
+            href = raw_href.split("#", 1)[0].split("?", 1)[0]
+            if not href or href == "/":
+                continue
             rel = href.lstrip("/")
             target = DIST / rel
             if href.endswith("/"):
                 target = DIST / rel / "index.html"
             if not target.exists():
-                errs.append(f"{hf.relative_to(DIST)}: broken internal href {href}")
+                errs.append(f"{hf.relative_to(DIST)}: broken internal href {raw_href}")
         for src in re.findall(r'src="(/assets/[^"]+)"', txt):
             target = DIST / src.lstrip("/")
             if not target.is_file():
@@ -86,10 +100,17 @@ def verify_http() -> list[str]:
             "/zh-TW/",
             "/ja/",
             "/ko/",
+            "/en/dashboard/",
+            "/zh-CN/dashboard/",
+            "/zh-TW/dashboard/",
+            "/ja/dashboard/",
+            "/ko/dashboard/",
+            "/zh-CN/meet-grok-bot-your-team-of-ai-agents/",
+            "/en/meet-grok-bot-your-team-of-ai-agents/",
             "/zh-CN/ai-foundations/",
+            "/zh-CN/ai-foundations/intro-to-ai-models/",
             "/zh-CN/grok-bot-best-practices/",
             "/ja/cloud-agents-and-automations-building-a-self-driving-codebase/",
-            "/ko/grok-bot-for-customer-support/",
             "/assets/style.css",
             "/assets/app.js",
         ]

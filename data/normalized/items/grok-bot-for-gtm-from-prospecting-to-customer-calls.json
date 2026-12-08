@@ -39,5 +39,23 @@
       "videos": [],
       "hasHtml": true
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop shows how one go-to-market (GTM) seller runs her week on Grok Bot. She walks through her set of bots, each with its own job: a chief of staff for inbox and call prep, a prospecting bot, a slides bot, an engineer bot for technical questions, a forecast bot that updates Salesforce, and a customer expert per account. Most of them are shown live. From 19:07 on, the session is mostly Q&amp;A on how to organize bots, what access to give them, how to teach them a workflow, and how often routines should run. The argument running through it is that you should treat each bot like a specialized teammate: give it the tools it needs, show it how you work, and let it work asynchronously while you're on calls or away from your desk.</p><p>This session will help you:</p><ul><li><strong>Choose whether a task goes to the chief of staff</strong> or a specialized bot.</li><li><strong>Choose how to automate a recurring task</strong> with skills and routines.</li><li><strong>Select how to give a bot access</strong> to the tools a task needs.</li><li><strong>Apply demonstration and coaching</strong> to improve a bot's skill.</li><li><strong>Choose the specialized GTM bot</strong> that fits a sales task.</li><li><strong>Choose how to speed up a bot</strong> that is working through a many-part task.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>GTM and enterprise sales teams, and other knowledge workers who haven't had the kind of asynchronous agents engineers use with Grok Build. The presenter says those agents \"didn't really feel accessible to people like me or people like you\" before Grok Bot.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Bot",
+    "Format: Recorded webinar",
+    "Function: Sales",
+    "Level: Directing"
   ]
 }

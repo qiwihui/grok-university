@@ -39,5 +39,23 @@
       "videos": [],
       "hasHtml": true
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop shows how enterprise teams delegate everyday work across departments to Grok Bot. Using a pretend airline, the presenter builds a competitive intelligence bot, promotes it to a director that coordinates three specialist bots, and records a daily fare check on its cloud computer with Teach a task. Next, a Grok Voice support line takes a live call, switches to Spanish, and hands the ticket to a support bot that launches a Grok Build cloud agent to reproduce the checkout bug, add a test, and open a pull request with screenshots. It closes with connected sales tools (Granola, Clay, and Gong), shared bots like Hagglebot, and Q&amp;A. The argument running through it is that bots work best when you hire them for clear roles, let a lead bot filter noise into a scheduled digest, and keep approvals and credentials under your control.</p><p>This session will help you:</p><ul><li><strong>Choose which jobs to hand to bots first</strong> across inbox triage, operations, support, engineering, and sales.</li><li><strong>Organize a director bot and specialist bots</strong> so daily checks roll up into one summary unless something urgent breaks.</li><li><strong>Apply Teach a task and secure sign-in</strong> so a bot learns a browser workflow without passwords pasted into chat.</li><li><strong>Configure a routine</strong> that adapts a recorded task across changing inputs on a set schedule.</li><li><strong>Connect Grok Voice, webhooks, and Grok Build cloud agents</strong> to turn a support call into a tested pull request.</li><li><strong>Select approval and draft settings</strong> so new routines and customer replies wait for your sign-off.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Department leads, operations, support, and go-to-market teams, and technical champions rolling out Grok Bot across a company. The presenter notes that the same patterns apply whether you work in a large enterprise, a startup, or a one-person team.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Bot",
+    "Format: Recorded webinar",
+    "Function: All functions",
+    "Level: Directing"
   ]
 }

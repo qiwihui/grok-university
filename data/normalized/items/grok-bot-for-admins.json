@@ -39,5 +39,24 @@
       "videos": [],
       "hasHtml": true
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop walks enterprise admins through how Grok Bot works in the cloud and how to roll it out with the right guardrails. It opens with a short look at end-to-end bot workflows, then explains the three parts of the architecture: thin desktop and mobile clients, each user’s isolated Linux virtual machine, and the zero-data-retention agent harness. From there it covers MCP tool permissions, local execution, network allowlists, team rules, Auto-review, Inference Hooks, VM setup scripts for VPN and EDR tools, OpenTelemetry exports, phased rollouts with SCIM groups and default Team Bots, and usage and spend analytics, followed by Q&amp;A. The argument running through it is that setting clear tool, network, and review policies up front lets admins give non-engineering teams shared bots that run real workflows safely.</p><p>This session will help you:</p><ul><li><strong>Identify how Grok Bot splits work</strong> across thin clients, per-user cloud VMs, and the agent harness.</li><li><strong>Choose the guardrail</strong> (MCP tool controls, local execution, network allowlist, team rules, Auto-review, or Inference Hooks) that enforces a policy.</li><li><strong>Configure cloud VM security and retention</strong> with boot setup scripts, bulk VM actions, OpenTelemetry exports, and the Admin API.</li><li><strong>Sequence a team rollout</strong> from pilot or SCIM groups to org-wide invites and department-default Team Bots.</li><li><strong>Predict how a Team Bot handles memory and permissions</strong> across shared Slack channels and direct messages.</li><li><strong>Select the usage or spend control</strong> that tracks automation levels and enforces team, group, or user limits.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>IT administrators, security teams, and workspace owners rolling out or governing Grok Bot for an organization. The presenters focus on enterprise controls, pilot rollouts, and partnering with department leads on shared Team Bots.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Bot",
+    "Format: Recorded webinar",
+    "Function: All functions",
+    "Level: Delegating",
+    "Admin: Yes"
   ]
 }

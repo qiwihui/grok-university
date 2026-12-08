@@ -108,41 +108,147 @@
     }
   }
 
-  // 8. Lesson completion tracker in localStorage
+  // Shared storage helpers for Dashboard, Overviews, and Lessons
+  function isLessonDone(key) {
+    return localStorage.getItem("groku-done:" + key) === "1";
+  }
+
+  function getSavedMap() {
+    try {
+      return JSON.parse(localStorage.getItem("groku-saved") || "{}") || {};
+    } catch (_e) {
+      return {};
+    }
+  }
+
+  function setSaved(slug, val) {
+    var m = getSavedMap();
+    if (val) m[slug] = 1;
+    else delete m[slug];
+    localStorage.setItem("groku-saved", JSON.stringify(m));
+  }
+
+  function getRecentList() {
+    try {
+      var arr = JSON.parse(localStorage.getItem("groku-recent") || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_e) {
+      return [];
+    }
+  }
+
+  function recordVisit(courseSlug, lessonSlug) {
+    if (!courseSlug) return;
+    var list = getRecentList().filter(function (item) {
+      return item && item.courseSlug !== courseSlug;
+    });
+    list.unshift({ courseSlug: courseSlug, lessonSlug: lessonSlug || "", ts: Date.now() });
+    localStorage.setItem("groku-recent", JSON.stringify(list.slice(0, 30)));
+  }
+
+  // Record lesson/article visits automatically
   var completeBtn = document.querySelector("[data-complete-key]");
+  if (completeBtn) {
+    var ck = completeBtn.getAttribute("data-complete-key") || "";
+    var parts = ck.split("/");
+    if (parts.length === 2) recordVisit(parts[0], parts[1]);
+  }
+
+  // 8. Save / Bookmark toggle buttons
+  function syncSaveButtons() {
+    var saved = getSavedMap();
+    document.querySelectorAll("[data-save-slug]").forEach(function (btn) {
+      var slug = btn.getAttribute("data-save-slug");
+      var on = !!saved[slug];
+      btn.classList.toggle("saved", on);
+      var saveLbl = btn.getAttribute("data-save-label") || "Save";
+      var savedLbl = btn.getAttribute("data-saved-label") || "Saved";
+      btn.textContent = (on ? "★ " : "☆ ") + (on ? savedLbl : saveLbl);
+    });
+  }
+  syncSaveButtons();
+  document.querySelectorAll("[data-save-slug]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var slug = btn.getAttribute("data-save-slug");
+      var saved = getSavedMap();
+      setSaved(slug, !saved[slug]);
+      syncSaveButtons();
+    });
+  });
+
+  // 9. Lesson & Course Overview progress bars + dynamic Start/Continue CTA
   function renderProgress() {
     var items = document.querySelectorAll(".syllabus-item[data-lesson-key]");
-    if (!items.length) return;
-    var doneCount = 0;
-    items.forEach(function (li) {
-      var k = li.getAttribute("data-lesson-key");
-      var isDone = localStorage.getItem("groku-done:" + k) === "1";
-      li.classList.toggle("done", isDone);
-      var dot = li.querySelector(".syllabus-dot");
-      if (dot && isDone) dot.textContent = "✓";
-      else if (dot) dot.textContent = "";
-      if (isDone) doneCount++;
-    });
-    var fill = document.querySelector(".progress-bar-fill");
-    if (fill) fill.style.width = Math.round((doneCount / items.length) * 100) + "%";
+    if (items.length) {
+      var doneCount = 0;
+      items.forEach(function (li) {
+        var k = li.getAttribute("data-lesson-key");
+        var isDone = isLessonDone(k);
+        li.classList.toggle("done", isDone);
+        var dot = li.querySelector(".syllabus-dot");
+        if (dot && isDone) dot.textContent = "✓";
+        else if (dot) dot.textContent = "";
+        if (isDone) doneCount++;
+      });
+      var fill = document.querySelector(".progress-bar-fill");
+      if (fill) fill.style.width = Math.round((doneCount / items.length) * 100) + "%";
+    }
+
+    // Course Overview page syllabus & dynamic Start/Continue CTA
+    var ovRows = document.querySelectorAll(".overview-syllabus-row[data-lesson-key]");
+    if (ovRows.length) {
+      var ovDone = 0;
+      var firstUnfinishedHref = null;
+      var firstHref = null;
+      ovRows.forEach(function (row, idx) {
+        var k = row.getAttribute("data-lesson-key");
+        var href = row.getAttribute("href");
+        if (!firstHref && href) firstHref = href;
+        var isDone = isLessonDone(k);
+        row.classList.toggle("done", isDone);
+        var numEl = row.querySelector(".overview-num");
+        if (numEl) numEl.textContent = isDone ? "✓" : String(idx + 1);
+        if (isDone) ovDone++;
+        else if (!firstUnfinishedHref && href) firstUnfinishedHref = href;
+      });
+      var ovFill = document.querySelector("[data-overview-progress-fill]");
+      if (ovFill) ovFill.style.width = Math.round((ovDone / ovRows.length) * 100) + "%";
+      var ovCount = document.querySelector("[data-overview-progress-text]");
+      if (ovCount) ovCount.textContent = ovDone + " / " + ovRows.length;
+
+      var cta = document.querySelector("[data-course-cta]");
+      if (cta) {
+        if (ovDone === 0) {
+          cta.textContent = cta.getAttribute("data-start-label") || "Start Course";
+          if (firstHref) cta.setAttribute("href", firstHref);
+        } else if (ovDone < ovRows.length) {
+          cta.textContent = cta.getAttribute("data-resume-label") || "Continue";
+          if (firstUnfinishedHref) cta.setAttribute("href", firstUnfinishedHref);
+        } else {
+          cta.textContent = cta.getAttribute("data-review-label") || "Review";
+          if (firstHref) cta.setAttribute("href", firstHref);
+        }
+      }
+    }
   }
   renderProgress();
+
   if (completeBtn) {
     var key = completeBtn.getAttribute("data-complete-key");
     var syncBtn = function () {
-      var isDone = localStorage.getItem("groku-done:" + key) === "1";
+      var isDone = isLessonDone(key);
       completeBtn.textContent = isDone ? completeBtn.getAttribute("data-done-label") : completeBtn.getAttribute("data-todo-label");
     };
     syncBtn();
     completeBtn.addEventListener("click", function () {
-      var cur = localStorage.getItem("groku-done:" + key) === "1";
+      var cur = isLessonDone(key);
       localStorage.setItem("groku-done:" + key, cur ? "0" : "1");
       syncBtn();
       renderProgress();
     });
   }
 
-  // 9. Catalog search and filters
+  // 10. Catalog search, filters, and subtle local progress badges
   var searchInput = document.getElementById("catalog-search");
   var cards = document.querySelectorAll(".card[data-slug]");
   if (cards.length) {
@@ -151,6 +257,24 @@
     var countEl = document.getElementById("catalog-count");
     var countSuffix = countEl ? countEl.getAttribute("data-suffix") || "" : "";
     var emptyEl = document.getElementById("catalog-empty");
+    var savedMap = getSavedMap();
+
+    cards.forEach(function (c) {
+      var slug = c.getAttribute("data-slug");
+      var lessonsStr = c.getAttribute("data-lesson-slugs") || "";
+      var lslugs = lessonsStr ? lessonsStr.split(",") : [];
+      var done = 0;
+      lslugs.forEach(function (ls) {
+        if (isLessonDone(slug + "/" + ls)) done++;
+      });
+      var pillEl = c.querySelector(".card-progress-pill");
+      if (pillEl) {
+        var bits = [];
+        if (done > 0 && lslugs.length > 0) bits.push(done + "/" + lslugs.length);
+        if (savedMap[slug]) bits.push("★");
+        pillEl.textContent = bits.join(" · ");
+      }
+    });
 
     function applyFilter() {
       var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
@@ -185,5 +309,269 @@
       });
     });
     if (searchInput) searchInput.addEventListener("input", applyFilter);
+  }
+
+  // 11. Learner Dashboard Controller
+  var manifestEl = document.getElementById("groku-manifest");
+  if (manifestEl) {
+    var manifest = JSON.parse(manifestEl.textContent || "{}");
+    var items = manifest.items || [];
+    var labels = manifest.labels || {};
+    var activeTab = "inProgress";
+    var dashArea = "all";
+    var dashQuery = "";
+
+    var dashListEl = document.getElementById("dash-list");
+    var dashEmptyEl = document.getElementById("dash-empty");
+    var spotlightEl = document.getElementById("dash-spotlight");
+    var dashSearchEl = document.getElementById("dash-search");
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function computeState() {
+      var saved = getSavedMap();
+      var recent = getRecentList();
+      var recentOrder = {};
+      recent.forEach(function (r, idx) {
+        if (r && r.courseSlug && recentOrder[r.courseSlug] === undefined) {
+          recentOrder[r.courseSlug] = { idx: idx, lessonSlug: r.lessonSlug || "" };
+        }
+      });
+
+      var totalLessons = 0;
+      var totalDoneLessons = 0;
+      var inProgress = [];
+      var completed = [];
+      var savedItems = [];
+
+      var enriched = items.map(function (it) {
+        var openL = it.openLessons || [];
+        var doneCount = 0;
+        var nextLesson = openL[0] || null;
+        openL.forEach(function (l) {
+          if (isLessonDone(it.slug + "/" + l.slug)) {
+            doneCount++;
+          } else if (nextLesson && isLessonDone(it.slug + "/" + nextLesson.slug)) {
+            nextLesson = l;
+          }
+        });
+        if (doneCount > 0 && doneCount < openL.length) {
+          for (var i = 0; i < openL.length; i++) {
+            if (!isLessonDone(it.slug + "/" + openL[i].slug)) {
+              nextLesson = openL[i];
+              break;
+            }
+          }
+        }
+
+        totalLessons += openL.length;
+        totalDoneLessons += doneCount;
+
+        var rec = recentOrder[it.slug];
+        var isCompleted = openL.length > 0 && doneCount === openL.length;
+        var isInProg = !isCompleted && (doneCount > 0 || !!rec);
+        var isSaved = !!saved[it.slug];
+
+        var obj = Object.assign({}, it, {
+          doneCount: doneCount,
+          totalCount: openL.length,
+          pct: openL.length ? Math.round((doneCount / openL.length) * 100) : 0,
+          isCompleted: isCompleted,
+          isInProgress: isInProg,
+          isSaved: isSaved,
+          recentRank: rec ? rec.idx : 9999,
+          actionUrl: (isInProg && nextLesson) ? nextLesson.url : it.url,
+          actionLabel: isCompleted ? labels.reviewCourse : (isInProg ? labels.resumeCourse : labels.startCourse),
+        });
+
+        if (isInProg) inProgress.push(obj);
+        if (isCompleted) completed.push(obj);
+        if (isSaved) savedItems.push(obj);
+        return obj;
+      });
+
+      inProgress.sort(function (a, b) { return a.recentRank - b.recentRank; });
+
+      // Update KPIs
+      var kpiInProg = document.getElementById("kpi-in-progress");
+      var kpiComp = document.getElementById("kpi-completed");
+      var kpiLessons = document.getElementById("kpi-lessons");
+      var kpiSaved = document.getElementById("kpi-saved");
+      if (kpiInProg) kpiInProg.textContent = String(inProgress.length);
+      if (kpiComp) kpiComp.textContent = String(completed.length);
+      if (kpiLessons) kpiLessons.textContent = totalDoneLessons + " / " + totalLessons;
+      if (kpiSaved) kpiSaved.textContent = String(savedItems.length);
+
+      // Update tab counts
+      var tabCounts = { inProgress: inProgress.length, saved: savedItems.length, completed: completed.length, all: enriched.length };
+      document.querySelectorAll("[data-dash-tab]").forEach(function (btn) {
+        var key = btn.getAttribute("data-dash-tab");
+        var base = btn.getAttribute("data-tab-label") || "";
+        btn.textContent = base + " (" + (tabCounts[key] || 0) + ")";
+        btn.classList.toggle("active", key === activeTab);
+      });
+
+      // Render Spotlight
+      if (spotlightEl) {
+        if (inProgress.length > 0) {
+          var top = inProgress[0];
+          spotlightEl.innerHTML =
+            "<h2>" + esc(labels.continueLearning) + "</h2>" +
+            '<div class="spotlight-grid">' +
+            renderCardHtml(top) +
+            "</div>";
+        } else {
+          var starters = enriched.filter(function (x) { return x.isStarter; });
+          spotlightEl.innerHTML =
+            "<h2>" + esc(labels.recommendedStart) + "</h2>" +
+            '<div class="spotlight-grid">' +
+            starters.map(renderCardHtml).join("") +
+            "</div>";
+        }
+      }
+
+      // Filter list for activeTab
+      var pool = enriched;
+      if (activeTab === "inProgress") pool = inProgress;
+      else if (activeTab === "saved") pool = savedItems;
+      else if (activeTab === "completed") pool = completed;
+
+      var q = dashQuery.trim().toLowerCase();
+      var filtered = pool.filter(function (it) {
+        var okArea = dashArea === "all" || it.productArea === dashArea;
+        var okQ = !q || (it.title + " " + it.description + " " + it.slug).toLowerCase().indexOf(q) !== -1;
+        return okArea && okQ;
+      });
+
+      if (dashListEl) {
+        dashListEl.innerHTML = filtered.map(renderCardHtml).join("");
+      }
+      if (dashEmptyEl) {
+        dashEmptyEl.style.display = filtered.length === 0 ? "block" : "none";
+        var msg = labels.emptyInProgress;
+        if (activeTab === "saved") msg = labels.emptySaved;
+        else if (activeTab === "completed") msg = labels.emptyCompleted;
+        else if (activeTab === "all") msg = labels.noResults;
+        dashEmptyEl.textContent = msg;
+      }
+
+      // Wire save buttons inside rendered dashboard cards
+      document.querySelectorAll("[data-dash-save]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var s = btn.getAttribute("data-dash-save");
+          var cur = getSavedMap();
+          setSaved(s, !cur[s]);
+          computeState();
+        });
+      });
+    }
+
+    function renderCardHtml(it) {
+      var saveTxt = (it.isSaved ? "★ " + labels.savedCourse : "☆ " + labels.saveCourse);
+      return (
+        '<div class="dash-card">' +
+          '<a class="card-cover" href="' + esc(it.url) + '">' +
+            '<img src="' + esc(it.coverImage) + '" alt="' + esc(it.title) + '" loading="lazy" />' +
+          "</a>" +
+          '<div class="dash-card-body">' +
+            '<div class="card-badges">' +
+              '<span class="badge badge-accent">' + esc(it.areaLabel) + "</span>" +
+              '<span class="badge">' + esc(it.typeLabel) + "</span>" +
+            "</div>" +
+            '<a href="' + esc(it.url) + '" style="color:var(--text)"><h3 class="card-title">' + esc(it.title) + "</h3></a>" +
+            '<div class="overview-meta-row" style="margin-bottom:4px">' +
+              "<span>" + it.doneCount + " / " + it.totalCount + " " + esc(labels.openLessonsLabel) + "</span>" +
+              "<span>" + it.pct + "%</span>" +
+            "</div>" +
+            '<div class="progress-bar-wrap" style="margin-bottom:4px"><div class="progress-bar-fill" style="width:' + it.pct + '%"></div></div>' +
+            '<div class="dash-card-actions">' +
+              '<button type="button" class="btn-ghost btn-save' + (it.isSaved ? " saved" : "") + '" data-dash-save="' + esc(it.slug) + '">' + esc(saveTxt) + "</button>" +
+              '<a class="cta-btn cta-btn-inline" href="' + esc(it.actionUrl) + '">' + esc(it.actionLabel) + " →</a>" +
+            "</div>" +
+          "</div>" +
+        "</div>"
+      );
+    }
+
+    document.querySelectorAll("[data-dash-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeTab = btn.getAttribute("data-dash-tab");
+        computeState();
+      });
+    });
+    document.querySelectorAll("[data-dash-area]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        dashArea = btn.getAttribute("data-dash-area");
+        document.querySelectorAll("[data-dash-area]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        computeState();
+      });
+    });
+    if (dashSearchEl) {
+      dashSearchEl.addEventListener("input", function () {
+        dashQuery = dashSearchEl.value || "";
+        computeState();
+      });
+    }
+
+    // Export / Import / Reset controls
+    var exportBtn = document.getElementById("dash-export");
+    var importBtn = document.getElementById("dash-import-btn");
+    var importInput = document.getElementById("dash-import-file");
+    var resetBtn = document.getElementById("dash-reset");
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        var dump = {};
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf("groku-") === 0) dump[k] = localStorage.getItem(k);
+        }
+        var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "grok-university-progress.json";
+        a.click();
+      });
+    }
+    if (importBtn && importInput) {
+      importBtn.addEventListener("click", function () { importInput.click(); });
+      importInput.addEventListener("change", function () {
+        var file = importInput.files && importInput.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var obj = JSON.parse(String(reader.result || "{}"));
+            Object.keys(obj).forEach(function (k) {
+              if (k.indexOf("groku-") === 0) localStorage.setItem(k, String(obj[k]));
+            });
+            computeState();
+          } catch (_err) {}
+        };
+        reader.readAsText(file);
+      });
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (!window.confirm(labels.resetConfirm || "Reset all progress?")) return;
+        var toDel = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && (k.indexOf("groku-done:") === 0 || k === "groku-saved" || k === "groku-recent")) {
+            toDel.push(k);
+          }
+        }
+        toDel.forEach(function (k) { localStorage.removeItem(k); });
+        computeState();
+      });
+    }
+
+    computeState();
   }
 })();

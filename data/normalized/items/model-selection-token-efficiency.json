@@ -39,5 +39,23 @@
       "videos": [],
       "hasHtml": true
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>This workshop explains what you pay for when an agent runs in Cursor and how to get more out of each run. It starts with how tokens, the agent harness, context growth, and caching drive cost. It then compares models and the three settings you control beyond the model: effort level, fast or standard, and the Cursor router. Most of the session is about prompting and context: plan before you build, ground each prompt, and keep each chat focused. A demo in tldraw takes a feature from ask mode to a plan to a build; the plan and build runs were recorded earlier and shown. The argument running through it is that a vague prompt on an expensive model is where money goes, and that grounded context on the right model is both cheaper and faster.</p><p>This session will help you:</p><ul><li><strong>Identify what drives token cost in an agent run:</strong> fresh input, cached input, and output including reasoning, as opposed to harness tool actions.</li><li><strong>Choose when a task is worth a heavier model</strong> and when a lighter one does the job.</li><li><strong>Select the effort level or router setting</strong> that fits a task or a group.</li><li><strong>Apply the plan-your-shot rule:</strong> when steering a vague request stops working, start over with a grounded prompt.</li><li><strong>Predict what an agent's context carries forward</strong> after compaction or through an @-mentioned chat.</li><li><strong>Choose between a rule and a skill for standing instructions</strong> so each turn carries less context.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Developers who use Cursor every day and want to cut spend without slowing down, plus admins who set model defaults for a team. The presenter frames it around two groups hitting limits: enterprises burning through AI budgets and independent developers building with agents.</p>"
+    }
+  ],
+  "tags": [
+    "Product: Grok Build",
+    "Format: Recorded webinar",
+    "Function: Engineering",
+    "Level: Directing"
   ]
 }

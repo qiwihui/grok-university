@@ -387,5 +387,21 @@
       "videos": [],
       "hasHtml": false
     }
+  ],
+  "overviewTabs": [
+    {
+      "id": "spxdesc",
+      "label": "Description",
+      "html": "<p>AI Foundations is the starting point for anyone bringing AI models into everyday work, especially software work. You'll go from how a response is produced and how to choose a model, through hallucinations, tokens, and context, then on to tool calling and agents. The patterns apply beyond any single product, so you can use them with the tools you already have.</p><p>By the end of this course, you'll be able to:</p><ul><li><strong>Explain how an AI model produces a response,</strong> and why the same prompt can come back differently from one run to the next.</li><li><strong>Choose a model for the task,</strong> based on intelligence, speed, cost, and the kinds of input it accepts, such as text, images, voice, and video.</li><li><strong>Spot hallucinations,</strong> including ones that appear in code, and name the other limits a model still has.</li><li><strong>Read how usage is measured,</strong> what a token is, and how input, output, and streaming change the cost.</li><li><strong>Treat context as the model's working memory</strong> and decide what belongs in it.</li><li><strong>Describe tool calling,</strong> recognize an agent as tools used in a loop, and judge which work is worth handing off.</li></ul>"
+    },
+    {
+      "id": "spxwhof",
+      "label": "Who It's For",
+      "html": "<p>Anyone getting started with AI models at work. New users who want a guided path from how a model responds to confident daily use, and existing users who want a structured tour of model choice, hallucinations, tokens, context, tool calling, and agents.</p>"
+    }
+  ],
+  "tags": [
+    "Function: All functions",
+    "Format: Course"
   ]
 }
