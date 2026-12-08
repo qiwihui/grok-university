@@ -11,12 +11,14 @@ import socketserver
 import sys
 import threading
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 DATA_NORM = ROOT / "data" / "normalized"
 LANGS = ["en", "zh-CN", "zh-TW", "ja", "ko"]
+BASE_SITE_URL = "https://groku.qiwihui.com"
 
 
 def verify_files() -> list[str]:
@@ -63,6 +65,39 @@ def verify_files() -> list[str]:
 
     if not (DIST / "assets" / "hls.min.js").is_file():
         errs.append("dist/assets/hls.min.js missing")
+    for req_file in ("assets/favicon.svg", "favicon.svg", "llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml"):
+        if not (DIST / req_file).is_file():
+            errs.append(f"dist/{req_file} missing")
+    for lang in LANGS:
+        for geo_f in (f"{lang}/llms.txt", f"{lang}/llms-full.txt"):
+            if not (DIST / geo_f).is_file():
+                errs.append(f"dist/{geo_f} missing")
+
+    # Verify XML Sitemap (575 canonical URLs, no /main/ or /dashboard/, valid xhtml:link x-default)
+    sitemap_p = DIST / "sitemap.xml"
+    if sitemap_p.is_file():
+        try:
+            sm_root = ET.fromstring(sitemap_p.read_text("utf-8"))
+            ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
+            url_elems = sm_root.findall("sm:url", ns)
+            if len(url_elems) != 575:
+                errs.append(f"sitemap.xml expected 575 canonical URLs, got {len(url_elems)}")
+            for u_el in url_elems:
+                loc_el = u_el.find("sm:loc", ns)
+                loc = loc_el.text.strip() if loc_el is not None and loc_el.text else ""
+                if not loc.startswith(BASE_SITE_URL):
+                    errs.append(f"sitemap bad loc: {loc}")
+                    continue
+                if "/dashboard/" in loc or "/main/" in loc:
+                    errs.append(f"sitemap includes non-canonical URL: {loc}")
+                rel = loc[len(BASE_SITE_URL):].lstrip("/")
+                if not (DIST / rel / "index.html").is_file():
+                    errs.append(f"sitemap loc missing target file: {loc}")
+                alts = [a.attrib.get("hreflang") for a in u_el.findall("xhtml:link", ns)]
+                if "x-default" not in alts:
+                    errs.append(f"sitemap url missing x-default hreflang: {loc}")
+        except Exception as exc:
+            errs.append(f"sitemap.xml parse error: {exc}")
 
     for lang in LANGS:
         audio_manifest_p = ROOT / "data" / "audio" / lang / "manifest.json"
@@ -84,13 +119,42 @@ def verify_files() -> list[str]:
 
     html_files = list(DIST.rglob("*.html"))
     for hf in html_files:
+        rel_hf = hf.relative_to(DIST).as_posix()
         txt = hf.read_text("utf-8")
         if "<title>" not in txt:
             errs.append(f"{hf}: missing <title>")
         if "synced-caption-bar" in txt:
-            errs.append(f"{hf.relative_to(DIST)}: legacy synced-caption-bar present")
+            errs.append(f"{rel_hf}: legacy synced-caption-bar present")
         if "transcript-box" in txt:
-            errs.append(f"{hf.relative_to(DIST)}: transcript-box should be hidden/removed")
+            errs.append(f"{rel_hf}: transcript-box should be hidden/removed")
+
+        if rel_hf in ("404.html", "index.html") or rel_hf.endswith("/dashboard/index.html") or rel_hf.endswith("/main/index.html"):
+            if "noindex" not in txt:
+                errs.append(f"{rel_hf}: missing noindex directive")
+        elif any(rel_hf.startswith(f"{lg}/") for lg in LANGS):
+            for marker in ('<meta name="description"', '<link rel="canonical"', 'hreflang="x-default"', 'property="og:title"', 'property="og:image"', 'name="twitter:card"'):
+                if marker not in txt:
+                    errs.append(f"{rel_hf}: missing SEO marker {marker}")
+            ld_matches = re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, flags=re.S)
+            if not ld_matches:
+                errs.append(f"{rel_hf}: missing JSON-LD")
+            else:
+                for raw_ld in ld_matches:
+                    try:
+                        parsed_ld = json.loads(raw_ld.replace("<\\/", "</"))
+                        if parsed_ld.get("@context") != "https://schema.org":
+                            errs.append(f"{rel_hf}: JSON-LD missing schema.org context")
+                    except Exception as exc:
+                        errs.append(f"{rel_hf}: invalid JSON-LD ({exc})")
+            md_m = re.search(r'<link rel="alternate" type="text/markdown"[^>]*href="([^"]+)"', txt)
+            if not md_m:
+                errs.append(f"{rel_hf}: missing alternate text/markdown link")
+            else:
+                md_href = md_m.group(1)
+                md_rel = md_href[len(BASE_SITE_URL):].lstrip("/") if md_href.startswith(BASE_SITE_URL) else md_href.lstrip("/")
+                if not (DIST / md_rel).is_file():
+                    errs.append(f"{rel_hf}: missing markdown twin target {md_rel}")
+
         for raw_href in re.findall(r'href="(/[^"]*)"', txt):
             href = raw_href.split("#", 1)[0].split("?", 1)[0]
             if not href or href == "/":
@@ -100,11 +164,11 @@ def verify_files() -> list[str]:
             if href.endswith("/"):
                 target = DIST / rel / "index.html"
             if not target.exists():
-                errs.append(f"{hf.relative_to(DIST)}: broken internal href {raw_href}")
+                errs.append(f"{rel_hf}: broken internal href {raw_href}")
         for src in re.findall(r'src="(/assets/[^"]+)"', txt):
             target = DIST / src.lstrip("/")
             if not target.is_file():
-                errs.append(f"{hf.relative_to(DIST)}: missing asset {src}")
+                errs.append(f"{rel_hf}: missing asset {src}")
 
     return errs
 
@@ -141,6 +205,16 @@ def verify_http() -> list[str]:
             "/assets/style.css",
             "/assets/app.js",
             "/assets/hls.min.js",
+            "/assets/favicon.svg",
+            "/favicon.svg",
+            "/robots.txt",
+            "/sitemap.xml",
+            "/llms.txt",
+            "/llms-full.txt",
+            "/en/llms.txt",
+            "/zh-CN/llms.txt",
+            "/en/ai-foundations/index.md",
+            "/zh-CN/ai-foundations/spotting-hallucinations/index.md",
             "/en/ai-foundations/intro-to-ai-models/",
             "/zh-TW/ai-foundations/spotting-hallucinations/",
             "/ja/ai-foundations/intro-to-ai-models/",

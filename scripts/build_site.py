@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static site generator for Grok University multilingual archive."""
+"""Static site generator for Grok University multilingual archive with SEO & GEO outputs."""
 
 from __future__ import annotations
 
@@ -7,16 +7,23 @@ import html
 import json
 import re
 import shutil
+from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_NORM = ROOT / "data" / "normalized"
 DATA_TRANS = ROOT / "data" / "translations"
+DATA_SUBS = ROOT / "data" / "subtitles"
 ASSETS_SRC = ROOT / "site_assets"
 DIST = ROOT / "dist"
 
 DOMAIN = "groku.qiwihui.com"
 BASE_SITE_URL = f"https://{DOMAIN}"
+DEFAULT_OG_IMAGE = f"{BASE_SITE_URL}/assets/img/6b798ad6de0c.png"
+ARCHIVE_DATE = "2026-12-07T00:00:00Z"
+BUILD_DATE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
 LANGS = [
     ("en", "English"),
     ("zh-CN", "简体中文"),
@@ -24,11 +31,30 @@ LANGS = [
     ("ja", "日本語"),
     ("ko", "한국어"),
 ]
+OG_LOCALES = {
+    "en": "en_US",
+    "zh-CN": "zh_CN",
+    "zh-TW": "zh_TW",
+    "ja": "ja_JP",
+    "ko": "ko_KR",
+}
 STARTER_SLUGS = {
     "ai-foundations",
     "introduction-to-grok-bot",
     "getting-started-with-grok-build",
 }
+AI_BOTS = [
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "GPTBot",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "PerplexityBot",
+    "Google-Extended",
+    "Applebot-Extended",
+]
+
+_SUB_TEXT_CACHE: dict[tuple[str, str], str] = {}
 
 
 def e(val: str) -> str:
@@ -37,6 +63,276 @@ def e(val: str) -> str:
 
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text("utf-8"))
+
+
+def abs_url(path_or_url: str | None, fallback: str = DEFAULT_OG_IMAGE) -> str:
+    val = (path_or_url or "").strip()
+    if not val:
+        return fallback
+    if val.startswith("https://") or val.startswith("http://"):
+        return val
+    if not val.startswith("/"):
+        val = "/" + val
+    return f"{BASE_SITE_URL}{val}"
+
+
+def iso_duration(seconds: float | int | None) -> str:
+    sec_total = max(0, int(round(float(seconds or 0))))
+    if sec_total <= 0:
+        return ""
+    h, rem = divmod(sec_total, 3600)
+    m, s = divmod(rem, 60)
+    parts = ["PT"]
+    if h:
+        parts.append(f"{h}H")
+    if m:
+        parts.append(f"{m}M")
+    if s or not (h or m):
+        parts.append(f"{s}S")
+    return "".join(parts)
+
+
+def load_subtitle_text(lang: str, sub_key: str) -> str:
+    cache_key = (lang, sub_key)
+    if cache_key in _SUB_TEXT_CACHE:
+        return _SUB_TEXT_CACHE[cache_key]
+    p = DATA_SUBS / lang / f"{sub_key}.json"
+    if not p.is_file():
+        _SUB_TEXT_CACHE[cache_key] = ""
+        return ""
+    cues = load_json(p).get("cues") or []
+    sep = "" if lang in ("zh-CN", "zh-TW", "ja") else " "
+    joined = re.sub(r"\s+", " ", sep.join(str(c.get("text") or "").strip() for c in cues)).strip()
+    _SUB_TEXT_CACHE[cache_key] = joined
+    return joined
+
+
+def truncate_text(text: str, lang: str) -> str:
+    clean = re.sub(r"\s+", " ", text or "").strip()
+    if not clean:
+        return ""
+    limit = 110 if lang in ("zh-CN", "zh-TW", "ja", "ko") else 158
+    if len(clean) <= limit:
+        return clean
+    if lang in ("zh-CN", "zh-TW", "ja", "ko"):
+        return clean[: limit - 1].rstrip("，。、；： ") + "…"
+    cut = clean[: limit - 1]
+    sp = cut.rfind(" ")
+    if sp > 80:
+        cut = cut[:sp]
+    return cut.rstrip(".,;: ") + "…"
+
+
+def extract_meta_description(
+    html_str: str,
+    fallback: str,
+    subtitle_text: str = "",
+    lang: str = "en",
+) -> str:
+    cleaned = re.sub(r"<(pre|figure|script|style)\b[^>]*>.*?</\1>", " ", html_str or "", flags=re.S | re.I)
+    lede_m = re.search(r'<p\b[^>]*class="[^"]*lede[^"]*"[^>]*>(.*?)</p>', cleaned, flags=re.S | re.I)
+    candidate = ""
+    if lede_m:
+        candidate = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", lede_m.group(1)))).strip()
+    if len(candidate) < 45:
+        paras = [
+            re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", p))).strip()
+            for p in re.findall(r"<p\b[^>]*>(.*?)</p>", cleaned, flags=re.S | re.I)
+        ]
+        joined_p = " ".join(p for p in paras if p)
+        if len(joined_p) >= len(candidate):
+            candidate = joined_p
+    if len(candidate) < 45 and subtitle_text:
+        candidate = subtitle_text
+    if len(candidate) < 20:
+        candidate = fallback or ""
+    return truncate_text(candidate or fallback, lang)
+
+
+class HTMLToMarkdown(HTMLParser):
+    """Lightweight stdlib HTML-to-Markdown converter for GEO llms-full and index.md files."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.skip_depth = 0
+        self.in_pre = False
+        self.in_code = False
+        self.list_stack: list[tuple[str, int]] = []
+        self.link_stack: list[tuple[str, list[str]]] = []
+        self.in_table = False
+        self.table_rows: list[list[str]] = []
+        self.current_row: list[str] | None = None
+        self.current_cell: list[str] | None = None
+
+    def _emit(self, txt: str) -> None:
+        if self.skip_depth > 0:
+            return
+        if self.current_cell is not None:
+            self.current_cell.append(txt)
+        elif self.link_stack:
+            self.link_stack[-1][1].append(txt)
+        else:
+            self.parts.append(txt)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        attr_d = dict(attrs)
+        if tag in ("script", "style", "iframe", "video", "audio", "button", "svg"):
+            self.skip_depth += 1
+            return
+        if self.skip_depth > 0:
+            return
+
+        if tag in ("h1", "h2", "h3", "h4"):
+            lvl = int(tag[1]) + 1  # Keep document H1 for page title, demote body headings by 1
+            lvl = min(lvl, 4)
+            self._emit(f"\n\n{'#' * lvl} ")
+        elif tag == "p":
+            self._emit("\n\n")
+        elif tag == "br":
+            self._emit("\n")
+        elif tag == "hr":
+            self._emit("\n\n---\n\n")
+        elif tag == "blockquote":
+            self._emit("\n\n> ")
+        elif tag == "pre":
+            self.in_pre = True
+            self._emit("\n\n```\n")
+        elif tag == "code":
+            if not self.in_pre:
+                self.in_code = True
+                self._emit("`")
+        elif tag in ("strong", "b"):
+            self._emit("**")
+        elif tag in ("em", "i"):
+            self._emit("*")
+        elif tag == "ul":
+            self.list_stack.append(("ul", 0))
+            self._emit("\n")
+        elif tag == "ol":
+            self.list_stack.append(("ol", 0))
+            self._emit("\n")
+        elif tag == "li":
+            indent = "  " * max(0, len(self.list_stack) - 1)
+            if self.list_stack and self.list_stack[-1][0] == "ol":
+                kind, cnt = self.list_stack[-1]
+                cnt += 1
+                self.list_stack[-1] = (kind, cnt)
+                self._emit(f"\n{indent}{cnt}. ")
+            else:
+                self._emit(f"\n{indent}- ")
+        elif tag == "a":
+            href = (attr_d.get("href") or "").strip()
+            self.link_stack.append((href, []))
+        elif tag == "img":
+            alt = (attr_d.get("alt") or "").strip()
+            src = (attr_d.get("src") or "").strip()
+            if alt:
+                self._emit(f"[Image: {alt}]")
+            elif src:
+                self._emit(f"[Image: {src}]")
+        elif tag == "table":
+            self.in_table = True
+            self.table_rows = []
+        elif tag == "tr" and self.in_table:
+            self.current_row = []
+        elif tag in ("th", "td") and self.in_table and self.current_row is not None:
+            self.current_cell = []
+        elif tag == "gb-prompt-demo":
+            title = (attr_d.get("title") or "Prompt Demo").strip()
+            self._emit(f"\n\n**{title}**\n")
+        elif tag == "gb-user":
+            self._emit("\n- **User**: ")
+        elif tag == "gb-agent":
+            self._emit("\n- **Grok Bot**: ")
+        elif tag in ("gb-file", "gb-file-ref"):
+            self._emit("`")
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag in ("script", "style", "iframe", "video", "audio", "button", "svg"):
+            self.skip_depth = max(0, self.skip_depth - 1)
+            return
+        if self.skip_depth > 0:
+            return
+
+        if tag in ("h1", "h2", "h3", "h4", "p", "blockquote"):
+            self._emit("\n\n")
+        elif tag == "pre":
+            if self.in_pre:
+                self.in_pre = False
+                self._emit("\n```\n\n")
+        elif tag == "code":
+            if self.in_code and not self.in_pre:
+                self.in_code = False
+                self._emit("`")
+        elif tag in ("strong", "b"):
+            self._emit("**")
+        elif tag in ("em", "i"):
+            self._emit("*")
+        elif tag in ("ul", "ol"):
+            if self.list_stack:
+                self.list_stack.pop()
+            self._emit("\n\n")
+        elif tag == "a":
+            if self.link_stack:
+                href, label_parts = self.link_stack.pop()
+                label = re.sub(r"\s+", " ", "".join(label_parts)).strip()
+                if href and href.startswith("/"):
+                    href = f"{BASE_SITE_URL}{href}"
+                if label and href:
+                    self._emit(f"[{label}]({href})")
+                elif label:
+                    self._emit(label)
+        elif tag in ("th", "td") and self.in_table and self.current_row is not None and self.current_cell is not None:
+            cell_txt = re.sub(r"\s+", " ", "".join(self.current_cell)).strip()
+            self.current_cell = None
+            self.current_row.append(cell_txt.replace("|", "\\|"))
+        elif tag == "tr" and self.in_table and self.current_row is not None:
+            if any(self.current_row):
+                self.table_rows.append(self.current_row)
+            self.current_row = None
+        elif tag == "table" and self.in_table:
+            self.in_table = False
+            if self.table_rows:
+                cols = max(len(r) for r in self.table_rows)
+                norm_rows = [r + [""] * (cols - len(r)) for r in self.table_rows]
+                lines = [
+                    "| " + " | ".join(norm_rows[0]) + " |",
+                    "| " + " | ".join("---" for _ in range(cols)) + " |",
+                ]
+                for row in norm_rows[1:]:
+                    lines.append("| " + " | ".join(row) + " |")
+                self._emit("\n\n" + "\n".join(lines) + "\n\n")
+            self.table_rows = []
+        elif tag in ("gb-file", "gb-file-ref"):
+            self._emit("`")
+
+    def handle_data(self, data: str) -> None:
+        if self.skip_depth > 0:
+            return
+        if self.in_pre:
+            self._emit(data)
+        else:
+            collapsed = re.sub(r"[ \t\r\n]+", " ", data)
+            self._emit(collapsed)
+
+
+def html_to_markdown(raw_html: str) -> str:
+    parser = HTMLToMarkdown()
+    parser.feed(raw_html or "")
+    parser.close()
+    txt = "".join(parser.parts)
+    txt = re.sub(r"[ \t]+\n", "\n", txt)
+    txt = re.sub(r"\n{3,}", "\n\n", txt)
+    return txt.strip()
+
+
+def count_words(text: str) -> int:
+    cjk = len(re.findall(r"[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]", text or ""))
+    latin = len(re.findall(r"[A-Za-z0-9_]+", text or ""))
+    return max(1, cjk + latin)
 
 
 def render_topbar(
@@ -94,21 +390,74 @@ def render_shell(
     body_html: str,
     canonical_path: str,
     extra_scripts: str = "",
+    og_type: str = "website",
+    og_image: str = DEFAULT_OG_IMAGE,
+    robots: str = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    canonical_override: str | None = None,
+    include_alternates: bool = True,
+    markdown_href: str | None = None,
+    json_ld: dict | None = None,
 ) -> str:
-    hreflangs = "\n  ".join(
-        f'<link rel="alternate" hreflang="{e(code)}" href="{BASE_SITE_URL}/{e(code)}{e(canonical_path)}" />'
+    canonical_url = canonical_override if canonical_override is not None else f"{BASE_SITE_URL}/{lang}{canonical_path}"
+    canonical_tag = f'<link rel="canonical" href="{e(canonical_url)}" />' if canonical_url else ""
+
+    hreflang_lines = []
+    if include_alternates:
+        for code, _ in LANGS:
+            hreflang_lines.append(
+                f'<link rel="alternate" hreflang="{e(code)}" href="{BASE_SITE_URL}/{e(code)}{e(canonical_path)}" />'
+            )
+        hreflang_lines.append(
+            f'<link rel="alternate" hreflang="x-default" href="{BASE_SITE_URL}/en{e(canonical_path)}" />'
+        )
+    hreflangs = "\n  ".join(hreflang_lines)
+
+    og_alt_locales = "\n  ".join(
+        f'<meta property="og:locale:alternate" content="{e(OG_LOCALES[code])}" />'
         for code, _ in LANGS
+        if code != lang
     )
+    og_url = canonical_url or f"{BASE_SITE_URL}/{lang}{canonical_path}"
+    md_tag = (
+        f'<link rel="alternate" type="text/markdown" title="Markdown" href="{e(markdown_href)}" />'
+        if markdown_href
+        else ""
+    )
+    ld_tag = ""
+    if json_ld:
+        safe_ld = json.dumps(json_ld, ensure_ascii=False).replace("</", "<\\/")
+        ld_tag = f'<script type="application/ld+json">{safe_ld}</script>'
+
     return f"""<!DOCTYPE html>
 <html lang="{e(lang)}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d10" />
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}" />
-  <link rel="canonical" href="{BASE_SITE_URL}/{e(lang)}{e(canonical_path)}" />
+  <meta name="robots" content="{e(robots)}" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  {canonical_tag}
   {hreflangs}
+  <meta property="og:site_name" content="{e(ui["siteTitle"])}" />
+  <meta property="og:type" content="{e(og_type)}" />
+  <meta property="og:title" content="{e(title)}" />
+  <meta property="og:description" content="{e(desc)}" />
+  <meta property="og:url" content="{e(og_url)}" />
+  <meta property="og:locale" content="{e(OG_LOCALES[lang])}" />
+  {og_alt_locales}
+  <meta property="og:image" content="{e(og_image)}" />
+  <meta property="og:image:alt" content="{e(title)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{e(title)}" />
+  <meta name="twitter:description" content="{e(desc)}" />
+  <meta name="twitter:image" content="{e(og_image)}" />
+  {md_tag}
+  <link rel="alternate" type="text/plain" title="LLMs Index" href="{BASE_SITE_URL}/llms.txt" />
   <link rel="stylesheet" href="/assets/style.css" />
+  {ld_tag}
   <script>
     (function(){{
       var t = localStorage.getItem("groku-theme");
@@ -122,7 +471,7 @@ def render_shell(
   {topbar_html}
   {body_html}
   <footer class="site-footer">
-    <p>{e(ui["footerAttribution"])} · <a href="https://learn.grok.com/catalog" target="_blank" rel="noopener noreferrer">learn.grok.com/catalog</a></p>
+    <p>{e(ui["footerAttribution"])} · <a href="https://learn.grok.com/catalog" target="_blank" rel="noopener noreferrer">learn.grok.com/catalog</a> · <a href="/llms.txt">llms.txt</a></p>
   </footer>
   {extra_scripts}
   <script src="/assets/app.js"></script>
@@ -202,14 +551,12 @@ def upgrade_mux_embeds(body_html: str, lang: str) -> str:
             return render_synced_video_player("mux", mux_id, lang)
         return match.group(0)
 
-    # Replace <figure ...><iframe src="https://player.mux.com/<id>..." ...></iframe></figure>
     updated = re.sub(
         r'<figure[^>]*>\s*<iframe[^>]+src="https://player\.mux\.com/([A-Za-z0-9_-]+)[^"]*"[^>]*></iframe>\s*</figure>',
         _repl,
         body_html,
         flags=re.I | re.S,
     )
-    # Fallback for standalone <iframe> without wrapping <figure>
     updated = re.sub(
         r'<iframe[^>]+src="https://player\.mux\.com/([A-Za-z0-9_-]+)[^"]*"[^>]*></iframe>',
         _repl,
@@ -272,6 +619,86 @@ def rewrite_source_links(raw_html: str, lang: str) -> str:
     )
 
 
+def breadcrumb_ld(url: str, crumbs: list[tuple[str, str]]) -> dict:
+    return {
+        "@type": "BreadcrumbList",
+        "@id": f"{url}#breadcrumb",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "name": name,
+                "item": item_url,
+            }
+            for idx, (name, item_url) in enumerate(crumbs, 1)
+        ],
+    }
+
+
+def audio_ld(audio_entry: dict | None, name: str, lang: str) -> dict | None:
+    if not audio_entry:
+        return None
+    obj = {
+        "@type": "AudioObject",
+        "name": name,
+        "contentUrl": abs_url(audio_entry["path"]),
+        "encodingFormat": "audio/mpeg",
+        "inLanguage": lang,
+    }
+    dur = iso_duration(audio_entry.get("durationSeconds"))
+    if dur:
+        obj["duration"] = dur
+    return obj
+
+
+def video_lds(videos: list[dict], lang: str, fallback_title: str, fallback_desc: str, fallback_thumb: str) -> list[dict]:
+    out: list[dict] = []
+    for v in videos:
+        provider = v.get("provider")
+        vid = v.get("id") or ""
+        if provider not in ("mux", "wistia") or not vid:
+            continue
+        sub_key = f"{provider}-{vid}"
+        sub_txt = load_subtitle_text(lang, sub_key)
+        thumb = f"https://image.mux.com/{vid}/thumbnail.jpg" if provider == "mux" else fallback_thumb
+        content_u = f"https://stream.mux.com/{vid}.m3u8" if provider == "mux" else f"https://fast.wistia.net/embed/medias/{vid}.m3u8"
+        embed_u = v.get("embedUrl") or (
+            f"https://player.mux.com/{vid}" if provider == "mux" else f"https://fast.wistia.net/embed/iframe/{vid}"
+        )
+        vobj: dict = {
+            "@type": "VideoObject",
+            "name": v.get("title") or fallback_title,
+            "description": truncate_text(sub_txt or fallback_desc or fallback_title, lang),
+            "thumbnailUrl": thumb,
+            "uploadDate": ARCHIVE_DATE,
+            "contentUrl": content_u,
+            "embedUrl": embed_u,
+            "inLanguage": lang,
+        }
+        dur = iso_duration(v.get("durationSeconds"))
+        if dur:
+            vobj["duration"] = dur
+        if sub_txt:
+            vobj["transcript"] = sub_txt
+        out.append(vobj)
+    return out
+
+
+def build_robots_txt() -> str:
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "",
+    ]
+    for bot in AI_BOTS:
+        lines.append(f"User-agent: {bot}")
+        lines.append("Allow: /")
+        lines.append("")
+    lines.append(f"Sitemap: {BASE_SITE_URL}/sitemap.xml")
+    lines.append(f"# LLMs directory: {BASE_SITE_URL}/llms.txt")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -284,6 +711,9 @@ def main() -> None:
     shutil.copy2(ASSETS_SRC / "app.js", dist_assets / "app.js")
     if (ASSETS_SRC / "hls.min.js").is_file():
         shutil.copy2(ASSETS_SRC / "hls.min.js", dist_assets / "hls.min.js")
+    if (ASSETS_SRC / "favicon.svg").is_file():
+        shutil.copy2(ASSETS_SRC / "favicon.svg", dist_assets / "favicon.svg")
+        shutil.copy2(ASSETS_SRC / "favicon.svg", DIST / "favicon.svg")
     for folder in ("img", "audio", "subs"):
         if (ASSETS_SRC / folder).exists():
             shutil.copytree(ASSETS_SRC / folder, dist_assets / folder)
@@ -293,13 +723,10 @@ def main() -> None:
         man_p = ROOT / "data" / "audio" / code / "manifest.json"
         audio_items_by_lang[code] = load_json(man_p).get("items", {}) if man_p.is_file() else {}
 
-    # Root files for GitHub Pages
+    # Root files for GitHub Pages & Crawlers
     (DIST / "CNAME").write_text(f"{DOMAIN}\n", encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
-    (DIST / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nSitemap: {BASE_SITE_URL}/sitemap.xml\n",
-        encoding="utf-8",
-    )
+    (DIST / "robots.txt").write_text(build_robots_txt(), encoding="utf-8")
 
     norm_cat = load_json(DATA_NORM / "catalog.json")
     items = norm_cat["items"]
@@ -312,17 +739,40 @@ def main() -> None:
         for code, _ in LANGS
     }
 
-    sitemap_urls: list[str] = [f"{BASE_SITE_URL}/"]
+    canonical_paths_by_lang: dict[str, list[str]] = {code: [] for code, _ in LANGS}
 
-    # Root index.html with language detection + static links
+    # Root index.html with language detection + SEO metadata + static links
     lang_links = " ".join(f'<a class="btn-ghost" href="/{e(c)}/">{e(lbl)}</a>' for c, lbl in LANGS)
+    root_hreflangs = "\n  ".join(
+        [f'<link rel="alternate" hreflang="{e(c)}" href="{BASE_SITE_URL}/{e(c)}/" />' for c, _ in LANGS]
+        + [f'<link rel="alternate" hreflang="x-default" href="{BASE_SITE_URL}/en/" />']
+    )
+    en_ui = ui_by_lang["en"]
     (DIST / "index.html").write_text(
         f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d10" />
   <title>Grok University — Multilingual Archive</title>
+  <meta name="description" content="{e(en_ui["catalogSubheading"])}" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="{BASE_SITE_URL}/en/" />
+  {root_hreflangs}
+  <meta property="og:site_name" content="{e(en_ui["siteTitle"])}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Grok University — Multilingual Archive" />
+  <meta property="og:description" content="{e(en_ui["catalogSubheading"])}" />
+  <meta property="og:url" content="{BASE_SITE_URL}/en/" />
+  <meta property="og:image" content="{e(DEFAULT_OG_IMAGE)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Grok University — Multilingual Archive" />
+  <meta name="twitter:description" content="{e(en_ui["catalogSubheading"])}" />
+  <meta name="twitter:image" content="{e(DEFAULT_OG_IMAGE)}" />
+  <link rel="alternate" type="text/plain" title="LLMs Index" href="{BASE_SITE_URL}/llms.txt" />
   <link rel="stylesheet" href="/assets/style.css" />
   <script>
     (function(){{
@@ -354,16 +804,19 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # 404.html
+    # 404.html (noindex, nofollow, no misleading canonical or alternates)
     (DIST / "404.html").write_text(
         render_shell(
             "en",
             "404 — Grok University",
             "Page not found",
-            ui_by_lang["en"],
-            render_topbar("en", ui_by_lang["en"], "/"),
+            en_ui,
+            render_topbar("en", en_ui, "/"),
             '<main class="catalog-wrap" style="text-align:center;padding:96px 20px"><h1>404</h1><p style="color:var(--text-muted)">Page not found.</p><a class="cta-btn" href="/en/">Back to Catalog</a></main>',
             "/",
+            robots="noindex, nofollow",
+            canonical_override="",
+            include_alternates=False,
         ),
         encoding="utf-8",
     )
@@ -402,12 +855,13 @@ def main() -> None:
         raw_html = rewrite_source_links(raw_html, lang)
         return meta, raw_html, en_meta
 
-    for lang, _lang_label in LANGS:
+    root_en_directory_sections: dict[str, list[str]] = {}
+
+    for lang, lang_label in LANGS:
         ui = ui_by_lang[lang]
         lang_dir = DIST / lang
         lang_dir.mkdir(parents=True, exist_ok=True)
-        sitemap_urls.append(f"{BASE_SITE_URL}/{lang}/")
-        sitemap_urls.append(f"{BASE_SITE_URL}/{lang}/dashboard/")
+        canonical_paths_by_lang[lang].append("/")
 
         # 1. Catalog Page
         areas = ["AI Fluency", "Grok Bot", "Grok Build"]
@@ -421,7 +875,20 @@ def main() -> None:
 
         cards_html = []
         manifest_items = []
-        for it in items:
+        item_list_ld = []
+        llms_dir_by_area: dict[str, list[str]] = {a: [] for a in areas}
+        llms_full_sections: list[str] = [
+            f"# {ui['catalogHeading']} ({lang_label})",
+            "",
+            f"> {ui['catalogSubheading']}",
+            "",
+            f"- Source: https://learn.grok.com/catalog",
+            f"- Archive URL: {BASE_SITE_URL}/{lang}/",
+            f"- Index: {BASE_SITE_URL}/{lang}/llms.txt",
+            "",
+        ]
+
+        for pos, it in enumerate(items, 1):
             slug = it["slug"]
             detail = items_detail[slug]
             title, desc, lesson_title_map = get_item_trans(lang, it)
@@ -454,6 +921,14 @@ def main() -> None:
   </div>
 </a>"""
             )
+
+            item_list_ld.append({
+                "@type": "ListItem",
+                "position": pos,
+                "name": title,
+                "url": f"{BASE_SITE_URL}/{lang}/{slug}/",
+                "description": desc,
+            })
 
             manifest_items.append({
                 "slug": slug,
@@ -498,6 +973,37 @@ def main() -> None:
   <div id="catalog-empty" class="empty-state">{e(ui["noResults"])}</div>
 </main>"""
 
+        catalog_url = f"{BASE_SITE_URL}/{lang}/"
+        catalog_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": f"{catalog_url}#website",
+                    "name": ui["siteTitle"],
+                    "url": catalog_url,
+                    "inLanguage": lang,
+                    "description": ui["catalogSubheading"],
+                },
+                {
+                    "@type": "CollectionPage",
+                    "@id": f"{catalog_url}#webpage",
+                    "name": f'{ui["catalogHeading"]} — {ui["siteTitle"]}',
+                    "url": catalog_url,
+                    "description": ui["catalogSubheading"],
+                    "inLanguage": lang,
+                    "isPartOf": {"@id": f"{catalog_url}#website"},
+                    "mainEntity": {"@id": f"{catalog_url}#itemlist"},
+                },
+                {
+                    "@type": "ItemList",
+                    "@id": f"{catalog_url}#itemlist",
+                    "numberOfItems": len(item_list_ld),
+                    "itemListElement": item_list_ld,
+                },
+            ],
+        }
+
         (lang_dir / "index.html").write_text(
             render_shell(
                 lang,
@@ -507,11 +1013,13 @@ def main() -> None:
                 render_topbar(lang, ui, "/", active_nav="catalog"),
                 catalog_body,
                 "/",
+                markdown_href=f"{BASE_SITE_URL}/{lang}/llms.txt",
+                json_ld=catalog_ld,
             ),
             encoding="utf-8",
         )
 
-        # 2. Learner Dashboard Page (/<lang>/dashboard/)
+        # 2. Learner Dashboard Page (/<lang>/dashboard/) -> noindex, follow; excluded from sitemap.xml
         dash_area_pills = [f'<button type="button" class="pill active" data-dash-area="all">{e(ui["filterAll"])}</button>'] + [
             f'<button type="button" class="pill" data-dash-area="{e(a)}">{e(ui["areas"].get(a, a))}</button>' for a in areas
         ]
@@ -533,7 +1041,6 @@ def main() -> None:
                 "resetConfirm": ui["resetConfirm"],
             },
         }
-        # Escape </script> defensively inside embedded JSON
         manifest_json_safe = json.dumps(manifest_payload, ensure_ascii=False).replace("</", "<\\/")
 
         dash_body = f"""<main class="dash-wrap">
@@ -604,6 +1111,7 @@ def main() -> None:
                 render_topbar(lang, ui, "/dashboard/", active_nav="dashboard"),
                 dash_body,
                 "/dashboard/",
+                robots="noindex, follow",
             ),
             encoding="utf-8",
         )
@@ -615,6 +1123,10 @@ def main() -> None:
             course_title, course_desc, lesson_title_map = get_item_trans(lang, it)
             lessons = detail["lessons"]
             open_lessons = [l for l in lessons if l["access"] == "open"]
+            area_key = it["productArea"]
+            area_lbl = ui["areas"].get(area_key, area_key)
+            type_lbl = ui["types"].get(it["contentType"], it["contentType"])
+            cover_abs = abs_url(detail.get("detailImage") or it["coverImage"])
 
             def build_sidebar(active_lslug: str | None) -> str:
                 li_html = []
@@ -644,7 +1156,7 @@ def main() -> None:
   <ul class="syllabus-list">{"".join(li_html)}</ul>
 </aside>"""
 
-            # Standalone Articles keep rendering directly at /<lang>/<slug>/index.html
+            # Standalone Articles render canonically at /<lang>/<slug>/index.html
             if it["kind"] == "article" and open_lessons:
                 l = open_lessons[0]
                 lslug = l["slug"]
@@ -656,15 +1168,13 @@ def main() -> None:
                 embed_html = render_video_blocks(
                     videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
                 )
-                audio_html = render_audio_card(audio_items_by_lang[lang].get(f"{slug}/{lslug}"), ui)
+                audio_entry = audio_items_by_lang[lang].get(f"{slug}/{lslug}")
+                audio_html = render_audio_card(audio_entry, ui)
                 extra_scripts = ""
                 if 'data-hls-src="' in body_html or 'data-hls-src="' in embed_html:
                     extra_scripts += '<script src="/assets/hls.min.js"></script>\n  '
 
-                area_lbl = ui["areas"].get(it["productArea"], it["productArea"])
-                type_lbl = ui["types"].get(it["contentType"], it["contentType"])
-
-                article_body = f"""<div class="lesson-shell">
+                article_body = f"""<main class="lesson-shell">
   {build_sidebar(lslug)}
   <article class="article-col">
     <div class="article-header">
@@ -692,7 +1202,42 @@ def main() -> None:
     <div class="toc-title">{e(ui["onThisPage"])}</div>
     <ul id="toc-list" class="toc-list"></ul>
   </aside>
-</div>"""
+</main>"""
+
+                article_md_body = html_to_markdown(body_html)
+                article_desc = extract_meta_description(body_html, course_desc, "", lang)
+                article_url = f"{BASE_SITE_URL}/{lang}/{slug}/"
+                article_md_url = f"{article_url}index.md"
+                article_entity: dict = {
+                    "@type": "TechArticle",
+                    "@id": f"{article_url}#article",
+                    "headline": course_title,
+                    "description": article_desc,
+                    "inLanguage": lang,
+                    "url": article_url,
+                    "mainEntityOfPage": article_url,
+                    "image": cover_abs,
+                    "wordCount": count_words(article_md_body),
+                    "datePublished": ARCHIVE_DATE,
+                    "dateModified": BUILD_DATE,
+                    "author": {"@type": "Organization", "name": "xAI / Grok University"},
+                    "publisher": {"@type": "Organization", "name": "Grok University Archive", "url": BASE_SITE_URL},
+                    "isBasedOn": detail["sourceUrl"],
+                    "articleSection": area_lbl,
+                }
+                a_obj = audio_ld(audio_entry, ltitle, lang)
+                if a_obj:
+                    article_entity["audio"] = a_obj
+                article_ld = {
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        article_entity,
+                        breadcrumb_ld(
+                            article_url,
+                            [(ui["navCatalog"], f"{BASE_SITE_URL}/{lang}/"), (course_title, article_url)],
+                        ),
+                    ],
+                }
 
                 course_dir = lang_dir / slug
                 course_dir.mkdir(parents=True, exist_ok=True)
@@ -700,43 +1245,67 @@ def main() -> None:
                     render_shell(
                         lang,
                         f"{course_title} — {ui['siteTitle']}",
-                        course_desc,
+                        article_desc,
                         ui,
                         render_topbar(lang, ui, f"/{slug}/", breadcrumb=course_title, show_menu_btn=True),
                         article_body,
                         f"/{slug}/",
                         extra_scripts=extra_scripts,
+                        og_type="article",
+                        og_image=cover_abs,
+                        markdown_href=article_md_url,
+                        json_ld=article_ld,
                     ),
                     encoding="utf-8",
                 )
-                sitemap_urls.append(f"{BASE_SITE_URL}/{lang}/{slug}/")
+                canonical_paths_by_lang[lang].append(f"/{slug}/")
 
-                # Also keep /<lang>/<slug>/main/ working for backward link compatibility
+                # Markdown twin for article
+                md_lines = [
+                    f"# {ltitle}",
+                    "",
+                    f"- **Category**: {area_lbl} · {type_lbl}",
+                    f"- **URL**: {article_url}",
+                    f"- **Source**: {detail['sourceUrl']}",
+                ]
+                if audio_entry:
+                    md_lines.append(f"- **Audio**: {abs_url(audio_entry['path'])}")
+                md_lines.extend(["", f"> {course_desc}", "", article_md_body, ""])
+                article_md_text = "\n".join(md_lines)
+                (course_dir / "index.md").write_text(article_md_text, encoding="utf-8")
+
+                llms_dir_by_area.setdefault(area_key, []).append(
+                    f"- [{course_title}]({article_md_url}) ([HTML]({article_url})): {course_desc}"
+                )
+                llms_full_sections.extend(["---", "", article_md_text])
+
+                # Keep /<lang>/<slug>/main/ working for backward link compatibility (noindex, canonical -> parent article)
                 lesson_dir = course_dir / lslug
                 lesson_dir.mkdir(parents=True, exist_ok=True)
                 (lesson_dir / "index.html").write_text(
                     render_shell(
                         lang,
                         f"{ltitle} · {course_title} — {ui['siteTitle']}",
-                        course_desc or ltitle,
+                        article_desc,
                         ui,
                         render_topbar(lang, ui, f"/{slug}/{lslug}/", breadcrumb=course_title, show_menu_btn=True),
                         article_body,
                         f"/{slug}/{lslug}/",
                         extra_scripts=extra_scripts,
+                        og_type="article",
+                        og_image=cover_abs,
+                        robots="noindex, follow",
+                        canonical_override=article_url,
+                        include_alternates=False,
                     ),
                     encoding="utf-8",
                 )
-                sitemap_urls.append(f"{BASE_SITE_URL}/{lang}/{slug}/{lslug}/")
                 continue
 
             # Courses & Recorded Webinars: Dedicated Course Overview at /<lang>/<slug>/index.html
             tags, ov_tabs = load_overview(lang, slug)
-            area_lbl = ui["areas"].get(it["productArea"], it["productArea"])
-            type_lbl = ui["types"].get(it["contentType"], it["contentType"])
             tag_badges = "".join(f'<span class="badge">{e(t)}</span>' for t in tags)
 
-            # Aggregate video count / duration for hero summary card
             vid_count = 0
             wistia_mins = 0
             for l in open_lessons:
@@ -753,6 +1322,7 @@ def main() -> None:
                 meta_parts.append(f"{wistia_mins} {ui['durationMinutes']}")
 
             ov_sections_html = []
+            ov_md_sections = []
             for tab in ov_tabs:
                 ov_sections_html.append(
                     f"""<section class="overview-card lesson-content">
@@ -760,8 +1330,11 @@ def main() -> None:
   {tab["html"]}
 </section>"""
                 )
+                ov_md_sections.extend([f"## {tab['label']}", "", html_to_markdown(tab["html"]), ""])
 
             syllabus_rows = []
+            syllabus_md_lines = []
+            has_part_ld = []
             for idx_all, l in enumerate(lessons, 1):
                 ls = l["slug"]
                 lt = lesson_title_map.get(ls, l["title"])
@@ -773,6 +1346,13 @@ def main() -> None:
                         dur_txt = f'{round(v_list[0]["durationSeconds"] / 60)} {ui["durationMinutes"]}'
                     kind_txt = ui["watchLabel"] if lmeta.get("type") == "video" else ui["readLabel"]
                     right_txt = f"{dur_txt} · {kind_txt}" if dur_txt else kind_txt
+                    lesson_abs = f"{BASE_SITE_URL}/{lang}/{slug}/{ls}/"
+                    syllabus_md_lines.append(f"{idx_all}. [{lt}]({lesson_abs}index.md) ({right_txt})")
+                    has_part_ld.append({
+                        "@type": "LearningResource",
+                        "name": lt,
+                        "url": lesson_abs,
+                    })
                     syllabus_rows.append(
                         f"""<li>
   <a class="overview-syllabus-row" href="/{e(lang)}/{e(slug)}/{e(ls)}/" data-lesson-key="{e(slug)}/{e(ls)}">
@@ -788,6 +1368,7 @@ def main() -> None:
 </li>"""
                     )
                 else:
+                    syllabus_md_lines.append(f"{idx_all}. {lt} ({ui['quizGatedNote']})")
                     syllabus_rows.append(
                         f"""<li>
   <a class="overview-syllabus-row" href="{e(detail['sourceUrl'])}" target="_blank" rel="noopener noreferrer">
@@ -842,21 +1423,75 @@ def main() -> None:
   </div>
 </main>"""
 
+            course_url = f"{BASE_SITE_URL}/{lang}/{slug}/"
+            course_md_url = f"{course_url}index.md"
+            course_ld: dict = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Course",
+                        "@id": f"{course_url}#course",
+                        "name": course_title,
+                        "description": truncate_text(course_desc, lang),
+                        "inLanguage": lang,
+                        "url": course_url,
+                        "image": cover_abs,
+                        "provider": {"@type": "Organization", "name": "Grok University (xAI)"},
+                        "keywords": ", ".join([area_lbl, type_lbl] + list(tags)),
+                        "isBasedOn": detail["sourceUrl"],
+                        "hasPart": has_part_ld,
+                    },
+                    breadcrumb_ld(
+                        course_url,
+                        [(ui["navCatalog"], f"{BASE_SITE_URL}/{lang}/"), (course_title, course_url)],
+                    ),
+                ],
+            }
+
             course_dir = lang_dir / slug
             course_dir.mkdir(parents=True, exist_ok=True)
             (course_dir / "index.html").write_text(
                 render_shell(
                     lang,
                     f"{course_title} — {ui['siteTitle']}",
-                    course_desc,
+                    truncate_text(course_desc, lang),
                     ui,
                     render_topbar(lang, ui, f"/{slug}/", breadcrumb=course_title),
                     overview_body,
                     f"/{slug}/",
+                    og_type="article",
+                    og_image=cover_abs,
+                    markdown_href=course_md_url,
+                    json_ld=course_ld,
                 ),
                 encoding="utf-8",
             )
-            sitemap_urls.append(f"{BASE_SITE_URL}/{lang}/{slug}/")
+            canonical_paths_by_lang[lang].append(f"/{slug}/")
+
+            # Markdown twin for course overview
+            ov_md_lines = [
+                f"# {course_title}",
+                "",
+                f"- **Category**: {area_lbl} · {type_lbl}",
+                f"- **Summary**: {' · '.join(meta_parts)}",
+                f"- **URL**: {course_url}",
+                f"- **Source**: {detail['sourceUrl']}",
+                "",
+                f"> {course_desc}",
+                "",
+                *ov_md_sections,
+                f"## {ui['syllabus']}",
+                "",
+                *syllabus_md_lines,
+                "",
+            ]
+            ov_md_text = "\n".join(ov_md_lines)
+            (course_dir / "index.md").write_text(ov_md_text, encoding="utf-8")
+
+            llms_dir_by_area.setdefault(area_key, []).append(
+                f"- [{course_title}]({course_md_url}) ([HTML]({course_url})): {course_desc}"
+            )
+            llms_full_sections.extend(["---", "", ov_md_text])
 
             # Build every open lesson page under /<lang>/<slug>/<lesson_slug>/
             for idx, l in enumerate(open_lessons):
@@ -870,7 +1505,8 @@ def main() -> None:
                 embed_html = render_video_blocks(
                     videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
                 )
-                audio_html = render_audio_card(audio_items_by_lang[lang].get(f"{slug}/{lslug}"), ui)
+                audio_entry = audio_items_by_lang[lang].get(f"{slug}/{lslug}")
+                audio_html = render_audio_card(audio_entry, ui)
                 extra_scripts = ""
                 if 'data-hls-src="' in body_html or 'data-hls-src="' in embed_html:
                     extra_scripts += '<script src="/assets/hls.min.js"></script>\n  '
@@ -886,7 +1522,7 @@ def main() -> None:
                     else f'<a class="btn-ghost" href="/{e(lang)}/dashboard/">{e(ui["navDashboard"])} →</a>'
                 )
 
-                lesson_body = f"""<div class="lesson-shell">
+                lesson_body = f"""<main class="lesson-shell">
   {build_sidebar(lslug)}
   <article class="article-col">
     <div class="article-header">
@@ -915,32 +1551,199 @@ def main() -> None:
     <div class="toc-title">{e(ui["onThisPage"])}</div>
     <ul id="toc-list" class="toc-list"></ul>
   </aside>
-</div>"""
+</main>"""
 
+                first_sub_text = ""
+                lesson_og_image = cover_abs
+                for v in videos:
+                    prov = v.get("provider")
+                    vid = v.get("id") or ""
+                    if prov in ("mux", "wistia") and vid:
+                        if not first_sub_text:
+                            first_sub_text = load_subtitle_text(lang, f"{prov}-{vid}")
+                        if prov == "mux" and lesson_og_image == cover_abs:
+                            lesson_og_image = f"https://image.mux.com/{vid}/thumbnail.jpg"
+
+                lesson_desc = extract_meta_description(body_html, f"{ltitle} — {course_desc}", first_sub_text, lang)
                 lesson_rest = f"/{slug}/{lslug}/"
+                lesson_url = f"{BASE_SITE_URL}/{lang}{lesson_rest}"
+                lesson_md_url = f"{lesson_url}index.md"
+                v_lds = video_lds(videos, lang, ltitle, lesson_desc, lesson_og_image)
+                a_ld = audio_ld(audio_entry, ltitle, lang)
+
+                lr_entity: dict = {
+                    "@type": "LearningResource",
+                    "@id": f"{lesson_url}#resource",
+                    "name": ltitle,
+                    "description": lesson_desc,
+                    "inLanguage": lang,
+                    "url": lesson_url,
+                    "mainEntityOfPage": lesson_url,
+                    "image": lesson_og_image,
+                    "learningResourceType": type_lbl,
+                    "datePublished": ARCHIVE_DATE,
+                    "dateModified": BUILD_DATE,
+                    "isPartOf": {"@type": "Course", "@id": f"{course_url}#course", "name": course_title, "url": course_url},
+                    "isBasedOn": detail["sourceUrl"],
+                }
+                if a_ld:
+                    lr_entity["audio"] = a_ld
+                if v_lds:
+                    lr_entity["video"] = v_lds[0] if len(v_lds) == 1 else v_lds
+
+                lesson_ld = {
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        lr_entity,
+                        breadcrumb_ld(
+                            lesson_url,
+                            [
+                                (ui["navCatalog"], f"{BASE_SITE_URL}/{lang}/"),
+                                (course_title, course_url),
+                                (ltitle, lesson_url),
+                            ],
+                        ),
+                    ],
+                }
+
                 lesson_page_html = render_shell(
                     lang,
                     f"{ltitle} · {course_title} — {ui['siteTitle']}",
-                    course_desc or ltitle,
+                    lesson_desc,
                     ui,
                     render_topbar(lang, ui, lesson_rest, breadcrumb=course_title, show_menu_btn=True),
                     lesson_body,
                     lesson_rest,
                     extra_scripts=extra_scripts,
+                    og_type="article",
+                    og_image=lesson_og_image,
+                    markdown_href=lesson_md_url,
+                    json_ld=lesson_ld,
                 )
 
                 lesson_dir = course_dir / lslug
                 lesson_dir.mkdir(parents=True, exist_ok=True)
                 (lesson_dir / "index.html").write_text(lesson_page_html, encoding="utf-8")
-                sitemap_urls.append(f"{BASE_SITE_URL}/{lang}/{slug}/{lslug}/")
+                canonical_paths_by_lang[lang].append(lesson_rest)
 
-    # Write sitemap.xml
-    url_nodes = "\n".join(f"  <url><loc>{e(u)}</loc></url>" for u in sitemap_urls)
+                # Markdown twin for course lesson (includes video spoken transcript)
+                l_md_lines = [
+                    f"# {ltitle}",
+                    "",
+                    f"- **Course**: [{course_title}]({course_url})",
+                    f"- **Category**: {area_lbl} · {type_lbl}",
+                    f"- **URL**: {lesson_url}",
+                    f"- **Source**: {detail['sourceUrl']}",
+                ]
+                if audio_entry:
+                    l_md_lines.append(f"- **Audio**: {abs_url(audio_entry['path'])}")
+                for v in videos:
+                    prov = v.get("provider")
+                    vid = v.get("id") or ""
+                    if prov in ("mux", "wistia") and vid:
+                        l_md_lines.append(f"- **Video Subtitles ({lang})**: {BASE_SITE_URL}/assets/subs/{prov}-{vid}.{lang}.vtt")
+
+                body_md = html_to_markdown(body_html)
+                if body_md:
+                    l_md_lines.extend(["", body_md])
+
+                for v in videos:
+                    prov = v.get("provider")
+                    vid = v.get("id") or ""
+                    if prov in ("mux", "wistia") and vid:
+                        sub_txt = load_subtitle_text(lang, f"{prov}-{vid}")
+                        if sub_txt:
+                            vtitle = v.get("title") or ltitle
+                            l_md_lines.extend(["", f"## Video Transcript ({vtitle})", "", sub_txt])
+
+                l_md_lines.append("")
+                lesson_md_text = "\n".join(l_md_lines)
+                (lesson_dir / "index.md").write_text(lesson_md_text, encoding="utf-8")
+                llms_full_sections.extend(["---", "", lesson_md_text])
+
+        # Write per-language llms.txt & llms-full.txt
+        llms_txt_lines = [
+            f"# {ui['siteTitle']} ({lang_label})",
+            "",
+            f"> {ui['catalogSubheading']}",
+            "",
+            f"- Full Markdown Compendium: [{lang}/llms-full.txt]({BASE_SITE_URL}/{lang}/llms-full.txt)",
+            f"- Catalog HTML: {BASE_SITE_URL}/{lang}/",
+            f"- Sitemap: {BASE_SITE_URL}/sitemap.xml",
+            "",
+        ]
+        for a in areas:
+            rows = llms_dir_by_area.get(a) or []
+            if rows:
+                llms_txt_lines.append(f"## {ui['areas'].get(a, a)}")
+                llms_txt_lines.append("")
+                llms_txt_lines.extend(rows)
+                llms_txt_lines.append("")
+
+        (lang_dir / "llms.txt").write_text("\n".join(llms_txt_lines), encoding="utf-8")
+        (lang_dir / "llms-full.txt").write_text("\n".join(llms_full_sections) + "\n", encoding="utf-8")
+
+        if lang == "en":
+            root_en_directory_sections = llms_dir_by_area
+
+    # Write root llms.txt and root llms-full.txt (English canonical compendium)
+    root_llms_lines = [
+        f"# {en_ui['siteTitle']}",
+        "",
+        f"> {en_ui['catalogSubheading']} Includes full lesson text, audio guides, and spoken video transcripts in English, Simplified Chinese, Traditional Chinese, Japanese, and Korean.",
+        "",
+        "## Language Indexes",
+        "",
+    ]
+    for code, lbl in LANGS:
+        root_llms_lines.append(
+            f"- **{lbl}** (`{code}`): [{code}/llms.txt]({BASE_SITE_URL}/{code}/llms.txt) · [{code}/llms-full.txt]({BASE_SITE_URL}/{code}/llms-full.txt)"
+        )
+    root_llms_lines.append("")
+    for a in ["AI Fluency", "Grok Bot", "Grok Build"]:
+        rows = root_en_directory_sections.get(a) or []
+        if rows:
+            root_llms_lines.append(f"## {a} (English)")
+            root_llms_lines.append("")
+            root_llms_lines.extend(rows)
+            root_llms_lines.append("")
+    root_llms_lines.extend([
+        "## Optional",
+        "",
+        f"- [XML Sitemap]({BASE_SITE_URL}/sitemap.xml)",
+        f"- [Robots Policy]({BASE_SITE_URL}/robots.txt)",
+        "",
+    ])
+    (DIST / "llms.txt").write_text("\n".join(root_llms_lines), encoding="utf-8")
+    shutil.copy2(DIST / "en" / "llms-full.txt", DIST / "llms-full.txt")
+
+    # Write multilingual sitemap.xml with <lastmod> and xhtml:link alternates
+    url_nodes: list[str] = []
+    for lang, _ in LANGS:
+        for rel_path in canonical_paths_by_lang[lang]:
+            loc_url = f"{BASE_SITE_URL}/{lang}{rel_path}"
+            alt_lines = [
+                f'    <xhtml:link rel="alternate" hreflang="{e(c)}" href="{BASE_SITE_URL}/{e(c)}{e(rel_path)}" />'
+                for c, _ in LANGS
+            ]
+            alt_lines.append(
+                f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE_SITE_URL}/en{e(rel_path)}" />'
+            )
+            url_nodes.append(
+                f"  <url>\n    <loc>{e(loc_url)}</loc>\n    <lastmod>{BUILD_DATE}</lastmod>\n"
+                + "\n".join(alt_lines)
+                + "\n  </url>"
+            )
+
     (DIST / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{url_nodes}\n</urlset>\n',
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(url_nodes)
+        + "\n</urlset>\n",
         encoding="utf-8",
     )
-    print(f"Built dist/ with {len(sitemap_urls)} URLs across {len(LANGS)} languages.")
+    print(f"Built dist/ with {len(url_nodes)} canonical sitemap URLs across {len(LANGS)} languages.")
 
 
 if __name__ == "__main__":
