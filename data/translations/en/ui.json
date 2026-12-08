@@ -78,6 +78,5 @@
   "audioListenTitle": "Listen to Audio Edition",
   "syncedTranscriptHeading": "Synced Transcript",
   "autoScroll": "Auto-scroll",
-  "downloadVtt": "Download .vtt",
-  "liveCaptionHint": "Play the video to view live synced subtitles"
+  "downloadVtt": "Download .vtt"
 }

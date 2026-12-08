@@ -85,7 +85,6 @@ REQUIRED_UI_KEYS = [
     "syncedTranscriptHeading",
     "autoScroll",
     "downloadVtt",
-    "liveCaptionHint",
 ]
 
 LANG_SCRIPT_RE = {

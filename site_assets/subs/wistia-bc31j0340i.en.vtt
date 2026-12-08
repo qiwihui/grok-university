@@ -1,135 +1,135 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.600
+00:00:00.000 --> 00:00:05.595
 Okay, we're going to kick off.
 
 2
-00:00:05.600 --> 00:00:13.280
+00:00:05.600 --> 00:00:13.275
 So my name is Rohan. I work on our Grok Bot Go-to-Market team, essentially kind of helping companies figure
 
 3
-00:00:13.280 --> 00:00:19.680
+00:00:13.280 --> 00:00:19.675
 out how to bring in Grok Bot to their companies, drive adoption, lots of fun stuff there.
 
 4
-00:00:19.680 --> 00:00:28.400
+00:00:19.680 --> 00:00:28.395
 My name is John. I'm a product manager at SpaceX and I work on Grok Bot for Enterprise.
 
 5
-00:00:28.400 --> 00:00:32.800
+00:00:28.400 --> 00:00:32.795
 I talk a lot with admins and security teams at the large companies.
 
 6
-00:00:32.800 --> 00:00:39.960
+00:00:32.800 --> 00:00:39.955
 And yeah, looking forward to sharing more about what we've built in collaboration with our customers today.
 
 7
-00:00:39.960 --> 00:00:43.600
+00:00:39.960 --> 00:00:43.595
 Cool. So just some quick housekeeping.
 
 8
-00:00:43.600 --> 00:00:49.080
+00:00:43.600 --> 00:00:49.075
 We are recording this. You can ask questions through the Q&A function.
 
 9
-00:00:49.080 --> 00:00:53.440
+00:00:49.080 --> 00:00:53.435
 John's going to predominantly be driving. I will be facilitating questions.
 
 10
-00:00:53.440 --> 00:00:57.520
+00:00:53.440 --> 00:00:57.515
 So please ask them. We'll hopefully have time at the end for Q&A.
 
 11
-00:00:57.520 --> 00:01:01.240
+00:00:57.520 --> 00:01:01.235
 and want this to be interactive in that way. So please, please jump in.
 
 12
-00:01:01.240 --> 00:01:06.200
+00:01:01.240 --> 00:01:06.195
 We'll share the recording and more afterward.
 
 13
-00:01:06.200 --> 00:01:13.360
+00:01:06.200 --> 00:01:13.355
 Cool. So this event here, this is mainly for admins of Grokbots.
 
 14
-00:01:13.360 --> 00:01:21.320
+00:01:13.360 --> 00:01:21.315
 And we're going to walk through what you need to think about as an admin as you roll out Grokbots to your organization.
 
 15
-00:01:21.320 --> 00:01:29.740
+00:01:21.320 --> 00:01:29.735
 And the topics we'll cover today are how you can set guardrails for what actions your bots are able to do, how you can make sure
 
 16
-00:01:29.740 --> 00:01:37.540
+00:01:29.740 --> 00:01:37.535
 that your data stays secure, how we recommend you rolling Grogbot out to your team, including
 
 17
-00:01:37.540 --> 00:01:45.760
+00:01:37.540 --> 00:01:45.755
 how you can create shared bots that can work across your team, and then lastly, how you can understand usage,
 
 18
-00:01:45.760 --> 00:01:50.320
+00:01:45.760 --> 00:01:50.315
 how your team is using Grogbot, and also what the cost drivers are.
 
 19
-00:01:50.320 --> 00:01:56.200
+00:01:50.320 --> 00:01:56.195
 Cool. But first, Rohan will give a quick introduction to what Grokbot is.
 
 20
-00:01:56.200 --> 00:02:02.360
+00:01:56.200 --> 00:02:02.355
 Yeah. Next slide. Yeah. So I just want to ground us a little bit in the way we're thinking about Grokbot.
 
 21
-00:02:02.360 --> 00:02:07.520
+00:02:02.360 --> 00:02:07.515
 So back in 2022, multiple chat bots were launched.
 
 22
-00:02:07.520 --> 00:02:13.200
+00:02:07.520 --> 00:02:13.195
 Well, chat GPT was launched soon after Claude was launched. This was really this idea of question answer back and forth.
 
 23
-00:02:13.200 --> 00:02:20.400
+00:02:13.200 --> 00:02:20.395
 Move over to agents. This is where a majority of products start today. You can kind of be chatting, but like kick off a task.
 
 24
-00:02:20.400 --> 00:02:27.480
+00:02:20.400 --> 00:02:27.475
 It can maybe send an email, read your notion docs, send a Slack message, a bit more of this kind of agentic behavior.
 
 25
-00:02:27.480 --> 00:02:33.280
+00:02:27.480 --> 00:02:33.275
 Very, very common in engineering use cases and lots of others are starting to catch up.
 
 26
-00:02:33.280 --> 00:02:39.800
+00:02:33.280 --> 00:02:39.795
 Where we see Grotbot is really a massive step change. And so this idea of instead of you assigning a task
 
 27
-00:02:39.800 --> 00:02:48.280
+00:02:39.800 --> 00:02:48.275
 and then it does it, it's really this idea of AI teammates where it can run your work, your team's work end to end and loop you in as needed.
 
 28
-00:02:48.280 --> 00:02:55.800
+00:02:48.280 --> 00:02:55.795
 And so this is a big paradigm shift that I want to ground us in, not just another version of chatbot or even agentic behavior,
 
 29
-00:02:55.800 --> 00:03:01.960
+00:02:55.800 --> 00:03:01.955
 but really thinking about Rockbot as an AI teammate that can complete work end to end.
 
 30
-00:03:01.960 --> 00:03:08.960
+00:03:01.960 --> 00:03:08.955
 So I wanted to take us through a couple quick examples of this. So also thinking about non-engineering use cases,
 
 31
-00:03:08.960 --> 00:03:13.240
+00:03:08.960 --> 00:03:13.235
 especially, one big one is sales inbounding. That happens a lot.
 
 32
-00:03:13.240 --> 00:03:18.120
+00:03:13.240 --> 00:03:18.115
 So SDRs oftentimes will research the company, check for an owner.
 
 33
-00:03:18.120 --> 00:03:23.860
+00:03:18.120 --> 00:03:23.855
 We'll get the left column here, qualified against an ICP. They'll write a reply, maybe with the chatbot, book the meeting,
 
 34
@@ -137,27 +137,27 @@ We'll get the left column here, qualified against an ICP. They'll write a reply,
 route it to an account executive, and then AE will piece together content before the call.
 
 35
-00:03:29.280 --> 00:03:34.640
+00:03:29.280 --> 00:03:34.635
 And with Graphbot, what you're able to do is create a single bot, let's call it lead bot, that does all of this work.
 
 36
-00:03:34.640 --> 00:03:42.020
+00:03:34.640 --> 00:03:42.015
 So it picks up each lead, researches it, it scores it against your ICP. It drafts a personal reply, and then it posts a brief and it sends it
 
 37
-00:03:42.020 --> 00:03:47.420
+00:03:42.020 --> 00:03:47.415
 proactively to the AE. So it's doing all of this kind of, you know, in an always on mode.
 
 38
-00:03:47.420 --> 00:03:53.580
+00:03:47.420 --> 00:03:53.575
 and it's really kind of doing this end-to-end work and pulling in the AE as needed.
 
 39
-00:03:53.580 --> 00:04:01.420
+00:03:53.580 --> 00:04:01.415
 And so, you know, what this means is that today you might have an SDR that's using tools with days per lead and with Grotbot,
 
 40
-00:04:01.420 --> 00:04:06.220
+00:04:01.420 --> 00:04:06.215
 it's an AI teammate that schedules leads in minutes and then the AE can just approve.
 
 41
@@ -165,35 +165,35 @@ it's an AI teammate that schedules leads in minutes and then the AE can just app
 And if we take this out, this is sort of like a very focused task, but if we jump to the next slide,
 
 42
-00:04:12.820 --> 00:04:17.200
+00:04:12.820 --> 00:04:17.195
 what we've done internally is actually really, really abstracted this high level.
 
 43
-00:04:17.200 --> 00:04:20.840
+00:04:17.200 --> 00:04:20.835
 So we created our own internal bot called SupportBot.
 
 44
-00:04:20.840 --> 00:04:27.560
+00:04:20.840 --> 00:04:27.555
 What this does is it pulls in from plain, linear, data doc, all our different kind of sources.
 
 45
-00:04:27.560 --> 00:04:33.680
+00:04:27.560 --> 00:04:33.675
 And it does many, many different jobs. So it investigates, it watches the queue, it actually looks at X signals,
 
 46
-00:04:33.680 --> 00:04:39.760
+00:04:33.680 --> 00:04:39.755
 it'll also do some quality review, and it'll take the first stab at actually solving the issue.
 
 47
-00:04:39.760 --> 00:04:46.040
+00:04:39.760 --> 00:04:46.035
 And it'll escalate to human as needed, it'll pull people in, but it's really doing a lot of this end-to-end work.
 
 48
-00:04:46.040 --> 00:04:50.600
+00:04:46.040 --> 00:04:50.595
 And what we saw internally is that we were actually able to scale our team 175%
 
 49
-00:04:50.600 --> 00:04:55.200
+00:04:50.600 --> 00:04:55.195
 without hiring by doing these three jobs, two million salary savings.
 
 50
@@ -201,7 +201,7 @@ without hiring by doing these three jobs, two million salary savings.
 And the biggest kind of thing here is that there was really no engineering required. It was all sort of creating bots within the platform.
 
 51
-00:05:01.200 --> 00:05:09.640
+00:05:01.200 --> 00:05:09.635
 So really want to ground us in thinking about these N10 workflows. If we go to the next slide, not just N10 workflows, but N10 workflows in a
 
 52
@@ -209,11 +209,11 @@ So really want to ground us in thinking about these N10 workflows. If we go to t
 multiplayer capacity. So the vision with Grockbot is, you know, before on the left here, this is now we're jumping to marketing.
 
 53
-00:05:16.200 --> 00:05:20.520
+00:05:16.200 --> 00:05:20.515
 Um, you had a PM write the brief then passing it to a marketer who drafts
 
 54
-00:05:20.520 --> 00:05:24.720
+00:05:20.520 --> 00:05:24.715
 the plan, content manager, designer, lots and lots of handoffs and lots of
 
 55
@@ -225,111 +225,111 @@ different, you know, um, people to, to work alongside with on the right.
 What you can see here is, um, a Slack thread. And so you have Maya who's a marketing manager kicks off a thread saying iOS
 
 57
-00:05:34.760 --> 00:05:42.080
+00:05:34.760 --> 00:05:42.075
 app is pushed to Thursday, uh, launch pre-owned as a PM calls launch bot says, can you run the center end launch bot drafts three artifacts.
 
 58
-00:05:42.080 --> 00:05:48.660
+00:05:42.080 --> 00:05:48.655
 Jordan, who's the designer, says, make it enterprise ready. And then Launchbot does that, can kind of keep going back and forth.
 
 59
-00:05:48.660 --> 00:05:54.440
+00:05:48.660 --> 00:05:54.435
 Maya approves, Jordan approves, Launchbot schedules. And Launchbot proactively comes back two days later,
 
 60
-00:05:54.440 --> 00:05:58.240
+00:05:54.440 --> 00:05:58.235
 saying, oh, hey, there's 42,000 impressions.
 
 61
-00:05:58.240 --> 00:06:04.360
+00:05:58.240 --> 00:06:04.355
 And so this is really the vision that we have of Grokbot, of multiplayer folks collaborating with each other.
 
 62
-00:06:04.360 --> 00:06:08.240
+00:06:04.360 --> 00:06:08.235
 We have this view in both Slack and soon, Microsoft teams.
 
 63
-00:06:08.240 --> 00:06:14.400
+00:06:08.240 --> 00:06:14.395
 Really, really the vision that you want to be thinking about. And just want to showcase, since we're not
 
 64
-00:06:14.400 --> 00:06:18.200
+00:06:14.400 --> 00:06:18.195
 doing a full demo here, this is the interface of Grokbot.
 
 65
-00:06:18.200 --> 00:06:21.840
+00:06:18.200 --> 00:06:21.835
 On the right, you can create bots for different jobs, message bots like teammates.
 
 66
-00:06:21.840 --> 00:06:27.400
+00:06:21.840 --> 00:06:27.395
 And the key here is that bots keep context and memory. And then I think the two things I really want to call out
 
 67
-00:06:27.400 --> 00:06:32.640
+00:06:27.400 --> 00:06:32.635
 are this top right functionality, which is the ability to share bots with your teams.
 
 68
-00:06:32.640 --> 00:06:40.400
+00:06:32.640 --> 00:06:40.395
 So you can create these idea of bots that are shared across your team, shared context, shared memory, and everyone can message them.
 
 69
-00:06:40.400 --> 00:06:45.840
+00:06:40.400 --> 00:06:45.835
 and you as a leader or an admin can actually set them up. And then also setting up automations and routines.
 
 70
-00:06:45.840 --> 00:06:50.940
+00:06:45.840 --> 00:06:50.935
 And to what I called out about these N10 workflows, this is really critical of being able to think
 
 71
-00:06:50.940 --> 00:06:56.000
+00:06:50.940 --> 00:06:55.995
 about these N10 workflows and set up automations and routines.
 
 72
-00:06:56.000 --> 00:07:00.400
+00:06:56.000 --> 00:07:00.395
 Cool. I'll pass it back to John to take us through some admin controls here. Yeah, cool.
 
 73
-00:07:00.400 --> 00:07:08.640
+00:07:00.400 --> 00:07:08.635
 Just before we dive into the admin and security controls, I wanted to give a quick overview of the architecture of Grogbot.
 
 74
-00:07:08.640 --> 00:07:16.340
+00:07:08.640 --> 00:07:16.335
 So there's three main parts there. You have the client, which is either a desktop or a mobile app.
 
 75
-00:07:16.340 --> 00:07:21.600
+00:07:16.340 --> 00:07:21.595
 That's it on the left side here. This is a thin client. So Grokbot runs completely in the cloud.
 
 76
-00:07:21.600 --> 00:07:26.440
+00:07:21.600 --> 00:07:26.435
 There is nothing happening locally on the computer or phone there.
 
 77
-00:07:26.440 --> 00:07:30.840
+00:07:26.440 --> 00:07:30.835
 As an admin here, you can define team policies.
 
 78
-00:07:30.840 --> 00:07:37.040
+00:07:30.840 --> 00:07:37.035
 That I'll walk through a bit more later. And if we look at what's happening on the cloud here,
 
 79
-00:07:37.040 --> 00:07:41.600
+00:07:37.040 --> 00:07:41.595
 each user gets their own VM that the bots can use.
 
 80
-00:07:41.600 --> 00:07:46.280
+00:07:41.600 --> 00:07:46.275
 So that's a Linux computer that can browse the web. It can run applications.
 
 81
-00:07:46.280 --> 00:07:50.080
+00:07:46.280 --> 00:07:50.075
 And you can do work as you would on a regular computer.
 
 82
-00:07:50.080 --> 00:07:58.280
+00:07:50.080 --> 00:07:58.275
 This VM here is hosted in the US. And you can define different network policies here to be able to control what destinations are
 
 83
-00:07:58.280 --> 00:08:03.920
+00:07:58.280 --> 00:08:03.915
 reachable from the VM. So this would typically be that the bots can use the computer
 
 84
@@ -349,23 +349,23 @@ This calls model providers. Here we provide zero data retention.
 And this agent harness also can connect to MCP servers.
 
 88
-00:08:28.880 --> 00:08:35.400
+00:08:28.880 --> 00:08:35.395
 So this would typically be the tools that you're already using like Slack, Gmail, GitHub, and so on.
 
 89
-00:08:35.400 --> 00:08:39.680
+00:08:35.400 --> 00:08:39.675
 The tool calls here, you can define which tool calls are allowed.
 
 90
-00:08:39.680 --> 00:08:44.200
+00:08:39.680 --> 00:08:44.195
 And we also have the concept of auto review that runs on every bot action.
 
 91
-00:08:44.200 --> 00:08:48.360
+00:08:44.200 --> 00:08:48.355
 I'll come back more later on how you define these rules as well.
 
 92
-00:08:48.360 --> 00:08:52.880
+00:08:48.360 --> 00:08:52.875
 But I think the key thing to understand here is that Grokbot is cloud only.
 
 93
@@ -373,51 +373,51 @@ But I think the key thing to understand here is that Grokbot is cloud only.
 And you have a VM or a computer that the bots are able to use in addition to the MCP service here.
 
 94
-00:09:03.280 --> 00:09:11.200
+00:09:03.280 --> 00:09:11.195
 Cool. The first thing I want to talk about is how you can set the guardrails for what the bots are able to do.
 
 95
-00:09:11.200 --> 00:09:17.280
+00:09:11.200 --> 00:09:17.275
 This will typically be the first thing you do as you start setting up a gork bot for your organization.
 
 96
-00:09:17.280 --> 00:09:26.000
+00:09:17.280 --> 00:09:25.995
 And the main three things here is to decide what plugins and MCPs the bots should be able to use, whether the bot should
 
 97
-00:09:26.000 --> 00:09:33.200
+00:09:26.000 --> 00:09:33.195
 be able to do work on the user's local computer and what network destinations are reachable.
 
 98
-00:09:33.200 --> 00:09:41.280
+00:09:33.200 --> 00:09:41.275
 For plugins and MCPs, if you're already using Cursor, you probably have defined some plugins and custom MCP
 
 99
-00:09:41.280 --> 00:09:48.320
+00:09:41.280 --> 00:09:48.315
 servers for your team. These are available in Grokbot as well, so you don't need to do any more setup here.
 
 100
-00:09:48.320 --> 00:09:54.080
+00:09:48.320 --> 00:09:54.075
 You do also have the option here to go into each MCP server and define which tools are allowed.
 
 101
-00:09:54.080 --> 00:10:00.840
+00:09:54.080 --> 00:10:00.835
 So for example, you can disable destructive tools in the Google Drive MCP.
 
 102
-00:10:00.840 --> 00:10:07.960
+00:10:00.840 --> 00:10:07.955
 For local execution here, it can be useful for the bots to be able to access local files.
 
 103
-00:10:07.960 --> 00:10:13.920
+00:10:07.960 --> 00:10:13.915
 But you can disable it if you don't want users to do that.
 
 104
-00:10:13.920 --> 00:10:18.600
+00:10:13.920 --> 00:10:18.595
 And lastly here, the Grokbot computer has a browser and it has a terminal.
 
 105
-00:10:18.600 --> 00:10:25.960
+00:10:18.600 --> 00:10:25.955
 So if you want to limit the destinations of this computer, you can set a network allow list, which
 
 106
@@ -425,55 +425,55 @@ So if you want to limit the destinations of this computer, you can set a network
 means that all network calls from the computer and MCP tool calls will follow this network allow list.
 
 107
-00:10:37.760 --> 00:10:46.000
+00:10:37.760 --> 00:10:45.995
 The second set of features that we have for controlling bot actions is rules and hooks.
 
 108
-00:10:46.000 --> 00:10:51.720
+00:10:46.000 --> 00:10:51.715
 One key thing to mention here is that all sensitive actions do require user approval.
 
 109
-00:10:51.720 --> 00:10:56.840
+00:10:51.720 --> 00:10:56.835
 And this is automatically evaluated by a review model that we have that we call Auto Review.
 
 110
-00:10:56.840 --> 00:11:03.520
+00:10:56.840 --> 00:11:03.515
 So this will always run on all bots, but you have the ability here to add more rules
 
 111
-00:11:03.520 --> 00:11:09.840
+00:11:03.520 --> 00:11:09.835
 and configuration if you wish to do that. So the first category here is what we call team rules.
 
 112
-00:11:09.840 --> 00:11:16.800
+00:11:09.840 --> 00:11:16.795
 So these are team wide rules that apply to all the bots within your organization.
 
 113
-00:11:16.800 --> 00:11:21.400
+00:11:16.800 --> 00:11:21.395
 These are injected into the bots system prompt, so they will always be present in the context.
 
 114
-00:11:21.400 --> 00:11:26.920
+00:11:21.400 --> 00:11:26.915
 And an example here of a team rule could be that never send an email without a user
 
 115
-00:11:26.920 --> 00:11:31.880
+00:11:26.920 --> 00:11:31.875
 approval to an external company, for example.
 
 116
-00:11:31.880 --> 00:11:39.680
+00:11:31.880 --> 00:11:39.675
 The second set of rules here is the auto review rules. So as an admin here, you can enforce auto review on all bot actions.
 
 117
-00:11:39.680 --> 00:11:45.560
+00:11:39.680 --> 00:11:45.555
 So this is both responses, MCP tool calls, and also things that the bot is doing on the computer.
 
 118
-00:11:45.560 --> 00:11:50.560
+00:11:45.560 --> 00:11:50.555
 And you have the option here to choose between some actions that should be allowed automatically.
 
 119
-00:11:50.560 --> 00:11:58.200
+00:11:50.560 --> 00:11:58.195
 so kind of like loosening the policy here, or you can enforce that the bot will always ask the user
 
 120
@@ -481,7 +481,7 @@ so kind of like loosening the policy here, or you can enforce that the bot will 
 before they do a certain action.
 
 121
-00:12:01.920 --> 00:12:07.000
+00:12:01.920 --> 00:12:06.995
 Yeah, and then lastly, we recently launched something we call inference hooks.
 
 122
@@ -489,23 +489,23 @@ Yeah, and then lastly, we recently launched something we call inference hooks.
 So this lets you connect Grog bot to your own endpoint.
 
 123
-00:12:14.320 --> 00:12:19.920
+00:12:14.320 --> 00:12:19.915
 So this would typically be a security software like Palo Alto Networks or Zscaler.
 
 124
-00:12:19.920 --> 00:12:25.840
+00:12:19.920 --> 00:12:25.835
 And here, every user prompt is being sent to your destination,
 
 125
-00:12:25.840 --> 00:12:33.600
+00:12:25.840 --> 00:12:33.595
 which either returns that it's allowed or denied before anything is sent to the model provider.
 
 126
-00:12:33.600 --> 00:12:40.240
+00:12:33.600 --> 00:12:40.235
 So this means that you can both apply deterministic controls, like regex matching, for example, as well as
 
 127
-00:12:40.240 --> 00:12:47.800
+00:12:40.240 --> 00:12:47.795
 having inference run on your endpoint to determine if an action is allowed or not.
 
 128
@@ -513,15 +513,15 @@ having inference run on your endpoint to determine if an action is allowed or no
 This is currently in early access, but we're happy to enable this if you reach out to your account manager.
 
 129
-00:12:56.560 --> 00:13:04.200
+00:12:56.560 --> 00:13:04.195
 Cool. The second thing here is how you can make sure to keep your data secure.
 
 130
-00:13:04.200 --> 00:13:12.520
+00:13:04.200 --> 00:13:12.515
 So the bot computer here is a Linux VM, and we give you the ability to configure it with your own tools.
 
 131
-00:13:12.520 --> 00:13:18.840
+00:13:12.520 --> 00:13:18.835
 So this can be, for example, your company VPN or EDR software like CrowdStrike.
 
 132
@@ -529,7 +529,7 @@ So this can be, for example, your company VPN or EDR software like CrowdStrike.
 So you have the concept here of team setup scripts that will always run when the VM boots up.
 
 133
-00:13:26.100 --> 00:13:34.560
+00:13:26.100 --> 00:13:34.555
 Typical use cases here is that you install VPN or ADR, and you can also define secrets here that should be used to configure these tools.
 
 134
@@ -537,15 +537,15 @@ Typical use cases here is that you install VPN or ADR, and you can also define s
 These will never be made available to the bots.
 
 135
-00:13:38.860 --> 00:13:45.240
+00:13:38.860 --> 00:13:45.235
 And for the bot computers here, you do have the ability to both force update or recreate
 
 136
-00:13:45.240 --> 00:13:51.480
+00:13:45.240 --> 00:13:51.475
 or wipe these VMs, and you can do that in bulk. So for example, if you install a setup script here,
 
 137
-00:13:51.480 --> 00:13:56.000
+00:13:51.480 --> 00:13:55.995
 you can force restart all the VMs in your organization.
 
 138
@@ -553,35 +553,35 @@ you can force restart all the VMs in your organization.
 And as mentioned here, you also have full control over what destinations the computer can reach through network controls.
 
 139
-00:14:05.720 --> 00:14:11.840
+00:14:05.720 --> 00:14:11.835
 On the security side, we also provide monitoring of bot activity here.
 
 140
-00:14:11.840 --> 00:14:15.600
+00:14:11.840 --> 00:14:15.595
 You have audit logs that contain all the human actions done in the product.
 
 141
-00:14:15.600 --> 00:14:21.880
+00:14:15.600 --> 00:14:21.875
 But we also have the ability to set up auto exports, which will include all the bot actions,
 
 142
-00:14:21.880 --> 00:14:29.320
+00:14:21.880 --> 00:14:29.315
 including prompts and responses and MCP tool calls. And these would be exported to your open telemetry collector.
 
 143
-00:14:29.320 --> 00:14:34.440
+00:14:29.320 --> 00:14:34.435
 As mentioned here, you can also easily manage the VMs in your organization.
 
 144
-00:14:34.440 --> 00:14:41.520
+00:14:34.440 --> 00:14:41.515
 And you can also set up retention policies for the VMs, for example, to automatically delete the VMs
 
 145
-00:14:41.520 --> 00:14:49.720
+00:14:41.520 --> 00:14:49.715
 after 30 days of inactivity. And lastly, we provide an admin API here that lets you programmatically apply these actions.
 
 146
-00:14:49.720 --> 00:14:57.900
+00:14:49.720 --> 00:14:57.895
 So this opens up opportunity to, for example, have your auto export looking for certain actions, which
 
 147
@@ -589,39 +589,39 @@ So this opens up opportunity to, for example, have your auto export looking for 
 then can trigger a cleanup action on the VM side.
 
 148
-00:15:05.880 --> 00:15:12.520
+00:15:05.880 --> 00:15:12.515
 Cool. Then how do you roll out the Grokbot to your team?
 
 149
-00:15:12.520 --> 00:15:20.480
+00:15:12.520 --> 00:15:20.475
 So for TeamSpan customers, Grogbot is enabled by default, while on the enterprise side,
 
 150
-00:15:20.480 --> 00:15:27.320
+00:15:20.480 --> 00:15:27.315
 you as an admin need to enable it manually. We have onboarded a lot of customers over the past months now
 
 151
-00:15:27.320 --> 00:15:33.640
+00:15:27.320 --> 00:15:33.635
 and what we're seeing works well is that you typically want to start with a smaller group
 
 152
-00:15:33.640 --> 00:15:38.480
+00:15:33.640 --> 00:15:38.475
 as you set up the guardrails and the security policies.
 
 153
-00:15:38.480 --> 00:15:47.060
+00:15:38.480 --> 00:15:47.055
 And here we offer the ability to give access only to certain member groups before you roll it out to the whole company.
 
 154
-00:15:47.060 --> 00:15:53.980
+00:15:47.060 --> 00:15:53.975
 Here, you can either use scheme groups that already exist, or you can create a pilot group where you add a smaller
 
 155
-00:15:53.980 --> 00:16:00.860
+00:15:53.980 --> 00:16:00.855
 amount of people. On the access side, all users with a cursor
 
 156
-00:16:00.860 --> 00:16:04.940
+00:16:00.860 --> 00:16:04.935
 seat automatically has access to Grokbot as well.
 
 157
@@ -629,7 +629,7 @@ seat automatically has access to Grokbot as well.
 But if you want to invite a larger part of your org, you would need to provision seats for these people.
 
 158
-00:16:13.960 --> 00:16:21.500
+00:16:13.960 --> 00:16:21.495
 And after you've done that, you can invite the full team. So here you can both share a invite link that you can share on Slack, for example,
 
 159
@@ -637,135 +637,135 @@ And after you've done that, you can invite the full team. So here you can both s
 that works for all users, or you can send invite links by email to new users.
 
 160
-00:16:30.940 --> 00:16:39.900
+00:16:30.940 --> 00:16:39.895
 Last thing I want to touch on when it comes to introducing RockBot to your org is how you can use Teambots to make it simpler
 
 161
-00:16:39.900 --> 00:16:44.780
+00:16:39.900 --> 00:16:44.775
 to scale automations and bots in your org.
 
 162
-00:16:44.780 --> 00:16:51.580
+00:16:44.780 --> 00:16:51.575
 And the way we think about this is that instead of having 100 people in your org setting up
 
 163
-00:16:51.580 --> 00:16:58.740
+00:16:51.580 --> 00:16:58.735
 the same automation with their own bots, what if you can create a shared bot that all of these 100 people can use?
 
 164
-00:16:58.740 --> 00:17:04.100
+00:16:58.740 --> 00:17:04.095
 And then you could have one person managing this and making sure that it works great.
 
 165
-00:17:04.100 --> 00:17:08.020
+00:17:04.100 --> 00:17:08.015
 So what we're seeing here is that typically we
 
 166
-00:17:08.020 --> 00:17:15.060
+00:17:08.020 --> 00:17:15.055
 would have a functional leader that we partner with to design these workflows.
 
 167
-00:17:15.060 --> 00:17:23.580
+00:17:15.060 --> 00:17:23.575
 So Rohan mentioned here in support and also in sales, where we've seen a lot of interesting use cases.
 
 168
-00:17:23.580 --> 00:17:28.020
+00:17:23.580 --> 00:17:28.015
 And here, the functional leader would build this team bot.
 
 169
-00:17:28.020 --> 00:17:32.700
+00:17:28.020 --> 00:17:32.695
 So this is a combination of access to tools, scales, and instructions.
 
 170
-00:17:32.700 --> 00:17:39.940
+00:17:32.700 --> 00:17:39.935
 And after a team bot has built, that has been built, you can share that with the whole org or certain members.
 
 171
-00:17:39.940 --> 00:17:46.220
+00:17:39.940 --> 00:17:46.215
 And as an admin here, you can also select a team bot and say that this should be the default
 
 172
-00:17:46.220 --> 00:17:50.960
+00:17:46.220 --> 00:17:50.955
 for the whole organization or a group of members.
 
 173
-00:17:50.960 --> 00:17:57.880
+00:17:50.960 --> 00:17:57.875
 So as an example, if you create a deal desk bot that is relevant for salespeople, you can automatically share that with the sales org
 
 174
-00:17:57.880 --> 00:18:06.580
+00:17:57.880 --> 00:18:06.575
 and make sure that every new user getting started with with Workbot from the sales team has access to this bot
 
 175
-00:18:06.580 --> 00:18:10.660
+00:18:06.580 --> 00:18:10.655
 right when they start using the product.
 
 176
-00:18:10.660 --> 00:18:15.460
+00:18:10.660 --> 00:18:15.455
 Cool, last thing to touch on here is how you can understand usage and cost.
 
 177
-00:18:15.460 --> 00:18:21.900
+00:18:15.460 --> 00:18:21.895
 So we provide two sets of capabilities here. The first one on usage is
 
 178
-00:18:21.900 --> 00:18:28.180
+00:18:21.900 --> 00:18:28.175
 something we call usage analytics. Here we go through all the tasks that your
 
 179
-00:18:28.180 --> 00:18:35.700
+00:18:28.180 --> 00:18:35.695
 team is using Grogbot for, and we categorize them within a set taxonomy.
 
 180
-00:18:35.700 --> 00:18:40.780
+00:18:35.700 --> 00:18:40.775
 As an example here, you can see here that internally here, sales is actually the most
 
 181
-00:18:40.780 --> 00:18:48.340
+00:18:40.780 --> 00:18:48.335
 active user of Grogbot, and engineering and product comes second here.
 
 182
-00:18:48.340 --> 00:18:55.260
+00:18:48.340 --> 00:18:55.255
 We also have a measure here on the level of automation in the tasks that Grogbot is using,
 
 183
-00:18:55.260 --> 00:18:59.680
+00:18:55.260 --> 00:18:59.675
 it goes from not automated, which is more like the chat bot, you ask something, the
 
 184
-00:18:59.680 --> 00:19:06.180
+00:18:59.680 --> 00:19:06.175
 Grok response, semi-automated, where the human approves something before the bot does an
 
 185
-00:19:06.180 --> 00:19:12.140
+00:19:06.180 --> 00:19:12.135
 action, and lastly, fully automated, which is a workflow that would run 24-7.
 
 186
-00:19:12.140 --> 00:19:17.300
+00:19:12.140 --> 00:19:17.295
 On spend management, you can also track Grok bot spend by team, group and user, and you
 
 187
-00:19:17.300 --> 00:19:23.860
+00:19:17.300 --> 00:19:23.855
 can set spend limits both per team and user, including separate controls for on-demand usage.
 
 188
-00:19:23.860 --> 00:19:31.860
+00:19:23.860 --> 00:19:31.855
 And one more thing on this is that we're exploring more ways to kind of showcase usage and ROI as well.
 
 189
-00:19:31.860 --> 00:19:35.360
+00:19:31.860 --> 00:19:35.355
 We're exploring ways to maybe show things like, you know, hours saved or spend.
 
 190
-00:19:35.360 --> 00:19:39.860
+00:19:35.360 --> 00:19:39.855
 So constantly trying to improve this and make this better as it's really, really critical.
 
 191
-00:19:39.860 --> 00:19:47.860
+00:19:39.860 --> 00:19:47.855
 For sure. We have a prototype internally now that actually calculates the time saved using a Grokbot and we can match that to your spend.
 
 192
-00:19:47.860 --> 00:19:50.860
+00:19:47.860 --> 00:19:50.855
 So we're working with some design partners on this currently now.
 
 193
@@ -773,19 +773,19 @@ So we're working with some design partners on this currently now.
 Yep. Cool. Awesome. Yeah, let's jump into Q&A. So there are a couple that have come up
 
 194
-00:19:59.020 --> 00:20:04.620
+00:19:59.020 --> 00:20:04.615
 quite a bit. So the first is, would it be great to cover memory for Team Bot, just to kind of
 
 195
-00:20:04.620 --> 00:20:12.700
+00:20:04.620 --> 00:20:12.695
 help set expectations there. And there was another one that was similar. Very similar question. Yeah,
 
 196
-00:20:12.700 --> 00:20:18.460
+00:20:12.700 --> 00:20:18.455
 does a bot context window chat session compact upon compact just bloated, just like generally
 
 197
-00:20:18.460 --> 00:20:25.660
+00:20:18.460 --> 00:20:25.655
 talking about memory and token burn there? Yeah, so generally, since there is a limited context
 
 198
@@ -793,7 +793,7 @@ talking about memory and token burn there? Yeah, so generally, since there is a 
 window in models now, we do have a context compaction. And what we do here is that we turn
 
 199
-00:20:34.620 --> 00:20:43.660
+00:20:34.620 --> 00:20:43.655
 user context as well as actions has performed into a memory. So you can imagine that the memory is a
 
 200
@@ -801,7 +801,7 @@ user context as well as actions has performed into a memory. So you can imagine 
 set of events and facts and things that the bot has learned about you.
 
 201
-00:20:48.060 --> 00:20:54.140
+00:20:48.060 --> 00:20:54.135
 And this will grow over time. But as a user, you don't really need to think about how to manage
 
 202
@@ -809,7 +809,7 @@ And this will grow over time. But as a user, you don't really need to think abou
 context with Workbot, which is one of the really nice things about using the product.
 
 203
-00:21:01.340 --> 00:21:09.340
+00:21:01.340 --> 00:21:09.335
 I have bots that I've used every day since early July. I have not had any problems with these bots
 
 204
@@ -817,7 +817,7 @@ I have bots that I've used every day since early July. I have not had any proble
 remembering facts or doing something different than what I've told them earlier.
 
 205
-00:21:15.580 --> 00:21:19.660
+00:21:15.580 --> 00:21:19.655
 And there was one question about Teambots as well with memory.
 
 206
@@ -825,67 +825,67 @@ And there was one question about Teambots as well with memory.
 Yes. Yeah. That'd be great. Yeah. So with Teambots, there's two sets of memory here. So it's the shared memory
 
 207
-00:21:28.940 --> 00:21:36.540
+00:21:28.940 --> 00:21:36.535
 and it's the per user memory. So a Teambot can be used both in the context of Slack, for example,
 
 208
-00:21:36.540 --> 00:21:42.140
+00:21:36.540 --> 00:21:42.135
 you add this bot to a Slack channel and multiple users can talk with it. This would then go into
 
 209
-00:21:42.140 --> 00:21:49.020
+00:21:42.140 --> 00:21:49.015
 the shared memory. And you also have the option to directly DM your team bot or you can also talk
 
 210
-00:21:49.020 --> 00:21:54.140
+00:21:49.020 --> 00:21:54.135
 to the team bot via the gork bot app. This will also go into your personal memory. So there's
 
 211
-00:21:54.140 --> 00:21:57.900
+00:21:54.140 --> 00:21:57.895
 a clear separation here between members. There's a lot of questions more generally
 
 212
-00:21:57.900 --> 00:22:03.820
+00:21:57.900 --> 00:22:03.815
 about team and shared bots. And just for context, we're making a bunch of changes here. So by next
 
 213
-00:22:03.820 --> 00:22:09.420
+00:22:03.820 --> 00:22:09.415
 week we're going to have some more updates. Maybe for now if you can talk a little bit about just
 
 214
-00:22:09.420 --> 00:22:16.060
+00:22:09.420 --> 00:22:16.055
 like how does like permissioning work with Teambots? Can folks like add different people to it and
 
 215
-00:22:16.060 --> 00:22:21.980
+00:22:16.060 --> 00:22:21.975
 specifically service accounts as well came up? Yeah, so you can configure Teambots with
 
 216
-00:22:21.980 --> 00:22:30.200
+00:22:21.980 --> 00:22:30.195
 service accounts but by default a Teambot will use the personal connectors of the user that is is interacting with the Teambot.
 
 217
-00:22:30.200 --> 00:22:35.740
+00:22:30.200 --> 00:22:35.735
 So that means that you don't lose control over what a user
 
 218
-00:22:35.740 --> 00:22:39.660
+00:22:35.740 --> 00:22:39.655
 can make the Teambot do.
 
 219
-00:22:39.660 --> 00:22:45.260
+00:22:39.660 --> 00:22:45.255
 When it comes to sharing and access of the Teambots, you have full control over which users
 
 220
-00:22:45.260 --> 00:22:49.040
+00:22:45.260 --> 00:22:49.035
 are able to talk with the Teambot.
 
 221
-00:22:49.040 --> 00:22:57.520
+00:22:49.040 --> 00:22:57.515
 And you can also add managers to the Teambot in order to have multiple people, for example,
 
 222
-00:22:57.520 --> 00:23:04.260
+00:22:57.520 --> 00:23:04.255
 setting up skills or changing instructions or setting up more tools that the team bot should use.
 
 223
@@ -893,39 +893,39 @@ setting up skills or changing instructions or setting up more tools that the tea
 Cool.
 
 224
-00:23:07.500 --> 00:23:12.740
+00:23:07.500 --> 00:23:12.735
 I already answered this one, but I'll just mention it again. Lots of questions about Microsoft Teams support.
 
 225
-00:23:12.740 --> 00:23:16.340
+00:23:12.740 --> 00:23:16.335
 It's coming. We're working on it. We're beta testing it internally right now.
 
 226
-00:23:16.340 --> 00:23:23.740
+00:23:16.340 --> 00:23:23.735
 Can't give a specific timeline, but it's coming out. I'll just say next couple weeks is probably the time I can give.
 
 227
-00:23:23.740 --> 00:23:28.740
+00:23:23.740 --> 00:23:28.735
 Let's see.
 
 228
-00:23:28.740 --> 00:23:33.740
+00:23:28.740 --> 00:23:33.735
 Lots of questions. Just trying to sift through some.
 
 229
-00:23:33.740 --> 00:23:40.740
+00:23:33.740 --> 00:23:40.735
 Yeah, maybe you can talk about personal accounts and team accounts a little bit more.
 
 230
-00:23:40.740 --> 00:23:43.740
+00:23:40.740 --> 00:23:43.735
 Yeah. With Jared, team of bots.
 
 231
-00:23:43.740 --> 00:23:52.740
+00:23:43.740 --> 00:23:52.735
 Yeah, so in the sidebar of Gorkbot, you can have both your personal bots, but also the team bots.
 
 232
-00:23:52.740 --> 00:23:58.420
+00:23:52.740 --> 00:23:58.415
 team bots. So in many ways, the only difference between a team bot and a personal bot is that
 
 233
@@ -933,67 +933,67 @@ team bots. So in many ways, the only difference between a team bot and a persona
 the team bot is shared with multiple people. Cool. And then, sorry, just going through these.
 
 234
-00:24:08.260 --> 00:24:12.980
+00:24:08.260 --> 00:24:12.975
 Yeah. So can individual spend insights attribute which my graph bots are associated with the usage
 
 235
-00:24:12.980 --> 00:24:21.940
+00:24:12.980 --> 00:24:21.935
 lines? Not currently now, but it's something that we're working on right now. So we should have more on this coming later.
 
 236
-00:24:21.940 --> 00:24:28.300
+00:24:21.940 --> 00:24:28.295
 Cool. What will happen when limit for spending is reached?
 
 237
-00:24:28.300 --> 00:24:36.460
+00:24:28.300 --> 00:24:36.455
 I can answer this one. You basically, you will either have a slow pool for Grogbot or you may not be able to use it.
 
 238
-00:24:36.460 --> 00:24:40.820
+00:24:36.460 --> 00:24:40.815
 So you basically would have to go, if you're an admin, you can just up your up the credits.
 
 239
-00:24:40.820 --> 00:24:44.940
+00:24:40.820 --> 00:24:44.935
 If you're not an admin, you basically would go to your admin and would need to increase it.
 
 240
-00:24:44.940 --> 00:24:49.300
+00:24:44.940 --> 00:24:49.295
 This is typically monthly spend limit. So the other thing to do would be to wait till the end
 
 241
-00:24:49.300 --> 00:24:53.860
+00:24:49.300 --> 00:24:53.855
 of the month, I typically would just go to your admin to increase it.
 
 242
-00:24:53.860 --> 00:24:58.960
+00:24:53.860 --> 00:24:58.955
 Yeah. It really depends if the admin has enabled on-demand spend or not.
 
 243
-00:24:58.960 --> 00:25:05.740
+00:24:58.960 --> 00:25:05.735
 And the admin can also control monthly spend limits. So yeah, it depends a bit on what the setup in your organization is.
 
 244
-00:25:05.740 --> 00:25:12.200
+00:25:05.740 --> 00:25:12.195
 Cool. I know we don't have an answer for this, but I'm going to bring it up just because I know there's a lot of questions around it.
 
 245
-00:25:12.200 --> 00:25:18.300
+00:25:12.200 --> 00:25:18.295
 A lot of folks are asking about self-hosted private workers, just running it on their own infrastructure.
 
 246
-00:25:18.300 --> 00:25:24.260
+00:25:18.300 --> 00:25:24.255
 I know we're thinking about it. I don't have a timeline here, but maybe you can share more about our thinking and philosophy here.
 
 247
-00:25:24.260 --> 00:25:32.540
+00:25:24.260 --> 00:25:32.535
 Yeah. Our thinking here is that Grogbot should be possible to deploy at any company, including the most security-conscious companies.
 
 248
-00:25:32.540 --> 00:25:39.700
+00:25:32.540 --> 00:25:39.695
 So we're actively working and talking with customers right now to figure out the right shape of deployment options
 
 249
-00:25:39.700 --> 00:25:45.300
+00:25:39.700 --> 00:25:45.295
 that we provide for Grogbot. Cool.
 
 250
@@ -1001,19 +1001,19 @@ that we provide for Grogbot. Cool.
 Let's see. What is the relationship between Grokbot and Cursor?
 
 251
-00:25:53.820 --> 00:26:01.540
+00:25:53.820 --> 00:26:01.535
 So Grokbot and Cursor are both products of the same company, SpaceX SI.
 
 252
-00:26:01.540 --> 00:26:07.940
+00:26:01.540 --> 00:26:07.935
 There are some really cool integrations also between Grokbot and Cursor. So if you're using cloud agents with Cursor,
 
 253
-00:26:07.940 --> 00:26:13.780
+00:26:07.940 --> 00:26:13.775
 you can just ask your bot to spin up a cloud agent. So a very cool engineering use case there
 
 254
-00:26:13.780 --> 00:26:17.300
+00:26:13.780 --> 00:26:17.295
 is to actually use Grokbot to manage your coding agents.
 
 255
@@ -1021,23 +1021,23 @@ is to actually use Grokbot to manage your coding agents.
 And, uh, uh, and the Grogbots can also give you links to the PRs as well as
 
 256
-00:26:23.120 --> 00:26:27.620
+00:26:23.120 --> 00:26:27.615
 preview images of videos of the work that the cloud regions are doing. Yeah.
 
 257
-00:26:27.620 --> 00:26:32.920
+00:26:27.620 --> 00:26:32.915
 And, um, I think like, again, we've totally seen great use cases in Grogbot for engineering.
 
 258
-00:26:32.920 --> 00:26:39.360
+00:26:32.920 --> 00:26:39.355
 I think Grogbot is especially good for, for non-engineers. So I want to make that point clear, like the, the top kind of use cases we've
 
 259
-00:26:39.360 --> 00:26:45.640
+00:26:39.360 --> 00:26:45.635
 seen are around sales, marketing, operations, finance, um, HR IT recruiting.
 
 260
-00:26:45.640 --> 00:26:51.080
+00:26:45.640 --> 00:26:51.075
 like these are really kind of the bread and butter of GrogBot. We really see this massive step change up
 
 261
@@ -1045,27 +1045,27 @@ like these are really kind of the bread and butter of GrogBot. We really see thi
 from engineering to, sorry, from non-engineering in GrogBot.
 
 262
-00:26:56.800 --> 00:27:03.520
+00:26:56.800 --> 00:27:03.515
 A lot, you have tools like Cursor and other companies that have launched these really, really great agentic coding tools.
 
 263
-00:27:03.520 --> 00:27:08.520
+00:27:03.520 --> 00:27:08.515
 And so the jump from that to a GrogBot may not be as big. It's still very valuable for folks
 
 264
-00:27:08.520 --> 00:27:14.880
+00:27:08.520 --> 00:27:14.875
 if they want to kick off Cursor Cloud Agents, for example, but really, really encourage folks to be thinking about,
 
 265
-00:27:14.880 --> 00:27:19.440
+00:27:14.880 --> 00:27:19.435
 you know, these other domains, especially given that, you know, the tools that exist
 
 266
-00:27:19.440 --> 00:27:27.440
+00:27:19.440 --> 00:27:27.435
 today are have existed in the past are not the same, you know, level of like agentic and kind of a teammate behavior.
 
 267
-00:27:27.440 --> 00:27:35.680
+00:27:27.440 --> 00:27:35.675
 Cool. I know we're coming up on time. Let's see. There's a bunch of questions. So I'm
 
 268
@@ -1077,15 +1077,15 @@ just kind of sifting through these. Give us one second.
 Yeah, so the question here is it possible to have team rules based on departments within the company?
 
 270
-00:27:54.040 --> 00:28:01.160
+00:27:54.040 --> 00:28:01.155
 So all of the controls that I talked about can also be configured on a group level. So that means that you can have a
 
 271
-00:28:01.160 --> 00:28:06.140
+00:28:01.160 --> 00:28:06.135
 scheme group that includes members from a specific department.
 
 272
-00:28:06.140 --> 00:28:12.380
+00:28:06.140 --> 00:28:12.375
 And you can set different rules for that group compared to what you set to your team overall.
 
 273
@@ -1105,19 +1105,19 @@ That one.
 Sorry. Just looking through.
 
 277
-00:28:31.160 --> 00:28:42.740
+00:28:31.160 --> 00:28:42.735
 Cool. Is there a library with the latest tutorials, videos, questions? Yes. So if
 
 278
-00:28:42.740 --> 00:28:50.360
+00:28:42.740 --> 00:28:50.355
 you go to Grokbot, you can look up kind of our guides online that have a lot more information.
 
 279
-00:28:50.360 --> 00:28:55.800
+00:28:50.360 --> 00:28:55.795
 You can also look up use cases. If you go to x.ai.spot, that's where you'll have kind
 
 280
-00:28:55.800 --> 00:28:59.080
+00:28:55.800 --> 00:28:59.075
 of all this information. Highly recommend using those. We're going to keep launching
 
 281
@@ -1125,7 +1125,7 @@ of all this information. Highly recommend using those. We're going to keep launc
 more tutorials and guides, template bots as well to help you get started.
 
 282
-00:29:06.600 --> 00:29:13.000
+00:29:06.600 --> 00:29:12.995
 So that's going to be there. I think that's a good note to end on. We're constantly shipping.
 
 283
@@ -1133,11 +1133,11 @@ So that's going to be there. I think that's a good note to end on. We're constan
 We're shipping very fast. So highly recommend just continue to come to these workshops, but also
 
 284
-00:29:19.480 --> 00:29:26.520
+00:29:19.480 --> 00:29:26.515
 just keep your eye out for new launches. And we're really excited for you all to to both try out Crockbot if you haven't
 
 285
-00:29:26.520 --> 00:29:30.180
+00:29:26.520 --> 00:29:30.175
 and to bring it to enterprise. Cool. Thank you.
 
 286

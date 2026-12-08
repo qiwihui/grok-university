@@ -1,31 +1,31 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.680
+00:00:00.000 --> 00:00:05.675
 So Cursor started back in 2023 as a machine learning driven
 
 2
-00:00:05.680 --> 00:00:09.600
+00:00:05.680 --> 00:00:09.595
 tab autocomplete product in the IDE.
 
 3
-00:00:09.600 --> 00:00:16.160
+00:00:09.600 --> 00:00:16.155
 So we were a fork of VS Code. If you used this way back then, you would recognize our tab autocomplete
 
 4
-00:00:16.160 --> 00:00:21.200
+00:00:16.160 --> 00:00:21.195
 as kind of our core feature and product offering.
 
 5
-00:00:21.200 --> 00:00:29.400
+00:00:21.200 --> 00:00:29.395
 Since then, things have changed a lot, both within the AI coding industry, as well as here at Cursor.
 
 6
-00:00:29.400 --> 00:00:37.480
+00:00:29.400 --> 00:00:37.475
 We've since then grown as a company to include so much more as our product offering from that tab autocomplete.
 
 7
-00:00:37.480 --> 00:00:45.920
+00:00:37.480 --> 00:00:45.915
 We now offer a full platform for agentic coding with multiple product surfaces, including our IDE,
 
 8
@@ -33,11 +33,11 @@ We now offer a full platform for agentic coding with multiple product surfaces, 
 our agents window, desktop app, the CLI, most recently our mobile app, which we're very excited for.
 
 9
-00:00:56.040 --> 00:01:03.640
+00:00:56.040 --> 00:01:03.635
 So lots of different ways to interact with cursor. In the years since our start with Tab AutoComplete,
 
 10
-00:01:03.640 --> 00:01:09.560
+00:01:03.640 --> 00:01:09.555
 we've also seen these LLMs improve drastically in what they're able to do.
 
 11
@@ -45,31 +45,31 @@ we've also seen these LLMs improve drastically in what they're able to do.
 So they've gotten a lot more powerful.
 
 12
-00:01:13.400 --> 00:01:19.360
+00:01:13.400 --> 00:01:19.355
 Because of that, we were able to move from Tab AutoComplete to more agentic coding.
 
 13
-00:01:19.360 --> 00:01:27.840
+00:01:19.360 --> 00:01:27.835
 So working with your agent in the IDE in a chat panel, having a conversation back and forth with it where it's making changes to your code,
 
 14
-00:01:27.840 --> 00:01:34.960
+00:01:27.840 --> 00:01:34.955
 you're reviewing it, giving it feedback, and kind of working with the agent as a pair programmer.
 
 15
-00:01:34.960 --> 00:01:42.600
+00:01:34.960 --> 00:01:42.595
 Very recently, in the last six or so months, I would say, LLMs have gotten even better than they were before.
 
 16
-00:01:42.600 --> 00:01:47.840
+00:01:42.600 --> 00:01:47.835
 And our harness has improved a lot as well. And because of that, we are seeing
 
 17
-00:01:47.840 --> 00:01:53.480
+00:01:47.840 --> 00:01:53.475
 that agents are able to run for much longer, more autonomously
 
 18
-00:01:53.480 --> 00:02:01.560
+00:01:53.480 --> 00:02:01.555
 with higher quality outcomes without as much developer input or developer steering.
 
 19
@@ -81,35 +81,35 @@ And what this has allowed us to do is build out our Cloud agents product, which 
 So some goals for the session today.
 
 21
-00:02:17.680 --> 00:02:24.200
+00:02:17.680 --> 00:02:24.195
 Here's what I want everybody to take away. First of all, an understanding of Cloud Agent basics.
 
 22
-00:02:24.200 --> 00:02:32.440
+00:02:24.200 --> 00:02:32.435
 Get a good foundation and understand some common use cases of when you should use Cloud Agents and how best to leverage them.
 
 23
-00:02:32.440 --> 00:02:36.920
+00:02:32.440 --> 00:02:36.915
 Second, we're going to show you how to launch Cloud Agents in practice.
 
 24
-00:02:36.920 --> 00:02:42.680
+00:02:36.920 --> 00:02:42.675
 So get some hands-on experience working with Cloud Agents and automations.
 
 25
-00:02:42.680 --> 00:02:48.760
+00:02:42.680 --> 00:02:48.755
 And third, if everybody would leave with one idea for an automation that they
 
 26
-00:02:48.760 --> 00:02:56.000
+00:02:48.760 --> 00:02:55.995
 can implement on their own for one of their own workflows, I would be so happy.
 
 27
-00:02:56.000 --> 00:03:00.680
+00:02:56.000 --> 00:03:00.675
 So as we're going through today's session, please keep that in the back of your mind.
 
 28
-00:03:00.680 --> 00:03:06.120
+00:03:00.680 --> 00:03:06.115
 Start to think about what workflows you have in your day-to-day that might
 
 29
@@ -121,19 +121,19 @@ be a good candidate for delegating to a Cloud agent.
 So first, we'll start with the basics. What is a Cloud agent exactly?
 
 31
-00:03:18.760 --> 00:03:27.760
+00:03:18.760 --> 00:03:27.755
 So if you're used to working with Cursor in the IDE or in our agents window, you are probably used to working with local agents.
 
 32
-00:03:27.760 --> 00:03:32.760
+00:03:27.760 --> 00:03:32.755
 These agents run on code that's checked out on your laptop.
 
 33
-00:03:32.760 --> 00:03:39.760
+00:03:32.760 --> 00:03:39.755
 The agents use your machine's resources to run, and they depend on you, the engineer, to be at your desk,
 
 34
-00:03:39.760 --> 00:03:45.760
+00:03:39.760 --> 00:03:45.755
 kind of driving these agents, going back and forth with them and orchestrating them.
 
 35
@@ -141,7 +141,7 @@ kind of driving these agents, going back and forth with them and orchestrating t
 Cloud agents remove all of these dependencies.
 
 36
-00:03:50.000 --> 00:03:58.560
+00:03:50.000 --> 00:03:58.555
 So when you spin up a cloud agent on Cursor, what happens under the hood is that a virtual machine, a VM,
 
 37
@@ -153,27 +153,27 @@ is created in the cloud with a checkout of your code.
 It also has installations of any dependencies that your code might need to run, as well as secrets,
 
 39
-00:04:10.560 --> 00:04:19.120
+00:04:10.560 --> 00:04:19.115
 things like API keys that your agent might need to reach certain services or resources.
 
 40
-00:04:19.120 --> 00:04:26.960
+00:04:19.120 --> 00:04:26.955
 And then a Cursor agent is able to spin up within that virtual machine, make changes to your code,
 
 41
-00:04:26.960 --> 00:04:31.600
+00:04:26.960 --> 00:04:31.595
 test and validate those changes using the VM's built-in terminal
 
 42
-00:04:31.600 --> 00:04:36.280
+00:04:31.600 --> 00:04:36.275
 and browser, and then create a pull request.
 
 43
-00:04:36.280 --> 00:04:43.280
+00:04:36.280 --> 00:04:43.275
 Since this is running in the cloud off of your laptop, you are able to then, after you kick this Cloud Agent off,
 
 44
-00:04:43.280 --> 00:04:48.840
+00:04:43.280 --> 00:04:48.835
 You're free to close your computer, let it run out of battery, walk away and go do something else,
 
 45
@@ -181,75 +181,75 @@ You're free to close your computer, let it run out of battery, walk away and go 
 all while your agents keep working in the background.
 
 46
-00:04:57.200 --> 00:05:04.520
+00:04:57.200 --> 00:05:04.515
 So since these agents are able to run in the cloud, we can kick them off from multiple different places
 
 47
-00:05:04.520 --> 00:05:11.880
+00:05:04.520 --> 00:05:11.875
 wherever your work originates. So not just from the Cursor desktop app or the IDE,
 
 48
-00:05:11.880 --> 00:05:19.300
+00:05:11.880 --> 00:05:19.295
 but also from the web, from your mobile phone, from Slack or linear channels where you're discussing a bug
 
 49
-00:05:19.300 --> 00:05:28.140
+00:05:19.300 --> 00:05:28.135
 or user feedback, or from a Jira ticket. So imagine you're at lunch or maybe on the beach and you get a Slack message on your phone
 
 50
-00:05:28.140 --> 00:05:31.940
+00:05:28.140 --> 00:05:31.935
 about a critical bug that is impacting production.
 
 51
-00:05:31.940 --> 00:05:37.260
+00:05:31.940 --> 00:05:37.255
 With Cloud Agents, now you can simply tag cursor into that Slack conversation
 
 52
-00:05:37.260 --> 00:05:42.860
+00:05:37.260 --> 00:05:42.855
 and have an agent kick off the start of that incident triage.
 
 53
-00:05:42.860 --> 00:05:48.660
+00:05:42.860 --> 00:05:48.655
 While you board your flight, for example, you can then check in on that agent, see how it's doing,
 
 54
-00:05:48.660 --> 00:05:53.420
+00:05:48.660 --> 00:05:53.415
 give it some follow-up instructions or some feedback,
 
 55
-00:05:53.420 --> 00:05:57.860
+00:05:53.420 --> 00:05:57.855
 all from your phone on the Cursor mobile app.
 
 56
-00:05:57.860 --> 00:06:06.540
+00:05:57.860 --> 00:06:06.535
 Or programmatically launch these agents from our API or using the SDK so that you can build these Cursor agents
 
 57
-00:06:06.540 --> 00:06:13.500
+00:06:06.540 --> 00:06:13.495
 into your tooling. So by essentially decoupling our cursor agents
 
 58
-00:06:13.500 --> 00:06:19.860
+00:06:13.500 --> 00:06:19.855
 from our hands on the keyboard, we as engineers can really maximize and leverage
 
 59
-00:06:19.860 --> 00:06:27.260
+00:06:19.860 --> 00:06:27.255
 the power of these agents and have them running and working for you 24-7 with constant visibility
 
 60
-00:06:27.260 --> 00:06:29.380
+00:06:27.260 --> 00:06:29.375
 from all different places.
 
 61
-00:06:29.380 --> 00:06:42.820
+00:06:29.380 --> 00:06:42.815
 So how do teams actually use these in practice? What are these cloud agents best at? First thing
 
 62
-00:06:42.820 --> 00:06:50.020
+00:06:42.820 --> 00:06:50.015
 is parallel work. So since each agent gets its own isolated VM and its own fresh checkout of your
 
 63
-00:06:50.020 --> 00:06:54.980
+00:06:50.020 --> 00:06:54.975
 code, you can have different agents working on different things at the same time without having
 
 64
@@ -265,11 +265,11 @@ So engineers often will spend their synchronous time with the agent
 planning locally and then hand off the more tedious longer running build phase of a feature build
 
 67
-00:07:18.900 --> 00:07:24.260
+00:07:18.900 --> 00:07:24.255
 off to a cloud agent that can implement your feature while you then go work on planning
 
 68
-00:07:24.260 --> 00:07:32.260
+00:07:24.260 --> 00:07:32.255
 the next one. So really unlocking those parallel work streams with a lot less friction than
 
 69
@@ -277,11 +277,11 @@ the next one. So really unlocking those parallel work streams with a lot less fr
 local agents are able to provide. Second, cloud agents run on a specialized long-running harness.
 
 70
-00:07:41.460 --> 00:07:46.180
+00:07:41.460 --> 00:07:46.175
 So we're able to delegate more ambitious tasks to them and trust that they'll be able to complete
 
 71
-00:07:46.180 --> 00:07:55.060
+00:07:46.180 --> 00:07:55.055
 them end to end without interruption. So this allows us to give them tasks that are
 
 72
@@ -289,39 +289,39 @@ them end to end without interruption. So this allows us to give them tasks that 
 very highly skilled but straightforward, non-ambiguous, and verifiable. So things like dependency upgrades,
 
 73
-00:08:04.900 --> 00:08:13.220
+00:08:04.900 --> 00:08:13.215
 test coverage, code language migrations. These are all great candidates because we trust the
 
 74
-00:08:13.220 --> 00:08:17.060
+00:08:13.220 --> 00:08:17.055
 the agent will be able to iteratively test their changes,
 
 75
-00:08:17.060 --> 00:08:22.300
+00:08:17.060 --> 00:08:22.295
 self-correct their mistakes, and run validation loops
 
 76
-00:08:22.300 --> 00:08:28.500
+00:08:22.300 --> 00:08:28.495
 so that they can complete those tasks to completion.
 
 77
-00:08:28.500 --> 00:08:34.140
+00:08:28.500 --> 00:08:34.135
 And then lastly, we can use these agents to automate our repeatable workflows.
 
 78
-00:08:34.140 --> 00:08:39.320
+00:08:34.140 --> 00:08:39.315
 And good candidates for these workflows are anything that takes developer time away
 
 79
-00:08:39.320 --> 00:08:46.360
+00:08:39.320 --> 00:08:46.355
 from higher impact, higher reasoning tasks, like feature builds.
 
 80
-00:08:46.360 --> 00:08:50.480
+00:08:46.360 --> 00:08:50.475
 So good things to automate are kind of these chore tasks.
 
 81
-00:08:50.480 --> 00:08:57.840
+00:08:50.480 --> 00:08:57.835
 So things like bug triage, documentation updates, PR reviews, things that break developers
 
 82
@@ -329,19 +329,19 @@ So things like bug triage, documentation updates, PR reviews, things that break 
 out of their flow state. We can give these tasks to background agents and given the instructions and the tools
 
 83
-00:09:06.100 --> 00:09:14.320
+00:09:06.100 --> 00:09:14.315
 to run these workflows automatically. So what does adoption of this look like?
 
 84
-00:09:14.320 --> 00:09:19.320
+00:09:14.320 --> 00:09:19.315
 Why should you bring these into your day-to-day workflow?
 
 85
-00:09:19.320 --> 00:09:26.320
+00:09:19.320 --> 00:09:26.315
 At Cursor, internally, our engineering team has heavily adopted cloud agents for background work,
 
 86
-00:09:26.320 --> 00:09:33.320
+00:09:26.320 --> 00:09:33.315
 to the point where over 60% of PRs at Cursor are authored by these cloud agents.
 
 87
@@ -349,27 +349,27 @@ to the point where over 60% of PRs at Cursor are authored by these cloud agents.
 these cloud agents. So our engineers are able to stay really focused on creating new features
 
 88
-00:09:40.680 --> 00:09:48.200
+00:09:40.680 --> 00:09:48.195
 that actually move the needle on our product. While background agents handle the more keeping
 
 89
-00:09:48.200 --> 00:09:57.800
+00:09:48.200 --> 00:09:57.795
 the lights on tasks like fixing paper cut bugs or flaky tests. We also kick off over 500 cloud
 
 90
-00:09:57.800 --> 00:10:01.880
+00:09:57.800 --> 00:10:01.875
 agents from Slack every week.
 
 91
-00:10:01.880 --> 00:10:09.600
+00:10:01.880 --> 00:10:09.595
 And this isn't just engineers. This is everybody at the company. So PMs and designers will use Cloud agents from Slack
 
 92
-00:10:09.600 --> 00:10:17.280
+00:10:09.600 --> 00:10:17.275
 to capture user feedback that we're talking about in a channel or to log bugs into linear.
 
 93
-00:10:17.280 --> 00:10:24.240
+00:10:17.280 --> 00:10:24.235
 And then those tickets that are created from Slack will be automatically enhanced with code-based knowledge
 
 94
@@ -377,51 +377,51 @@ And then those tickets that are created from Slack will be automatically enhance
 because the cloud agent is doing that work in the background.
 
 95
-00:10:32.960 --> 00:10:38.520
+00:10:32.960 --> 00:10:38.515
 All right, so enough slides. We'll get to the hands-on portion now.
 
 96
-00:10:38.520 --> 00:10:43.040
+00:10:38.520 --> 00:10:43.035
 And here is what we'll cover for today.
 
 97
-00:10:43.040 --> 00:10:50.920
+00:10:43.040 --> 00:10:50.915
 So some things to watch out for. First thing we'll do, we'll show you how to launch cloud agents from the desktop app
 
 98
-00:10:50.920 --> 00:10:56.440
+00:10:50.920 --> 00:10:56.435
 and then check in on them from different surfaces. We'll show how these Cloud agents
 
 99
-00:10:56.440 --> 00:11:01.720
+00:10:56.440 --> 00:11:01.715
 unlock parallel workflows across projects.
 
 100
-00:11:01.720 --> 00:11:09.060
+00:11:01.720 --> 00:11:09.055
 We will show how to validate the Cloud agent work remotely so that you can ensure that you're
 
 101
-00:11:09.060 --> 00:11:12.960
+00:11:09.060 --> 00:11:12.955
 getting high quality output from the Cloud agent.
 
 102
-00:11:12.960 --> 00:11:19.560
+00:11:12.960 --> 00:11:19.555
 And then we'll talk about some automations. So we'll talk about how you can automate some security review,
 
 103
-00:11:19.560 --> 00:11:24.160
+00:11:19.560 --> 00:11:24.155
 as well as automate an incident triage workflow.
 
 104
-00:11:24.160 --> 00:11:32.120
+00:11:24.160 --> 00:11:32.115
 And both of these workflows will start to get at how we can start implementing that self-driving code base, where the code base is
 
 105
-00:11:32.120 --> 00:11:38.040
+00:11:32.120 --> 00:11:38.035
 self-healing, it's checking itself for security vulnerabilities, triaging and fixing
 
 106
-00:11:38.040 --> 00:11:46.860
+00:11:38.040 --> 00:11:46.855
 its own issues as they pop up in production. And then lastly, we will show a quick start guide
 
 107
@@ -437,7 +437,7 @@ All right, and with that,
 we will switch to our demo.
 
 110
-00:12:08.100 --> 00:12:12.740
+00:12:08.100 --> 00:12:12.735
 So first I'll just give a quick overview of this,
 
 111
@@ -445,11 +445,11 @@ So first I'll just give a quick overview of this,
 this agents window surface in case people aren't familiar.
 
 112
-00:12:19.100 --> 00:12:22.900
+00:12:19.100 --> 00:12:22.895
 This is a different product than our IDE.
 
 113
-00:12:22.900 --> 00:12:27.340
+00:12:22.900 --> 00:12:27.335
 You can switch between them with the buttons on the top right here.
 
 114
@@ -457,51 +457,51 @@ You can switch between them with the buttons on the top right here.
 So if you're in the IDE and you click agents window up here, this will get you to this view.
 
 115
-00:12:33.760 --> 00:12:40.700
+00:12:33.760 --> 00:12:40.695
 This agents window view offers almost all of the same functionality as the IDE, but it is more,
 
 116
-00:12:40.700 --> 00:12:46.980
+00:12:40.700 --> 00:12:46.975
 The layout is more optimized for orchestrating multiple agents, multi-agent workflow,
 
 117
-00:12:46.980 --> 00:12:54.260
+00:12:46.980 --> 00:12:54.255
 working in parallel across the cloud and local. It's just going to give you kind of a higher view driver's
 
 118
-00:12:54.260 --> 00:13:00.180
+00:12:54.260 --> 00:13:00.175
 seat kind of experience. So on the left here, I have all of the different projects
 
 119
-00:13:00.180 --> 00:13:05.620
+00:13:00.180 --> 00:13:05.615
 that I'm working across, my different cursor workspaces.
 
 120
-00:13:05.620 --> 00:13:13.620
+00:13:05.620 --> 00:13:13.615
 In the middle here, I have my agent chat panel, where I'm going to be going back and forth with my agent prompting it and seeing its output.
 
 121
-00:13:13.620 --> 00:13:18.580
+00:13:13.620 --> 00:13:18.575
 And then on the right here, I have my integrated tools.
 
 122
-00:13:18.580 --> 00:13:24.780
+00:13:18.580 --> 00:13:24.775
 So I have my Changes tab, which has a diff of my current branch.
 
 123
-00:13:24.780 --> 00:13:28.620
+00:13:24.780 --> 00:13:28.615
 I don't have any changes right now, so this isn't super interesting.
 
 124
-00:13:28.620 --> 00:13:32.180
+00:13:28.620 --> 00:13:32.175
 But we'll look at this in a second.
 
 125
-00:13:32.180 --> 00:13:36.900
+00:13:32.180 --> 00:13:36.895
 I also have an integrated terminal,
 
 126
-00:13:36.900 --> 00:13:44.980
+00:13:36.900 --> 00:13:44.975
 an integrated Chromium browser, and a full file tree,
 
 127
@@ -509,7 +509,7 @@ an integrated Chromium browser, and a full file tree,
 where I can come in and see and edit specific files in my project.
 
 128
-00:13:53.640 --> 00:13:57.640
+00:13:53.640 --> 00:13:57.635
 So project we're going to be working on today.
 
 129
@@ -517,67 +517,67 @@ So project we're going to be working on today.
 Let's see if it started locally. If not, we'll start it.
 
 130
-00:14:06.900 --> 00:14:15.240
+00:14:06.900 --> 00:14:15.235
 OK, but we'll just rerun this. So project we're going to be working in today is a little budgeting app that I've made.
 
 131
-00:14:15.240 --> 00:14:20.580
+00:14:15.240 --> 00:14:20.575
 I was a big fan of the Mint budgeting app from Intuit, but they have discontinued it.
 
 132
-00:14:20.580 --> 00:14:24.300
+00:14:20.580 --> 00:14:24.295
 So I've just made a little knockoff here.
 
 133
-00:14:24.300 --> 00:14:28.380
+00:14:24.300 --> 00:14:28.375
 All of these numbers are fake. This is not real data from anywhere.
 
 134
-00:14:28.380 --> 00:14:34.780
+00:14:28.380 --> 00:14:34.775
 But in this app, you can see things like net worth, your income, and spending broken down
 
 135
-00:14:34.780 --> 00:14:41.820
+00:14:34.780 --> 00:14:41.815
 into different categories, your linked accounts, et cetera.
 
 136
-00:14:41.820 --> 00:14:45.740
+00:14:41.820 --> 00:14:45.735
 So this is what the app looks like.
 
 137
-00:14:45.740 --> 00:14:51.300
+00:14:45.740 --> 00:14:51.295
 On my plate as an engineer today, I might have a few different features to implement.
 
 138
-00:14:51.300 --> 00:14:58.620
+00:14:51.300 --> 00:14:58.615
 And so I'm going to show you how we can use Cloud agents to do this implementation in parallel.
 
 139
-00:14:58.620 --> 00:15:03.380
+00:14:58.620 --> 00:15:03.375
 So I have a few different tickets.
 
 140
-00:15:03.380 --> 00:15:10.020
+00:15:03.380 --> 00:15:10.015
 And I'm going to kick each ticket off on a cloud agent to go implement.
 
 141
-00:15:10.020 --> 00:15:13.620
+00:15:10.020 --> 00:15:13.615
 So what I'm going to do is I'm going to come to this cloud environment here.
 
 142
-00:15:13.620 --> 00:15:18.340
+00:15:13.620 --> 00:15:18.335
 And this is just the same project but my cloud environment.
 
 143
-00:15:18.340 --> 00:15:24.740
+00:15:18.340 --> 00:15:24.735
 I'm going to choose my target branch. And then I'm going to use this implement skill that I have
 
 144
-00:15:24.740 --> 00:15:29.060
+00:15:24.740 --> 00:15:29.055
 and just give it a ticket number.
 
 145
-00:15:29.060 --> 00:15:37.380
+00:15:29.060 --> 00:15:37.375
 So this implement skill essentially just reads a JIRA ticket, plans out the changes, implements them, and then tests it.
 
 146
@@ -601,43 +601,43 @@ And let's do one more.
 to button on, we'll do it on Fable.
 
 151
-00:16:14.500 --> 00:16:19.780
+00:16:14.500 --> 00:16:19.775
 Now I have these three agents all working in their own separate VMs.
 
 152
-00:16:19.780 --> 00:16:24.620
+00:16:19.780 --> 00:16:24.615
 They all have completely separate checkouts of the code. They won't clash as they're making changes,
 
 153
-00:16:24.620 --> 00:16:32.820
+00:16:24.620 --> 00:16:32.815
 even though they're probably touching similar files. They'll each work in parallel on their own ticket.
 
 154
-00:16:32.820 --> 00:16:38.820
+00:16:32.820 --> 00:16:38.815
 If I click into one of these agents, I can see what it's doing.
 
 155
-00:16:38.820 --> 00:16:43.820
+00:16:38.820 --> 00:16:43.815
 So we can see that it spun up this environment. This is the cloud agent environment.
 
 156
-00:16:43.820 --> 00:16:47.820
+00:16:43.820 --> 00:16:47.815
 And then we can see it working just as if it were a local agent.
 
 157
-00:16:47.820 --> 00:16:52.820
+00:16:47.820 --> 00:16:52.815
 But remember, this is not on my laptop. It's running in the cloud.
 
 158
-00:16:52.820 --> 00:16:59.820
+00:16:52.820 --> 00:16:59.815
 So if I wanted to, I could walk away, shut my computer. It will keep going. I can check on it later.
 
 159
-00:16:59.820 --> 00:17:10.820
+00:16:59.820 --> 00:17:10.815
 I can also see these agents from the cursor web app.
 
 160
-00:17:10.820 --> 00:17:19.820
+00:17:10.820 --> 00:17:19.815
 Sorry, we'll go to agents.
 
 161
@@ -649,11 +649,11 @@ So if I open up cursor here, where are my agents?
 Here we go. We can see my agent runs.
 
 163
-00:17:41.780 --> 00:17:46.100
+00:17:41.780 --> 00:17:46.095
 So I can check in on them from here. Oh, here they are. That was just taking a second to load.
 
 164
-00:17:46.100 --> 00:17:50.080
+00:17:46.100 --> 00:17:50.075
 So I can see my three agents that I just kicked off from the web.
 
 165
@@ -661,83 +661,83 @@ So I can see my three agents that I just kicked off from the web.
 I could also open this on the mobile app if I wanted to, and just check in on their progress as they work.
 
 166
-00:18:04.360 --> 00:18:09.720
+00:18:04.360 --> 00:18:09.715
 So we'll flip back here. We'll let these work. We might check on these a bit later.
 
 167
-00:18:09.720 --> 00:18:16.200
+00:18:09.720 --> 00:18:16.195
 But as I mentioned, since these are running on that long-running harness, each of these cloud agents
 
 168
-00:18:16.200 --> 00:18:24.720
+00:18:16.200 --> 00:18:24.715
 is going to take this task completely end to end. So it's going to go all the way through planning, implementing, and then testing.
 
 169
-00:18:24.720 --> 00:18:30.400
+00:18:24.720 --> 00:18:30.395
 And then at the end, it's going to create a PR. So this is going to work much longer
 
 170
-00:18:30.400 --> 00:18:35.000
+00:18:30.400 --> 00:18:34.995
 than a usual agent would work before turning the conversation back to you.
 
 171
-00:18:35.000 --> 00:18:42.480
+00:18:35.000 --> 00:18:42.475
 These cloud agents can run for minutes up to hours, depending on how complex the task is.
 
 172
-00:18:42.480 --> 00:18:54.020
+00:18:42.480 --> 00:18:54.015
 So what we'll do is we'll click into a cloud agent that I launched a little while ago.
 
 173
-00:18:54.020 --> 00:18:58.900
+00:18:54.020 --> 00:18:58.895
 And we can see now that we have all these tasks running in parallel, we can see kind
 
 174
-00:18:58.900 --> 00:19:04.460
+00:18:58.900 --> 00:19:04.455
 of what the actual output of it is and how we can start to review the cloud agent work
 
 175
-00:19:04.460 --> 00:19:09.740
+00:19:04.460 --> 00:19:09.735
 to ensure that it's high quality.
 
 176
-00:19:09.740 --> 00:19:13.940
+00:19:09.740 --> 00:19:13.935
 So this is a cloud agent that's doing one of these tasks.
 
 177
-00:19:13.940 --> 00:19:17.300
+00:19:13.940 --> 00:19:17.295
 This is a ticket to implement a feature
 
 178
-00:19:17.300 --> 00:19:23.300
+00:19:17.300 --> 00:19:23.295
 to remind me of my bills on this budgeting app.
 
 179
-00:19:23.300 --> 00:19:29.140
+00:19:23.300 --> 00:19:29.135
 So we can see that this cloud agent worked for 51 minutes.
 
 180
-00:19:29.140 --> 00:19:32.740
+00:19:29.140 --> 00:19:32.735
 So you can see that kind of long-running harness in action.
 
 181
-00:19:32.740 --> 00:19:38.640
+00:19:32.740 --> 00:19:38.635
 And it implemented this feature and created a PR for it.
 
 182
-00:19:38.640 --> 00:19:46.640
+00:19:38.640 --> 00:19:46.635
 The Cloud Agent also, since again, it has access to that VM and the integrated browser within that VM,
 
 183
-00:19:46.640 --> 00:19:53.480
+00:19:46.640 --> 00:19:53.475
 it's going to be able to, after it makes its changes, open that app locally and click around in it
 
 184
-00:19:53.480 --> 00:19:58.240
+00:19:53.480 --> 00:19:58.235
 and prove its changes to demonstrate what it did.
 
 185
-00:19:58.240 --> 00:20:05.440
+00:19:58.240 --> 00:20:05.435
 So this is a video artifact that this Cloud Agent generated of it clicking around this new feature
 
 186
@@ -749,11 +749,11 @@ to show off the changes that it made.
 So we can see it clicking around this new page, adding a bill.
 
 188
-00:20:19.720 --> 00:20:27.720
+00:20:19.720 --> 00:20:27.715
 Speed it up a bit. And it's going to, just as a junior engineer or any kind
 
 189
-00:20:27.720 --> 00:20:35.240
+00:20:27.720 --> 00:20:35.235
 of colleague would, when they're requesting a review, maybe they would attach a screenshot or a video artifact like this.
 
 190
@@ -761,19 +761,19 @@ of colleague would, when they're requesting a review, maybe they would attach a 
 It's going to finish its work and then hand you this artifact.
 
 191
-00:20:47.040 --> 00:20:51.480
+00:20:47.040 --> 00:20:51.475
 If I want to, I can also click into this VM here.
 
 192
-00:20:51.480 --> 00:20:55.960
+00:20:51.480 --> 00:20:55.955
 So we have this desktop tool for Cloud Agents.
 
 193
-00:20:55.960 --> 00:21:04.040
+00:20:55.960 --> 00:21:04.035
 And I can actually take control of this VM and click around for myself and see this new feature.
 
 194
-00:21:04.040 --> 00:21:09.100
+00:21:04.040 --> 00:21:09.095
 So here is the new tab that it made. I can scroll here.
 
 195
@@ -781,19 +781,19 @@ So here is the new tab that it made. I can scroll here.
 I can add a bill. And this is all still, again, within the VM.
 
 196
-00:21:18.220 --> 00:21:24.820
+00:21:18.220 --> 00:21:24.815
 I can also view the changes that it made
 
 197
-00:21:24.820 --> 00:21:29.980
+00:21:24.820 --> 00:21:29.975
 and give a code review here if I want to or read
 
 198
-00:21:29.980 --> 00:21:34.380
+00:21:29.980 --> 00:21:34.375
 through what it did.
 
 199
-00:21:34.380 --> 00:21:41.220
+00:21:34.380 --> 00:21:41.215
 And then I can also move this to my local if I want to continue iterating on it
 
 200
@@ -805,7 +805,7 @@ or if I want to test it out myself locally. I can just come down here and change
 All right. Cool, and we can look quickly at this PR as well that it made.
 
 202
-00:22:06.380 --> 00:22:11.340
+00:22:06.380 --> 00:22:11.335
 So we can see same video that it posted here, just post as an artifact on the PR
 
 203
@@ -813,15 +813,15 @@ So we can see same video that it posted here, just post as an artifact on the PR
 and it's gonna give you a good summary of what it did, its acceptance criteria and its verification.
 
 204
-00:22:25.020 --> 00:22:32.900
+00:22:25.020 --> 00:22:32.895
 All right, great. So now that we've seen how we can do this type of parallel development very easily
 
 205
-00:22:32.900 --> 00:22:40.160
+00:22:32.900 --> 00:22:40.155
 with these cloud agents kicking off three tasks at once for our cloud agents to each take on independently.
 
 206
-00:22:40.160 --> 00:22:48.900
+00:22:40.160 --> 00:22:48.895
 And we've seen how we can get some visibility and review the cloud agent's work.
 
 207
@@ -829,19 +829,19 @@ And we've seen how we can get some visibility and review the cloud agent's work.
 Now we'll move on to how we can use these cloud agents to start automating our workflows.
 
 208
-00:23:00.260 --> 00:23:06.920
+00:23:00.260 --> 00:23:06.915
 All right. So automations are essentially cloud agents
 
 209
-00:23:06.920 --> 00:23:12.380
+00:23:06.920 --> 00:23:12.375
 that are run on a trigger or on a schedule.
 
 210
-00:23:12.380 --> 00:23:21.260
+00:23:12.380 --> 00:23:21.255
 So first thing we'll do is take a look at a built-in automation that Cursor offers out of the box.
 
 211
-00:23:21.260 --> 00:23:30.260
+00:23:21.260 --> 00:23:30.255
 And then we'll talk about how you can customize your own automated cloud agents to start building this self-driving code base.
 
 212
@@ -853,55 +853,55 @@ It looks like there's a question.
 Let me just see in the chat. MH, do you have a question that you want to ask right now?
 
 214
-00:23:43.820 --> 00:23:49.740
+00:23:43.820 --> 00:23:49.735
 First, raise your hand by accident. Okay, cool.
 
 215
-00:23:49.740 --> 00:23:57.300
+00:23:49.740 --> 00:23:57.295
 We'll save some time at the end for questions that we can ask live if we don't get to all
 
 216
-00:23:57.300 --> 00:24:02.180
+00:23:57.300 --> 00:24:02.175
 of them in the chat.
 
 217
-00:24:02.180 --> 00:24:09.740
+00:24:02.180 --> 00:24:09.735
 So first we'll talk about that built-in automation for security review.
 
 218
-00:24:09.740 --> 00:24:17.060
+00:24:09.740 --> 00:24:17.055
 So we'll come over here to our cursor dashboard.
 
 219
-00:24:17.060 --> 00:24:22.660
+00:24:17.060 --> 00:24:22.655
 And we'll come to this Security Agents tab.
 
 220
-00:24:22.660 --> 00:24:27.060
+00:24:22.660 --> 00:24:27.055
 Security agents are essentially built-in automations
 
 221
-00:24:27.060 --> 00:24:32.780
+00:24:27.060 --> 00:24:32.775
 that will launch a cloud agent for every PR that you make
 
 222
-00:24:32.780 --> 00:24:38.180
+00:24:32.780 --> 00:24:38.175
 and scan it for common security vulnerabilities.
 
 223
-00:24:38.180 --> 00:24:45.800
+00:24:38.180 --> 00:24:45.795
 So if I come in here to New Security Reviewer, here's how you configure this.
 
 224
-00:24:45.800 --> 00:24:51.140
+00:24:45.800 --> 00:24:51.135
 So first, I'll define my trigger. I can have it trigger on either my organization
 
 225
-00:24:51.140 --> 00:24:55.440
+00:24:51.140 --> 00:24:55.435
 or on a specific repository.
 
 226
-00:24:55.440 --> 00:25:01.800
+00:24:55.440 --> 00:25:01.795
 And then I can select from these preset seven security checks.
 
 227
@@ -909,7 +909,7 @@ And then I can select from these preset seven security checks.
 So things like file system and resource access and API RPC privilege.
 
 228
-00:25:09.120 --> 00:25:13.320
+00:25:09.120 --> 00:25:13.315
 I can toggle these on and off depending on which ones I want to check for.
 
 229
@@ -917,7 +917,7 @@ I can toggle these on and off depending on which ones I want to check for.
 And I can also add some custom instructions.
 
 230
-00:25:19.580 --> 00:25:27.160
+00:25:19.580 --> 00:25:27.155
 If I want my agents that does this security scan to be able to comment on the pull request or send me a Slack message,
 
 231
@@ -941,19 +941,19 @@ We can see our recent runs here.
 and look for Microfauna run.
 
 236
-00:26:21.480 --> 00:26:25.080
+00:26:21.480 --> 00:26:25.075
 Let's see here so we can click into this one.
 
 237
-00:26:25.080 --> 00:26:33.520
+00:26:25.080 --> 00:26:33.515
 But essentially, what this does is, as soon as this PR is triggered or opened on GitHub, this cloud agent
 
 238
-00:26:33.520 --> 00:26:41.920
+00:26:33.520 --> 00:26:41.915
 will launch, run that security scan for those seven things, also run any custom instructions that you have,
 
 239
-00:26:41.920 --> 00:26:46.800
+00:26:41.920 --> 00:26:46.795
 and then comment on the PR with its findings.
 
 240
@@ -973,7 +973,7 @@ No, this one didn't find anything. But let me show you a run that did find somet
 So I have this PR opened.
 
 244
-00:27:15.320 --> 00:27:20.720
+00:27:15.320 --> 00:27:20.715
 A repo and we can see here's the agent security review that ran.
 
 245
@@ -981,7 +981,7 @@ A repo and we can see here's the agent security review that ran.
 So this PR is essentially to change
 
 246
-00:27:25.880 --> 00:27:31.160
+00:27:25.880 --> 00:27:31.155
 console logs into structured logs in a different repo that I'm working on.
 
 247
@@ -993,23 +993,23 @@ And this particular change introduced this security gap
 where I'm logging this configuration that I really shouldn't be exposing.
 
 249
-00:27:43.540 --> 00:27:52.380
+00:27:43.540 --> 00:27:52.375
 So the security agent caught this and was able to leave this comment so that I as the author can come in here and fix this
 
 250
-00:27:52.380 --> 00:27:56.680
+00:27:52.380 --> 00:27:56.675
 and then be ensured that I'm not introducing any security bugs.
 
 251
-00:27:56.680 --> 00:28:04.680
+00:27:56.680 --> 00:28:04.675
 So that's an example of one of the built-in automations that we offer.
 
 252
-00:28:04.680 --> 00:28:16.680
+00:28:04.680 --> 00:28:16.675
 Along with that per PR security review, we also have a out-of-the-box vulnerability scanner.
 
 253
-00:28:16.680 --> 00:28:20.680
+00:28:16.680 --> 00:28:20.675
 So this is essentially a cloud agent that runs on a schedule.
 
 254
@@ -1017,7 +1017,7 @@ So this is essentially a cloud agent that runs on a schedule.
 You can configure what time you want it to run. And then it's going to do a vulnerability scan of your entire code base.
 
 255
-00:28:29.440 --> 00:28:35.960
+00:28:29.440 --> 00:28:35.955
 So we can again, similarly set which scans we want it to run here, give it custom instructions
 
 256
@@ -1025,15 +1025,15 @@ So we can again, similarly set which scans we want it to run here, give it custo
 and then let it do its thing at this particular cadence that we set.
 
 257
-00:28:45.980 --> 00:28:51.280
+00:28:45.980 --> 00:28:51.275
 So those are built in. They come completely out of the box.
 
 258
-00:28:51.280 --> 00:28:54.680
+00:28:51.280 --> 00:28:54.675
 you can configure these.
 
 259
-00:28:54.680 --> 00:29:01.120
+00:28:54.680 --> 00:29:01.115
 And they are powered by these Cloud agents.
 
 260
@@ -1041,11 +1041,11 @@ And they are powered by these Cloud agents.
 So now we'll talk about how you can create a customized automation.
 
 261
-00:29:11.560 --> 00:29:16.520
+00:29:11.560 --> 00:29:16.515
 So we'll go to the Cursor Agents window.
 
 262
-00:29:16.520 --> 00:29:21.960
+00:29:16.520 --> 00:29:21.955
 And we'll come to this Automations tab here. And this is where you can configure those custom automations
 
 263
@@ -1053,7 +1053,7 @@ And we'll come to this Automations tab here. And this is where you can configure
 to run these triggered or scheduled cloud agents.
 
 264
-00:29:28.580 --> 00:29:36.320
+00:29:28.580 --> 00:29:36.315
 So when we come to an automation and we go to create one, we have these options of triggers.
 
 265
@@ -1081,7 +1081,7 @@ from Slack, Teams, Sentry, Linear, PagerDuty.
 We also offer the ability to trigger from a webhook.
 
 271
-00:30:11.280 --> 00:30:16.440
+00:30:11.280 --> 00:30:16.435
 So this makes this feature a little bit more flexible. Anything that you can trigger a webhook from.
 
 272
@@ -1089,11 +1089,11 @@ So this makes this feature a little bit more flexible. Anything that you can tri
 that can work as an automation trigger.
 
 273
-00:30:23.440 --> 00:30:30.320
+00:30:23.440 --> 00:30:30.315
 Once we have the trigger, we'll say, when you open a pull request, we'll select the repo.
 
 274
-00:30:30.320 --> 00:30:34.840
+00:30:30.320 --> 00:30:34.835
 We'll just use this one, for example. Then I'm gonna give my agent instructions.
 
 275
@@ -1101,23 +1101,23 @@ We'll just use this one, for example. Then I'm gonna give my agent instructions.
 So this will just be a prompt for what I want the cloud agent to do.
 
 276
-00:30:39.960 --> 00:30:48.460
+00:30:39.960 --> 00:30:48.455
 A lot of times a pattern that works really well is if you develop a skill for your repo for your project.
 
 277
-00:30:48.460 --> 00:30:53.660
+00:30:48.460 --> 00:30:53.655
 Sometimes the agent instructions can just be that skill.
 
 278
-00:30:53.660 --> 00:31:01.420
+00:30:53.660 --> 00:31:01.415
 So I can tag a skill in here and then just have that cloud agent periodically or on that trigger run through that skill.
 
 279
-00:31:01.420 --> 00:31:07.780
+00:31:01.420 --> 00:31:07.775
 I can also set the model that I want this automation to run on.
 
 280
-00:31:07.780 --> 00:31:11.380
+00:31:07.780 --> 00:31:11.375
 And then I can give it memories and access
 
 281
@@ -1125,23 +1125,23 @@ And then I can give it memories and access
 to MCP servers or some built-in capabilities from Slack or Teams or GitHub.
 
 282
-00:31:22.500 --> 00:31:29.540
+00:31:22.500 --> 00:31:29.535
 We'll talk about Memories first. Memories are... This is essentially just a markdown file that
 
 283
-00:31:29.540 --> 00:31:35.220
+00:31:29.540 --> 00:31:35.215
 your automation agent can read and write from. So if you want to give it instructions to...
 
 284
-00:31:35.220 --> 00:31:49.720
+00:31:35.220 --> 00:31:49.715
 to say we had an automation to do an accessibility scan on your front-end code repository.
 
 285
-00:31:49.720 --> 00:31:57.200
+00:31:49.720 --> 00:31:57.195
 If you gave the agent instructions to remember certain patterns that were commonly missed
 
 286
-00:31:57.200 --> 00:32:02.980
+00:31:57.200 --> 00:32:02.975
 in those PRs that it was reviewing, then the agent could build up this memory file of those
 
 287
@@ -1153,7 +1153,7 @@ those common patterns and become more efficient over time at finding those gaps.
 And then tools that we can give it, we can give it MCP configuration so that it can reach certain tools.
 
 289
-00:32:22.500 --> 00:32:26.980
+00:32:22.500 --> 00:32:26.975
 And then again, these just the ability to do things
 
 290
@@ -1161,7 +1161,7 @@ And then again, these just the ability to do things
 like send a DM on Slack, for example, or Teams.
 
 291
-00:32:32.980 --> 00:32:37.980
+00:32:32.980 --> 00:32:37.975
 So we're going to take a look at two automations that we've made.
 
 292
@@ -1173,23 +1173,23 @@ One for doing some custom code review, and then another for incident triage.
 So the first one we'll look at is this testing gap analyzer.
 
 294
-00:32:51.980 --> 00:32:58.980
+00:32:51.980 --> 00:32:58.975
 So as I mentioned, automations are a great use case for custom agentic review,
 
 295
-00:32:58.980 --> 00:33:01.980
+00:32:58.980 --> 00:33:01.975
 and that is what this use case is.
 
 296
-00:33:01.980 --> 00:33:08.980
+00:33:01.980 --> 00:33:08.975
 So I have this automation triggered from a PR that's open in this, that same repo that we were working in before.
 
 297
-00:33:08.980 --> 00:33:20.980
+00:33:08.980 --> 00:33:20.975
 And the instructions that I've given it are look at the changes made in this PR, identify any gaps in the testing strategy.
 
 298
-00:33:20.980 --> 00:33:27.980
+00:33:20.980 --> 00:33:27.975
 So anywhere that I've introduced code that isn't covered by a unit test that needs to be or an integration or an end to end test,
 
 299
@@ -1201,11 +1201,11 @@ test, leave a comment on the PR summarizing what those testing gaps are.
 So I haven't given it any MCPs, didn't tell it to write to memories, and then just gave it the ability to comment on the pull request.
 
 301
-00:33:47.180 --> 00:33:55.440
+00:33:47.180 --> 00:33:55.435
 So if we look at what this looks like on the PR, it's on this PR.
 
 302
-00:33:55.440 --> 00:34:00.600
+00:33:55.440 --> 00:34:00.595
 This is the pull request that we actually created in the Cloud Agent that we just saw.
 
 303
@@ -1213,7 +1213,7 @@ This is the pull request that we actually created in the Cloud Agent that we jus
 This is for the bills and reminders feature that our Cloud Agent just built out.
 
 304
-00:34:08.520 --> 00:34:12.160
+00:34:08.520 --> 00:34:12.155
 We can scroll down here and past the bug bot comments.
 
 305
@@ -1221,7 +1221,7 @@ We can scroll down here and past the bug bot comments.
 We can see our custom testing gap analysis comment.
 
 306
-00:34:18.240 --> 00:34:24.080
+00:34:18.240 --> 00:34:24.075
 So this agent found a ton of stuff because I don't think our Cloud Agent added any tests to this.
 
 307
@@ -1229,39 +1229,39 @@ So this agent found a ton of stuff because I don't think our Cloud Agent added a
 So this reviewer called out lots of different unit tests, integration tests, end-to-end tests that are missing.
 
 308
-00:34:33.320 --> 00:34:41.120
+00:34:33.320 --> 00:34:41.115
 So I could leave it there. If I wanted to automate further, I could take it to the next step and even
 
 309
-00:34:41.120 --> 00:34:49.220
+00:34:41.120 --> 00:34:49.215
 modify my automation to not just leave this comment, identifying the missing tests, but to then actually go
 
 310
-00:34:49.220 --> 00:34:52.720
+00:34:49.220 --> 00:34:52.715
 and implement those missing tests automatically.
 
 311
-00:34:52.720 --> 00:34:59.840
+00:34:52.720 --> 00:34:59.835
 I could have my automation open a PR against this branch to add those missing tests.
 
 312
-00:34:59.840 --> 00:35:04.560
+00:34:59.840 --> 00:35:04.555
 So you can kind of chain these automations together, have them build on each other.
 
 313
-00:35:04.560 --> 00:35:09.360
+00:35:04.560 --> 00:35:09.355
 We generally recommend that you start with kind of a crawl, walk, run approach to automating.
 
 314
-00:35:09.360 --> 00:35:14.680
+00:35:09.360 --> 00:35:14.675
 So just identifying the tests and leaving a comment would be the first step.
 
 315
-00:35:14.680 --> 00:35:21.600
+00:35:14.680 --> 00:35:21.595
 And then once I'm confident that my agent is catching all the right things and working really well,
 
 316
-00:35:21.600 --> 00:35:26.440
+00:35:21.600 --> 00:35:26.435
 Then I would go and take it to the next level, automate a little bit further, and have my automation
 
 317
@@ -1277,7 +1277,7 @@ So custom code review, a really, really popular one.
 I'll just call out, also we have these templates at the bottom here of the automations page that highlight some popular use cases.
 
 320
-00:35:55.620 --> 00:36:02.640
+00:35:55.620 --> 00:36:02.635
 So under the code review, you can get some inspiration here for some other use cases that we've seen
 
 321
@@ -1289,59 +1289,59 @@ across our customers and that we also have internally.
 All right, so the next automation that we'll look at is for our incident triage.
 
 323
-00:36:20.600 --> 00:36:28.600
+00:36:20.600 --> 00:36:28.595
 So for this, we will look at a different application that I have.
 
 324
-00:36:28.600 --> 00:36:32.600
+00:36:28.600 --> 00:36:32.595
 We'll see if it's up and running.
 
 325
-00:36:32.600 --> 00:36:36.600
+00:36:32.600 --> 00:36:36.595
 Okay, cool.
 
 326
-00:36:36.600 --> 00:36:47.600
+00:36:36.600 --> 00:36:47.595
 So this application is just a really simple kind of marketplace app.
 
 327
-00:36:47.600 --> 00:36:59.280
+00:36:47.600 --> 00:36:59.275
 Yeah, actually, again here, looks like a little UI bug that we have going on.
 
 328
-00:36:59.280 --> 00:37:07.560
+00:36:59.280 --> 00:37:07.555
 I'm not sure what that is coming from, but this is essentially a little kind of Instacart
 
 329
-00:37:07.560 --> 00:37:11.760
+00:37:07.560 --> 00:37:11.755
 demo app that has little products that you can add to cart.
 
 330
-00:37:11.760 --> 00:37:16.760
+00:37:11.760 --> 00:37:16.755
 You can compare URL prices, et cetera.
 
 331
-00:37:16.760 --> 00:37:23.260
+00:37:16.760 --> 00:37:23.255
 Pretty limited functionality. I have this running just locally,
 
 332
-00:37:23.260 --> 00:37:28.480
+00:37:23.260 --> 00:37:28.475
 but we're going to pretend that this is running in production. And I have this local app hooked up
 
 333
-00:37:28.480 --> 00:37:35.520
+00:37:28.480 --> 00:37:35.515
 to a Datadog instance for monitoring and logging.
 
 334
-00:37:35.520 --> 00:37:39.600
+00:37:35.520 --> 00:37:39.595
 So we'll pretend that this is in production.
 
 335
-00:37:39.600 --> 00:37:46.880
+00:37:39.600 --> 00:37:46.875
 I have this button here to view today's deals.
 
 336
-00:37:46.880 --> 00:37:53.960
+00:37:46.880 --> 00:37:53.955
 This button is broken and actually fires a 500 error under the hood that you can't see.
 
 337
@@ -1353,39 +1353,39 @@ But that error is logged in Datatog.
 So to catch this and do that triage.
 
 339
-00:38:09.600 --> 00:38:13.800
+00:38:09.600 --> 00:38:13.795
 We have this automation built out.
 
 340
-00:38:13.800 --> 00:38:22.200
+00:38:13.800 --> 00:38:22.195
 And what this automation does is it's triggered from a webhook that is configured in Datadog.
 
 341
-00:38:22.200 --> 00:38:30.000
+00:38:22.200 --> 00:38:29.995
 And it's configured to fire that webhook when I have errors that are over a certain threshold.
 
 342
-00:38:30.000 --> 00:38:36.440
+00:38:30.000 --> 00:38:36.435
 So I think my limit is very low, but this essentially runs every time there's an error.
 
 343
-00:38:36.440 --> 00:38:40.800
+00:38:36.440 --> 00:38:40.795
 But this is coming from Datadog.
 
 344
-00:38:40.800 --> 00:38:49.560
+00:38:40.800 --> 00:38:49.555
 My instructions here are to essentially use the Datadog MCP to fetch that error and then follow the stack trace
 
 345
-00:38:49.560 --> 00:38:53.720
+00:38:49.560 --> 00:38:53.715
 and investigate the issue.
 
 346
-00:38:53.720 --> 00:39:00.960
+00:38:53.720 --> 00:39:00.955
 So if I have the error already logged as a bug ticket in my Jira instance, great.
 
 347
-00:39:00.960 --> 00:39:05.880
+00:39:00.960 --> 00:39:05.875
 If I don't have a ticket already, go ahead and create that bug ticket.
 
 348
@@ -1405,43 +1405,43 @@ as well as an Atlassian MCP to connect to Myjira.
 And we can see some of the run history here.
 
 352
-00:39:29.100 --> 00:39:37.060
+00:39:29.100 --> 00:39:37.055
 So if I click into this event or this run, I can see the details of my cloud agent.
 
 353
-00:39:37.060 --> 00:39:45.060
+00:39:37.060 --> 00:39:45.055
 It might take a second to load, but I can see kind of what thought process my cloud agent went through.
 
 354
-00:39:45.060 --> 00:39:49.060
+00:39:45.060 --> 00:39:49.055
 I can see all the details of it pulling information from Datadog.
 
 355
-00:39:49.060 --> 00:39:58.060
+00:39:49.060 --> 00:39:58.055
 And then I can see that it opened up this PR to actually go and fix the issue.
 
 356
-00:39:58.060 --> 00:40:12.140
+00:39:58.060 --> 00:40:12.135
 So it was able to find the bug, triage the bug, pulling those logs, and then open a
 
 357
-00:40:12.140 --> 00:40:15.980
+00:40:12.140 --> 00:40:15.975
 PR to remediate.
 
 358
-00:40:15.980 --> 00:40:27.980
+00:40:15.980 --> 00:40:27.975
 So all from just this one automation that was configured.
 
 359
-00:40:27.980 --> 00:40:34.740
+00:40:27.980 --> 00:40:34.735
 This would also be a great place. I don't have it working with these memories now, but this would be a great place to, oh, it actually does,
 
 360
-00:40:34.740 --> 00:40:42.340
+00:40:34.740 --> 00:40:42.335
 to write to this memory file. So it looks like this agent took the initiative to create its own memories.
 
 361
-00:40:42.340 --> 00:40:47.460
+00:40:42.340 --> 00:40:47.455
 And it's writing down things that it's seen before so that it can better navigate the logs
 
 362
@@ -1449,19 +1449,19 @@ And it's writing down things that it's seen before so that it can better navigat
 and fix issues that have come up in the past.
 
 363
-00:40:57.980 --> 00:41:02.980
+00:40:57.980 --> 00:41:02.975
 So that's the incident triage.
 
 364
-00:41:02.980 --> 00:41:08.980
+00:41:02.980 --> 00:41:08.975
 You can imagine this makes life a lot better and easier for on-call engineers.
 
 365
-00:41:08.980 --> 00:41:13.980
+00:41:08.980 --> 00:41:13.975
 All of a sudden, when you're paged in the middle of the night, if you're on call,
 
 366
-00:41:13.980 --> 00:41:22.980
+00:41:13.980 --> 00:41:22.975
 by the time you get to your computer, a cloud agent could have already pulled those logs, triage the issue,
 
 367
@@ -1469,19 +1469,19 @@ by the time you get to your computer, a cloud agent could have already pulled th
 and have written a fix for the bug.
 
 368
-00:41:30.920 --> 00:41:36.840
+00:41:30.920 --> 00:41:36.835
 So that's just two examples. There are lots and lots of use cases for automations.
 
 369
-00:41:36.840 --> 00:41:45.760
+00:41:36.840 --> 00:41:45.755
 Again, if you're looking for inspiration, come down here to the templates section
 
 370
-00:41:45.760 --> 00:41:48.640
+00:41:45.760 --> 00:41:48.635
 to find common examples across code review,
 
 371
-00:41:48.640 --> 00:41:58.000
+00:41:48.640 --> 00:41:57.995
 security, incident triage, data and research environment.
 
 372
@@ -1489,11 +1489,11 @@ security, incident triage, data and research environment.
 This is a great place to get started.
 
 373
-00:42:03.760 --> 00:42:12.120
+00:42:03.760 --> 00:42:12.115
 All right, so that is how to start automating across the SDLC.
 
 374
-00:42:12.120 --> 00:42:19.120
+00:42:12.120 --> 00:42:19.115
 Now I'm going to just quickly show you kind of a quick start guide on how to set up Cloud Agents
 
 375
@@ -1505,15 +1505,15 @@ so that you can get going and start working with them right after this call.
 So first thing, you will need to ask your admin to enable Cloud Agents.
 
 377
-00:42:37.080 --> 00:42:43.040
+00:42:37.080 --> 00:42:43.035
 We will be sending out a link today
 
 378
-00:42:43.040 --> 00:42:47.920
+00:42:43.040 --> 00:42:47.915
 that will enable your admins to just by following that link,
 
 379
-00:42:47.920 --> 00:42:52.480
+00:42:47.920 --> 00:42:52.475
 turn on Cloud agents across your integrated repos.
 
 380
@@ -1521,75 +1521,75 @@ turn on Cloud agents across your integrated repos.
 So that will kind of unblock your team from setting these up.
 
 381
-00:43:00.040 --> 00:43:06.360
+00:43:00.040 --> 00:43:06.355
 So after that's done, once you have permission from your admin, the first step in creating a Cloud agent
 
 382
-00:43:06.360 --> 00:43:10.200
+00:43:06.360 --> 00:43:10.195
 is to configure your Cloud agent environment.
 
 383
-00:43:10.200 --> 00:43:15.240
+00:43:10.200 --> 00:43:15.235
 So if I come in here to the dashboard and then go to Cloud Agents.
 
 384
-00:43:15.240 --> 00:43:19.120
+00:43:15.240 --> 00:43:19.115
 I can scroll down to Environments here.
 
 385
-00:43:19.120 --> 00:43:25.560
+00:43:19.120 --> 00:43:25.555
 This is essentially the workspace environment
 
 386
-00:43:25.560 --> 00:43:32.520
+00:43:25.560 --> 00:43:32.515
 and how a snapshot of how that VM is going to be spun up and started.
 
 387
-00:43:32.520 --> 00:43:40.400
+00:43:32.520 --> 00:43:40.395
 So I need to do this setup. This is a one-time setup per workspace that you would go through, and then
 
 388
-00:43:40.400 --> 00:43:49.000
+00:43:40.400 --> 00:43:48.995
 this environment will be available for your whole team. This usually takes about 10, 15, 20 minutes, depending on your setup.
 
 389
-00:43:49.000 --> 00:43:56.560
+00:43:49.000 --> 00:43:56.555
 But once this is configured, as you saw with spinning up our cloud agents today, once the environment is configured,
 
 390
-00:43:56.560 --> 00:44:02.640
+00:43:56.560 --> 00:44:02.635
 the actual creation of the VM only takes a few seconds. So to create a new environment,
 
 391
-00:44:02.640 --> 00:44:06.840
+00:44:02.640 --> 00:44:06.835
 I would come in here and select either multiple repos or just one repo.
 
 392
-00:44:06.840 --> 00:44:14.600
+00:44:06.840 --> 00:44:14.595
 I'll just do this Grafana repo that I have.
 
 393
-00:44:14.600 --> 00:44:19.760
+00:44:14.600 --> 00:44:19.755
 And then the easiest way to set up these environments is to just have an agent do it.
 
 394
-00:44:19.760 --> 00:44:26.620
+00:44:19.760 --> 00:44:26.615
 So this agent-led setup, I'll kick this off.
 
 395
-00:44:26.620 --> 00:44:34.960
+00:44:26.620 --> 00:44:34.955
 What this will do is the agent will come in here and look at your code and figure out what dependencies need to be installed.
 
 396
-00:44:34.960 --> 00:44:40.880
+00:44:34.960 --> 00:44:40.875
 out how if you have multiple repos, it'll figure out how they work together. And it'll essentially
 
 397
-00:44:40.880 --> 00:44:47.600
+00:44:40.880 --> 00:44:47.595
 come up with an update script that needs to be run every time the VM starts. So this agent,
 
 398
-00:44:47.600 --> 00:44:52.640
+00:44:47.600 --> 00:44:52.635
 again, this is going to take a little while, so we won't be able to watch this complete. But this
 
 399
@@ -1597,7 +1597,7 @@ again, this is going to take a little while, so we won't be able to watch this c
 is, again, a one-time setup. And then after completion, you'll be able to save this environment to your team.
 
 400
-00:45:02.680 --> 00:45:10.000
+00:45:02.680 --> 00:45:09.995
 This is also where you can add these secrets if you need to give your agent access to things like API keys
 
 401
@@ -1609,11 +1609,11 @@ or things that you would have normally locally in a .env file.
 This is where those can be configured.
 
 403
-00:45:24.120 --> 00:45:25.600
+00:45:24.120 --> 00:45:25.595
 And it is as easy as that.
 
 404
-00:45:25.600 --> 00:45:35.360
+00:45:25.600 --> 00:45:35.355
 So once that's done, then you'll be able to, from the Agents window,
 
 405
@@ -1621,35 +1621,35 @@ So once that's done, then you'll be able to, from the Agents window,
 you'll be able to come and select your cloud environment and kick off these cloud agents.
 
 406
-00:45:50.920 --> 00:45:51.400
+00:45:50.920 --> 00:45:51.395
 All right.
 
 407
-00:45:51.400 --> 00:46:01.020
+00:45:51.400 --> 00:46:01.015
 So to wrap up, today we learned what cloud agents are.
 
 408
-00:46:01.020 --> 00:46:05.800
+00:46:01.020 --> 00:46:05.795
 We talked about how and when to use them, common workflows.
 
 409
-00:46:05.800 --> 00:46:14.640
+00:46:05.800 --> 00:46:14.635
 And we also saw some practical examples of automations that are building towards this concept of a self-driving code base.
 
 410
-00:46:14.640 --> 00:46:19.800
+00:46:14.640 --> 00:46:19.795
 So from automatic custom code review levels
 
 411
-00:46:19.800 --> 00:46:24.320
+00:46:19.800 --> 00:46:24.315
 to automated incident triage.
 
 412
-00:46:24.320 --> 00:46:31.960
+00:46:24.320 --> 00:46:31.955
 These are just kind of scratching the tip of the iceberg on what can be built with these automations.
 
 413
-00:46:31.960 --> 00:46:39.680
+00:46:31.960 --> 00:46:39.675
 Hopefully, this was inspiring to you, and you were able to think of some workflows and have those in mind as you leave this session
 
 414
@@ -1657,23 +1657,23 @@ Hopefully, this was inspiring to you, and you were able to think of some workflo
 so that you can go start building these.
 
 415
-00:46:44.640 --> 00:46:48.640
+00:46:44.640 --> 00:46:48.635
 We have about 10 minutes left.
 
 416
-00:46:48.640 --> 00:46:55.640
+00:46:48.640 --> 00:46:55.635
 We can try to answer some questions live if we have some that are unanswered still.
 
 417
-00:46:55.640 --> 00:47:03.640
+00:46:55.640 --> 00:47:03.635
 Yeah, we have a few questions in here, Julia. I also see we have some hand raise.
 
 418
-00:47:03.640 --> 00:47:08.640
+00:47:03.640 --> 00:47:08.635
 Maybe we'll read one off to you and then we can jump to one of the hands raised if that's okay.
 
 419
-00:47:08.640 --> 00:47:14.640
+00:47:08.640 --> 00:47:14.635
 Patrick asks, could we see the Jira ticket that is being pulled into this build?
 
 420
@@ -1685,11 +1685,11 @@ How are the PRs being made automatically in this fashion?
 For our feature build, that PR?
 
 422
-00:47:28.040 --> 00:47:33.360
+00:47:28.040 --> 00:47:33.355
 Yeah, I think this was a couple workflows ago when you were in the cursor chat,
 
 423
-00:47:33.360 --> 00:47:40.760
+00:47:33.360 --> 00:47:40.755
 pulling in Jira context and the tickets itself, and then generating a PR from within here
 
 424
@@ -1705,7 +1705,7 @@ So we come to some of the tab open.
 Let's see, budget 10.
 
 427
-00:48:00.100 --> 00:48:05.640
+00:48:00.100 --> 00:48:05.635
 So this is the example one that we saw that I flipped to that had already been run.
 
 428
@@ -1713,7 +1713,7 @@ So this is the example one that we saw that I flipped to that had already been r
 This is that bills and reminders page. So it's kind of a detailed, pretty detailed ticket
 
 429
-00:48:13.120 --> 00:48:20.480
+00:48:13.120 --> 00:48:20.475
 with the description requirements, acceptance criteria, but not overly prescriptive on how to implement it
 
 430
@@ -1721,23 +1721,23 @@ with the description requirements, acceptance criteria, but not overly prescript
 or doesn't really give like a step-by-step guide.
 
 431
-00:48:25.160 --> 00:48:30.160
+00:48:25.160 --> 00:48:30.155
 Cloud agents, again, like their kind of default behavior
 
 432
-00:48:30.160 --> 00:48:35.820
+00:48:30.160 --> 00:48:35.815
 default behavior is going to be take something to the stage of a PR.
 
 433
-00:48:35.820 --> 00:48:42.000
+00:48:35.820 --> 00:48:41.995
 So it's going to want to create a PR at the end of its work by nature, kind of.
 
 434
-00:48:42.000 --> 00:48:46.480
+00:48:42.000 --> 00:48:46.475
 So I don't have to configure anything to get it to create a PR.
 
 435
-00:48:46.480 --> 00:48:52.440
+00:48:46.480 --> 00:48:52.435
 I did mention it in that implement skill, which we can look at also.
 
 436
@@ -1745,7 +1745,7 @@ I did mention it in that implement skill, which we can look at also.
 But Cloud Agent is going to want to do that.
 
 437
-00:49:00.160 --> 00:49:05.160
+00:49:00.160 --> 00:49:05.155
 And maybe we want to take one from the audience here.
 
 438
@@ -1753,11 +1753,11 @@ And maybe we want to take one from the audience here.
 I see, Akshay, you still have your hand raised.
 
 439
-00:49:12.000 --> 00:49:13.560
+00:49:12.000 --> 00:49:13.555
 Feel free to come off mute if you can.
 
 440
-00:49:13.560 --> 00:49:21.360
+00:49:13.560 --> 00:49:21.355
 And Akshay, I will allow you to talk.
 
 441
@@ -1765,15 +1765,15 @@ And Akshay, I will allow you to talk.
 Go ahead, Akshay. If you can hear us, go ahead.
 
 442
-00:49:30.160 --> 00:49:41.000
+00:49:30.160 --> 00:49:40.995
 All right, maybe an accident, all good.
 
 443
-00:49:41.000 --> 00:49:43.700
+00:49:41.000 --> 00:49:43.695
 So we have another question here.
 
 444
-00:49:43.700 --> 00:49:51.860
+00:49:43.700 --> 00:49:51.855
 Similar theme with the last in terms of representing JIRA tickets, but let's say there's two bugs
 
 445
@@ -1785,43 +1785,43 @@ in the code and bug one was fixed. How do you ensure that fixing bug two does no
 Let me just find that code in the comments.
 
 447
-00:50:12.200 --> 00:50:16.920
+00:50:12.200 --> 00:50:16.915
 So if you have two cloud agents, one is fixing bug one. One is fixing bug two.
 
 448
-00:50:16.920 --> 00:50:20.040
+00:50:16.920 --> 00:50:20.035
 How do you ensure that they don't reintroduce bugs?
 
 449
-00:50:20.040 --> 00:50:30.640
+00:50:20.040 --> 00:50:30.635
 Yeah, I mean, so I guess with the parallel execution, and these parallel workflows,
 
 450
-00:50:30.640 --> 00:50:39.320
+00:50:30.640 --> 00:50:39.315
 you would rely more on something like a merge queue or on a merge conflict resolving in
 
 451
-00:50:39.320 --> 00:50:45.200
+00:50:39.320 --> 00:50:45.195
 GitHub. If one agent is fixing a bug and the other agent is working on a completely separate
 
 452
-00:50:45.200 --> 00:50:52.480
+00:50:45.200 --> 00:50:52.475
 bug, that probably wouldn't be an issue that would be resolved in like your merge order.
 
 453
-00:50:52.480 --> 00:50:56.800
+00:50:52.480 --> 00:50:56.795
 Not sure if that answers the question. Oh good, yeah, no, that's great.
 
 454
-00:50:56.800 --> 00:51:01.120
+00:50:56.800 --> 00:51:01.115
 I have a little context I can add for this individual as well.
 
 455
-00:51:01.120 --> 00:51:07.760
+00:51:01.120 --> 00:51:07.755
 There's another one asking about the demo video, the cloud agent provided, and wondering if
 
 456
-00:51:07.760 --> 00:51:14.160
+00:51:07.760 --> 00:51:14.155
 this is out of the box or if this is some internal harness that is doing this for us.
 
 457
@@ -1833,63 +1833,63 @@ all cloud agents be able to record what's happening in the VM and prompt it back
 Yeah, good question. So all cloud agents will be able to do this
 
 459
-00:51:31.120 --> 00:51:37.520
+00:51:31.120 --> 00:51:37.515
 as long as they're cursor hosted. We also offer a self-hosted option, which I won't get too
 
 460
-00:51:37.520 --> 00:51:45.760
+00:51:37.520 --> 00:51:45.755
 detailed into, but self-hosted are not able to do this type of computer use. But any cursor hosted agent will do it.
 
 461
-00:51:45.760 --> 00:51:51.080
+00:51:45.760 --> 00:51:51.075
 That being said, some of the models are better at doing this than others.
 
 462
-00:51:51.080 --> 00:51:57.440
+00:51:51.080 --> 00:51:57.435
 So I have a little bit of additional guidance in this implement skill to encourage it
 
 463
-00:51:57.440 --> 00:52:01.760
+00:51:57.440 --> 00:52:01.755
 to always create this video so that it's more reliable.
 
 464
-00:52:01.760 --> 00:52:05.080
+00:52:01.760 --> 00:52:05.075
 But overall, yes, they will do this automatically.
 
 465
-00:52:05.080 --> 00:52:19.760
+00:52:05.080 --> 00:52:19.755
 Awesome. And I think we're getting down to the end here. There's something I can follow
 
 466
-00:52:19.760 --> 00:52:27.000
+00:52:19.760 --> 00:52:26.995
 up async on. There's a question on whether cloud agents can collaborate or spin off fully
 
 467
-00:52:27.000 --> 00:52:34.700
+00:52:27.000 --> 00:52:34.695
 fledged sub-cloud agents? Yeah, good question.
 
 468
-00:52:34.700 --> 00:52:44.740
+00:52:34.700 --> 00:52:44.735
 So cloud agents launched from the IDE cannot right now collaborate with others.
 
 469
-00:52:44.740 --> 00:52:51.760
+00:52:44.740 --> 00:52:51.755
 They can spin up their own sub-agents, but that will still be within the main cloud agents
 
 470
-00:52:51.760 --> 00:52:58.360
+00:52:51.760 --> 00:52:58.355
 kind of session and context. If you do use our SDK, which is essentially
 
 471
-00:52:58.360 --> 00:53:06.240
+00:52:58.360 --> 00:53:06.235
 a programmatic way to spawn agents, that's where you can do a little bit more orchestration
 
 472
-00:53:06.240 --> 00:53:14.720
+00:53:06.240 --> 00:53:14.715
 and have agents spinning up other agents and get more of that orchestration pattern.
 
 473
-00:53:14.720 --> 00:53:19.520
+00:53:14.720 --> 00:53:19.515
 I think we are kind of moving.
 
 474
@@ -1897,15 +1897,15 @@ I think we are kind of moving.
 There's a lot of discussion around agent collaboration. I think what I will say is as the LLMs get better
 
 475
-00:53:27.720 --> 00:53:35.600
+00:53:27.720 --> 00:53:35.595
 and as that offering kind of improves, we're seeing that one agent is able to do most tasks
 
 476
-00:53:35.600 --> 00:53:42.360
+00:53:35.600 --> 00:53:42.355
 end to end, obviously depending on the scope, but we're finding that single agents
 
 477
-00:53:42.360 --> 00:53:48.640
+00:53:42.360 --> 00:53:48.635
 on a powerful enough model are able to delegate subtasks to sub-agents and complete that work
 
 478
@@ -1917,39 +1917,39 @@ without having to kind of bring in multiple agents to work on it.
 Awesome, got a few more coming in. So I'm gonna kind of cherry pick some of these.
 
 480
-00:54:02.600 --> 00:54:10.560
+00:54:02.600 --> 00:54:10.555
 There's a question here, does spinning up multiple short context workers actually end up cheaper than maintaining
 
 481
-00:54:10.560 --> 00:54:12.840
+00:54:10.560 --> 00:54:12.835
 one long context loop?
 
 482
-00:54:12.840 --> 00:54:24.160
+00:54:12.840 --> 00:54:24.155
 So the general guidance here is spin up a new agent for each new task that you do.
 
 483
-00:54:24.160 --> 00:54:31.540
+00:54:24.160 --> 00:54:31.535
 Don't keep kind of one conversation going, running like throughout the whole day and just adding to it.
 
 484
-00:54:31.540 --> 00:54:40.040
+00:54:31.540 --> 00:54:40.035
 That will definitely degrade your agent performance because it has a bunch of like irrelevant context.
 
 485
-00:54:40.040 --> 00:54:44.320
+00:54:40.040 --> 00:54:44.315
 And it'll also cost more because every time your conversation turns over,
 
 486
-00:54:44.320 --> 00:54:50.720
+00:54:44.320 --> 00:54:50.715
 it's having to read from that cache and the token usage kind of grows as your context grows.
 
 487
-00:54:50.720 --> 00:54:54.840
+00:54:50.720 --> 00:54:54.835
 So start a new chat every time you start a new task.
 
 488
-00:54:54.840 --> 00:55:07.920
+00:54:54.840 --> 00:55:07.915
 That being said, you don't need to break one task into multiple different conversation bursts to save costs.
 
 489
@@ -1969,39 +1969,39 @@ but I want to give it another minute or two if folks have any lingering question
 Chandra, I see you raised your hand. I'm going to go ahead and allow you to talk if you want to go ahead and ask your question.
 
 493
-00:55:37.920 --> 00:56:02.720
+00:55:37.920 --> 00:56:02.715
 Looks like we may, all right, let's do the one here.
 
 494
-00:56:02.720 --> 00:56:07.840
+00:56:02.720 --> 00:56:07.835
 What is the best way to find gaps in workflow access between platform tools and your experience?
 
 495
-00:56:07.840 --> 00:56:19.200
+00:56:07.840 --> 00:56:19.195
 And maybe this might be troubleshooting and ensuring that the cloud agent has everything
 
 496
-00:56:19.200 --> 00:56:26.800
+00:56:19.200 --> 00:56:26.795
 it needs to run the environment. I think that's what Ben might be suggesting.
 
 497
-00:56:26.800 --> 00:56:40.240
+00:56:26.800 --> 00:56:40.235
 So, okay, so gaps between like a local agent environment and a cloud agent environment.
 
 498
-00:56:40.240 --> 00:56:47.120
+00:56:40.240 --> 00:56:47.115
 Yes. Yeah, I think one thing that comes to mind is the cloud agent and MCP that I think we've
 
 499
-00:56:47.120 --> 00:56:52.560
+00:56:47.120 --> 00:56:52.555
 we just recently released that can help troubleshoot. I don't know if that's a good talking point there.
 
 500
-00:56:52.560 --> 00:56:54.640
+00:56:52.560 --> 00:56:54.635
 Yeah, I mean,
 
 501
-00:56:54.640 --> 00:57:08.000
+00:56:54.640 --> 00:57:07.995
 Yeah, I would definitely recommend, so first, checking which MCPs are configured for your
 
 502
@@ -2009,35 +2009,35 @@ Yeah, I would definitely recommend, so first, checking which MCPs are configured
 cloud agents. If you come to settings and then to tools and MCPs, and you come here to cloud,
 
 503
-00:57:16.160 --> 00:57:21.120
+00:57:16.160 --> 00:57:21.115
 here you can see your user level MCPs, as well as your team MCPs that are going to be available
 
 504
-00:57:21.120 --> 00:57:32.080
+00:57:21.120 --> 00:57:32.075
 on the cloud. Second, you can also check your update script for an environment and see more
 
 505
-00:57:32.080 --> 00:57:40.080
+00:57:32.080 --> 00:57:40.075
 details in it about what is actually being installed in that environment. And you can
 
 506
-00:57:40.080 --> 00:57:46.240
+00:57:40.080 --> 00:57:46.235
 actually go in and edit that as well to make sure that you have all the correct dependencies.
 
 507
-00:57:46.240 --> 00:57:52.240
+00:57:46.240 --> 00:57:52.235
 Let me see if this is a good example.
 
 508
-00:57:52.240 --> 00:58:00.240
+00:57:52.240 --> 00:58:00.235
 That runs from config.
 
 509
-00:58:00.240 --> 00:58:08.240
+00:58:00.240 --> 00:58:08.235
 See this one. So this is an update script that is, for example, that's running, I can see
 
 510
-00:58:08.240 --> 00:58:15.240
+00:58:08.240 --> 00:58:15.235
 details about what is actually happening when the when the VM spins up. So I can come in here and check for more details
 
 511

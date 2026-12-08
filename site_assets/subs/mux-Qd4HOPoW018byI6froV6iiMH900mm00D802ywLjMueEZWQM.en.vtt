@@ -1,31 +1,31 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.590
+00:00:00.000 --> 00:00:04.585
 One of the most important jobs of a software engineer is to build a mental map of a codebase,
 
 2
-00:00:04.590 --> 00:00:10.380
+00:00:04.590 --> 00:00:10.375
 and to deeply understand how the system works. And as a project grows, it gets harder and harder
 
 3
-00:00:10.380 --> 00:00:14.350
+00:00:10.380 --> 00:00:14.345
 to find the right code and to reason about these complex systems.
 
 4
-00:00:14.350 --> 00:00:22.060
+00:00:14.350 --> 00:00:22.055
 In the past, Going through this code meant learning regex patterns or having to learn new tools to search the codebase effectively.
 
 5
-00:00:22.060 --> 00:00:25.940
+00:00:22.060 --> 00:00:25.935
 But now with coding agents, you can describe what you're looking for in natural language,
 
 6
-00:00:25.940 --> 00:00:30.660
+00:00:25.940 --> 00:00:30.655
 and then let the agents use tools to help find the right information for you.
 
 7
-00:00:30.660 --> 00:00:34.620
+00:00:30.660 --> 00:00:34.615
 Cursor gives these agents very specific tools to search effectively,
 
 8
@@ -33,179 +33,179 @@ Cursor gives these agents very specific tools to search effectively,
 and understanding how these tools work will help you ask better questions and get more accurate results.
 
 9
-00:00:48.590 --> 00:00:53.720
+00:00:48.590 --> 00:00:53.715
 The most precise way to find a piece of code is to look for an exact match, whether that is
 
 10
-00:00:53.720 --> 00:00:57.430
+00:00:53.720 --> 00:00:57.425
 the name of a function or a variable, or just some other part of the code.
 
 11
-00:00:57.430 --> 00:01:01.940
+00:00:57.430 --> 00:01:01.935
 Agents can use tools like grep, which help you find these exact string matches,
 
 12
-00:01:01.940 --> 00:01:05.060
+00:01:01.940 --> 00:01:05.055
 and they're able to create the complicated regex patterns for you.
 
 13
-00:01:05.060 --> 00:01:09.030
+00:01:05.060 --> 00:01:09.025
 Now there's been improvements over grep like ripgrep, which makes this recursive.
 
 14
-00:01:09.030 --> 00:01:15.580
+00:01:09.030 --> 00:01:15.575
 And both of these are great, but we've taken this even further in Cursor using something called Instant Grep, which can speed up
 
 15
-00:01:15.580 --> 00:01:19.750
+00:01:15.580 --> 00:01:19.745
 these agent searches even further on especially large codebases.
 
 16
-00:01:19.750 --> 00:01:24.880
+00:01:19.750 --> 00:01:24.875
 Now you don't need to learn or configure anything to use these tools. The Cursor agent will use them automatically.
 
 17
-00:01:24.880 --> 00:01:30.880
+00:01:24.880 --> 00:01:30.875
 You can just chat with the agent in natural language, and the agent will use these tools to search your codebase under the hood.
 
 18
-00:01:30.880 --> 00:01:34.050
+00:01:30.880 --> 00:01:34.045
 Now, when you don't know exactly what you're looking for, semantic search
 
 19
-00:01:34.050 --> 00:01:38.430
+00:01:34.050 --> 00:01:38.425
 can help you find parts of your codebase by the meaning you provide in your text.
 
 20
-00:01:38.430 --> 00:01:44.690
+00:01:38.430 --> 00:01:44.685
 So if you ask the agent, where do we handle authentication? Semantic search helps you find files like middleware
 
 21
-00:01:44.690 --> 00:01:48.230
+00:01:44.690 --> 00:01:48.225
 Even though the word authentication isn't a literal string match
 
 22
-00:01:48.230 --> 00:01:52.900
+00:01:48.230 --> 00:01:52.895
 inside of that file. This is possible because Cursor transforms your codebase
 
 23
-00:01:52.900 --> 00:01:59.540
+00:01:52.900 --> 00:01:59.535
 into these searchable vectors using an embedding model, which is a very fancy way of saying that Cursor has this understanding
 
 24
-00:01:59.540 --> 00:02:05.380
+00:01:59.540 --> 00:02:05.375
 of your entire codebase and all the symbols, and then maps that back to the natural language that you use.
 
 25
-00:02:05.380 --> 00:02:08.420
+00:02:05.380 --> 00:02:08.415
 And based on some research we've done, this significantly improves
 
 26
-00:02:08.420 --> 00:02:12.670
+00:02:08.420 --> 00:02:12.665
 the quality of the responses you get when you combine the literal matches like grep
 
 27
-00:02:12.670 --> 00:02:17.220
+00:02:12.670 --> 00:02:17.215
 and then the semantic search inside of our codebase. And especially if you're working
 
 28
-00:02:17.220 --> 00:02:22.640
+00:02:17.220 --> 00:02:22.635
 with very large codebases, this can have a dramatic effect. Now again you don't need to configure anything to use this
 
 29
-00:02:22.640 --> 00:02:27.350
+00:02:22.640 --> 00:02:27.345
 Cursor will automatically index your codebase in the background. When you start up the application.
 
 30
-00:02:27.350 --> 00:02:31.780
+00:02:27.350 --> 00:02:31.775
 The agent can also spawn subagents to complete tasks more efficiently.
 
 31
-00:02:31.780 --> 00:02:36.240
+00:02:31.780 --> 00:02:36.235
 And there's actually a built in explore subagent that helps you search through your codebase.
 
 32
-00:02:36.240 --> 00:02:40.740
+00:02:36.240 --> 00:02:40.735
 This subagent runs in its own context window, which is separate from the parent agent.
 
 33
-00:02:40.740 --> 00:02:45.620
+00:02:40.740 --> 00:02:45.615
 So it can be both faster and more efficient without bloating the main conversation.
 
 34
-00:02:45.620 --> 00:02:51.170
+00:02:45.620 --> 00:02:51.165
 And like we talked about in the first part of the course, understanding your context really, really matters.
 
 35
-00:02:51.170 --> 00:02:56.220
+00:02:51.170 --> 00:02:56.215
 So you want to keep an eye on this. And if you're searching through a very large codebase with many files,
 
 36
-00:02:56.220 --> 00:02:59.220
+00:02:56.220 --> 00:02:59.215
 it's going to generate a lot of context usage and a lot of tokens.
 
 37
-00:02:59.220 --> 00:03:03.220
+00:02:59.220 --> 00:03:03.215
 So I highly recommend using subagents to improve your context management.
 
 38
-00:03:03.220 --> 00:03:07.600
+00:03:03.220 --> 00:03:07.595
 They'll only return their findings and they'll keep that main conversation very focused.
 
 39
-00:03:07.600 --> 00:03:12.610
+00:03:07.600 --> 00:03:12.605
 for larger unfamiliar codebases, you can also ask the agent to generate architecture diagrams for you.
 
 40
-00:03:12.610 --> 00:03:17.990
+00:03:12.610 --> 00:03:17.985
 And one popular tool is called a mermaid diagram that helps you visualize your entire codebase.
 
 41
-00:03:17.990 --> 00:03:25.080
+00:03:17.990 --> 00:03:25.075
 These diagrams are super helpful for onboarding documentation or reviewing how data flows through your system.
 
 42
-00:03:25.080 --> 00:03:29.790
+00:03:25.080 --> 00:03:29.785
 A common mistake I see all the time is when developers ask the agents to change code,
 
 43
-00:03:29.790 --> 00:03:33.960
+00:03:29.790 --> 00:03:33.955
 but they don't really understand exactly how that code works yet. And the agent might go
 
 44
-00:03:33.960 --> 00:03:37.970
+00:03:33.960 --> 00:03:37.965
 and create these new utility functions or this new pattern in the codebase, when
 
 45
-00:03:37.970 --> 00:03:41.760
+00:03:37.970 --> 00:03:41.755
 actually there was already existing code it could have taken advantage of.
 
 46
-00:03:41.760 --> 00:03:46.480
+00:03:41.760 --> 00:03:46.475
 your intent really matters here. The coding agent will take your request very literally.
 
 47
-00:03:46.480 --> 00:03:49.810
+00:03:46.480 --> 00:03:49.805
 If you don't provide that intent, they'll just use their best judgment.
 
 48
-00:03:49.810 --> 00:03:54.820
+00:03:49.810 --> 00:03:54.815
 And sometimes that might work, but it's really important to follow the existing patterns in your codebase.
 
 49
-00:03:54.820 --> 00:04:00.740
+00:03:54.820 --> 00:04:00.735
 Otherwise you can create a lot of tech debt. So I highly recommend using coding agents to develop a better understanding
 
 50
-00:04:00.740 --> 00:04:06.040
+00:04:00.740 --> 00:04:06.035
 of your codebase. Before we get to the next section. Okay, now that you can find code and have a better understanding
 
 51
-00:04:06.040 --> 00:04:10.170
+00:04:06.040 --> 00:04:10.165
 of your codebase, it's time for the next chapter. We're going to learn how you take your ideas
 
 52
-00:04:10.170 --> 00:04:15.300
+00:04:10.170 --> 00:04:15.295
 and you actually develop new features. How you start with plans, how you validate that they work,
 
 53

@@ -78,6 +78,5 @@
   "audioListenTitle": "오디오 버전 듣기",
   "syncedTranscriptHeading": "동기화 자막 스크립트",
   "autoScroll": "재생 따라가기",
-  "downloadVtt": ".vtt 다운로드",
-  "liveCaptionHint": "영상을 재생하면 실시간 동기화 자막이 표시됩니다"
+  "downloadVtt": ".vtt 다운로드"
 }

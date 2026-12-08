@@ -1,7 +1,7 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.420
+00:00:00.000 --> 00:00:05.415
 - What is the meaning of life? Deep question. Let's see if the AI comes back
 
 2
@@ -9,7 +9,7 @@ WEBVTT
 with an answer, it's planning, its next move. It's, you know, thinking really deeply what is the meaning of life?
 
 3
-00:00:12.010 --> 00:00:16.270
+00:00:12.010 --> 00:00:16.265
 We can see some of the reasoning or the model's thinking as it's coming back.
 
 4
@@ -17,47 +17,47 @@ We can see some of the reasoning or the model's thinking as it's coming back.
 It's trying to think deeply about what I just asked.
 
 5
-00:00:28.490 --> 00:00:35.410
+00:00:28.490 --> 00:00:35.405
 Let's talk about how AI models work. You can think about them like super intelligent, general purpose, API endpoints,
 
 6
-00:00:35.410 --> 00:00:41.080
+00:00:35.410 --> 00:00:41.075
 just like you would integrate with Stripe to handle payments or maybe Twilio to send text messages.
 
 7
-00:00:41.080 --> 00:00:46.210
+00:00:41.080 --> 00:00:46.205
 AI models allow you to solve basically any task through an API call.
 
 8
-00:00:46.210 --> 00:00:51.130
+00:00:46.210 --> 00:00:51.125
 The biggest difference though, you are not guaranteed to get the same results every time.
 
 9
-00:00:51.130 --> 00:00:56.810
+00:00:51.130 --> 00:00:56.805
 With traditional software, there's been a developer who's handwritten all of the code for every single path.
 
 10
-00:00:56.810 --> 00:01:01.600
+00:00:56.810 --> 00:01:01.595
 So if you give a program some input, you run it again, you're going to get the same output.
 
 11
-00:01:01.600 --> 00:01:06.440
+00:01:01.600 --> 00:01:06.435
 But AI models are just not this way. They're probabilistic instead of deterministic.
 
 12
-00:01:06.440 --> 00:01:12.200
+00:01:06.440 --> 00:01:12.195
 This means that there are many different paths that the model might take, even given the exact same input.
 
 13
-00:01:12.200 --> 00:01:16.240
+00:01:12.200 --> 00:01:16.235
 For example, let's go over to Cursor and I'll ask, what is the meaning
 
 14
-00:01:16.240 --> 00:01:20.700
+00:01:16.240 --> 00:01:20.695
 of life respond in one word.
 
 15
-00:01:20.700 --> 00:01:26.590
+00:01:20.700 --> 00:01:26.585
 Let's see what it says. What does the AI model think? Purpose. Okay, I could agree with that.
 
 16
@@ -65,31 +65,31 @@ Let's see what it says. What does the AI model think? Purpose. Okay, I could agr
 Let's, let's do another chat. Let's say, what is the meaning of life? One word.
 
 17
-00:01:33.180 --> 00:01:37.180
+00:01:33.180 --> 00:01:37.175
 Same input. Basically enter purpose again.
 
 18
-00:01:37.180 --> 00:01:42.600
+00:01:37.180 --> 00:01:42.595
 Okay, so I might start to build a mental model that if I ask the same question every single time,
 
 19
-00:01:42.600 --> 00:01:46.520
+00:01:42.600 --> 00:01:46.515
 I'm always gonna get the same result, right? Not necessarily.
 
 20
-00:01:46.520 --> 00:01:52.030
+00:01:46.520 --> 00:01:52.025
 Let's make another new chat and let's actually explicitly pick the model that we want to use.
 
 21
-00:01:52.030 --> 00:01:58.330
+00:01:52.030 --> 00:01:58.325
 So I'm gonna use pro tip here. I'm gonna use command slash, and it opens our model picker.
 
 22
-00:01:58.330 --> 00:02:04.000
+00:01:58.330 --> 00:02:03.995
 And rather than using auto, I'm gonna pick a very specific model here. Let's do a non reasoning model,
 
 23
-00:02:04.000 --> 00:02:07.960
+00:02:04.000 --> 00:02:07.955
 which we'll talk more about later. I'm gonna use Claude 4 Sl- onnet here.
 
 24
@@ -97,167 +97,167 @@ which we'll talk more about later. I'm gonna use Claude 4 Sl- onnet here.
 I'm gonna say the same question. What is the meaning of life? One word,
 
 25
-00:02:18.970 --> 00:02:23.520
+00:02:18.970 --> 00:02:23.515
 experience. Interesting. So it's not purpose, is it purpose or experience?
 
 26
-00:02:23.520 --> 00:02:30.650
+00:02:23.520 --> 00:02:30.645
 I'm trying to figure it out. The point of showing this is that these models are really good at predicting the next
 
 27
-00:02:30.650 --> 00:02:36.910
+00:02:30.650 --> 00:02:36.905
 word in a series. They're not deterministic. We cannot guarantee that we're gonna get the same result every single time.
 
 28
-00:02:36.910 --> 00:02:42.200
+00:02:36.910 --> 00:02:42.195
 Even running the exact same prompt for the exact same model might give a different answer.
 
 29
-00:02:42.200 --> 00:02:47.620
+00:02:42.200 --> 00:02:47.615
 So as you saw, I changed models and you might've thought, how do you know when to use which model?
 
 30
-00:02:47.620 --> 00:02:54.920
+00:02:47.620 --> 00:02:54.915
 Different models vary in their intelligence, their speed, their cost, and even their area of expertise.
 
 31
-00:02:54.920 --> 00:03:00.260
+00:02:54.920 --> 00:03:00.255
 While some models are fast and cheap, they might not be able to solve these deeper technical problems,
 
 32
-00:03:00.260 --> 00:03:07.650
+00:03:00.260 --> 00:03:07.645
 which require a bit more thinking. Other models are slower and maybe more expensive, but they can really think
 
 33
-00:03:07.650 --> 00:03:12.110
+00:03:07.650 --> 00:03:12.105
 and work on problems for significantly longer, especially on more complicated tasks.
 
 34
-00:03:12.110 --> 00:03:16.700
+00:03:12.110 --> 00:03:16.695
 So for example, back in cursor, again, command slash open up this model picker.
 
 35
-00:03:16.700 --> 00:03:23.410
+00:03:16.700 --> 00:03:23.405
 I'm gonna pick GPT five. And you see this brain icon. This brain icon means that it's a reasoning model, a model
 
 36
-00:03:23.410 --> 00:03:27.540
+00:03:23.410 --> 00:03:27.535
 that can think for longer that's gonna allow it to do more complicated.
 
 37
-00:03:27.540 --> 00:03:32.050
+00:03:27.540 --> 00:03:32.045
 Maybe finding bugs in the background or planning out a very complicated feature
 
 38
-00:03:32.050 --> 00:03:37.220
+00:03:32.050 --> 00:03:37.215
 that a faster cheaper model might be not the right fit for now, the ultimate goal is a model
 
 39
-00:03:37.220 --> 00:03:42.430
+00:03:37.220 --> 00:03:42.425
 that is both incredibly smart, extremely fast, and very affordable.
 
 40
-00:03:42.430 --> 00:03:48.650
+00:03:42.430 --> 00:03:48.645
 And honestly, there are some amazing models today, and they're only getting better, especially for building software.
 
 41
-00:03:48.650 --> 00:03:53.900
+00:03:48.650 --> 00:03:53.895
 The current models are very, very capable of handling a variety of coding tasks.
 
 42
-00:03:53.900 --> 00:04:00.240
+00:03:53.900 --> 00:04:00.235
 We have new models being released every month, and the state of the art and AI is just continuously being redefined.
 
 43
-00:04:00.240 --> 00:04:04.490
+00:04:00.240 --> 00:04:04.485
 It's a great time to be a developer. This means that you're gonna see even smarter models
 
 44
-00:04:04.490 --> 00:04:10.040
+00:04:04.490 --> 00:04:10.035
 that are more capable of solving coding problems and just more tasks for building software.
 
 45
-00:04:10.040 --> 00:04:16.130
+00:04:10.040 --> 00:04:16.125
 As the capability continues to improve. You can also interact with models in different ways or modalities.
 
 46
-00:04:16.130 --> 00:04:22.390
+00:04:16.130 --> 00:04:22.385
 For example, I have this image of a mockup, and maybe I wanna paste this into our input and cursor,
 
 47
-00:04:22.390 --> 00:04:29.060
+00:04:22.390 --> 00:04:29.055
 and I can hover over it and see this here, and I can say, let's build this mockup.
 
 48
-00:04:29.060 --> 00:04:33.150
+00:04:29.060 --> 00:04:33.145
 Another fun thing here is I don't even have to type perfectly. I can have typos
 
 49
-00:04:33.150 --> 00:04:37.860
+00:04:33.150 --> 00:04:37.855
 and the model generally understands what I'm saying. So I can hit enter, and we're gonna let this model kind
 
 50
-00:04:37.860 --> 00:04:45.200
+00:04:37.860 --> 00:04:45.195
 of cook in the background as we're working, we have text inputs, we have image inputs, we have audio inputs.
 
 51
-00:04:45.200 --> 00:04:51.500
+00:04:45.200 --> 00:04:51.495
 I could even talk into the model using some speech to text tools, and also video too.
 
 52
-00:04:51.500 --> 00:04:58.420
+00:04:51.500 --> 00:04:58.415
 The quality of models just continues to improve rapidly, and the functionality of the models improves at the same time.
 
 53
-00:04:58.420 --> 00:05:02.880
+00:04:58.420 --> 00:05:02.875
 So video generation models, honestly, were not very good just a few years ago,
 
 54
-00:05:02.880 --> 00:05:06.470
+00:05:02.880 --> 00:05:06.465
 but now as you can see, they're actually quite realistic.
 
 55
-00:05:06.470 --> 00:05:13.860
+00:05:06.470 --> 00:05:13.855
 That's a lot of progress in a couple years for building software, different modalities might look like pasting in mockups
 
 56
-00:05:13.860 --> 00:05:17.900
+00:05:13.860 --> 00:05:17.895
 here, or maybe working with the AI together to define a plan.
 
 57
-00:05:17.900 --> 00:05:21.570
+00:05:17.900 --> 00:05:21.565
 Maybe you wanna vocally just talk through the plan and kind of go back and forth,
 
 58
-00:05:21.570 --> 00:05:28.410
+00:05:21.570 --> 00:05:28.405
 but I've found attaching images to be really helpful for more of the front end and design type of things.
 
 59
-00:05:28.410 --> 00:05:34.880
+00:05:28.410 --> 00:05:34.875
 Or even if your design or your UI is just a little off, maybe the spacing of the colors just aren't perfect.
 
 60
-00:05:34.880 --> 00:05:39.170
+00:05:34.880 --> 00:05:39.165
 It's a nice way to get feedback back to the AI model for what you're trying to build.
 
 61
-00:05:39.170 --> 00:05:43.340
+00:05:39.170 --> 00:05:43.335
 Now, if we go back into Cursor, we can see that agent run where we paste it in the mockup.
 
 62
-00:05:43.340 --> 00:05:49.510
+00:05:43.340 --> 00:05:49.505
 We see that it's thinking, it's writing some code that we can review. It's actually fixing some of the linter errors for us.
 
 63
-00:05:49.510 --> 00:05:54.230
+00:05:49.510 --> 00:05:54.225
 Now, don't be overwhelmed if this seems like a lot. We're gonna cover agents in a future chapter,
 
 64
-00:05:54.230 --> 00:06:00.070
+00:05:54.230 --> 00:06:00.065
 and we're gonna go way more in depth on these, but the nice thing here is you can see that you can paste in images
 
 65
-00:06:00.070 --> 00:06:06.780
+00:06:00.070 --> 00:06:06.775
 and the model can generate code based on that mockup. Now, before we get into how to use these models effectively,
 
 66

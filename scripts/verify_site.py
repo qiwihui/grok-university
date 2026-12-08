@@ -33,8 +33,8 @@ def verify_files() -> list[str]:
         errs.append("dist/index.html missing")
 
     total_bytes = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
-    if total_bytes > 500 * 1024 * 1024:
-        errs.append(f"dist/ exceeds 500MB ({total_bytes} bytes)")
+    if total_bytes > 600 * 1024 * 1024:
+        errs.append(f"dist/ exceeds 600MB ({total_bytes} bytes)")
 
     norm_cat = json.loads((DATA_NORM / "catalog.json").read_text("utf-8"))
     for lang in LANGS:
@@ -64,16 +64,17 @@ def verify_files() -> list[str]:
     if not (DIST / "assets" / "hls.min.js").is_file():
         errs.append("dist/assets/hls.min.js missing")
 
-    audio_manifest_p = ROOT / "data" / "audio" / "zh-CN" / "manifest.json"
-    if audio_manifest_p.is_file():
-        man = json.loads(audio_manifest_p.read_text("utf-8")).get("items") or {}
-        for key, info in man.items():
-            cs, ls = key.split("/", 1)
-            page_p = (DIST / "zh-CN" / cs / "index.html") if ls == "main" else (DIST / "zh-CN" / cs / ls / "index.html")
-            if not page_p.is_file():
-                errs.append(f"missing zh-CN audio lesson page: {page_p}")
-            elif info["path"] not in page_p.read_text("utf-8"):
-                errs.append(f"missing audio link {info['path']} in {page_p.relative_to(DIST)}")
+    for lang in LANGS:
+        audio_manifest_p = ROOT / "data" / "audio" / lang / "manifest.json"
+        if audio_manifest_p.is_file():
+            man = json.loads(audio_manifest_p.read_text("utf-8")).get("items") or {}
+            for key, info in man.items():
+                cs, ls = key.split("/", 1)
+                page_p = (DIST / lang / cs / "index.html") if ls == "main" else (DIST / lang / cs / ls / "index.html")
+                if not page_p.is_file():
+                    errs.append(f"missing {lang} audio lesson page: {page_p}")
+                elif info["path"] not in page_p.read_text("utf-8"):
+                    errs.append(f"missing audio link {info['path']} in {page_p.relative_to(DIST)}")
 
     subs_dir = ROOT / "site_assets" / "subs"
     if subs_dir.is_dir():
@@ -89,6 +90,8 @@ def verify_files() -> list[str]:
         txt = hf.read_text("utf-8")
         if "<title>" not in txt:
             errs.append(f"{hf}: missing <title>")
+        if "synced-caption-bar" in txt:
+            errs.append(f"{hf.relative_to(DIST)}: legacy synced-caption-bar present")
         for raw_href in re.findall(r'href="(/[^"]*)"', txt):
             href = raw_href.split("#", 1)[0].split("?", 1)[0]
             if not href or href == "/":
@@ -139,9 +142,26 @@ def verify_http() -> list[str]:
             "/assets/style.css",
             "/assets/app.js",
             "/assets/hls.min.js",
+            "/en/ai-foundations/intro-to-ai-models/",
+            "/zh-TW/ai-foundations/spotting-hallucinations/",
+            "/ja/ai-foundations/intro-to-ai-models/",
+            "/ko/grok-bot-best-practices/",
+            "/en/grok-bot-best-practices/",
+            "/assets/audio/en/grok-bot-best-practices__main.mp3",
             "/assets/audio/zh-CN/grok-bot-best-practices__main.mp3",
+            "/assets/audio/zh-TW/grok-bot-best-practices__main.mp3",
+            "/assets/audio/ja/grok-bot-best-practices__main.mp3",
+            "/assets/audio/ko/grok-bot-best-practices__main.mp3",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.en.vtt",
             "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.zh-CN.vtt",
-            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.json",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.zh-TW.vtt",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.ja.vtt",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.ko.vtt",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.en.json",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.zh-CN.json",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.zh-TW.json",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.ja.json",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.ko.json",
         ]
         for r in routes:
             url = f"http://127.0.0.1:{port}{r}"

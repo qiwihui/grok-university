@@ -1,11 +1,11 @@
 WEBVTT
 
 1
-00:00:00.250 --> 00:00:06.130
+00:00:00.250 --> 00:00:06.125
 So we understand how models work, we understand tokens, let's explore how we can improve the quality
 
 2
-00:00:06.130 --> 00:00:10.970
+00:00:06.130 --> 00:00:10.965
 of the code that gets generated. Now you might think to improve the model output, we need
 
 3
@@ -13,207 +13,207 @@ of the code that gets generated. Now you might think to improve the model output
 to write better prompts, and that will certainly help, but it's kind of missing the bigger point.
 
 4
-00:00:25.270 --> 00:00:30.570
+00:00:25.270 --> 00:00:30.565
 Working with these models is all about managing the context that you provided.
 
 5
-00:00:30.570 --> 00:00:36.240
+00:00:30.570 --> 00:00:36.235
 You can kind of think about it like cooking. So let's say we're in the kitchen and we're making this amazing soup.
 
 6
-00:00:36.240 --> 00:00:42.580
+00:00:36.240 --> 00:00:42.575
 You have all these inputs into the cooking process, all of these ingredients, and you're following some recipe step
 
 7
-00:00:42.580 --> 00:00:48.340
+00:00:42.580 --> 00:00:48.335
 by step, kind of keeping track along the way. And hopefully at the end, you know you have a good result.
 
 8
-00:00:48.340 --> 00:00:53.550
+00:00:48.340 --> 00:00:53.545
 Different chefs might add in different ingredients or modify it based on their own taste.
 
 9
-00:00:53.550 --> 00:00:59.890
+00:00:53.550 --> 00:00:59.885
 And even if you follow the recipe in the exact same way, it might taste slightly different at the end.
 
 10
-00:00:59.890 --> 00:01:04.360
+00:00:59.890 --> 00:01:04.355
 I don't know what my mom does when she makes the soup, but it usually tastes better than when I make it.
 
 11
-00:01:04.360 --> 00:01:10.990
+00:01:04.360 --> 00:01:10.985
 There's just that magic touch that gets added in. So just like with cooking where you want high quality ingredients, when working
 
 12
-00:01:10.990 --> 00:01:16.740
+00:01:10.990 --> 00:01:16.735
 with AI models, you want to give high quality context. That's the first part. The second part is that recipe.
 
 13
-00:01:16.740 --> 00:01:20.830
+00:01:16.740 --> 00:01:20.825
 So following a list, let's go back into Cursor and look at an example here.
 
 14
-00:01:20.830 --> 00:01:26.840
+00:01:20.830 --> 00:01:26.835
 So we have our page in the context and maybe we wanna say something like Add
 
 15
-00:01:26.840 --> 00:01:33.880
+00:01:26.840 --> 00:01:33.875
 advanced filtering capabilities, and we're gonna kick this off and send it over to the agent.
 
 16
-00:01:33.880 --> 00:01:38.350
+00:01:33.880 --> 00:01:38.345
 Now we want the agent to be able to follow a list and work through it step by step.
 
 17
-00:01:38.350 --> 00:01:43.520
+00:01:38.350 --> 00:01:43.515
 So it's gonna read the context that we provided, and it's gonna make a to-do list, and it's gonna go through
 
 18
-00:01:43.520 --> 00:01:47.190
+00:01:43.520 --> 00:01:47.185
 and check off each item incrementally step by step.
 
 19
-00:01:47.190 --> 00:01:53.150
+00:01:47.190 --> 00:01:53.145
 So it's gonna add some filter controls to the UI. It's gonna add some state management for the filters.
 
 20
-00:01:53.150 --> 00:01:57.870
+00:01:53.150 --> 00:01:57.865
 It's going to apply those filters to the runs, improve the sorting options,
 
 21
-00:01:57.870 --> 00:02:03.960
+00:01:57.870 --> 00:02:03.955
 and just like at the end of cooking, you get that tasty soup that you can eat at the end of this generated code process.
 
 22
-00:02:03.960 --> 00:02:10.800
+00:02:03.960 --> 00:02:10.795
 Hopefully we have some working software that we can run and try out. So let's talk about what makes up the model context.
 
 23
-00:02:10.800 --> 00:02:15.590
+00:02:10.800 --> 00:02:15.585
 You have your inputs, like the messages that you send, as well as the model outputs.
 
 24
-00:02:15.590 --> 00:02:23.100
+00:02:15.590 --> 00:02:23.095
 All of this builds up over time, kind of like a long list where the AI model is keeping this working memory of a conversation.
 
 25
-00:02:23.100 --> 00:02:27.480
+00:02:23.100 --> 00:02:27.475
 So at the start, kind of hidden from the user is the system prompt.
 
 26
-00:02:27.480 --> 00:02:33.150
+00:02:27.480 --> 00:02:33.145
 This is how the tool creator is injecting some instructions or style for the model to follow.
 
 27
-00:02:33.150 --> 00:02:37.990
+00:02:33.150 --> 00:02:37.985
 It's just trying to help nudge the output in a specific direction and give it some instructions,
 
 28
-00:02:37.990 --> 00:02:44.330
+00:02:37.990 --> 00:02:44.325
 which might be some rules to follow as well. And then you have the user message or prompt, which could be really any directions
 
 29
-00:02:44.330 --> 00:02:50.960
+00:02:44.330 --> 00:02:50.955
 that you want to give the model. For example, in this case, we asked the model to add advanced filtering capabilities.
 
 30
-00:02:50.960 --> 00:02:55.970
+00:02:50.960 --> 00:02:55.965
 This doesn't have to be just text two. We showed an example earlier where you can include images
 
 31
-00:02:55.970 --> 00:03:03.770
+00:02:55.970 --> 00:03:03.765
 and the underlying model can actually read the contents of that image and then include the text representation in the context.
 
 32
-00:03:03.770 --> 00:03:08.850
+00:03:03.770 --> 00:03:08.845
 Tools like Cursor can automatically include context based on the state of your code base.
 
 33
-00:03:08.850 --> 00:03:13.900
+00:03:08.850 --> 00:03:13.895
 So if we go back to our chat where we said add advanced filtering capabilities,
 
 34
-00:03:13.900 --> 00:03:19.870
+00:03:13.900 --> 00:03:19.865
 you'll see that there was actually some linter errors generated by the model, and Cursor was able to take those errors
 
 35
-00:03:19.870 --> 00:03:25.660
+00:03:19.870 --> 00:03:25.655
 and send them back to the model. Then the model can actually go ahead and just fix those automatically without you having
 
 36
-00:03:25.660 --> 00:03:32.300
+00:03:25.660 --> 00:03:32.295
 to manually put that context in. Now as you have more context build over time in your chat
 
 37
-00:03:32.300 --> 00:03:37.930
+00:03:32.300 --> 00:03:37.925
 and as you ask more questions, this all builds on top of each other and fills up the context window.
 
 38
-00:03:37.930 --> 00:03:44.010
+00:03:37.930 --> 00:03:44.005
 So if I said in the chat, explain what these changes did,
 
 39
-00:03:44.010 --> 00:03:50.850
+00:03:44.010 --> 00:03:50.845
 just adding another user message into this conversation, what you're gonna see is when we talk to the model,
 
 40
-00:03:50.850 --> 00:03:56.320
+00:03:50.850 --> 00:03:56.315
 it actually takes all of the previous conversation and includes that in the request.
 
 41
-00:03:56.320 --> 00:04:04.080
+00:03:56.320 --> 00:04:04.075
 So you can think about this as that context building and building over time, which means that if you have a separate
 
 42
-00:04:04.080 --> 00:04:09.540
+00:04:04.080 --> 00:04:09.535
 or discrete tasks, it's probably better to start a new chat and just clear out the context window.
 
 43
-00:04:09.540 --> 00:04:15.340
+00:04:09.540 --> 00:04:15.335
 Because we see this 18%, we've used about 18,000 tokens here
 
 44
-00:04:15.340 --> 00:04:21.430
+00:04:15.340 --> 00:04:21.425
 of a 200,000 token context window. So if I didn't actually need all of that previous context,
 
 45
-00:04:21.430 --> 00:04:27.100
+00:04:21.430 --> 00:04:27.095
 we can get higher quality answers and also save on token usage by starting new chats.
 
 46
-00:04:27.100 --> 00:04:31.190
+00:04:27.100 --> 00:04:31.185
 Your conversation with the AI model may go on for many different turns.
 
 47
-00:04:31.190 --> 00:04:37.900
+00:04:31.190 --> 00:04:37.895
 Now, every message in that conversation, including both the inputs and the outputs gets stored in the working memory
 
 48
-00:04:37.900 --> 00:04:43.320
+00:04:37.900 --> 00:04:43.315
 of context, and this length grows over time, which is really important to note.
 
 49
-00:04:43.320 --> 00:04:49.160
+00:04:43.320 --> 00:04:49.155
 Just like if you and I were having a conversation, there's only so much that you can keep in your brain at one time
 
 50
-00:04:49.160 --> 00:04:54.540
+00:04:49.160 --> 00:04:54.535
 as the conversation goes on. After a while, it gets harder and harder for the model to remember things that you've said.
 
 51
-00:04:54.540 --> 00:04:58.920
+00:04:54.540 --> 00:04:58.915
 Just like if we were talking and you said something three hours ago, it gets hard to remember those things.
 
 52
-00:04:58.920 --> 00:05:03.680
+00:04:58.920 --> 00:05:03.675
 That's why managing context is a very important skill to learn and master.
 
 53
-00:05:03.680 --> 00:05:10.270
+00:05:03.680 --> 00:05:10.265
 So we've talked about how we can give the model context that we control, but what about if we want the model
 
 54
-00:05:10.270 --> 00:05:13.940
+00:05:10.270 --> 00:05:13.935
 to dynamically retrieve context itself?
 
 55

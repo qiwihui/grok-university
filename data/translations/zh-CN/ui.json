@@ -78,6 +78,5 @@
   "audioListenTitle": "收听中文语音版",
   "syncedTranscriptHeading": "同步中文字幕文稿",
   "autoScroll": "跟随播放滚动",
-  "downloadVtt": "下载 .vtt",
-  "liveCaptionHint": "点击播放视频，中文字幕将随播放进度实时同步"
+  "downloadVtt": "下载 .vtt"
 }

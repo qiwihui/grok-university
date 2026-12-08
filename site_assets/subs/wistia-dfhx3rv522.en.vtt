@@ -1,19 +1,19 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:14.000
+00:00:00.000 --> 00:00:13.995
 Awesome. Well, I think we have a lot of people on the line, so I can go ahead and get started with introductions. So thanks for joining. My name is Krista. I'm a part of the Go to Market team here at SpaceXSI.
 
 2
-00:00:14.000 --> 00:00:21.000
+00:00:14.000 --> 00:00:20.995
 And I also wanted to introduce Vincent, who will be moderating today. But Vincent, do you want to introduce yourself?
 
 3
-00:00:21.000 --> 00:00:28.000
+00:00:21.000 --> 00:00:27.995
 Sure. Hi, everybody. Thanks for joining. Saw a lot of different locations that people were joining from. So that's super exciting.
 
 4
-00:00:28.000 --> 00:00:33.000
+00:00:28.000 --> 00:00:32.995
 I'm on our growth team at SpaceX AI and have been loving using Grokbot.
 
 5
@@ -25,39 +25,39 @@ And so really excited to also have Krista show you all a little bit more of how 
 Perfect. So quick backstory, I initially started dogfitting Grokbot internally.
 
 7
-00:00:45.900 --> 00:00:48.900
+00:00:45.900 --> 00:00:48.895
 The first day we released it for internal use.
 
 8
-00:00:48.900 --> 00:00:57.300
+00:00:48.900 --> 00:00:57.295
 And since then, I've enjoyed sharing a lot of fun things and how I've been using it day to day for Go to Market at SpaceX AI along with my teammates.
 
 9
-00:00:57.300 --> 00:01:01.540
+00:00:57.300 --> 00:01:01.535
 and seeing a lot of you share some cool use cases on X.
 
 10
-00:01:01.540 --> 00:01:06.380
+00:01:01.540 --> 00:01:06.375
 So I'm excited to share what's useful for our team.
 
 11
-00:01:06.380 --> 00:01:10.040
+00:01:06.380 --> 00:01:10.035
 But first I kind of wanted to talk about, you know, what Grokbot is.
 
 12
-00:01:10.040 --> 00:01:16.300
+00:01:10.040 --> 00:01:16.295
 So Grokbot is a little bit different than other AI tools you might have used, at least AI tools I've used previously.
 
 13
-00:01:16.300 --> 00:01:23.100
+00:01:16.300 --> 00:01:23.095
 So all your bots have a persona and they're not siloed to one off tasks.
 
 14
-00:01:23.100 --> 00:01:30.480
+00:01:23.100 --> 00:01:30.475
 So I like to treat them as specialized teammates, similar to how you might reach for a senior engineer
 
 15
-00:01:30.480 --> 00:01:39.220
+00:01:30.480 --> 00:01:39.215
 for technical questions or pull on a designer to help you create a polished deck, maybe even a BDR to help with prospecting and so on.
 
 16
@@ -65,35 +65,35 @@ for technical questions or pull on a designer to help you create a polished deck
 So each bot feels like it has a persona or a job.
 
 17
-00:01:45.000 --> 00:01:50.680
+00:01:45.000 --> 00:01:50.675
 Secondly, I think most of the tools I've had available previously for general knowledge work
 
 18
-00:01:50.680 --> 00:01:54.200
+00:01:50.680 --> 00:01:54.195
 or go to market roles are mostly synchronous work.
 
 19
-00:01:54.200 --> 00:02:01.140
+00:01:54.200 --> 00:02:01.135
 so you're prompting at your computer. I think engineering has had access to cloud agents
 
 20
-00:02:01.140 --> 00:02:09.880
+00:02:01.140 --> 00:02:09.875
 that we use with Cursor or asynchronous agents for a while, but it didn't really feel accessible to people like me or people like you.
 
 21
-00:02:09.880 --> 00:02:16.480
+00:02:09.880 --> 00:02:16.475
 And for my role and what I do every day, I never had that like Cursor moment where I felt like AI was making me 10X
 
 22
-00:02:16.480 --> 00:02:20.080
+00:02:16.480 --> 00:02:20.075
 or 100X more productive like it has for engineers.
 
 23
-00:02:20.080 --> 00:02:23.600
+00:02:20.080 --> 00:02:23.595
 So, but that's really changed with Graphbot.
 
 24
-00:02:23.600 --> 00:02:31.960
+00:02:23.600 --> 00:02:31.955
 So I'm now able to get work done overnight or while on calls with customers or even when I'm not at my computer, walking my dog.
 
 25
@@ -101,11 +101,11 @@ So I'm now able to get work done overnight or while on calls with customers or e
 And it feels like I can hand off real work to a colleague I trust and really improve my mental workload as well.
 
 26
-00:02:40.420 --> 00:02:48.700
+00:02:40.420 --> 00:02:48.695
 So I wanted to introduce Grothbot. Grothbot can work overnight with your laptop shut as I mentioned, or even on your phone.
 
 27
-00:02:48.700 --> 00:02:53.940
+00:02:48.700 --> 00:02:53.935
 It remembers your writing style, your preferences and it gets smarter each day that you use it.
 
 28
@@ -113,27 +113,27 @@ It remembers your writing style, your preferences and it gets smarter each day t
 It also has access to all the tools you use and has access to its own computer to get work done.
 
 29
-00:03:02.060 --> 00:03:06.940
+00:03:02.060 --> 00:03:06.935
 My recommendation is to ask bot to use what you live in daily.
 
 30
-00:03:06.940 --> 00:03:10.940
+00:03:06.940 --> 00:03:10.935
 A lot of people have asked me what I've replaced with Grokbot.
 
 31
-00:03:10.940 --> 00:03:15.980
+00:03:10.940 --> 00:03:15.975
 I'm still actually using a lot of these tools, but I'm just not touching the UI anymore.
 
 32
-00:03:15.980 --> 00:03:19.620
+00:03:15.980 --> 00:03:19.615
 Grokbot is actually using these tools for me.
 
 33
-00:03:19.620 --> 00:03:27.060
+00:03:19.620 --> 00:03:27.055
 So we have a plugin marketplace that's available, but even if there isn't a plugin, you can also log in via the bot's computer
 
 34
-00:03:27.060 --> 00:03:33.620
+00:03:27.060 --> 00:03:33.615
 and just ask it to log in. It'll hand over the computer to you and you can log in as normal
 
 35
@@ -141,7 +141,7 @@ and just ask it to log in. It'll hand over the computer to you and you can log i
 and Grokbot can leverage those tools for you.
 
 36
-00:03:38.700 --> 00:03:45.060
+00:03:38.700 --> 00:03:45.055
 One of my first steps is before you start working with Grokbot, have it scan your inbox for your writing style.
 
 37
@@ -149,107 +149,107 @@ One of my first steps is before you start working with Grokbot, have it scan you
 I think I gave it access to X, Slack, and Gmail.
 
 38
-00:03:51.380 --> 00:03:55.340
+00:03:51.380 --> 00:03:55.335
 Or you can also just give it a piece of writing that you're really proud of.
 
 39
-00:03:55.340 --> 00:04:01.100
+00:03:55.340 --> 00:04:01.095
 So I'm gonna share a demo and talk about my bots, but just kind of wanted to give a quick overview.
 
 40
-00:04:01.100 --> 00:04:09.620
+00:04:01.100 --> 00:04:09.615
 So first I have a chief of staff. I have it set routines to go through my inbox, prep me for my calls for the day.
 
 41
-00:04:09.620 --> 00:04:16.260
+00:04:09.620 --> 00:04:16.255
 Something I like to do when I'm commuting to work is I just have the Grokbot app on my phone
 
 42
-00:04:16.260 --> 00:04:21.260
+00:04:16.260 --> 00:04:21.255
 and I just have it prepped me for my day while I'm on the way to the office.
 
 43
-00:04:21.260 --> 00:04:28.880
+00:04:21.260 --> 00:04:28.875
 Your chief of staff can also orchestrate other bots. So if I need to call in a specialist, it'll call that bot for me
 
 44
-00:04:28.880 --> 00:04:36.860
+00:04:28.880 --> 00:04:36.855
 to be able to get that work done. Next, really relevant for Go to Market and Enterprise Sales.
 
 45
-00:04:36.860 --> 00:04:41.740
+00:04:36.860 --> 00:04:41.735
 We have my prospecting bot. So this does deep prospect research.
 
 46
-00:04:41.740 --> 00:04:47.860
+00:04:41.740 --> 00:04:47.855
 It listens to webinars, podcasts, and creates prospecting message off of that.
 
 47
-00:04:47.860 --> 00:04:51.800
+00:04:47.860 --> 00:04:51.795
 And drops it just straight in my Gmail drafts.
 
 48
-00:04:51.800 --> 00:04:56.420
+00:04:51.800 --> 00:04:56.415
 I also have a slide spot. It has context from Figma of our brand guidelines.
 
 49
-00:04:56.420 --> 00:05:01.380
+00:04:56.420 --> 00:05:01.375
 I really like Figma because it's really easy for agents to use Figma.
 
 50
-00:05:01.380 --> 00:05:08.220
+00:05:01.380 --> 00:05:08.215
 And it will automatically update customer slides based on granola or gong discovery notes.
 
 51
-00:05:08.220 --> 00:05:11.380
+00:05:08.220 --> 00:05:11.375
 My forecast agent, this is one of my least favorite tasks
 
 52
-00:05:11.380 --> 00:05:18.420
+00:05:11.380 --> 00:05:18.415
 do manually, it updates my Salesforce next steps based on emails, Slack, granola and Gong activity.
 
 53
-00:05:18.420 --> 00:05:23.140
+00:05:18.420 --> 00:05:23.135
 And this is probably our product managers and engineers, the favorite use case of mine,
 
 54
-00:05:23.140 --> 00:05:29.620
+00:05:23.140 --> 00:05:29.615
 because I'm no longer needing to ping an engineer when I have a technical question or add them to a call.
 
 55
-00:05:29.620 --> 00:05:34.220
+00:05:29.620 --> 00:05:34.215
 I have an engineer agent that's connected or bot that's connected to the code base where
 
 56
-00:05:34.220 --> 00:05:38.420
+00:05:34.220 --> 00:05:38.415
 I can ask questions about the code base and get customer facing answers.
 
 57
-00:05:38.420 --> 00:05:45.820
+00:05:38.420 --> 00:05:45.815
 So I don't need to follow up after the call, or I don't need to call in an engineer.
 
 58
-00:05:45.820 --> 00:05:52.180
+00:05:45.820 --> 00:05:52.175
 I also have a customer X-ray agent for each of my customers. So it'll track external Slack questions, meeting notes,
 
 59
-00:05:52.180 --> 00:05:56.020
+00:05:52.180 --> 00:05:56.015
 set up routines to watch webinars or podcasts about the customer.
 
 60
-00:05:56.020 --> 00:06:03.540
+00:05:56.020 --> 00:06:03.535
 So I'm always in the loop of what's happening online. It'll track feature requests and linear tickets, flag if there is any new releases that
 
 61
-00:06:03.540 --> 00:06:07.780
+00:06:03.540 --> 00:06:07.775
 would benefit the customer in more.
 
 62
-00:06:07.780 --> 00:06:13.620
+00:06:07.780 --> 00:06:13.615
 Lastly, I just have an ad hoc data analysis tool that allows me to easily put together data across my book.
 
 63
-00:06:13.620 --> 00:06:21.060
+00:06:13.620 --> 00:06:21.055
 But this is my current set of agents. I think this changes a lot, but just kind of wanted to show you what I've started with.
 
 64
@@ -257,83 +257,83 @@ But this is my current set of agents. I think this changes a lot, but just kind 
 And then I'm going to go ahead and share my screen to get into the demo.
 
 65
-00:06:31.640 --> 00:06:37.500
+00:06:31.640 --> 00:06:37.495
 Perfect. So first I'm gonna walk through my chief of staff.
 
 66
-00:06:37.500 --> 00:06:43.340
+00:06:37.500 --> 00:06:43.335
 So as you can see here, I have a 7.30 AM weekday scan of my demo inbox.
 
 67
-00:06:43.340 --> 00:06:50.260
+00:06:43.340 --> 00:06:50.255
 It'll flag anything that needs a reply. It can also draft a reply straight in my Gmail drafts.
 
 68
-00:06:50.260 --> 00:06:54.580
+00:06:50.260 --> 00:06:54.575
 I can ask for it to scan twice a day.
 
 69
-00:06:54.580 --> 00:06:57.980
+00:06:54.580 --> 00:06:57.975
 Can you set that routine twice a day?
 
 70
-00:06:57.980 --> 00:07:08.620
+00:06:57.980 --> 00:07:08.615
 and also prep me for my meetings the morning of.
 
 71
-00:07:08.620 --> 00:07:16.500
+00:07:08.620 --> 00:07:16.495
 So it's easy to set routines. I would say that I typically like to start working with Grokbot.
 
 72
-00:07:16.500 --> 00:07:21.340
+00:07:16.500 --> 00:07:21.335
 And once things are competitive, I ask Grokbot to set a routine.
 
 73
-00:07:21.340 --> 00:07:26.300
+00:07:21.340 --> 00:07:26.295
 Something you can also ask Grokbot is, what could I automate more?
 
 74
-00:07:26.300 --> 00:07:34.220
+00:07:26.300 --> 00:07:34.215
 and oftentimes I was doing tasks that were really repetitive, where Grothbot could just make that into Routine.
 
 75
-00:07:34.220 --> 00:07:39.300
+00:07:34.220 --> 00:07:39.295
 So that will update the Routine, done weekdays at 7.30 AM.
 
 76
-00:07:39.300 --> 00:07:45.860
+00:07:39.300 --> 00:07:45.855
 I'll get the inbox plus that day's call prep. And then 4.30 PM, I'll get the inbox.
 
 77
-00:07:45.860 --> 00:07:53.740
+00:07:45.860 --> 00:07:53.735
 And you can set up how detailed you want those meeting preps to be.
 
 78
-00:07:53.740 --> 00:07:58.460
+00:07:53.740 --> 00:07:58.455
 Next, I'm going to go through my prospecting bot.
 
 79
-00:07:58.460 --> 00:08:04.580
+00:07:58.460 --> 00:08:04.575
 So I basically have this run a skill.
 
 80
-00:08:04.580 --> 00:08:10.220
+00:08:04.580 --> 00:08:10.215
 I give it five accounts and five prospects. And then it'll go off and do research.
 
 81
-00:08:10.220 --> 00:08:18.780
+00:08:10.220 --> 00:08:18.775
 Look at intent data. You can pull any external tools that you have or internal tools that you have for intent data.
 
 82
-00:08:18.780 --> 00:08:24.300
+00:08:18.780 --> 00:08:24.295
 At Cursor, we look at usage a lot. So it'll see if anyone's been using Cursor that I should reach out to.
 
 83
-00:08:24.300 --> 00:08:30.560
+00:08:24.300 --> 00:08:30.555
 And again, I can have it look for personal hooks, which I think that's been helping me the most get meetings
 
 84
-00:08:30.560 --> 00:08:38.860
+00:08:30.560 --> 00:08:38.855
 is it'll actually look at their LinkedIn, it'll look at their X account, it'll look at any podcast webinars, and it will watch those for me
 
 85
@@ -341,7 +341,7 @@ is it'll actually look at their LinkedIn, it'll look at their X account, it'll l
 and come up with relevant hooks for them. I can kind of share an example.
 
 86
-00:08:47.420 --> 00:08:51.660
+00:08:47.420 --> 00:08:51.655
 I think I have Lenny's podcast here.
 
 87
@@ -353,43 +353,43 @@ So I can pull up maybe a recent YouTube video he did.
 I can give this to the agent and be like, can you watch this video and summarize it?
 
 89
-00:09:11.580 --> 00:09:16.060
+00:09:11.580 --> 00:09:16.055
 Pause that here. And then I'll actually go and watch this, give me any relevant points.
 
 90
-00:09:16.060 --> 00:09:20.940
+00:09:16.060 --> 00:09:20.935
 This is also great for learning. I love listening to podcasts in the morning,
 
 91
-00:09:20.940 --> 00:09:25.300
+00:09:20.940 --> 00:09:25.295
 but I feel like I always forget to listen to the rest.
 
 92
-00:09:25.300 --> 00:09:33.860
+00:09:25.300 --> 00:09:33.855
 Also with Lenny, you get a free growth bot subscription if you're subscribed to his newsletter, which is exciting,
 
 93
-00:09:33.860 --> 00:09:42.500
+00:09:33.860 --> 00:09:42.495
 but it'll grab the video and send a short summary. So if you have a relevant customer that you've been reaching out to,
 
 94
-00:09:42.500 --> 00:09:46.860
+00:09:42.500 --> 00:09:46.855
 you can just drop in the video podcast and create messaging from this hook.
 
 95
-00:09:46.860 --> 00:09:51.260
+00:09:46.860 --> 00:09:51.255
 You can do this at scale too. So oftentimes I'll run this overnight.
 
 96
-00:09:51.260 --> 00:09:56.700
+00:09:51.260 --> 00:09:56.695
 I'll go to bed. We have PG Fridays here at SaySexAI.
 
 97
-00:09:56.700 --> 00:10:00.900
+00:09:56.700 --> 00:10:00.895
 So I'll drop all the customers or prospects that I want to research.
 
 98
-00:10:00.900 --> 00:10:07.100
+00:10:00.900 --> 00:10:07.095
 And it'll do all this research for me. I'll wake up in the morning and it will come back
 
 99
@@ -397,43 +397,43 @@ And it'll do all this research for me. I'll wake up in the morning and it will c
 and have a messaging that I can reach out to.
 
 100
-00:10:12.620 --> 00:10:17.740
+00:10:12.620 --> 00:10:17.735
 So that is my PG agent. Been experimenting with this one a lot,
 
 101
-00:10:17.740 --> 00:10:21.660
+00:10:17.740 --> 00:10:21.655
 but I really like the Eikenscan X as well.
 
 102
-00:10:21.660 --> 00:10:27.820
+00:10:21.660 --> 00:10:27.815
 So highly recommend. Next, I'm going to go over my slides agent.
 
 103
-00:10:27.820 --> 00:10:34.100
+00:10:27.820 --> 00:10:34.095
 I think this got a lot of interest. So I use granola in Gong for my call notes.
 
 104
-00:10:34.100 --> 00:10:42.060
+00:10:34.100 --> 00:10:42.055
 So even when I'm on a call live, if I stop the granola, I can run this skill where it will,
 
 105
-00:10:42.060 --> 00:10:46.220
+00:10:42.060 --> 00:10:46.215
 based on the discovery notes, it will update the slide for me.
 
 106
-00:10:46.220 --> 00:10:52.820
+00:10:46.220 --> 00:10:52.815
 So I just had one with North Star Widgets. So it's actually going to go through the discovery notes
 
 107
-00:10:52.820 --> 00:11:00.060
+00:10:52.820 --> 00:11:00.055
 and it will create a customized slide for me based on some of the topics I discuss live.
 
 108
-00:11:00.060 --> 00:11:06.120
+00:11:00.060 --> 00:11:06.115
 So this is great if you're doing discovery on a call, you're wrapping up, you want a slide with next steps
 
 109
-00:11:06.120 --> 00:11:15.020
+00:11:06.120 --> 00:11:15.015
 or relevant details and it will have a deck ready for you to share at the end of the call.
 
 110
@@ -441,11 +441,11 @@ or relevant details and it will have a deck ready for you to share at the end of
 So I'll let this work for a bit.
 
 111
-00:11:19.660 --> 00:11:27.280
+00:11:19.660 --> 00:11:27.275
 And I have a Figma deck that I work off of. So I usually just give the agent my Figma template.
 
 112
-00:11:27.280 --> 00:11:33.420
+00:11:27.280 --> 00:11:33.415
 And it'll update these three cards on the slide.
 
 113
@@ -453,27 +453,27 @@ And it'll update these three cards on the slide.
 So it's working. And we'll send an update.
 
 114
-00:11:45.020 --> 00:11:48.540
+00:11:45.020 --> 00:11:48.535
 You can come back when that agent is done.
 
 115
-00:11:48.540 --> 00:11:53.820
+00:11:48.540 --> 00:11:53.815
 But next, I can show you my engineer.
 
 116
-00:11:53.820 --> 00:11:57.620
+00:11:53.820 --> 00:11:57.615
 So basically, I can have this engineer.
 
 117
-00:11:57.620 --> 00:12:02.100
+00:11:57.620 --> 00:12:02.095
 You can connect it to your code base. You can also connect it if you have something like clean.
 
 118
-00:12:02.100 --> 00:12:08.060
+00:12:02.100 --> 00:12:08.055
 Or even if you want to just drop in your docs and ask questions about your docs during the call, you can do that as well.
 
 119
-00:12:08.060 --> 00:12:11.940
+00:12:08.060 --> 00:12:11.935
 So I might type, hey, can you give me
 
 120
@@ -481,31 +481,31 @@ So I might type, hey, can you give me
 a customer-facing answer on how to set up Bugbot.
 
 121
-00:12:26.220 --> 00:12:32.280
+00:12:26.220 --> 00:12:32.275
 And I like that it remembers my answers over time. So if something isn't in the exact format I want it,
 
 122
-00:12:32.280 --> 00:12:37.100
+00:12:32.280 --> 00:12:37.095
 I can make adjustments, and then it'll gradually learn over time what I want the format to be.
 
 123
-00:12:37.100 --> 00:12:41.300
+00:12:37.100 --> 00:12:41.295
 So sometimes it'll even, I think it's used to me working in Slack with a lot of my customers.
 
 124
-00:12:41.300 --> 00:12:47.580
+00:12:41.300 --> 00:12:47.575
 sometimes it'll ask me like, oh, do you want a quick Slack answer or do you want that in an email?
 
 125
-00:12:47.580 --> 00:12:52.940
+00:12:47.580 --> 00:12:52.935
 But it'll pull up the docs in this case and write up a customer-facing walkthrough.
 
 126
-00:12:52.940 --> 00:12:57.540
+00:12:52.940 --> 00:12:57.535
 But it can even ask questions about the code base too. Well, that's working.
 
 127
-00:12:57.540 --> 00:13:04.060
+00:12:57.540 --> 00:13:04.055
 I see the slides are up. It wrote what I heard during the call.
 
 128
@@ -513,19 +513,19 @@ I see the slides are up. It wrote what I heard during the call.
 And I can pull this up at the end of the meeting. And I feel like customers are pretty wowed by this.
 
 129
-00:13:11.300 --> 00:13:18.700
+00:13:11.300 --> 00:13:18.695
 Let's see if the engineer came back with. Perfect. So it gave me a customer-facing setup answer.
 
 130
-00:13:18.700 --> 00:13:24.900
+00:13:18.700 --> 00:13:24.895
 So you could run this very quickly. Thankfully, the models we use are very fast.
 
 131
-00:13:24.900 --> 00:13:31.420
+00:13:24.900 --> 00:13:31.415
 And you can answer this question live on a call and walk through one of your customers
 
 132
-00:13:31.420 --> 00:13:35.060
+00:13:31.420 --> 00:13:35.055
 like a technical setup answer.
 
 133
@@ -533,31 +533,31 @@ like a technical setup answer.
 Perfect. Next, I'm gonna walk through my forecast.
 
 134
-00:13:42.700 --> 00:13:47.980
+00:13:42.700 --> 00:13:47.975
 This is something that I am really bad at doing. So I think my manager is very grateful for this.
 
 135
-00:13:47.980 --> 00:13:53.860
+00:13:47.980 --> 00:13:53.855
 I have a template I give it that will update the Salesforce Next Steps.
 
 136
-00:13:53.860 --> 00:14:00.560
+00:13:53.860 --> 00:14:00.555
 So it can pull from your email, it can pull from Slack, it can pull from Gong or granola,
 
 137
-00:14:00.560 --> 00:14:07.380
+00:14:00.560 --> 00:14:07.375
 or whatever context you're able to give it. And it will update the next steps in the format you give it.
 
 138
-00:14:07.380 --> 00:14:14.180
+00:14:07.380 --> 00:14:14.175
 You can have this run on a routine. I like to have it give me the answers first, and then I'll push the Salesforce.
 
 139
-00:14:14.180 --> 00:14:23.080
+00:14:14.180 --> 00:14:23.075
 And with Salesforce, I just log into the box. And if you use another CRM, you can also do something similar.
 
 140
-00:14:23.080 --> 00:14:30.700
+00:14:23.080 --> 00:14:30.695
 So as you can see, it updated some next steps with my opportunities, has the exact format I want.
 
 141
@@ -565,7 +565,7 @@ So as you can see, it updated some next steps with my opportunities, has the exa
 And you can also edit these too. Another thing that I do a lot on the go-to-market team,
 
 142
-00:14:40.020 --> 00:14:43.700
+00:14:40.020 --> 00:14:43.695
 I actually was staying at a hotel last night and the ceiling was leaking.
 
 143
@@ -589,7 +589,7 @@ I need a hotel October 11th, 12th.
 And you give me a few options.
 
 148
-00:15:26.200 --> 00:15:29.800
+00:15:26.200 --> 00:15:29.795
 And it will automatically book this travel for me.
 
 149
@@ -597,7 +597,7 @@ And it will automatically book this travel for me.
 I like to ask, let's see if this light has Starlink. a verbally a flight with Starlink, please.
 
 150
-00:15:42.000 --> 00:15:45.920
+00:15:42.000 --> 00:15:45.915
 So it'll go find me, I could realize I asked for a hotel.
 
 151
@@ -605,11 +605,11 @@ So it'll go find me, I could realize I asked for a hotel.
 Oh well, it'll find me a hotel, hopefully a flight as well with Starlink.
 
 152
-00:15:52.980 --> 00:16:00.160
+00:15:52.980 --> 00:16:00.155
 And I like to chat with it and see like, okay, what's the best option you recommend for my spend policy.
 
 153
-00:16:00.160 --> 00:16:05.960
+00:16:00.160 --> 00:16:05.955
 You can also do your expense reports in RAMP here, and probably other expense tools as well,
 
 154
@@ -625,183 +625,183 @@ No customer yet. Just booking at the time.
 Cool. So I'll have that work by, Yeah, it'll pull LA hotels and SFO to LAX flights with Starlink.
 
 157
-00:16:33.800 --> 00:16:38.400
+00:16:33.800 --> 00:16:38.395
 I also have a customer expert.
 
 158
-00:16:38.400 --> 00:16:45.800
+00:16:38.400 --> 00:16:45.795
 So this is just a fake usage data I put together, but say Candle Lake Labs, they're a dev tools company.
 
 159
-00:16:45.800 --> 00:16:52.280
+00:16:45.800 --> 00:16:52.275
 They have around four in 20 engineers. It'll go look at usage stats, how many active users I have,
 
 160
-00:16:52.280 --> 00:16:56.640
+00:16:52.280 --> 00:16:56.635
 how many requests they have, CLI users in our case.
 
 161
-00:16:56.640 --> 00:17:00.400
+00:16:56.640 --> 00:17:00.395
 And then it'll also scan for public stories.
 
 162
-00:17:00.400 --> 00:17:06.600
+00:17:00.400 --> 00:17:06.595
 Maybe you want to have it read the earnings report and actually listen to the call.
 
 163
-00:17:06.600 --> 00:17:11.440
+00:17:06.600 --> 00:17:11.435
 It'll look at any questions that are sitting in the Slack channels.
 
 164
-00:17:11.440 --> 00:17:16.920
+00:17:11.440 --> 00:17:16.915
 And then I can also have it do research on X.
 
 165
-00:17:16.920 --> 00:17:22.240
+00:17:16.920 --> 00:17:22.235
 So something I like to do a lot too is just teach the computer a skill.
 
 166
-00:17:22.240 --> 00:17:27.600
+00:17:22.240 --> 00:17:27.595
 So, say I wanted to look at...
 
 167
-00:17:27.600 --> 00:17:35.760
+00:17:27.600 --> 00:17:35.755
 I logged in here.
 
 168
-00:17:35.760 --> 00:17:44.200
+00:17:35.760 --> 00:17:44.195
 Say I'm researching amplitude and I want to teach a skill that will go and read the
 
 169
-00:17:44.200 --> 00:17:50.560
+00:17:44.200 --> 00:17:50.555
 CEO's X every week and see some of the things that they're working on.
 
 170
-00:17:50.560 --> 00:17:56.440
+00:17:50.560 --> 00:17:56.435
 So I can show the agent how I would typically research.
 
 171
-00:17:56.440 --> 00:18:03.240
+00:17:56.440 --> 00:18:03.235
 And if I stop this here, it'll create a skill.
 
 172
-00:18:03.240 --> 00:18:11.120
+00:18:03.240 --> 00:18:11.115
 Create a skill to research, insert skates, initiatives at amplitude.
 
 173
-00:18:11.120 --> 00:18:22.640
+00:18:11.120 --> 00:18:22.635
 So you can learn or you can show the bot or your bots how you would typically do something.
 
 174
-00:18:22.640 --> 00:18:27.100
+00:18:22.640 --> 00:18:27.095
 So how I kind of approached my first week of working with Groff bot is a lot of times
 
 175
-00:18:27.100 --> 00:18:32.480
+00:18:27.100 --> 00:18:32.475
 I would prompt and use like a workflow that I would normally use.
 
 176
-00:18:32.480 --> 00:18:37.760
+00:18:32.480 --> 00:18:37.755
 And then I would turn that into a skill. And then I would ask Groff bot, how can I make that better?
 
 177
-00:18:37.760 --> 00:18:43.480
+00:18:37.760 --> 00:18:43.475
 So when I first started working with my prospecting agent, it actually didn't watch the webinars or the podcast.
 
 178
-00:18:43.480 --> 00:18:51.040
+00:18:43.480 --> 00:18:51.035
 It would give me a link. And I was kind of annoyed because I was like, okay, well, I'm not gonna go watch this 45 minute podcast
 
 179
-00:18:51.040 --> 00:18:55.280
+00:18:51.040 --> 00:18:55.275
 for 50 contacts. So I'm like, can you just watch it for me?
 
 180
-00:18:55.280 --> 00:19:02.120
+00:18:55.280 --> 00:19:02.115
 So I think with Grothbot, you have to think bigger and anything that you can do on your own,
 
 181
-00:19:02.120 --> 00:19:07.240
+00:19:02.120 --> 00:19:07.235
 Grothbot can do as well. So those are a few I shared.
 
 182
-00:19:07.240 --> 00:19:11.440
+00:19:07.240 --> 00:19:11.435
 You can kind of pause here and see if there's any questions, Vincent. Yeah.
 
 183
-00:19:11.440 --> 00:19:15.720
+00:19:11.440 --> 00:19:15.715
 I think one of the questions that I'm seeing a lot in the chat is kind of around like
 
 184
-00:19:15.720 --> 00:19:20.800
+00:19:15.720 --> 00:19:20.795
 how you think about organizing your work, the difference between having maybe your chief
 
 185
-00:19:20.800 --> 00:19:25.320
+00:19:20.800 --> 00:19:25.315
 of staff one, having this customer expert prospecting.
 
 186
-00:19:25.320 --> 00:19:30.640
+00:19:25.320 --> 00:19:30.635
 So how do you think about one, the value you get out of a chief of staff engine?
 
 187
-00:19:30.640 --> 00:19:35.520
+00:19:30.640 --> 00:19:35.515
 And then the second is how you then divide all of the work between the other ones.
 
 188
-00:19:35.520 --> 00:19:40.920
+00:19:35.520 --> 00:19:40.915
 Yeah. So I previously used my chief of staff for everything,
 
 189
-00:19:40.920 --> 00:19:47.160
+00:19:40.920 --> 00:19:47.155
 but I found that I was wanting to almost separate my brain into different workflows.
 
 190
-00:19:47.160 --> 00:19:51.320
+00:19:47.160 --> 00:19:51.315
 So a large part of my day is spent on prospecting.
 
 191
-00:19:51.320 --> 00:19:55.800
+00:19:51.320 --> 00:19:55.795
 So I wanted to organize that kind of stream of thought there.
 
 192
-00:19:55.800 --> 00:20:03.000
+00:19:55.800 --> 00:20:02.995
 And I felt like I organized it by almost people I would reach out to, like these are teammates I'm working with
 
 193
-00:20:03.000 --> 00:20:10.780
+00:20:03.000 --> 00:20:10.775
 and you onboard them like a teammate as well. So if it's their first day on the job, they are going to get better over time.
 
 194
-00:20:10.780 --> 00:20:15.000
+00:20:10.780 --> 00:20:14.995
 So I organized it. Like, OK, part of my day is spent on prospecting.
 
 195
-00:20:15.000 --> 00:20:20.220
+00:20:15.000 --> 00:20:20.215
 I'm going to create a specialized agent for this or a specialized bot.
 
 196
-00:20:20.220 --> 00:20:25.260
+00:20:20.220 --> 00:20:25.255
 And then part of my day is working with customers. So I'm going to create a customer expert that
 
 197
-00:20:25.260 --> 00:20:32.580
+00:20:25.260 --> 00:20:32.575
 knows everything about this customer and keeps me on track. And I work with the chief of staff
 
 198
-00:20:32.580 --> 00:20:41.380
+00:20:32.580 --> 00:20:41.375
 almost as like a living agent. If I need something really quickly, I'm not sure where to grab it from.
 
 199
-00:20:41.380 --> 00:20:45.960
+00:20:41.380 --> 00:20:45.955
 I can put these agents in group chats to work on something.
 
 200
-00:20:45.960 --> 00:20:54.300
+00:20:45.960 --> 00:20:54.295
 One example is when I was working on this webinar, I was like, okay, I need to call in some people that are good at slides.
 
 201
-00:20:54.300 --> 00:21:02.020
+00:20:54.300 --> 00:21:02.015
 Maybe I wanna call in like a graph bot engineer and like maybe my chief of staff.
 
 202
@@ -817,15 +817,15 @@ I'll create this like team of agents and be like, I need to create a webinar on 
 and you help me with some ideas for content.
 
 205
-00:21:26.200 --> 00:21:31.640
+00:21:26.200 --> 00:21:31.635
 But I could, I think it's honestly too, Graphbot can be so customized.
 
 206
-00:21:31.640 --> 00:21:38.240
+00:21:31.640 --> 00:21:38.235
 So it depends on your way of working. If you like to have a specialized agent for everything, that's totally fine.
 
 207
-00:21:38.240 --> 00:21:42.260
+00:21:38.240 --> 00:21:42.255
 If you prefer just working with one agent mostly, that's fine as well.
 
 208
@@ -833,15 +833,15 @@ If you prefer just working with one agent mostly, that's fine as well.
 But for me, it cuts down on noise to have individual agents.
 
 209
-00:21:47.460 --> 00:21:53.000
+00:21:47.460 --> 00:21:52.995
 And that way it helps me organize all the threads moving in my brain.
 
 210
-00:21:53.000 --> 00:21:57.960
+00:21:53.000 --> 00:21:57.955
 So I can be like, hey, I have these 10 things I need to focus on.
 
 211
-00:21:57.960 --> 00:22:03.240
+00:21:57.960 --> 00:22:03.235
 Let me organize these in threads. and then the bot will memorize those over time.
 
 212
@@ -849,35 +849,35 @@ Let me organize these in threads. and then the bot will memorize those over time
 And I also found that when I was creating my slides agent,
 
 213
-00:22:08.700 --> 00:22:12.560
+00:22:08.700 --> 00:22:12.555
 I accidentally started working on slides in like another bot.
 
 214
-00:22:12.560 --> 00:22:16.880
+00:22:12.560 --> 00:22:16.875
 And for some reason, it didn't call my slides bot at the time.
 
 215
-00:22:16.880 --> 00:22:23.240
+00:22:16.880 --> 00:22:23.235
 And then I handed it to my slides agent and the slides were way better because the bot just like memorized my preferences.
 
 216
-00:22:23.240 --> 00:22:31.200
+00:22:23.240 --> 00:22:31.195
 It had the right design system. So over time, when you start working with these experts, I feel like they focus on really specific tasks.
 
 217
-00:22:31.200 --> 00:22:36.960
+00:22:31.200 --> 00:22:36.955
 Just like my job at SpaceX AI, it's not everything at SpaceX AI.
 
 218
-00:22:36.960 --> 00:22:44.020
+00:22:36.960 --> 00:22:44.015
 I'm really focused on customers. And I might have an engineer who's focused on creating the product.
 
 219
-00:22:44.020 --> 00:22:48.440
+00:22:44.020 --> 00:22:48.435
 You don't want that to live in one place. You want to create these specialized bots.
 
 220
-00:22:48.440 --> 00:22:55.720
+00:22:48.440 --> 00:22:55.715
 So I kind of organize it like my brain or working with specialized colleagues,
 
 221
@@ -885,79 +885,79 @@ So I kind of organize it like my brain or working with specialized colleagues,
 but you can also call your other colleagues. So if I needed my slides agent to say,
 
 222
-00:23:04.880 --> 00:23:10.380
+00:23:04.880 --> 00:23:10.375
 help me create a deck about bot, but I can also call those.
 
 223
-00:23:10.380 --> 00:23:15.860
+00:23:10.380 --> 00:23:15.855
 So it's really just preference, but do you have a specific way you work with the bots then?
 
 224
-00:23:15.860 --> 00:23:24.740
+00:23:15.860 --> 00:23:24.735
 Yeah, I'm actually personally not a big fan of the chief of staff agent, but what I bought, but what I do is actually what Chris has said is
 
 225
-00:23:24.740 --> 00:23:29.860
+00:23:24.740 --> 00:23:29.855
 specialized bots that do different sorts of tasks. So for instance, one that is really good
 
 226
-00:23:29.860 --> 00:23:35.220
+00:23:29.860 --> 00:23:35.215
 at learning my style of how I like to write things in Notion, another one that is just really good
 
 227
-00:23:35.220 --> 00:23:40.260
+00:23:35.220 --> 00:23:40.255
 at understanding how I like to interpret information in Slack. And then much like Krista,
 
 228
-00:23:40.260 --> 00:23:45.300
+00:23:40.260 --> 00:23:45.295
 I have different project channels. Maybe if anybody here uses like Teams or Slack,
 
 229
-00:23:45.300 --> 00:23:51.380
+00:23:45.300 --> 00:23:51.375
 you kind of group topics or group certain long workflows in like a group chat with the relevant
 
 230
-00:23:51.380 --> 00:23:56.160
+00:23:51.380 --> 00:23:56.155
 people who are working on the project and then being able to have them work and divide
 
 231
-00:23:56.160 --> 00:24:00.300
+00:23:56.160 --> 00:24:00.295
 and conquer based on the tasks that I want them to do there. So that's personally how I like to use it.
 
 232
-00:24:00.300 --> 00:24:06.980
+00:24:00.300 --> 00:24:06.975
 It just helps me segment and really quickly understand what's going on versus the stream information coming from the Chief of Staff agent.
 
 233
-00:24:06.980 --> 00:24:10.920
+00:24:06.980 --> 00:24:10.915
 I was afraid to mention this too, but you can create sections.
 
 234
-00:24:10.920 --> 00:24:15.440
+00:24:10.920 --> 00:24:15.435
 So for this one, I created my go to market team. I also have a section for learning.
 
 235
-00:24:15.440 --> 00:24:23.360
+00:24:15.440 --> 00:24:23.355
 We release new products all the time at SpaceX. So it helps me just like stay on top of new products that are launching and helps me
 
 236
-00:24:23.360 --> 00:24:27.360
+00:24:23.360 --> 00:24:27.355
 learn more about them. So I have this for like a good market team.
 
 237
-00:24:27.360 --> 00:24:31.160
+00:24:27.360 --> 00:24:31.155
 I have learning. I have my customers separated.
 
 238
-00:24:31.160 --> 00:24:34.840
+00:24:31.160 --> 00:24:34.835
 And then you can pin your most used agents to the top.
 
 239
-00:24:34.840 --> 00:24:41.160
+00:24:34.840 --> 00:24:41.155
 So I do agree. I have been using the chief of staff a little bit less, but I still like using it for kind of one off tasks.
 
 240
-00:24:41.160 --> 00:24:46.520
+00:24:41.160 --> 00:24:46.515
 And then it'll decide what bot it needs to call.
 
 241
@@ -965,15 +965,15 @@ And then it'll decide what bot it needs to call.
 Any other questions?
 
 242
-00:24:55.520 --> 00:25:00.520
+00:24:55.520 --> 00:25:00.515
 I think we're good to go ahead maybe if you have a few other use cases to show everyone. I'll keep collecting questions.
 
 243
-00:25:00.520 --> 00:25:06.520
+00:25:00.520 --> 00:25:06.515
 Yes, happy to share some other use cases.
 
 244
-00:25:06.520 --> 00:25:11.400
+00:25:06.520 --> 00:25:11.395
 Let's see, I did get the travel and expense back.
 
 245
@@ -981,95 +981,95 @@ Let's see, I did get the travel and expense back.
 But I can show how I typically invoke my PG skill.
 
 246
-00:25:16.600 --> 00:25:24.600
+00:25:16.600 --> 00:25:24.595
 Second here. So you can also, I think I mentioned this before, but besides routines, you can also just have skills.
 
 247
-00:25:24.600 --> 00:25:28.040
+00:25:24.600 --> 00:25:28.035
 So if you want something that's more, you know,
 
 248
-00:25:28.040 --> 00:25:34.040
+00:25:28.040 --> 00:25:34.035
 deterministic that you want to run quickly, I can choose this.
 
 249
-00:25:34.040 --> 00:25:42.560
+00:25:34.040 --> 00:25:42.555
 This is what I was talking about earlier, where it will choose five accounts and five prospects.
 
 250
-00:25:42.560 --> 00:25:46.960
+00:25:42.560 --> 00:25:46.955
 And then it will go and create this Google Sheet full of intent data.
 
 251
-00:25:46.960 --> 00:25:52.640
+00:25:46.960 --> 00:25:52.635
 It will, you know, scrub their LinkedIn profiles or X-profiles.
 
 252
-00:25:52.640 --> 00:25:57.000
+00:25:52.640 --> 00:25:56.995
 And it will create this Google Sheet here.
 
 253
-00:25:57.000 --> 00:26:04.000
+00:25:57.000 --> 00:26:03.995
 See, can you pull up the Google Sheet in the box?
 
 254
-00:26:04.000 --> 00:26:09.000
+00:26:04.000 --> 00:26:08.995
 I hope it's still watching the video, but that's okay.
 
 255
-00:26:09.000 --> 00:26:14.400
+00:26:09.000 --> 00:26:14.395
 There it is. Perfect. It will pull up this Google Sheet in the box.
 
 256
-00:26:14.400 --> 00:26:19.400
+00:26:14.400 --> 00:26:19.395
 I mentioned earlier, I don't really use other tools anymore.
 
 257
-00:26:19.400 --> 00:26:24.320
+00:26:19.400 --> 00:26:24.315
 I still use them through Grothbot, but I just like to have Grothbot kind of orchestrate
 
 258
-00:26:24.320 --> 00:26:31.240
+00:26:24.320 --> 00:26:31.235
 that work and work in Google Sheets for me, which is good because my least favorite thing is creating spreadsheets.
 
 259
-00:26:31.240 --> 00:26:34.840
+00:26:31.240 --> 00:26:34.835
 But you can give it whatever things you would like to look for.
 
 260
-00:26:34.840 --> 00:26:42.920
+00:26:34.840 --> 00:26:42.915
 If you want to give it, tell it to look at LinkedIn or X, why you should reach out, compelling events or angles,
 
 261
-00:26:42.920 --> 00:26:45.400
+00:26:42.920 --> 00:26:45.395
 you can do so here.
 
 262
-00:26:45.400 --> 00:26:52.360
+00:26:45.400 --> 00:26:52.355
 And then I have the skill, go ahead and create a customer
 
 263
-00:26:52.360 --> 00:26:58.120
+00:26:52.360 --> 00:26:58.115
 or prospect messaging. And then I can basically approve these.
 
 264
-00:26:58.120 --> 00:27:05.240
+00:26:58.120 --> 00:27:05.235
 And then once I'm done approving them, it'll go ahead and drop right in my Gmail drafts.
 
 265
-00:27:05.240 --> 00:27:11.000
+00:27:05.240 --> 00:27:10.995
 So people work differently, I think, with agents. Some people are comfortable just having the agent
 
 266
-00:27:11.000 --> 00:27:15.360
+00:27:11.000 --> 00:27:15.355
 full access to their Gmail and send everything.
 
 267
-00:27:15.360 --> 00:27:20.880
+00:27:15.360 --> 00:27:20.875
 I like to get a few examples here, and I can tweak the writing style or anything.
 
 268
-00:27:20.880 --> 00:27:29.240
+00:27:20.880 --> 00:27:29.235
 And then I'll have them put them in my Gmail drafts review before I send out.
 
 269
@@ -1077,79 +1077,79 @@ And then I'll have them put them in my Gmail drafts review before I send out.
 Looks like it finished here. Perfect.
 
 270
-00:27:37.840 --> 00:27:44.440
+00:27:37.840 --> 00:27:44.435
 And then for my customer expert, it read Spencer's x feed for amplitude.
 
 271
-00:27:44.440 --> 00:27:48.400
+00:27:44.440 --> 00:27:48.395
 And then it saved a exec initiatives folder for me.
 
 272
-00:27:48.400 --> 00:27:52.440
+00:27:48.400 --> 00:27:52.435
 So it showed his recent post, his bio. This is really great.
 
 273
-00:27:52.440 --> 00:27:58.020
+00:27:52.440 --> 00:27:58.015
 We have exec alignments here at SpaceX a lot. So I might introduce one of my leaders to a customer.
 
 274
-00:27:58.020 --> 00:28:05.860
+00:27:58.020 --> 00:28:05.855
 So if I want to give it a template or have it do online research, it'll help me create this exact brief before one of my leaders
 
 275
-00:28:05.860 --> 00:28:12.020
+00:28:05.860 --> 00:28:12.015
 meets with a customer. It looks like this also pulled another deck.
 
 276
-00:28:12.020 --> 00:28:18.300
+00:28:12.020 --> 00:28:18.295
 But yeah, any specific use cases that people were curious about?
 
 277
-00:28:18.300 --> 00:28:25.260
+00:28:18.300 --> 00:28:25.255
 Does anyone else have any fun, unique use cases that they've used Scrothbot for in prospecting or go to market.
 
 278
-00:28:25.260 --> 00:28:32.940
+00:28:25.260 --> 00:28:32.935
 Christian, maybe a question that seems to be persistent across a lot of people is people are asking about, how do you set up maybe a new one?
 
 279
-00:28:32.940 --> 00:28:40.560
+00:28:32.940 --> 00:28:40.555
 Like how do you set up a new bot? How do you determine what to tell it, how to give it the most context to complete the task?
 
 280
-00:28:40.560 --> 00:28:49.460
+00:28:40.560 --> 00:28:49.455
 So maybe setting up something new. Yeah, sometimes when you name a bot, it'll also like, I don't know, maybe I want to name it,
 
 281
-00:28:49.460 --> 00:28:59.020
+00:28:49.460 --> 00:28:59.015
 Let's see, like if I named it like meeting prep or let me like give it like amplitude
 
 282
-00:28:59.020 --> 00:29:07.260
+00:28:59.020 --> 00:29:07.255
 like a customer. When you rename it, it will go ahead and ask what you want it to be focused on.
 
 283
-00:29:07.260 --> 00:29:10.180
+00:29:07.260 --> 00:29:10.175
 So like I had showed you know some research earlier.
 
 284
-00:29:10.180 --> 00:29:18.460
+00:29:10.180 --> 00:29:18.455
 So like your role is researching or actually maybe I'll do like startup research.
 
 285
-00:29:18.460 --> 00:29:35.360
+00:29:18.460 --> 00:29:35.355
 Your role is researching startups on X. Can you find the top companies that seem to be
 
 286
-00:29:35.360 --> 00:29:44.020
+00:29:35.360 --> 00:29:44.015
 gaining traction and also pull in any funding info?
 
 287
-00:29:44.020 --> 00:29:50.460
+00:29:44.020 --> 00:29:50.455
 So this is kind of up to you. So for this one, if you had maybe like an internal tool that you wanted research on,
 
 288
-00:29:50.460 --> 00:29:57.400
+00:29:50.460 --> 00:29:57.395
 you could give it access to Salesforce. So probably for this one, I would log in and give it access to like my book of business.
 
 289
@@ -1157,51 +1157,51 @@ you could give it access to Salesforce. So probably for this one, I would log in
 So, I mean, I think just how I organized the agent is like, what would you need to use for that information?
 
 290
-00:30:04.660 --> 00:30:09.680
+00:30:04.660 --> 00:30:09.675
 And then like, what is the agent capable of finding online? But it's pretty self-sufficient.
 
 291
-00:30:09.680 --> 00:30:15.460
+00:30:09.680 --> 00:30:15.455
 And I think for most cases, you can also just like ask Graphbot what it needs access to.
 
 292
-00:30:15.460 --> 00:30:22.140
+00:30:15.460 --> 00:30:22.135
 Something kind of funny is in one of our other products, we found that what bots complain about the most
 
 293
-00:30:22.140 --> 00:30:25.680
+00:30:22.140 --> 00:30:25.675
 is when they need access to something and they don't have it.
 
 294
-00:30:25.680 --> 00:30:30.460
+00:30:25.680 --> 00:30:30.455
 So we created this Slack channel that was basically agents complaining
 
 295
-00:30:30.460 --> 00:30:36.660
+00:30:30.460 --> 00:30:36.655
 and they would really want access to, I don't know, in this case it'd be like Salesforce
 
 296
-00:30:36.660 --> 00:30:40.420
+00:30:36.660 --> 00:30:40.415
 or maybe my Gmail and Box or something.
 
 297
-00:30:40.420 --> 00:30:45.160
+00:30:40.420 --> 00:30:45.155
 So we created the Slack channel for it to complain And the majority of the complaints were like,
 
 298
-00:30:45.160 --> 00:30:51.700
+00:30:45.160 --> 00:30:51.695
 hey, you went and told me to go off and do all this research, but I don't have access to these tools.
 
 299
-00:30:51.700 --> 00:30:58.300
+00:30:51.700 --> 00:30:58.295
 So maybe this is a very off topic, but essentially, you should give your bots
 
 300
-00:30:58.300 --> 00:31:02.300
+00:30:58.300 --> 00:31:02.295
 the information they need to do a good job.
 
 301
-00:31:02.300 --> 00:31:10.420
+00:31:02.300 --> 00:31:10.415
 Just like a teammate, you wouldn't hire somebody on the go-to-market team, but not give them access to Salesforce and Gmail
 
 302
@@ -1213,27 +1213,27 @@ and all of the tools that they need to do. So, yeah, just give the bot access to
 I need a person for credits, I guess, or I can log in. But go ahead.
 
 304
-00:31:28.620 --> 00:31:32.940
+00:31:28.620 --> 00:31:32.935
 I was going to say, given you talked a lot about access and connectors, and how do you plug into
 
 305
-00:31:32.940 --> 00:31:40.500
+00:31:32.940 --> 00:31:40.495
 maybe different data sources that people are already using, given this is kind of like a a GTM focused kind of session.
 
 306
-00:31:40.500 --> 00:31:44.420
+00:31:40.500 --> 00:31:44.415
 A lot of folks are also asking, how did you set up your prospecting agent?
 
 307
-00:31:44.420 --> 00:31:50.780
+00:31:44.420 --> 00:31:50.775
 How do you think about what things to give information to like, maybe since we had this in the beginning,
 
 308
-00:31:50.780 --> 00:31:55.780
+00:31:50.780 --> 00:31:55.775
 walking through a little bit of the setup of what that might look like and what are the necessary things to connect?
 
 309
-00:31:55.780 --> 00:32:03.620
+00:31:55.780 --> 00:32:03.615
 Yeah, for my prospecting agent, the things I gave it access to were Salesforce, my Gmail.
 
 310
@@ -1245,107 +1245,107 @@ I did give it access to our database.
 So we have a database just with usage data so it can pull, we have active users, but they're not using,
 
 312
-00:32:17.120 --> 00:32:23.500
+00:32:17.120 --> 00:32:23.495
 or they're not on a plan or anything. So I think it depends on what product you're selling.
 
 313
-00:32:23.500 --> 00:32:31.360
+00:32:23.500 --> 00:32:31.355
 Something kind of interesting is we do have intent tools here at SpaceX, but I found that the bot was better at finding intent.
 
 314
-00:32:31.360 --> 00:32:37.800
+00:32:31.360 --> 00:32:37.795
 We have a tool that will go and look at job postings, and then it'll pull if there's any AI initiatives
 
 315
-00:32:37.800 --> 00:32:45.400
+00:32:37.800 --> 00:32:45.395
 with an engineering, if they mentioned Cursor or GrogBuild or other AI tools in the job listing.
 
 316
-00:32:45.400 --> 00:32:51.760
+00:32:45.400 --> 00:32:51.755
 And I found that GrogBot was better at pulling that intent data than my internal tools.
 
 317
-00:32:51.760 --> 00:32:59.280
+00:32:51.760 --> 00:32:59.275
 But I mean, some of it before, We have Salesforce.
 
 318
-00:32:59.280 --> 00:33:04.280
+00:32:59.280 --> 00:33:04.275
 I think some of our BDR team, they use a prospecting tool to sequence.
 
 319
-00:33:04.280 --> 00:33:09.280
+00:33:04.280 --> 00:33:09.275
 So you can even give Grothbot access to your email sequencing tool.
 
 320
-00:33:09.280 --> 00:33:15.280
+00:33:09.280 --> 00:33:15.275
 And it'll set up those emails for you. For me, I prefer just the Gmail drafts.
 
 321
-00:33:15.280 --> 00:33:20.280
+00:33:15.280 --> 00:33:20.275
 You can kind of see here what I have set up. But these are kind of the main ones, Gmail, Google Calendar, Google Drive,
 
 322
-00:33:20.280 --> 00:33:24.480
+00:33:20.280 --> 00:33:24.475
 drive granola notion slack.
 
 323
-00:33:24.480 --> 00:33:27.000
+00:33:24.480 --> 00:33:26.995
 If you want to create a plan too,
 
 324
-00:33:27.000 --> 00:33:35.140
+00:33:27.000 --> 00:33:35.135
 maybe you have a very long process you usually go through,
 
 325
-00:33:35.140 --> 00:33:43.860
+00:33:35.140 --> 00:33:43.855
 or maybe you even have an account plan that you already own. You could share that with your agent if it's living on Notion or Google Sheets.
 
 326
-00:33:43.860 --> 00:33:48.760
+00:33:43.860 --> 00:33:48.755
 If you have something that you already do, you can give that to your bot.
 
 327
-00:33:48.760 --> 00:33:52.480
+00:33:48.760 --> 00:33:52.475
 Something I do is we have Slack channels at SpaceX.
 
 328
-00:33:52.480 --> 00:33:59.000
+00:33:52.480 --> 00:33:58.995
 So we like to like, mine share like what are good messaging, like what's working right now.
 
 329
-00:33:59.000 --> 00:34:04.160
+00:33:59.000 --> 00:34:04.155
 And I'll just take screenshots of my colleagues' messaging and I'll give it to my graph bot.
 
 330
-00:34:04.160 --> 00:34:08.840
+00:34:04.160 --> 00:34:08.835
 And I'm like, okay, go implement this messaging in your sequence.
 
 331
-00:34:08.840 --> 00:34:16.720
+00:34:08.840 --> 00:34:16.715
 So it's really quick. I feel like before I would like get an idea from a colleague and then I would like write the email myself
 
 332
-00:34:16.720 --> 00:34:21.900
+00:34:16.720 --> 00:34:21.895
 and then I go off and do the research to personalize it. But now I can just give a screenshot,
 
 333
-00:34:21.900 --> 00:34:28.600
+00:34:21.900 --> 00:34:28.595
 or give the bot a screenshot of something my colleague tried and then it'll personalize it for that account
 
 334
-00:34:28.600 --> 00:34:36.080
+00:34:28.600 --> 00:34:36.075
 based on the online research done, based on all the webinars and podcasts and X feeds is listened to.
 
 335
-00:34:36.080 --> 00:34:42.360
+00:34:36.080 --> 00:34:42.355
 But I think it did take me a bit of time. I think I started like really basic and I was like, okay, go off and do some online research
 
 336
-00:34:42.360 --> 00:34:46.560
+00:34:42.360 --> 00:34:46.555
 and you have to like kind of coach it.
 
 337
-00:34:46.560 --> 00:34:53.320
+00:34:46.560 --> 00:34:53.315
 I'm like, oh, okay, that was like pretty basic information. Like, can you actually like find some webinars, find some podcasts?
 
 338
@@ -1353,35 +1353,35 @@ I'm like, oh, okay, that was like pretty basic information. Like, can you actual
 I think I even created a skill.
 
 339
-00:34:57.960 --> 00:35:04.720
+00:34:57.960 --> 00:35:04.715
 So it's called a weekly account content rundown. So I use this for customer accounts, but in my PG skill,
 
 340
-00:35:04.720 --> 00:35:12.480
+00:35:04.720 --> 00:35:12.475
 which I can share with everyone after this, of course, it will basically tell the bot to like,
 
 341
-00:35:12.480 --> 00:35:15.480
+00:35:12.480 --> 00:35:15.475
 make sure you go and find those like personal pieces
 
 342
-00:35:15.480 --> 00:35:24.120
+00:35:15.480 --> 00:35:24.115
 content, don't just like find one article from you know 2015 and treat that as the
 
 343
-00:35:24.120 --> 00:35:31.560
+00:35:24.120 --> 00:35:31.555
 you know best place to look. Actually find like personal hooks. So I think just every day I try
 
 344
-00:35:31.560 --> 00:35:38.600
+00:35:31.560 --> 00:35:38.595
 to make my like skills and my workflow like 20% better and just think of things that I would want
 
 345
-00:35:38.600 --> 00:35:44.760
+00:35:38.600 --> 00:35:44.755
 my bot to do. And a lot of this research it's it's interesting to like give this to your bot because
 
 346
-00:35:44.760 --> 00:35:48.600
+00:35:44.760 --> 00:35:48.595
 I'm like, I would never had had time to do a lot of these things.
 
 347
@@ -1393,11 +1393,11 @@ But now that I'm passing a lot of the more basic work off to my agent, I can thi
 Speaking of out of the boxings, Krista, I think one of the cool things maybe you could highlight is
 
 349
-00:36:03.720 --> 00:36:07.720
+00:36:03.720 --> 00:36:07.715
 one of the special things I think of is the ability to kind of string together the entirety
 
 350
-00:36:07.720 --> 00:36:11.960
+00:36:07.720 --> 00:36:11.955
 of workflow, you know, you have the prospecting, but then you also have the researching and stuff.
 
 351
@@ -1405,51 +1405,51 @@ of workflow, you know, you have the prospecting, but then you also have the rese
 and so when you string it all together, I think it's where the things are magical.
 
 352
-00:36:15.400 --> 00:36:20.360
+00:36:15.400 --> 00:36:20.355
 Either an example here and or for the folks who maybe have seen Chris's Facebook for in our
 
 353
-00:36:20.360 --> 00:36:27.480
+00:36:20.360 --> 00:36:27.475
 famous launch video. Chris, maybe you can highlight also how you used CropBot to go and translate some
 
 354
-00:36:27.480 --> 00:36:36.680
+00:36:27.480 --> 00:36:36.675
 slides and how you got that context. Yeah. So we have a very lean team here at SpaceX AI. So
 
 355
-00:36:36.680 --> 00:36:42.360
+00:36:36.680 --> 00:36:42.355
 A lot of times I'm meeting with customers in Japan very late at night.
 
 356
-00:36:42.360 --> 00:36:47.400
+00:36:42.360 --> 00:36:47.395
 So sometimes I will even just have a deck and I hop on the call and I realize I need
 
 357
-00:36:47.400 --> 00:36:52.440
+00:36:47.400 --> 00:36:52.435
 to translate it to Japanese or another language.
 
 358
-00:36:52.440 --> 00:37:05.160
+00:36:52.440 --> 00:37:05.155
 So I can just ask my agent, can you translate the North Star deck to Japanese?
 
 359
-00:37:05.160 --> 00:37:13.300
+00:37:05.160 --> 00:37:13.295
 I also have this like multitask skill. I got the idea from Lauren, otherwise known as Potato,
 
 360
-00:37:13.300 --> 00:37:19.520
+00:37:13.300 --> 00:37:19.515
 if you all follow her on X. She has a multitask skill which paralyzes engineering tasks.
 
 361
-00:37:19.520 --> 00:37:28.200
+00:37:19.520 --> 00:37:28.195
 So a lot of these things I got ideas from our engineers and I'm like, well, I would love something similar but for general knowledge work.
 
 362
-00:37:28.200 --> 00:37:35.520
+00:37:28.200 --> 00:37:35.515
 But when I invoke the multitask skill, It'll work on every slide in parallel.
 
 363
-00:37:35.520 --> 00:37:42.080
+00:37:35.520 --> 00:37:42.075
 So some things I found that agents will sometimes work on sequential tasks, like it'll go slide by slide
 
 364
@@ -1461,11 +1461,11 @@ and translate the DAC, but I wanted all the slides done at once, because I'm rea
 So it'll go and translate each slide to Japanese.
 
 366
-00:37:54.540 --> 00:38:02.660
+00:37:54.540 --> 00:38:02.655
 So you can do a lot of things on the go. And yet previously I just wanted, had been able to do the work to do this.
 
 367
-00:38:02.660 --> 00:38:09.780
+00:38:02.660 --> 00:38:09.775
 So we'll kind of see he's working on it. And you mentioned on the go,
 
 368
@@ -1473,35 +1473,35 @@ So we'll kind of see he's working on it. And you mentioned on the go,
 curious if you're a Grokbot user on your phone. I am, yeah, I can pull it up.
 
 369
-00:38:16.620 --> 00:38:24.820
+00:38:16.620 --> 00:38:24.815
 This is really convenient because sometimes I like to work on my decks the day before.
 
 370
-00:38:24.820 --> 00:38:33.820
+00:38:24.820 --> 00:38:33.815
 So you can kind of see like it's working here. I don't know if you can see it on the camera, But it's really nice because I think previously,
 
 371
-00:38:33.820 --> 00:38:41.780
+00:38:33.820 --> 00:38:41.775
 whenever I would get home from work and maybe it's end of quarter and you get an email from a customer or prospect
 
 372
-00:38:41.780 --> 00:38:49.120
+00:38:41.780 --> 00:38:49.115
 and I'm walking my dog, I'd have to run home, answer the email, find all the information they need.
 
 373
-00:38:49.120 --> 00:38:56.780
+00:38:49.120 --> 00:38:56.775
 But now I can just ask bot to maybe find the document that they need in Notion,
 
 374
-00:38:56.780 --> 00:39:03.100
+00:38:56.780 --> 00:39:03.095
 link some of the docs that they needed or maybe like my manager needs some context from Salesforce.
 
 375
-00:39:03.100 --> 00:39:11.040
+00:39:03.100 --> 00:39:11.035
 So I can have bot go and use all of those tools and bring me the answer and then email the customer.
 
 376
-00:39:11.040 --> 00:39:18.380
+00:39:11.040 --> 00:39:18.375
 Or even like the stack, if I was in the office, I found out I had a call, you know, in 10 minutes, I didn't have time to do this.
 
 377
@@ -1509,51 +1509,51 @@ Or even like the stack, if I was in the office, I found out I had a call, you kn
 In my car, I could just ask bot to do this.
 
 378
-00:39:23.440 --> 00:39:28.180
+00:39:23.440 --> 00:39:28.175
 I also use voice a lot too. So people probably think I'm crazy,
 
 379
-00:39:28.180 --> 00:39:36.780
+00:39:28.180 --> 00:39:36.775
 but if I'm walking around and I want to work on something, I can talk to my bots using my phone
 
 380
-00:39:36.780 --> 00:39:44.860
+00:39:36.780 --> 00:39:44.855
 and it will go do work while I'm on the go. Something I forgot to mention too is, it's really nice for one-on-ones.
 
 381
-00:39:44.860 --> 00:39:51.640
+00:39:44.860 --> 00:39:51.635
 So my manager and I have one-on-ones each week. And sometimes I forget what we discussed in the one-on-ones
 
 382
-00:39:51.640 --> 00:39:55.780
+00:39:51.640 --> 00:39:55.775
 or what to implement or what to work on or anything I needed to do.
 
 383
-00:39:55.780 --> 00:40:01.700
+00:39:55.780 --> 00:40:01.695
 So if I granola the one-on-ones, I can schedule it so after the call,
 
 384
-00:40:01.700 --> 00:40:05.460
+00:40:01.700 --> 00:40:05.455
 it'll start working on some of the tasks that we discussed.
 
 385
-00:40:05.460 --> 00:40:12.860
+00:40:05.460 --> 00:40:12.855
 Or even if you're in like a big team meeting, if you want to granola your meeting or record it, whatever tools you have,
 
 386
-00:40:12.860 --> 00:40:20.920
+00:40:12.860 --> 00:40:20.915
 then you can ask by to schedule a task, to look at the recording and start working on some of the items that you discussed.
 
 387
-00:40:20.920 --> 00:40:30.280
+00:40:20.920 --> 00:40:30.275
 See here.
 
 388
-00:40:30.280 --> 00:40:37.860
+00:40:30.280 --> 00:40:37.855
 Maybe outside of just prospecting and also doing customer notes, are there any fun personal use cases that you've been using bot for?
 
 389
-00:40:37.860 --> 00:40:39.580
+00:40:37.860 --> 00:40:39.575
 I do.
 
 390
@@ -1561,55 +1561,55 @@ I do.
 I haven't set up this bot yet, but essentially we have this Slack thread or Slack channel
 
 391
-00:40:54.140 --> 00:40:59.340
+00:40:54.140 --> 00:40:59.335
 and it's basically like book recommendations. We have like a pretty large library here at SpaceX,
 
 392
-00:40:59.340 --> 00:41:06.140
+00:40:59.340 --> 00:41:06.135
 so I was chatting with Dan, one of my colleagues, and he was giving me a bunch of book recommendations.
 
 393
-00:41:06.140 --> 00:41:10.460
+00:41:06.140 --> 00:41:10.455
 and I knew I wanted to go and order those later.
 
 394
-00:41:10.460 --> 00:41:16.500
+00:41:10.460 --> 00:41:16.495
 So I asked a bot to pull the thread and add the book to my Amazon cart.
 
 395
-00:41:16.500 --> 00:41:22.460
+00:41:16.500 --> 00:41:22.455
 So I would just log into Amazon and then it would go and put those in my cart for me.
 
 396
-00:41:22.460 --> 00:41:28.780
+00:41:22.460 --> 00:41:28.775
 Also, just really good at movie tickets. I think we heard a lot of movie tickets,
 
 397
-00:41:28.780 --> 00:41:32.640
+00:41:28.780 --> 00:41:32.635
 successes online, restaurant or reservations.
 
 398
-00:41:32.640 --> 00:41:40.480
+00:41:32.640 --> 00:41:40.475
 I think someone like ordered, like, like, was like shopping online and had it go through
 
 399
-00:41:40.480 --> 00:41:44.400
+00:41:40.480 --> 00:41:44.395
 your email inbox, and then find discount codes.
 
 400
-00:41:44.400 --> 00:41:52.840
+00:41:44.400 --> 00:41:52.835
 I also had it organize my Gmail inbox. I am a offender of like thousands of emails that are unread.
 
 401
-00:41:52.840 --> 00:41:57.560
+00:41:52.840 --> 00:41:57.555
 And I would love to be one of those like zero inbox type people, but I never could.
 
 402
-00:41:57.560 --> 00:42:03.560
+00:41:57.560 --> 00:42:03.555
 But with buy, it'll go and read all those emails. It will delete any that aren't necessary.
 
 403
-00:42:03.560 --> 00:42:07.640
+00:42:03.560 --> 00:42:07.635
 And then anything it wants to flag, it will pull up for me.
 
 404
@@ -1617,11 +1617,11 @@ And then anything it wants to flag, it will pull up for me.
 So now you can be one of those overachieving, zero inbox type people when you have bought to it for me.
 
 405
-00:42:19.560 --> 00:42:23.760
+00:42:19.560 --> 00:42:23.755
 But curious if there's any fun use cases in the chat.
 
 406
-00:42:23.760 --> 00:42:30.440
+00:42:23.760 --> 00:42:30.435
 I see a lot of people in the chat still looking
 
 407
@@ -1633,19 +1633,19 @@ through questions here. Oh, I use graph bot to find skins clinics in Seoul and n
 Going through here.
 
 409
-00:42:49.200 --> 00:42:54.320
+00:42:49.200 --> 00:42:54.315
 And then yes, on data enrichment, you can also give bot access to your data enrichment tools.
 
 410
-00:42:54.320 --> 00:43:00.520
+00:42:54.320 --> 00:43:00.515
 So if you have, I think we have a couple here at SpaceX, but you can give it access.
 
 411
-00:43:00.520 --> 00:43:06.760
+00:43:00.520 --> 00:43:06.755
 It can also go and create Salesforce contacts for you. So if it's doing research online
 
 412
-00:43:06.760 --> 00:43:15.480
+00:43:06.760 --> 00:43:15.475
 and you want to add maybe these contacts that they found online, you can just have bot
 
 413
@@ -1653,19 +1653,19 @@ and you want to add maybe these contacts that they found online, you can just ha
 go and create these in Salesforce or just create that as a step to your skill.
 
 414
-00:43:20.360 --> 00:43:27.600
+00:43:20.360 --> 00:43:27.595
 So after this, or after this runs, I could before my emails just be like,
 
 415
-00:43:27.600 --> 00:43:37.080
+00:43:27.600 --> 00:43:37.075
 hey, before you drop the emails, could you make sure these
 
 416
-00:43:37.080 --> 00:43:44.580
+00:43:37.080 --> 00:43:44.575
 contacts are in Salesforce? I'm not going to push that because
 
 417
-00:43:44.580 --> 00:43:53.180
+00:43:44.580 --> 00:43:53.175
 these are fake contacts. But um, but it would push all of these candle like analytics and silver by media, all these contacts up
 
 418
@@ -1673,31 +1673,31 @@ these are fake contacts. But um, but it would push all of these candle like anal
 to my salesforce.
 
 419
-00:43:57.600 --> 00:44:01.640
+00:43:57.600 --> 00:44:01.635
 I think there's also been a lot of questions or concerns, Krista, around like token spend.
 
 420
-00:44:01.640 --> 00:44:09.560
+00:44:01.640 --> 00:44:09.555
 How do you think about like maybe how you set up a routine? Maybe every six hours versus 15 minutes, what are the trade-offs?
 
 421
-00:44:09.560 --> 00:44:18.160
+00:44:09.560 --> 00:44:18.155
 How do you think about that? Yeah, I think a lot of people are big fans of routines, but I was never somebody that has a ton of automations.
 
 422
-00:44:18.160 --> 00:44:22.320
+00:44:18.160 --> 00:44:22.315
 I felt like the more times I had an automation run, they were just noisier.
 
 423
-00:44:22.320 --> 00:44:28.980
+00:44:22.320 --> 00:44:28.975
 And then I just didn't check the bots at all because there's just so much information to feed through.
 
 424
-00:44:28.980 --> 00:44:34.980
+00:44:28.980 --> 00:44:34.975
 I think the only routines I have set up are the Chief of Staff ones.
 
 425
-00:44:34.980 --> 00:44:42.920
+00:44:34.980 --> 00:44:42.915
 So it will go through my inbox the start of the day, and then I'll have it run one at night.
 
 426
@@ -1705,7 +1705,7 @@ So it will go through my inbox the start of the day, and then I'll have it run o
 And then I will have like a few for a meeting prep,
 
 427
-00:44:48.140 --> 00:44:52.900
+00:44:48.140 --> 00:44:52.895
 but I try to keep it as like critical as necessary.
 
 428
@@ -1713,83 +1713,83 @@ but I try to keep it as like critical as necessary.
 I think the one that I really like is the media.
 
 429
-00:44:59.700 --> 00:45:07.960
+00:44:59.700 --> 00:45:07.955
 It's like weekly account content rundown because that will just keep me up to speed on all of my accounts.
 
 430
-00:45:07.960 --> 00:45:13.820
+00:45:07.960 --> 00:45:13.815
 So one thing you can do is you can ask Rockbot to take a look at your token spend
 
 431
-00:45:13.820 --> 00:45:20.660
+00:45:13.820 --> 00:45:20.655
 and see how you can maybe reduce the amount of times that you run a routine, for example.
 
 432
-00:45:20.660 --> 00:45:25.620
+00:45:20.660 --> 00:45:25.615
 Because sometimes if you're checking every 15 minutes and it's like running hundreds of times a day.
 
 433
-00:45:25.620 --> 00:45:30.460
+00:45:25.620 --> 00:45:30.455
 And realistically, like I can only consume so much.
 
 434
-00:45:30.460 --> 00:45:37.020
+00:45:30.460 --> 00:45:37.015
 So maybe I'm kind of the bottleneck on this, but I just like to keep it as necessary.
 
 435
-00:45:37.020 --> 00:45:43.340
+00:45:37.020 --> 00:45:43.335
 I've even like moved, I think I had my Gmail inbox like scanned every like 15 or 30 minutes.
 
 436
-00:45:43.340 --> 00:45:50.060
+00:45:43.340 --> 00:45:50.055
 I scaled that down to twice a day. So I definitely think the more that you kind of
 
 437
-00:45:50.060 --> 00:45:56.740
+00:45:50.060 --> 00:45:56.735
 work with Grokbot, you kind of find your preferences. but I found like too many routines, like a little bit too noisy for me.
 
 438
-00:45:56.740 --> 00:46:01.600
+00:45:56.740 --> 00:46:01.595
 And obviously it just increases a token spend. Definitely.
 
 439
-00:46:01.600 --> 00:46:08.160
+00:46:01.600 --> 00:46:08.155
 And one thing I will plus one too is the specific bot that will scan through kind of all of your other bots work
 
 440
-00:46:08.160 --> 00:46:16.360
+00:46:08.160 --> 00:46:16.355
 and suggest different cut downs or ways to reduce on certain spend, whether that's by frequency or less tool calls, et cetera.
 
 441
-00:46:16.360 --> 00:46:21.680
+00:46:16.360 --> 00:46:21.675
 So I definitely recommend sending up something like that and have it maybe run, you know, daily in the morning just once
 
 442
-00:46:21.680 --> 00:46:28.280
+00:46:21.680 --> 00:46:28.275
 or kind of like a weekly routine for folks out there. Also, if you want to find more token spend, I think Bennett mentioned this,
 
 443
-00:46:28.280 --> 00:46:33.560
+00:46:28.280 --> 00:46:33.555
 but you can actually have Groffbot scan your inbox and cancel like unused subscriptions.
 
 444
-00:46:33.560 --> 00:46:37.800
+00:46:33.560 --> 00:46:37.795
 I definitely found a lot that I didn't realize I was paying for.
 
 445
-00:46:37.800 --> 00:46:45.240
+00:46:37.800 --> 00:46:45.235
 So if you need some more tokens to spend and you want to run a few routines, I've heard a lot of people asking Groffbot
 
 446
-00:46:45.240 --> 00:46:52.600
+00:46:45.240 --> 00:46:52.595
 to find ways for them to save money. I also have a lot of friends, you know, who work in budgeting and things like that.
 
 447
-00:46:52.600 --> 00:47:00.000
+00:46:52.600 --> 00:46:59.995
 So they will have a graph bot that are managed their spend. So you can create an agent that will kind of notify you
 
 448
-00:47:00.000 --> 00:47:05.320
+00:47:00.000 --> 00:47:05.315
 what bots are running the most spend or what routines where you could cut down.
 
 449
@@ -1801,23 +1801,23 @@ And then you could have a bot try to find you some savings elsewhere too.
 See some questions in the chat.
 
 451
-00:47:19.200 --> 00:47:24.400
+00:47:19.200 --> 00:47:24.395
 Maybe a good question here is, what are some of the most powerful things you've seen Groffbot
 
 452
-00:47:24.400 --> 00:47:28.080
+00:47:24.400 --> 00:47:28.075
 do for people, other people, maybe who we work with at SpaceX?
 
 453
-00:47:28.080 --> 00:47:34.680
+00:47:28.080 --> 00:47:34.675
 Yeah, I mean, I think that something is interesting is, you know, obviously we use Groffbot for
 
 454
-00:47:34.680 --> 00:47:40.840
+00:47:34.680 --> 00:47:40.835
 work a lot, but I have, you know, a lot of family friends that are using Groffbot to
 
 455
-00:47:40.840 --> 00:47:47.240
+00:47:40.840 --> 00:47:47.235
 manage their personal life. So maybe their mom, and she like created a Groffbot essentially
 
 456
@@ -1829,43 +1829,43 @@ for managing her children's schedule, make sure they're making time for family,
 scheduling soccer practices, making sure there's somebody picking them up.
 
 458
-00:48:01.360 --> 00:48:09.520
+00:48:01.360 --> 00:48:09.515
 I have people that it manages their entire home, even see it managing robot vacuums with Matic.
 
 459
-00:48:09.520 --> 00:48:14.520
+00:48:09.520 --> 00:48:14.515
 So I think it's cool that it's not just for
 
 460
-00:48:14.520 --> 00:48:21.160
+00:48:14.520 --> 00:48:21.155
 what you do at work, but it can also just help you manage your personal life.
 
 461
-00:48:21.160 --> 00:48:26.560
+00:48:21.160 --> 00:48:26.555
 A lot of small businesses run on Grokbot, which is great.
 
 462
-00:48:26.560 --> 00:48:34.140
+00:48:26.560 --> 00:48:34.135
 I think even somebody at SpaceX has a family business that his dad runs Grokbot for his family business.
 
 463
-00:48:34.140 --> 00:48:38.640
+00:48:34.140 --> 00:48:38.635
 So it's been cool to see the amount of reach Grokbot has had.
 
 464
-00:48:38.640 --> 00:48:45.760
+00:48:38.640 --> 00:48:45.755
 And I feel like we've been not gatekeeping, but a lot of things were so powerful in tools
 
 465
-00:48:45.760 --> 00:48:55.860
+00:48:45.760 --> 00:48:55.855
 like Cursor and Grokbuild, but it just wasn't accessible for day-to-day people and even
 
 466
-00:48:55.860 --> 00:48:56.860
+00:48:55.860 --> 00:48:56.855
 my role.
 
 467
-00:48:56.860 --> 00:49:05.060
+00:48:56.860 --> 00:49:05.055
 So I think that it's unlocked a lot of really powerful use cases and is able to reduce
 
 468
@@ -1873,35 +1873,35 @@ So I think that it's unlocked a lot of really powerful use cases and is able to 
 mental load of maybe your personal life or making time with family, scheduling events.
 
 469
-00:49:13.860 --> 00:49:19.780
+00:49:13.860 --> 00:49:19.775
 I use it to help me manage my thing. Definitely. Yeah, I think something as I've
 
 470
-00:49:19.780 --> 00:49:24.100
+00:49:19.780 --> 00:49:24.095
 been explaining Crock-Pot's capabilities to friends, families, other of our colleagues,
 
 471
-00:49:24.100 --> 00:49:29.540
+00:49:24.100 --> 00:49:29.535
 maybe who haven't tried it yet, is just any curiosity, anything you really have been
 
 472
-00:49:29.540 --> 00:49:36.860
+00:49:29.540 --> 00:49:36.855
 and thinking about trying to get rid of or automate and or see if you were trying to tackle as a weekend project.
 
 473
-00:49:36.860 --> 00:49:41.940
+00:49:36.860 --> 00:49:41.935
 I think just honestly asking Crockpot to give it a try and see how far you get.
 
 474
-00:49:41.940 --> 00:49:45.220
+00:49:41.940 --> 00:49:45.215
 It's honestly quite powerful and you might be surprised.
 
 475
-00:49:45.220 --> 00:49:50.060
+00:49:45.220 --> 00:49:50.055
 And then from maybe my own like wow moment, I actually really love the teacher task feature.
 
 476
-00:49:50.060 --> 00:49:55.660
+00:49:50.060 --> 00:49:55.655
 I think I'm somebody who is a bit lazier on the prompting and so having the agent or the
 
 477
@@ -1913,19 +1913,19 @@ bot being able to understand what I'm doing, how I do it in my specific style th
 and what maybe resources when I'm researching to kind of pay attention to more than others.
 
 479
-00:50:06.460 --> 00:50:11.260
+00:50:06.460 --> 00:50:11.255
 To me that has like almost been just as useful. And I almost think of it as, you know, showing
 
 480
-00:50:11.260 --> 00:50:15.740
+00:50:11.260 --> 00:50:15.735
 bot if it was a new colleague showing up on day one to work with us, almost like having them pull
 
 481
-00:50:15.740 --> 00:50:20.780
+00:50:15.740 --> 00:50:20.775
 up a chair, just basically watch me and watch how I work. I feel like that's the best way to think
 
 482
-00:50:20.780 --> 00:50:26.300
+00:50:20.780 --> 00:50:26.295
 about how to use also something like teacher task and kind of get that wow moment also faster.
 
 483
@@ -1933,27 +1933,27 @@ about how to use also something like teacher task and kind of get that wow momen
 Yeah, I'm definitely a visual learner too. So when I was onboarding at cursor now SpaceX,
 
 484
-00:50:33.900 --> 00:50:37.820
+00:50:33.900 --> 00:50:37.815
 I'm the type of person that would need to be shown a task a couple times before I felt
 
 485
-00:50:37.820 --> 00:50:44.140
+00:50:37.820 --> 00:50:44.135
 comfortable doing it on my own. So it's also been cool to see how we onboard new colleagues with
 
 486
-00:50:44.140 --> 00:50:52.540
+00:50:44.140 --> 00:50:52.535
 Grothbot, something we say internally is if you have a question, you can ask Grothbot, and it'll find the answer for you.
 
 487
-00:50:52.540 --> 00:50:57.540
+00:50:52.540 --> 00:50:57.535
 But I also found a lot of cool use cases that people have been shouting out.
 
 488
-00:50:57.540 --> 00:51:04.780
+00:50:57.540 --> 00:51:04.775
 Someone has it give them six dinner ideas of the recipes, and it sends it to his and his wife's email.
 
 489
-00:51:04.780 --> 00:51:10.820
+00:51:04.780 --> 00:51:10.815
 And that goes to the grocery store near us with delivery and chooses the cheapest cart based on what they chose.
 
 490
@@ -1961,51 +1961,51 @@ And that goes to the grocery store near us with delivery and chooses the cheapes
 There's a homeschool grading assistant.
 
 491
-00:51:16.660 --> 00:51:23.460
+00:51:16.660 --> 00:51:23.455
 Let's see. And then somebody created a full year curriculum for starting and running a small business for me
 
 492
-00:51:23.460 --> 00:51:31.940
+00:51:23.460 --> 00:51:31.935
 to grow through my teens. Amazing. Yeah, so lots of really cool use cases. As Vincent said,
 
 493
-00:51:31.940 --> 00:51:37.060
+00:51:31.940 --> 00:51:37.055
 I think the first, just to kind of round this out, the first time you use GrokBot,
 
 494
-00:51:37.060 --> 00:51:43.300
+00:51:37.060 --> 00:51:43.295
 I would onboard it like a colleague. As I mentioned, the biggest thing that bots or
 
 495
-00:51:43.300 --> 00:51:48.660
+00:51:43.300 --> 00:51:48.655
 agents complain about is it doesn't have the tools that they need and it hasn't been taught
 
 496
-00:51:48.660 --> 00:51:55.860
+00:51:48.660 --> 00:51:55.855
 how you want to do something. So sometimes rather than prompting and thinking the bot will just know
 
 497
-00:51:55.860 --> 00:52:02.580
+00:51:55.860 --> 00:52:02.575
 how you prefer to get something done, you can take over the computer and teach it the skill
 
 498
-00:52:02.580 --> 00:52:09.220
+00:52:02.580 --> 00:52:09.215
 like a colleague and unlike myself it'll remember how to do it the first time, which is great. And
 
 499
-00:52:09.220 --> 00:52:16.740
+00:52:09.220 --> 00:52:16.735
 it gets better over time. So I also have these skills that I use. So I would give the bots
 
 500
-00:52:16.740 --> 00:52:23.540
+00:52:16.740 --> 00:52:23.535
 feedback. Some people are pretty like, they have like full out like they have their chief of staff
 
 501
-00:52:23.540 --> 00:52:28.020
+00:52:23.540 --> 00:52:28.015
 and they tell the chief of staff to be like the manager of the other agents and give the other
 
 502
-00:52:28.020 --> 00:52:34.100
+00:52:28.020 --> 00:52:34.095
 agents feedback. But I just kind of give the bot feedback whenever I don't like the writing style.
 
 503
@@ -2017,7 +2017,7 @@ I try to update that as a preference and tell the bot, be like, hey, no mdashes 
 or no smoking gun, things like that, but it'll remember your preferences over time. So
 
 505
-00:52:48.740 --> 00:52:55.380
+00:52:48.740 --> 00:52:55.375
 if you use Grothbot this week, Grothbot is going to be the worst that it will ever be. One,
 
 506

@@ -1,35 +1,35 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:06.280
+00:00:00.000 --> 00:00:06.275
 Some really good content to share with you today, how you can get the most out of your AI agents.
 
 2
-00:00:06.280 --> 00:00:13.740
+00:00:06.280 --> 00:00:13.735
 So we're gonna kick it off. And then, one of the things that you're gonna find with AI agents is they're non-deterministic.
 
 3
-00:00:13.740 --> 00:00:20.400
+00:00:13.740 --> 00:00:20.395
 So, you put the same prompt in, you get slightly different results out, maybe not exactly what you're hoping for.
 
 4
-00:00:20.400 --> 00:00:28.400
+00:00:20.400 --> 00:00:28.395
 And then you go through this iterative process of refining it so that it kind of matches what you're expecting from the onset.
 
 5
-00:00:28.400 --> 00:00:34.520
+00:00:28.400 --> 00:00:34.515
 So being able to make these customizations to your rules, your skills, your hooks and your MCP servers,
 
 6
-00:00:34.520 --> 00:00:39.840
+00:00:34.520 --> 00:00:39.835
 it can really just guarantee you that you're going to get kind of exactly what you expect.
 
 7
-00:00:39.840 --> 00:00:43.700
+00:00:39.840 --> 00:00:43.695
 And you can apply that kind of systematically across your organization.
 
 8
-00:00:43.700 --> 00:00:48.280
+00:00:43.700 --> 00:00:48.275
 And this is really going to help to make sure that, everybody's code is up to the same standard
 
 9
@@ -37,35 +37,35 @@ And this is really going to help to make sure that, everybody's code is up to th
 and that you can actually one-shot a lot quicker to the end product.
 
 10
-00:00:54.320 --> 00:01:02.740
+00:00:54.320 --> 00:01:02.735
 So yeah, on the agenda today, we're going to cover rules. So you can think of those as like the things that you want your agent to abide by.
 
 11
-00:01:02.740 --> 00:01:08.580
+00:01:02.740 --> 00:01:08.575
 Skills are things that the agent can pull in and use to complete tasks.
 
 12
-00:01:08.580 --> 00:01:16.540
+00:01:08.580 --> 00:01:16.535
 Hooks are gonna be useful if you want to apply, you know, lifecycle hooks to file edits, to MCP servers.
 
 13
-00:01:16.540 --> 00:01:21.820
+00:01:16.540 --> 00:01:21.815
 So anything that you want to attach to as it's happening, you can do that as well.
 
 14
-00:01:21.820 --> 00:01:29.560
+00:01:21.820 --> 00:01:29.555
 And then MCP servers, we'll go into that a bit as well. and how those can really level up your agent and enable your agent to have access
 
 15
-00:01:29.560 --> 00:01:33.940
+00:01:29.560 --> 00:01:33.935
 to the sorts of things that a typical employee will have access to.
 
 16
-00:01:33.940 --> 00:01:39.820
+00:01:33.940 --> 00:01:39.815
 Then we're gonna do a live build, have a little to-do app that I'm gonna walk through and show you the rules, the hooks,
 
 17
-00:01:39.820 --> 00:01:44.820
+00:01:39.820 --> 00:01:44.815
 the skills that have added to that and show you how it can actually produce the end product.
 
 18
@@ -73,23 +73,23 @@ the skills that have added to that and show you how it can actually produce the 
 And then we'll have a Q&A for the last 20 minutes or so.
 
 19
-00:01:49.760 --> 00:01:56.140
+00:01:49.760 --> 00:01:56.135
 Awesome, so this is the to-do app we're gonna build. And I ran through this previously to screenshot.
 
 20
-00:01:56.140 --> 00:02:02.700
+00:01:56.140 --> 00:02:02.695
 Hopefully we'll get something similar the next time based on all the different rules and skills that we've added.
 
 21
-00:02:02.700 --> 00:02:06.220
+00:02:02.700 --> 00:02:06.215
 And it's gonna be based on a Sveltekit.
 
 22
-00:02:06.220 --> 00:02:14.180
+00:02:06.220 --> 00:02:14.175
 So, as my preference as a user, I wanna use Sveltekit as my default UI framework and backend framework.
 
 23
-00:02:14.180 --> 00:02:19.300
+00:02:14.180 --> 00:02:19.295
 You might have a different preference, but this allows every prompt that I send, every app that I build,
 
 24
@@ -97,19 +97,19 @@ You might have a different preference, but this allows every prompt that I send,
 but I don't have to repeat myself when I do that.
 
 25
-00:02:24.060 --> 00:02:32.660
+00:02:24.060 --> 00:02:32.655
 Awesome, so the first thing I wanted to talk about is actually the different levels of where these skills and rules can actually apply.
 
 26
-00:02:32.660 --> 00:02:36.500
+00:02:32.660 --> 00:02:36.495
 So you've got team level, these are typically set by your admin.
 
 27
-00:02:36.500 --> 00:02:43.300
+00:02:36.500 --> 00:02:43.295
 These might cover things like security, best practices, and do not do certain things, right?
 
 28
-00:02:43.300 --> 00:02:48.900
+00:02:43.300 --> 00:02:48.895
 So you might have a rule that says, hey, never kube CTL into a production pod, right?
 
 29
@@ -125,47 +125,47 @@ Then you have project level. So you can think of these rules living inside your 
 And these are going to be in the doc cursor folder, and you're able to use this to enforce a repository level rules.
 
 32
-00:03:06.220 --> 00:03:09.900
+00:03:06.220 --> 00:03:09.895
 And then user rules, these are your own kind of user preference rules.
 
 33
-00:03:09.900 --> 00:03:14.420
+00:03:09.900 --> 00:03:14.415
 So if you have specific things that are, you know, unique to you, how you like to
 
 34
-00:03:14.420 --> 00:03:21.620
+00:03:14.420 --> 00:03:21.615
 work with it, maybe the tone of the actual agent, and keep things terse, to the point,
 
 35
-00:03:21.620 --> 00:03:26.740
+00:03:21.620 --> 00:03:26.735
 and how you want the code to be written. You can even enforce things like how many lines
 
 36
-00:03:26.740 --> 00:03:32.660
+00:03:26.740 --> 00:03:32.655
 per file you might want to have, or different stylistic choices.
 
 37
-00:03:32.660 --> 00:03:39.660
+00:03:32.660 --> 00:03:39.655
 Awesome. So yeah, jumping into rules. This is going to be something that the agent always
 
 38
-00:03:39.660 --> 00:03:43.860
+00:03:39.660 --> 00:03:43.855
 has in context whenever it starts a new prompt.
 
 39
-00:03:43.860 --> 00:03:48.260
+00:03:43.860 --> 00:03:48.255
 So it's going to have all your conventions on every prompt in context.
 
 40
-00:03:48.260 --> 00:03:55.020
+00:03:48.260 --> 00:03:55.015
 You want to keep these rules as concise and short as possible since there is an overhead of adding them there.
 
 41
-00:03:55.020 --> 00:04:03.140
+00:03:55.020 --> 00:04:03.135
 So these typically want to be the kind of mandatory things that you want to make sure is followed on all prompts.
 
 42
-00:04:03.140 --> 00:04:10.840
+00:04:03.140 --> 00:04:10.835
 A good rule that I have is don't delete my code base. don't run any orm-rfs on the code base.
 
 43
@@ -173,19 +173,19 @@ A good rule that I have is don't delete my code base. don't run any orm-rfs on t
 Talk to me before you actually go off and do those. Agents have gotten pretty good at not deleting your code base nowadays.
 
 44
-00:04:19.700 --> 00:04:25.880
+00:04:19.700 --> 00:04:25.875
 Yeah, so start with the basics, right? Try to make sure that the model
 
 45
-00:04:25.880 --> 00:04:32.720
+00:04:25.880 --> 00:04:32.715
 is actually using those rules correctly, right? So if you add a rule and it's still not following it, that means you need to go back
 
 46
-00:04:32.720 --> 00:04:37.600
+00:04:32.720 --> 00:04:37.595
 and actually iterate on the rule. And the agent is very good at writing its own rules.
 
 47
-00:04:37.600 --> 00:04:45.160
+00:04:37.600 --> 00:04:45.155
 So if you ever want to tell your agent, hey, write me a rule so that this doesn't happen again, make it short and concise.
 
 48
@@ -193,39 +193,39 @@ So if you ever want to tell your agent, hey, write me a rule so that this doesn'
 And that can often have a better result than if you try to hand roll it yourself.
 
 49
-00:04:52.640 --> 00:04:57.280
+00:04:52.640 --> 00:04:57.275
 So in the skills, I have a few skills in the repository.
 
 50
-00:04:57.280 --> 00:05:04.540
+00:04:57.280 --> 00:05:04.535
 And I think Baptiste shared that in the chat as well. And so there's an open source repo with all the rules, skills, and hooks in there.
 
 51
-00:05:04.540 --> 00:05:13.540
+00:05:04.540 --> 00:05:13.535
 And in there you'll see some front-end rules, right? So these rules are gonna be, or sorry, skills are gonna be pulled in on demand
 
 52
-00:05:13.540 --> 00:05:19.320
+00:05:13.540 --> 00:05:19.315
 as the agent thinks that it should use them, right? So if you're asking it to do something on the front-end,
 
 53
-00:05:19.320 --> 00:05:25.620
+00:05:19.320 --> 00:05:25.615
 it'll pull in the front-end rules. If you're asking it something on the back-end about the API, I might pull in those API rules as well.
 
 54
-00:05:25.620 --> 00:05:31.060
+00:05:25.620 --> 00:05:31.055
 And so you can think of these as building blocks to get you from kind of zero
 
 55
-00:05:31.060 --> 00:05:34.860
+00:05:31.060 --> 00:05:34.855
 to exactly where you want to be as fast as possible.
 
 56
-00:05:34.860 --> 00:05:42.020
+00:05:34.860 --> 00:05:42.015
 And these are portable across all the different CRISTR IDE, Rockville CLI, Cloud Code and codec.
 
 57
-00:05:42.020 --> 00:05:47.080
+00:05:42.020 --> 00:05:47.075
 So you can pull those in from different coding agents as well.
 
 58
@@ -233,83 +233,83 @@ So you can pull those in from different coding agents as well.
 And then you can create a new skill using the Create Skill.
 
 59
-00:05:54.780 --> 00:05:59.540
+00:05:54.780 --> 00:05:59.535
 Awesome. So what is the difference between rules and skills?
 
 60
-00:05:59.540 --> 00:06:03.980
+00:05:59.540 --> 00:06:03.975
 You can think of skills as being pulled in on demand, only when relevant, right?
 
 61
-00:06:03.980 --> 00:06:12.740
+00:06:03.980 --> 00:06:12.735
 So they're not polluting your context at all times. You can have a large number of skills and they won't all be in context at any given time.
 
 62
-00:06:12.740 --> 00:06:19.220
+00:06:12.740 --> 00:06:19.215
 But you do wanna avoid kind of adding too many skills, right? So if you have a skill that maybe is very rarely used
 
 63
-00:06:19.220 --> 00:06:25.040
+00:06:19.220 --> 00:06:25.035
 and you add that to your repository, you may inadvertently pull in that skill when it's not needed.
 
 64
-00:06:25.040 --> 00:06:31.280
+00:06:25.040 --> 00:06:31.275
 So, you know, don't be too liberal with your skills And then keep your, you're real short and lean, right?
 
 65
-00:06:31.280 --> 00:06:37.040
+00:06:31.280 --> 00:06:37.035
 Keep your skills nice and verbose. It's great skills, typically explain to the AI agent,
 
 66
-00:06:37.040 --> 00:06:43.260
+00:06:37.040 --> 00:06:43.255
 everything that it needs to know to complete the task, right? And so you want to make sure that it has, you know,
 
 67
-00:06:43.260 --> 00:06:50.580
+00:06:43.260 --> 00:06:50.575
 working examples of the things that you want it to do. So if it's a coding skill and you want to add, say, the Grok API to your application,
 
 68
-00:06:50.580 --> 00:06:54.700
+00:06:50.580 --> 00:06:54.695
 you might want to give it a link to the, the Grok API documentation.
 
 69
-00:06:54.700 --> 00:07:02.500
+00:06:54.700 --> 00:07:02.495
 And those are all markdown files. so you can easily add them to your skill without having to reproduce a lot of the code inside your skill.
 
 70
-00:07:02.500 --> 00:07:08.340
+00:07:02.500 --> 00:07:08.335
 And rules are always on. And skills the agent decides.
 
 71
-00:07:08.340 --> 00:07:16.860
+00:07:08.340 --> 00:07:16.855
 Awesome. So hooks are an interesting area that I think not a lot of developers have adopted yet.
 
 72
-00:07:16.860 --> 00:07:20.900
+00:07:16.860 --> 00:07:20.895
 But they're very powerful. So these allow you to run things on lifecycle hooks.
 
 73
-00:07:20.900 --> 00:07:28.300
+00:07:20.900 --> 00:07:28.295
 So every time a file is edited, you might want to run a prettier on that file so that you're not running loads of prettiers
 
 74
-00:07:28.300 --> 00:07:35.660
+00:07:28.300 --> 00:07:35.655
 at the end of your PR and your CI breaks. So you can hook those into all the different lifecycle events.
 
 75
-00:07:35.660 --> 00:07:40.780
+00:07:35.660 --> 00:07:40.775
 And these are documented on the cursor website. And you can also enforce security standards.
 
 76
-00:07:40.780 --> 00:07:49.580
+00:07:40.780 --> 00:07:49.575
 So these might be things like blocking secrets, forcing formatting, running NPM audit on all of your packages.
 
 77
-00:07:49.580 --> 00:07:55.700
+00:07:49.580 --> 00:07:55.695
 These are going to protect you and shift left the burden of these review cycles.
 
 78
-00:07:55.700 --> 00:08:01.460
+00:07:55.700 --> 00:08:01.455
 So that when you do open your pull request, you're not getting flagged by a bug box saying, hey, you have an issue here.
 
 79
@@ -317,59 +317,59 @@ So that when you do open your pull request, you're not getting flagged by a bug 
 You need to pass a CI there. So this will just get you from zero to the finishing line in a much quicker way.
 
 80
-00:08:10.660 --> 00:08:15.460
+00:08:10.660 --> 00:08:15.455
 Yeah, and then the last thing here is MCP servers. These are really going to level up your agent.
 
 81
-00:08:15.460 --> 00:08:23.340
+00:08:15.460 --> 00:08:23.335
 And having access to Gitl allows you to review your PR comments directly in the cursor ID
 
 82
-00:08:23.340 --> 00:08:31.820
+00:08:23.340 --> 00:08:31.815
 or in our agent interface. So being able to action PR comments, maybe from a bug bot review,
 
 83
-00:08:31.820 --> 00:08:39.940
+00:08:31.820 --> 00:08:39.935
 and being able to automatically apply those fixes, and it really shortens the lifecycle of the development time.
 
 84
-00:08:39.940 --> 00:08:45.740
+00:08:39.940 --> 00:08:45.735
 You can also connect it to your ticketing systems. One of the biggest benefits I've actually found
 
 85
-00:08:45.740 --> 00:08:52.500
+00:08:45.740 --> 00:08:52.495
 from MCP servers is connecting them to observability, things like Grafana and Sentry,
 
 86
-00:08:52.500 --> 00:08:58.940
+00:08:52.500 --> 00:08:58.935
 and being able to diagnose issues when they come in. So if you get a request ID from a customer,
 
 87
-00:08:58.940 --> 00:09:04.680
+00:08:58.940 --> 00:09:04.675
 understand, hey, you know, I noticed an issue here, if your agent has access to all of those logs
 
 88
-00:09:04.680 --> 00:09:10.020
+00:09:04.680 --> 00:09:10.015
 and all of the things that it needs to debug the issue, and it's actually gonna be very fast and very effective
 
 89
-00:09:10.020 --> 00:09:16.620
+00:09:10.020 --> 00:09:16.615
 of actually root causing that issue. And because it has access to the code base, you can actually find where the bug is.
 
 90
-00:09:16.620 --> 00:09:24.320
+00:09:16.620 --> 00:09:24.315
 So, you know, giving your agent access to everything that you as a developer needs to do your job is really gonna level up the agent.
 
 91
-00:09:24.320 --> 00:09:28.900
+00:09:24.320 --> 00:09:28.895
 And it becomes almost like a, you know, a secondary part of you, right?
 
 92
-00:09:28.900 --> 00:09:34.780
+00:09:28.900 --> 00:09:34.775
 So it's your go-to way to get things done. And there's lots of other MCP servers out there.
 
 93
-00:09:34.780 --> 00:09:38.980
+00:09:34.780 --> 00:09:38.975
 You know, there's probably seven, 8,000 MCP servers that you could add.
 
 94
@@ -381,19 +381,19 @@ But I really recommend thinking about, you know, what do you use today that help
 You can see some of the MCP servers here that are available.
 
 96
-00:09:54.400 --> 00:09:58.380
+00:09:54.400 --> 00:09:58.375
 Some of them are very easy to connect, right?
 
 97
-00:09:58.380 --> 00:10:04.820
+00:09:58.380 --> 00:10:04.815
 So if you wanna connect Slack, for instance, you can just do OAuth and you're able to automatically hook that in.
 
 98
-00:10:04.820 --> 00:10:08.540
+00:10:04.820 --> 00:10:08.535
 So you might wanna ask a Slack URL to an agent and say,
 
 99
-00:10:08.540 --> 00:10:14.540
+00:10:08.540 --> 00:10:14.535
 hey, can you fix this bug that was reported in Slack? If you have a cursor bot in Slack or Teams,
 
 100
@@ -405,15 +405,15 @@ and you can act the cursor bot and ask it to do the fix. So as you start to shif
 connectivity and intelligence, it really just frees you up to focus on the main topics.
 
 102
-00:10:31.740 --> 00:10:37.020
+00:10:31.740 --> 00:10:37.015
 All right. So yeah, four main things to keep in mind and kind of big takeaways is rules are going
 
 103
-00:10:37.020 --> 00:10:44.140
+00:10:37.020 --> 00:10:44.135
 going to be things that the agent always knows. Skills are going to help it do things that maybe it hasn't done before.
 
 104
-00:10:44.140 --> 00:10:49.180
+00:10:44.140 --> 00:10:49.175
 MCP is going to give it access to all the data that it needs. And the hooks are going to be things that are always
 
 105
@@ -425,75 +425,75 @@ run and protect you and your agent.
 Awesome. So I'm going to jump into a demo. Before I do that, Alec, any questions?
 
 107
-00:11:00.860 --> 00:11:05.460
+00:11:00.860 --> 00:11:05.455
 No, no primary themes just yet. I think you're going to keep going. Awesome.
 
 108
-00:11:05.460 --> 00:11:09.220
+00:11:05.460 --> 00:11:09.215
 Yeah, so this is the repository that we have here.
 
 109
-00:11:09.220 --> 00:11:13.940
+00:11:09.220 --> 00:11:13.935
 This has all the rules, hooks, and skills preloaded.
 
 110
-00:11:13.940 --> 00:11:19.140
+00:11:13.940 --> 00:11:19.135
 I've also connected some of my MCP servers through the cursor admin.
 
 111
-00:11:19.140 --> 00:11:24.060
+00:11:19.140 --> 00:11:24.055
 So I have this connected to GitHub as well. So there's team level shared settings,
 
 112
-00:11:24.060 --> 00:11:28.380
+00:11:24.060 --> 00:11:28.375
 and then there's project level settings in the repo as well.
 
 113
-00:11:28.380 --> 00:11:34.180
+00:11:28.380 --> 00:11:34.175
 You can see here a few of the different things that are hooked up. So I've got a couple of rules around Svelkit.
 
 114
-00:11:34.180 --> 00:11:41.940
+00:11:34.180 --> 00:11:41.935
 I want to make sure that I'm using the latest version. Sometimes AI models, they have things in their pre-training data
 
 115
-00:11:41.940 --> 00:11:45.980
+00:11:41.940 --> 00:11:45.975
 that are slightly out of date, and it might default to a slightly older version.
 
 116
-00:11:45.980 --> 00:11:49.540
+00:11:45.980 --> 00:11:49.535
 So it's always good to pull the latest version.
 
 117
-00:11:49.540 --> 00:11:53.740
+00:11:49.540 --> 00:11:53.735
 And then how I want my testing to be done, I've got some UI security.
 
 118
-00:11:53.740 --> 00:11:58.660
+00:11:53.740 --> 00:11:58.655
 This is going to protect my front end from any cross-site scripting, things like that.
 
 119
-00:11:58.660 --> 00:12:05.540
+00:11:58.660 --> 00:12:05.535
 And then I've got my UI design. So I have a preference for compact minimalistic UI.
 
 120
-00:12:05.540 --> 00:12:13.300
+00:12:05.540 --> 00:12:13.295
 So rather than having a UI that's kind of very verbose and lots of kind of vibe coded-esque feeling to it,
 
 121
-00:12:13.300 --> 00:12:19.380
+00:12:13.300 --> 00:12:19.375
 I want it to be super purposeful. I also want to avoid using emojis, for instance,
 
 122
-00:12:19.380 --> 00:12:24.420
+00:12:19.380 --> 00:12:24.415
 and default to using font icons, which is pretty commenting that you see.
 
 123
-00:12:24.420 --> 00:12:28.860
+00:12:24.420 --> 00:12:28.855
 Then we have API security as well. And then the manual pure checklists.
 
 124
-00:12:28.860 --> 00:12:36.680
+00:12:28.860 --> 00:12:36.675
 You can use that just by adding the manual peer checklist and the bot will actually go off and review everything that you've done.
 
 125
@@ -501,23 +501,23 @@ You can use that just by adding the manual peer checklist and the bot will actua
 I always like to be the first one to review a PR before I submit it.
 
 126
-00:12:41.800 --> 00:12:49.760
+00:12:41.800 --> 00:12:49.755
 And then on the skills side, we have a add cursor skill. So this is gonna add a new skill to, or sorry, add cursor rule skill.
 
 127
-00:12:49.760 --> 00:12:53.720
+00:12:49.760 --> 00:12:53.715
 So it's gonna add a new rule to my repository.
 
 128
-00:12:53.720 --> 00:12:57.400
+00:12:53.720 --> 00:12:57.395
 We've got some front-end skills. And you can see those over here.
 
 129
-00:12:57.400 --> 00:13:01.160
+00:12:57.400 --> 00:13:01.155
 quite a few of them so I didn't list them all out. And this is just going to help me with like,
 
 130
-00:13:01.160 --> 00:13:06.760
+00:13:01.160 --> 00:13:06.755
 you know, component guidelines, layout, testing, state management. And one of the really cool
 
 131
@@ -525,11 +525,11 @@ you know, component guidelines, layout, testing, state management. And one of th
 things actually about testing is there's a built-in browser within the cursor ID that allows you to
 
 132
-00:13:15.640 --> 00:13:21.160
+00:13:15.640 --> 00:13:21.155
 actually test your application completely hands-free. And this is a game changer really when
 
 133
-00:13:21.160 --> 00:13:25.800
+00:13:21.160 --> 00:13:25.795
 you're developing because a lot of the time the human in the loop is the one that goes off on tests.
 
 134
@@ -541,179 +541,179 @@ And with this, this allows you to actually do that end-to-end validation right i
 And then we've got some hooks. And these are kind of toy hooks that I added. So, you know,
 
 136
-00:13:39.800 --> 00:13:45.240
+00:13:39.800 --> 00:13:45.235
 log MCP. And you probably typically don't want to log all your MCP calls, but I just added this here
 
 137
-00:13:45.240 --> 00:13:50.920
+00:13:45.240 --> 00:13:50.915
 to show you that you can hook into those sorts of things. And you can block secrets. So each of
 
 138
-00:13:50.920 --> 00:13:57.480
+00:13:50.920 --> 00:13:57.475
 these is going to be hooked up inside the hook.json and that's going to run an sh file. So each of
 
 139
-00:13:57.480 --> 00:14:03.720
+00:13:57.480 --> 00:14:03.715
 these sh files in the hooks is going to call a Python file and those Python files will actually
 
 140
-00:14:03.720 --> 00:14:09.080
+00:14:03.720 --> 00:14:09.075
 implement the logic. So pretty powerful. You can imagine all sorts of cool things you could do with
 
 141
-00:14:09.080 --> 00:14:18.760
+00:14:09.080 --> 00:14:18.755
 hooks. And then, yeah, so jumping into the code base. Yeah, if you wanted to follow along the
 
 142
-00:14:18.760 --> 00:14:23.160
+00:14:18.760 --> 00:14:23.155
 the log, you could do that. What we're actually going to do today is we're going to give it a
 
 143
-00:14:23.160 --> 00:14:30.120
+00:14:23.160 --> 00:14:30.115
 prompt. I have a quick prompt here. It's going to build a to-do app in the app folder. I have
 
 144
-00:14:30.120 --> 00:14:38.760
+00:14:30.120 --> 00:14:38.755
 an empty app folder here. I'm going to give that to the agent. This is going to, sorry, I meant to
 
 145
-00:14:38.760 --> 00:14:46.200
+00:14:38.760 --> 00:14:46.195
 plan first. Let me redo that as planned. There we go. The plan mode is super useful. This is going
 
 146
-00:14:46.200 --> 00:14:53.400
+00:14:46.200 --> 00:14:53.395
 to help you in all of the context and answer any clarification questions. I also have some of my
 
 147
-00:14:53.400 --> 00:15:04.680
+00:14:53.400 --> 00:15:04.675
 own personal personal rules. So, within the rules. So, within here, I have some rules that I've
 
 148
-00:15:04.680 --> 00:15:10.200
+00:15:04.680 --> 00:15:10.195
 actually set. And I've been using these rules just as a personal preference for quite a long time.
 
 149
-00:15:10.200 --> 00:15:16.440
+00:15:10.200 --> 00:15:16.435
 And the idea is that I always want to track an implementation plan and a questions MD.
 
 150
-00:15:16.440 --> 00:15:21.000
+00:15:16.440 --> 00:15:20.995
 And that's based on the spec. So as I go through this plan mode, it's going to create those
 
 151
-00:15:21.000 --> 00:15:27.160
+00:15:21.000 --> 00:15:27.155
 artifacts as a user preference rather than a repo level preference. And then have a few
 
 152
-00:15:27.160 --> 00:15:32.440
+00:15:27.160 --> 00:15:32.435
 extra things, right? I want to see the progress as the agent completes some marked off. And then I
 
 153
-00:15:32.440 --> 00:15:38.760
+00:15:32.440 --> 00:15:38.755
 also want, if it ever runs into an issue, I want it to track what it's already tried. And I've
 
 154
-00:15:38.760 --> 00:15:43.800
+00:15:38.760 --> 00:15:43.795
 built this up over years because I found that when an agent gets stuck in a loop,
 
 155
-00:15:43.800 --> 00:15:48.200
+00:15:43.800 --> 00:15:48.195
 it's always good for it to keep track of what it's tried before. Otherwise, I might flip between
 
 156
-00:15:48.200 --> 00:15:54.600
+00:15:48.200 --> 00:15:54.595
 fixing a bug, introducing a bug, fixing it, introducing it. And then a few other little
 
 157
-00:15:54.600 --> 00:16:02.760
+00:15:54.600 --> 00:16:02.755
 bits there. And then this one's probably my favorite is never delete my code. It's a small
 
 158
-00:16:02.760 --> 00:16:07.000
+00:16:02.760 --> 00:16:06.995
 little line, but it definitely saves you from ever deleting your code base.
 
 159
-00:16:07.000 --> 00:16:11.040
+00:16:07.000 --> 00:16:11.035
 All right, so let's kick this off.
 
 160
-00:16:11.040 --> 00:16:18.040
+00:16:11.040 --> 00:16:18.035
 So this is going to start running through it. And it should probably take about five minutes for this to complete everything.
 
 161
-00:16:18.040 --> 00:16:22.980
+00:16:18.040 --> 00:16:22.975
 And you'll be able to follow along. And we also have the agent dashboard.
 
 162
-00:16:22.980 --> 00:16:29.400
+00:16:22.980 --> 00:16:29.395
 So you can actually follow along through here as well. So you've got kind of two ways to access that.
 
 163
-00:16:29.400 --> 00:16:34.060
+00:16:29.400 --> 00:16:34.055
 If your preferences, you know, high level multi-agent system, definitely recommend this.
 
 164
-00:16:34.060 --> 00:16:41.080
+00:16:34.060 --> 00:16:41.075
 If you're kind of more deep into the code and you want to review things as it's going, this might be more to your liking.
 
 165
-00:16:41.080 --> 00:16:44.760
+00:16:41.080 --> 00:16:44.755
 Okay, so it's looking here at all the different options.
 
 166
-00:16:44.760 --> 00:16:51.640
+00:16:44.760 --> 00:16:51.635
 I'm going to do an in-memory store. And let's make a richer standard one and click continue.
 
 167
-00:16:51.640 --> 00:16:59.600
+00:16:51.640 --> 00:16:59.595
 And that was it. Those are the only two things I had to tell the agent to give it some direction as to what to build.
 
 168
-00:16:59.600 --> 00:17:07.600
+00:16:59.600 --> 00:17:07.595
 Yeah. And while that's running, I'm going to open up my terminal so that I can run the server
 
 169
-00:17:07.600 --> 00:17:15.820
+00:17:07.600 --> 00:17:15.815
 as well. So one of the rules that I have to be set on this is I want to control server starting
 
 170
-00:17:15.820 --> 00:17:19.720
+00:17:15.820 --> 00:17:19.715
 and restarting. And the reason for that is just port conflicts.
 
 171
-00:17:19.720 --> 00:17:26.480
+00:17:19.720 --> 00:17:26.475
 And I like to be able to manage like a single instance so that I'm never running into that port conflict issue.
 
 172
-00:17:26.480 --> 00:17:29.920
+00:17:26.480 --> 00:17:29.915
 Okay. So it's created a plan. Let's view the plan.
 
 173
-00:17:29.920 --> 00:17:37.080
+00:17:29.920 --> 00:17:37.075
 So it's going to build a to-do app, and it's going to put in the planning docs.
 
 174
-00:17:37.080 --> 00:17:41.320
+00:17:37.080 --> 00:17:41.315
 So these are the things that are my personal user preference.
 
 175
-00:17:41.320 --> 00:17:49.040
+00:17:41.320 --> 00:17:49.035
 It's got a little bit of an architecture diagram. It's got a data model, some REST APIs, some UI things.
 
 176
-00:17:49.040 --> 00:17:54.120
+00:17:49.040 --> 00:17:54.115
 And you can see here, it wants to keep files under 300 lines.
 
 177
-00:17:54.120 --> 00:17:58.880
+00:17:54.120 --> 00:17:58.875
 And that, again, is a user preference on my part, where I just want to keep files small.
 
 178
-00:17:58.880 --> 00:18:04.480
+00:17:58.880 --> 00:18:04.475
 So whenever a file gets too large, it kind of triggers the agent to think about refactoring it.
 
 179
-00:18:04.480 --> 00:18:09.140
+00:18:04.480 --> 00:18:09.135
 And then it's gonna do a verification step. And you can see here, we've got five to dos.
 
 180
@@ -721,19 +721,19 @@ And then it's gonna do a verification step. And you can see here, we've got five
 So we're just gonna go ahead and say build on that.
 
 181
-00:18:16.480 --> 00:18:21.980
+00:18:16.480 --> 00:18:21.975
 So Alec, while that's working, any questions in the chat? Yeah, David, maybe just a good rule of thumb
 
 182
-00:18:21.980 --> 00:18:26.300
+00:18:21.980 --> 00:18:26.295
 to make sure skills in the agents are transferable across different coding agents.
 
 183
-00:18:26.300 --> 00:18:29.360
+00:18:26.300 --> 00:18:29.355
 Like, you know, if I have a couple of skills and hooks that I have set up in Cloud Code,
 
 184
-00:18:29.360 --> 00:18:37.740
+00:18:29.360 --> 00:18:37.735
 how can I easily make sure that those work within Cursor? Yeah, so if you pull those across into the .cursor folder,
 
 185
@@ -745,23 +745,23 @@ and those are gonna work out of the box, I believe it should automatically pick 
 Awesome.
 
 187
-00:18:53.260 --> 00:18:59.600
+00:18:53.260 --> 00:18:59.595
 Yeah, and I'll just open the logs here while this is running. So we have a hook log, And you can see here before cell execution
 
 188
-00:18:59.600 --> 00:19:06.440
+00:18:59.600 --> 00:19:06.435
 is blocking secrets. We've got for tool use, right? So it's doing all of the things that we asked it to do.
 
 189
-00:19:06.440 --> 00:19:10.680
+00:19:06.440 --> 00:19:10.675
 And you can see it coming in here before it's reading a file and so on.
 
 190
-00:19:10.680 --> 00:19:18.860
+00:19:10.680 --> 00:19:18.855
 And this is probably true for both for most people, but I just wanted to show you how these lifecycle book events trigger.
 
 191
-00:19:18.860 --> 00:19:23.640
+00:19:18.860 --> 00:19:23.635
 I don't think it's used MCP yet. Oh, it looks like it did actually.
 
 192
@@ -769,35 +769,35 @@ I don't think it's used MCP yet. Oh, it looks like it did actually.
 This is from a past usage. So let me go down.
 
 193
-00:19:29.600 --> 00:19:34.160
+00:19:29.600 --> 00:19:34.155
 Yeah, I think these are all the ones I probably should have cleared that one out.
 
 194
-00:19:34.160 --> 00:19:40.560
+00:19:34.160 --> 00:19:40.555
 I'll just save it. And if it uses it, it'll show up there. And yeah, so it's working its way through.
 
 195
-00:19:40.560 --> 00:19:44.320
+00:19:40.560 --> 00:19:44.315
 It's actually built quite a good bit of code already.
 
 196
-00:19:44.320 --> 00:19:52.880
+00:19:44.320 --> 00:19:52.875
 And we can follow along in the implementation plan. So if I switch to the preview mode, you can see here it's marked off the first milestone
 
 197
-00:19:52.880 --> 00:20:01.000
+00:19:52.880 --> 00:20:00.995
 that is completed. And I really just like this as a personal preference so that I know where the agent is at any given time.
 
 198
-00:20:01.000 --> 00:20:08.000
+00:20:01.000 --> 00:20:07.995
 It also had some questions. And typically, these are going to be more verbose the bigger the project.
 
 199
-00:20:08.000 --> 00:20:20.000
+00:20:08.000 --> 00:20:19.995
 So, you know, if you're giving it a very brief spec, so the spec might be like, you know, I don't know, build a black hole universe simulation and three JS.
 
 200
-00:20:20.000 --> 00:20:24.000
+00:20:20.000 --> 00:20:23.995
 It's going to come back with a lot of questions. And then you can answer those questions kind
 
 201
@@ -809,19 +809,19 @@ of async as you see fit. And then the actual spec itself is what we agreed to in
 Yeah, so you can see it's writing a lot of to-do filters, do items, some nice short files, nothing,
 
 203
-00:20:42.560 --> 00:20:49.600
+00:20:42.560 --> 00:20:49.595
 not a single massive big file for everything. And this is going to help with maintainability
 
 204
-00:20:49.600 --> 00:20:56.160
+00:20:49.600 --> 00:20:56.155
 later as well. With this approach, I've been able to kick off maybe six-hour
 
 205
-00:20:56.160 --> 00:21:01.280
+00:20:56.160 --> 00:21:01.275
 bills where the agent has everything it needs to actually continue from start to finish.
 
 206
-00:21:01.280 --> 00:21:05.600
+00:21:01.280 --> 00:21:05.595
 And this is obviously a much smaller project, so it should only last about five minutes.
 
 207
@@ -833,79 +833,79 @@ And you can get an idea of the types of upfront planning is going to return a lo
 once you kick it off, because it's not going to stop and ask you for questions along the way.
 
 209
-00:21:19.600 --> 00:21:28.800
+00:21:19.600 --> 00:21:28.795
 Another thing that you can do as well is you can run these in Cloud agents.
 
 210
-00:21:28.800 --> 00:21:36.640
+00:21:28.800 --> 00:21:36.635
 So if you wanted, you could actually spawn this in a Cloud agent, close your laptop, or even just work on something else.
 
 211
-00:21:36.640 --> 00:21:41.680
+00:21:36.640 --> 00:21:41.675
 Being able to use Cloud agents really removes you having to keep your laptop open.
 
 212
-00:21:41.680 --> 00:21:45.920
+00:21:41.680 --> 00:21:45.915
 We've all seen the scenarios where people are just walking around with their laptop
 
 213
-00:21:45.920 --> 00:21:51.600
+00:21:45.920 --> 00:21:51.595
 like half cracked all day. So that's really great to be able to use. Okay.
 
 214
-00:21:51.600 --> 00:21:55.140
+00:21:51.600 --> 00:21:55.135
 It looks like we've made some good progress and we're down to the browser
 
 215
-00:21:55.140 --> 00:21:59.660
+00:21:55.140 --> 00:21:59.655
 test. Okay. So it's followed my rule and says, I'm gonna, I'm going to start a
 
 216
-00:21:59.660 --> 00:22:10.420
+00:21:59.660 --> 00:22:10.415
 forest. Um, okay. It started. Yeah. We should be able to actually see a test in
 
 217
-00:22:10.420 --> 00:22:13.780
+00:22:10.420 --> 00:22:13.775
 real time here. Um, once it gets the browser up and running.
 
 218
-00:22:13.780 --> 00:22:17.700
+00:22:13.780 --> 00:22:17.695
 And Jamie, as it's doing that, do you want to talk a little bit about how you manage
 
 219
-00:22:17.700 --> 00:22:20.660
+00:22:17.700 --> 00:22:20.655
 the context window when you're working through something like this?
 
 220
-00:22:20.660 --> 00:22:28.500
+00:22:20.660 --> 00:22:28.495
 Yeah, so you can see the context window down here. So the system prompt, really small tool
 
 221
-00:22:28.500 --> 00:22:34.860
+00:22:28.500 --> 00:22:34.855
 definitions, rules, and you want to keep these rules actually quite terse, quite short. The
 
 222
-00:22:34.860 --> 00:22:40.960
+00:22:34.860 --> 00:22:40.955
 shorter the rule, the better. And you tend to want to err on the side of to do something
 
 223
-00:22:40.960 --> 00:22:46.480
+00:22:40.960 --> 00:22:46.475
 rather than do not do something. So if you really want your agent to do something a certain way,
 
 224
-00:22:46.480 --> 00:22:52.480
+00:22:46.480 --> 00:22:52.475
 tell it the way to do it, not the way not to do it. And then you can see skills here, about 4K,
 
 225
-00:22:52.480 --> 00:22:57.200
+00:22:52.480 --> 00:22:57.195
 and the conversation itself is only about 63K. So we're actually, we're looking pretty good here on
 
 226
-00:22:57.200 --> 00:23:04.240
+00:22:57.200 --> 00:23:04.235
 the 256K context window. And you can see in the background here, the to-do app is updating. So
 
 227
-00:23:04.240 --> 00:23:10.080
+00:23:04.240 --> 00:23:10.075
 it's going through all the different settings, it's creating to-do items. And it's able to,
 
 228
@@ -913,39 +913,39 @@ it's going through all the different settings, it's creating to-do items. And it
 you know, basically do the full end-to-end test to make sure everything's working.
 
 229
-00:23:16.240 --> 00:23:26.560
+00:23:16.240 --> 00:23:26.555
 And let's go across to our previous screen shot, see how it looks. Okay, so pretty similar. Yeah,
 
 230
-00:23:26.560 --> 00:23:33.120
+00:23:26.560 --> 00:23:33.115
 it's almost identical. It pretty much followed everything that I asked it to do and was able to
 
 231
-00:23:33.120 --> 00:23:41.480
+00:23:33.120 --> 00:23:41.475
 produce, you know, something with a similar style. So if you had brand guidelines that you want to follow and you could add those in as well.
 
 232
-00:23:41.480 --> 00:23:46.020
+00:23:41.480 --> 00:23:46.015
 And then at any moment, if you want to take control, you can just click that button too.
 
 233
-00:23:46.020 --> 00:23:49.920
+00:23:46.020 --> 00:23:49.915
 So it looks like everything has passed so far.
 
 234
-00:23:49.920 --> 00:23:57.720
+00:23:49.920 --> 00:23:57.715
 It's testing mobile now. So that was something I asked it to do. So within the browser IDE, it's able to change the viewport
 
 235
-00:23:57.720 --> 00:24:00.840
+00:23:57.720 --> 00:24:00.835
 to see how the app reacts when it's in mobile mode.
 
 236
-00:24:00.840 --> 00:24:10.840
+00:24:00.840 --> 00:24:10.835
 Yeah, and this is really being a game changer, being able to test your application like
 
 237
-00:24:10.840 --> 00:24:16.040
+00:24:10.840 --> 00:24:16.035
 this without having to constantly go back and forth and tell the agent, hey, actually
 
 238
@@ -957,31 +957,31 @@ this button's off, the alignment's wrong. The agent's actually going to be able 
 Let's see how much code it's written.
 
 240
-00:24:35.480 --> 00:24:43.120
+00:24:35.480 --> 00:24:43.115
 That's quite a bit. So yeah, pretty impressive amount of progress in a short time.
 
 241
-00:24:43.120 --> 00:24:47.240
+00:24:43.120 --> 00:24:47.235
 You know, I'm pretty happy with that. And, you know, let's give it a test.
 
 242
-00:24:47.240 --> 00:24:55.080
+00:24:47.240 --> 00:24:55.075
 Set the date for say yesterday, high priority and flip over to all.
 
 243
-00:24:55.080 --> 00:24:59.120
+00:24:55.080 --> 00:24:59.115
 Okay, we can see it's overdue and we can mark it off.
 
 244
-00:24:59.120 --> 00:25:03.580
+00:24:59.120 --> 00:25:03.575
 We'll put it back with our test.
 
 245
-00:25:03.580 --> 00:25:10.920
+00:25:03.580 --> 00:25:10.915
 And let's put it for tomorrow, low priority. Yeah, so pretty much fully functioning, about five minutes.
 
 246
-00:25:10.920 --> 00:25:17.600
+00:25:10.920 --> 00:25:17.595
 It looks like we burned 85,000 tokens and plus the additional overhead.
 
 247
@@ -989,39 +989,39 @@ It looks like we burned 85,000 tokens and plus the additional overhead.
 So about 100,000 tokens and at the price of rock 4.6, you know, I think that's gonna be like, you know, a dollar or something like that.
 
 248
-00:25:27.480 --> 00:25:32.240
+00:25:27.480 --> 00:25:32.235
 So yeah, pretty cool to see, you know, it follow everything I did.
 
 249
-00:25:32.240 --> 00:25:40.320
+00:25:32.240 --> 00:25:40.315
 If I didn't have those rules in there and the skills, we probably would have ended up with a completely different application
 
 250
-00:25:40.320 --> 00:25:46.200
+00:25:40.320 --> 00:25:46.195
 that would have looked nothing like this. And then if we ran it again, we would end up with a new completely different application
 
 251
-00:25:46.200 --> 00:25:50.360
+00:25:46.200 --> 00:25:50.355
 that didn't look like this. And it may not have even used a SvelteKit, right?
 
 252
-00:25:50.360 --> 00:25:58.720
+00:25:50.360 --> 00:25:58.715
 So if you're not telling it what to use, it will go off and make its own decisions on exactly what language and framework to use itself.
 
 253
-00:25:58.720 --> 00:26:06.680
+00:25:58.720 --> 00:26:06.675
 So super powerful. And I think this is really unlocking kind of, you know, personal productivity.
 
 254
-00:26:06.680 --> 00:26:12.640
+00:26:06.680 --> 00:26:12.635
 But then as you start to expand that to your cloud agents, knowing your cloud agents go off and they do work,
 
 255
-00:26:12.640 --> 00:26:18.960
+00:26:12.640 --> 00:26:18.955
 you might have 10 agents working in parallel on different features, you know that they're already following
 
 256
-00:26:18.960 --> 00:26:24.580
+00:26:18.960 --> 00:26:24.575
 your best practices and your standards. And then you can scale that up kind of to the software factory level
 
 257
@@ -1033,11 +1033,11 @@ where you have thousands of agents, responding to incoming tickets or Slack mess
 whatever it is. And really just freeze up your time to focus on the more complex things that you might be working on.
 
 259
-00:26:42.640 --> 00:26:49.640
+00:26:42.640 --> 00:26:49.635
 Awesome. So with that in mind, should we jump over to any questions?
 
 260
-00:26:49.640 --> 00:26:56.640
+00:26:49.640 --> 00:26:56.635
 Yeah, let's do it. I think coming back to context window, Damian, how do you think about when to hand off to a fresh session,
 
 261

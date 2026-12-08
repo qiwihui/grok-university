@@ -57,18 +57,13 @@
     });
   });
 
-  // 5. Transcript bilingual toggle (also syncs paired .synced-player caption bar)
+  // 5. Transcript bilingual toggle
   document.querySelectorAll("[data-toggle-en]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var box = btn.closest(".transcript-box");
       if (!box) return;
       var shown = box.classList.toggle("show-en");
       btn.textContent = shown ? btn.getAttribute("data-hide-label") : btn.getAttribute("data-show-label");
-      var subKey = box.getAttribute("data-sync-for");
-      if (subKey) {
-        var player = document.querySelector('.synced-player[data-sub-key="' + subKey + '"]');
-        if (player) player.classList.toggle("show-en", shown);
-      }
     });
   });
 
@@ -604,7 +599,7 @@
     });
   });
 
-  // 13. Playback-Synced Video Subtitles (Mux HLS + Wistia E-v1.js)
+  // 13. Unified Playback-Synced Video Player & Transcript (Mux + Wistia HLS)
   var syncedPlayers = document.querySelectorAll(".synced-player[data-sub-key]");
   if (syncedPlayers.length) {
     function formatTs(sec) {
@@ -618,11 +613,11 @@
     }
 
     syncedPlayers.forEach(function (playerEl) {
-      var provider = playerEl.getAttribute("data-provider");
-      var videoId = playerEl.getAttribute("data-video-id");
       var subKey = playerEl.getAttribute("data-sub-key");
-      var zhBar = playerEl.querySelector(".synced-caption-zh");
-      var enBar = playerEl.querySelector(".synced-caption-en");
+      var pageLang = playerEl.getAttribute("data-lang") || document.documentElement.lang || "en";
+      var hlsSrc = playerEl.getAttribute("data-hls-src");
+      var fallbackIframe = playerEl.getAttribute("data-fallback-iframe") || "";
+      var videoEl = playerEl.querySelector("video.synced-video");
       var box = document.querySelector('.transcript-box[data-sync-for="' + subKey + '"]');
       var listEl = box ? box.querySelector(".transcript-list") : null;
       var autoScrollBtn = box ? box.querySelector("[data-toggle-autoscroll]") : null;
@@ -636,10 +631,9 @@
         });
       }
 
-      var cues = []; // [[start, end, zh, en], ...]
+      var cues = []; // [[start, end, text, en?], ...]
       var rowEls = [];
       var activeIdx = -1;
-      var seekHandler = null;
 
       function findCueIndex(t) {
         var lo = 0;
@@ -663,9 +657,6 @@
         }
         activeIdx = idx;
         if (idx >= 0) {
-          var c = cues[idx];
-          if (zhBar) zhBar.textContent = c[2] || "";
-          if (enBar) enBar.textContent = c[3] || "";
           var row = rowEls[idx];
           if (row) {
             row.classList.add("active");
@@ -692,23 +683,30 @@
           ts.textContent = formatTs(c[0]);
 
           var body = document.createElement("div");
-          var zhDiv = document.createElement("div");
-          zhDiv.textContent = c[2] || "";
-          var enDiv = document.createElement("div");
-          enDiv.className = "transcript-en";
-          enDiv.textContent = c[3] || "";
-          body.appendChild(zhDiv);
-          body.appendChild(enDiv);
+          var mainDiv = document.createElement("div");
+          mainDiv.textContent = c[2] || "";
+          body.appendChild(mainDiv);
+          if (c[3] && c[3] !== c[2]) {
+            var enDiv = document.createElement("div");
+            enDiv.className = "transcript-en";
+            enDiv.textContent = c[3];
+            body.appendChild(enDiv);
+          }
           row.appendChild(ts);
           row.appendChild(body);
 
           row.addEventListener("click", function () {
-            if (zhBar) zhBar.textContent = c[2] || "";
-            if (enBar) enBar.textContent = c[3] || "";
             if (activeIdx >= 0 && rowEls[activeIdx]) rowEls[activeIdx].classList.remove("active");
             activeIdx = i;
             row.classList.add("active");
-            if (seekHandler) seekHandler(c[0]);
+            if (videoEl) {
+              try {
+                var targetTime = (c[1] - c[0] > 0.05) ? (c[0] + 0.01) : c[0];
+                videoEl.currentTime = targetTime;
+                var p = videoEl.play();
+                if (p && p.catch) p.catch(function () {});
+              } catch (_e) {}
+            }
           });
 
           frag.appendChild(row);
@@ -720,80 +718,71 @@
         if (countSpan) countSpan.textContent = "(" + cues.length + ")";
       }
 
-      fetch("/assets/subs/" + subKey + ".json")
+      function mountFallbackIframe() {
+        if (!fallbackIframe) return;
+        var frame = playerEl.querySelector(".video-frame");
+        if (frame) {
+          var ifr = document.createElement("iframe");
+          ifr.src = fallbackIframe;
+          ifr.title = "Video";
+          ifr.setAttribute("allow", "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen");
+          ifr.setAttribute("allowfullscreen", "");
+          frame.innerHTML = "";
+          frame.appendChild(ifr);
+        }
+      }
+
+      fetch("/assets/subs/" + subKey + "." + pageLang + ".json")
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(renderCues)
         .catch(function () {});
 
-      if (provider === "mux") {
-        var videoEl = playerEl.querySelector("video.synced-video");
-        var hlsSrc = playerEl.getAttribute("data-hls-src");
-        if (videoEl && hlsSrc) {
-          if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
-            videoEl.src = hlsSrc;
-          } else if (window.Hls && window.Hls.isSupported()) {
-            var hls = new window.Hls();
-            hls.loadSource(hlsSrc);
-            hls.attachMedia(videoEl);
-            hls.on(window.Hls.Events.ERROR, function (_ev, data) {
-              if (data && data.fatal) {
-                var frame = playerEl.querySelector(".video-frame");
-                if (frame) {
-                  frame.innerHTML = '<iframe src="https://player.mux.com/' + encodeURIComponent(videoId) + '?accent-color=%23EB5600" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-                }
-              }
-            });
-          } else {
-            var frame = playerEl.querySelector(".video-frame");
-            if (frame) {
-              frame.innerHTML = '<iframe src="https://player.mux.com/' + encodeURIComponent(videoId) + '?accent-color=%23EB5600" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-            }
+      if (videoEl && hlsSrc) {
+        function activateDefaultTrack() {
+          var tracks = videoEl.textTracks;
+          if (!tracks || !tracks.length) return;
+          for (var ti = 0; ti < tracks.length; ti++) {
+            var tr = tracks[ti];
+            tr.mode = tr.language === pageLang ? "showing" : "disabled";
           }
-
-          videoEl.addEventListener("timeupdate", function () {
-            syncAt(videoEl.currentTime);
-          });
-          videoEl.addEventListener("seeked", function () {
-            syncAt(videoEl.currentTime);
-          });
-          seekHandler = function (t) {
-            try {
-              videoEl.currentTime = t;
-              var p = videoEl.play();
-              if (p && p.catch) p.catch(function () {});
-            } catch (_e) {}
-          };
         }
-      } else if (provider === "wistia" && videoId) {
-        var wInstance = null;
-        var pendingSeek = null;
-        seekHandler = function (t) {
-          if (wInstance) {
-            try {
-              wInstance.time(t);
-              wInstance.play();
-            } catch (_e) {}
-          } else {
-            pendingSeek = t;
-          }
-        };
-        window._wq = window._wq || [];
-        window._wq.push({
-          id: videoId,
-          onReady: function (video) {
-            wInstance = video;
-            video.bind("timechange", function (t) {
-              syncAt(t);
-            });
-            if (pendingSeek !== null) {
-              var t0 = pendingSeek;
-              pendingSeek = null;
-              try {
-                video.time(t0);
-                video.play();
-              } catch (_e) {}
+
+        activateDefaultTrack();
+        videoEl.addEventListener("loadedmetadata", activateDefaultTrack);
+        if (videoEl.textTracks && videoEl.textTracks.addEventListener) {
+          videoEl.textTracks.addEventListener("addtrack", function (ev) {
+            if (ev && ev.track && !ev.track.id) {
+              // Disable manifest-injected HLS caption tracks so only <track> captions display
+              ev.track.mode = "disabled";
             }
-          },
+            activateDefaultTrack();
+          });
+        }
+
+        if (window.Hls && window.Hls.isSupported()) {
+          var hls = new window.Hls({
+            enableWebVTT: false,
+            enableIMSC1: false,
+            enableCEA708Captions: false,
+          });
+          hls.loadSource(hlsSrc);
+          hls.attachMedia(videoEl);
+          hls.on(window.Hls.Events.ERROR, function (_ev, data) {
+            if (data && data.fatal) {
+              mountFallbackIframe();
+            }
+          });
+        } else if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
+          videoEl.src = hlsSrc;
+        } else {
+          mountFallbackIframe();
+        }
+
+        videoEl.addEventListener("timeupdate", function () {
+          syncAt(videoEl.currentTime);
+        });
+        videoEl.addEventListener("seeked", function () {
+          syncAt(videoEl.currentTime);
         });
       }
     });

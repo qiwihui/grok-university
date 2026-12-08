@@ -131,9 +131,9 @@ def render_shell(
 """
 
 
-def has_synced_sub(sub_key: str) -> bool:
+def has_synced_sub(sub_key: str, lang: str) -> bool:
     subs_dir = ASSETS_SRC / "subs"
-    return (subs_dir / f"{sub_key}.json").is_file() and (subs_dir / f"{sub_key}.zh-CN.vtt").is_file()
+    return (subs_dir / f"{sub_key}.{lang}.json").is_file() and (subs_dir / f"{sub_key}.{lang}.vtt").is_file()
 
 
 def render_audio_card(audio_entry: dict | None, ui: dict) -> str:
@@ -157,41 +157,69 @@ def render_audio_card(audio_entry: dict | None, ui: dict) -> str:
 </section>"""
 
 
-def render_synced_mux_player(mux_id: str, ui: dict) -> str:
-    sub_key = f"mux-{mux_id}"
-    return f"""<div class="synced-player" data-provider="mux" data-video-id="{e(mux_id)}" data-sub-key="{e(sub_key)}" data-hls-src="https://stream.mux.com/{e(mux_id)}.m3u8">
+def render_synced_video_player(
+    provider: str,
+    vid: str,
+    lang: str,
+    fallback_iframe: str = "",
+    title: str = "Video",
+) -> str:
+    sub_key = f"{provider}-{vid}"
+    if provider == "mux":
+        hls_src = f"https://stream.mux.com/{vid}.m3u8"
+        poster_attr = f' poster="https://image.mux.com/{e(vid)}/thumbnail.jpg"'
+        if not fallback_iframe:
+            fallback_iframe = f"https://player.mux.com/{vid}?accent-color=%23EB5600"
+    else:
+        hls_src = f"https://fast.wistia.net/embed/medias/{vid}.m3u8"
+        poster_attr = ""
+        if not fallback_iframe:
+            fallback_iframe = f"https://fast.wistia.net/embed/iframe/{vid}"
+
+    subs_dir = ASSETS_SRC / "subs"
+    ordered_langs = [x for x in LANGS if x[0] == lang] + [x for x in LANGS if x[0] != lang]
+    tracks: list[str] = []
+    for code, label in ordered_langs:
+        if (subs_dir / f"{sub_key}.{code}.vtt").is_file():
+            default_attr = " default" if code == lang else ""
+            tracks.append(
+                f'      <track kind="subtitles" srclang="{e(code)}" label="{e(label)}" src="/assets/subs/{e(sub_key)}.{e(code)}.vtt"{default_attr} />'
+            )
+
+    tracks_html = "\n".join(tracks)
+    return f"""<div class="synced-player" data-provider="{e(provider)}" data-video-id="{e(vid)}" data-sub-key="{e(sub_key)}" data-lang="{e(lang)}" data-hls-src="{e(hls_src)}" data-fallback-iframe="{e(fallback_iframe)}">
   <div class="video-frame">
-    <video class="synced-video" controls playsinline crossorigin="anonymous" preload="metadata">
-      <track kind="subtitles" srclang="zh-CN" label="简体中文" src="/assets/subs/{e(sub_key)}.zh-CN.vtt" default />
-      <track kind="subtitles" srclang="en" label="English" src="/assets/subs/{e(sub_key)}.en.vtt" />
+    <video class="synced-video" controls playsinline crossorigin="anonymous" preload="metadata" title="{e(title)}"{poster_attr}>
+{tracks_html}
     </video>
-  </div>
-  <div class="synced-caption-bar" aria-live="polite">
-    <div class="synced-caption-zh">{e(ui["liveCaptionHint"])}</div>
-    <div class="synced-caption-en"></div>
   </div>
 </div>"""
 
 
-def render_synced_transcript_box(sub_key: str, ui: dict) -> str:
+def render_synced_transcript_box(sub_key: str, lang: str, ui: dict) -> str:
+    toggle_btn = (
+        f'<button type="button" class="btn-ghost" data-toggle-en data-show-label="{e(ui["showEnglishTranscript"])}" data-hide-label="{e(ui["hideEnglishTranscript"])}">{e(ui["showEnglishTranscript"])}</button>'
+        if lang != "en"
+        else ""
+    )
     return f"""<section class="transcript-box" data-sync-for="{e(sub_key)}">
   <div class="transcript-header">
     <h3>{e(ui["syncedTranscriptHeading"])} <span data-cue-count></span></h3>
     <div class="transcript-controls">
-      <button type="button" class="btn-ghost" data-toggle-en data-show-label="{e(ui["showEnglishTranscript"])}" data-hide-label="{e(ui["hideEnglishTranscript"])}">{e(ui["showEnglishTranscript"])}</button>
+      {toggle_btn}
       <button type="button" class="pill active" data-toggle-autoscroll>{e(ui["autoScroll"])}</button>
-      <a class="btn-ghost" href="/assets/subs/{e(sub_key)}.zh-CN.vtt" download>{e(ui["downloadVtt"])}</a>
+      <a class="btn-ghost" href="/assets/subs/{e(sub_key)}.{e(lang)}.vtt" download>{e(ui["downloadVtt"])}</a>
     </div>
   </div>
   <div class="transcript-list"></div>
 </section>"""
 
 
-def upgrade_zh_mux_embeds(body_html: str, ui: dict) -> str:
+def upgrade_mux_embeds(body_html: str, lang: str) -> str:
     def _repl(match: re.Match) -> str:
         mux_id = match.group(1)
-        if has_synced_sub(f"mux-{mux_id}"):
-            return render_synced_mux_player(mux_id, ui)
+        if has_synced_sub(f"mux-{mux_id}", lang):
+            return render_synced_video_player("mux", mux_id, lang)
         return match.group(0)
 
     # Replace <figure ...><iframe src="https://player.mux.com/<id>..." ...></iframe></figure>
@@ -227,22 +255,21 @@ def render_video_blocks(
         vid = v.get("id") or ""
         embed_url = v.get("embedUrl") or ""
         sub_key = f"{provider}-{vid}" if provider in ("mux", "wistia") and vid else ""
-        use_synced = lang == "zh-CN" and bool(sub_key) and has_synced_sub(sub_key)
+        use_synced = bool(sub_key) and has_synced_sub(sub_key, lang)
 
         if provider == "wistia" and embed_url:
             dur_min = round((v.get("durationSeconds") or 0) / 60)
             dur_badge = f'<p class="article-meta"><span class="badge">{dur_min} {e(ui["durationMinutes"])}</span></p>' if dur_min > 0 else ""
             if use_synced:
                 embeds.append(
-                    f"""{dur_badge}<div class="synced-player" data-provider="wistia" data-video-id="{e(vid)}" data-sub-key="{e(sub_key)}">
-  <div class="video-frame">
-    <iframe id="wistia_{e(vid)}" class="wistia_embed" name="wistia_embed" src="{e(embed_url)}" title="{e(v.get("title") or "Video")}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-  </div>
-  <div class="synced-caption-bar" aria-live="polite">
-    <div class="synced-caption-zh">{e(ui["liveCaptionHint"])}</div>
-    <div class="synced-caption-en"></div>
-  </div>
-</div>"""
+                    dur_badge
+                    + render_synced_video_player(
+                        "wistia",
+                        vid,
+                        lang,
+                        fallback_iframe=embed_url,
+                        title=v.get("title") or "Video",
+                    )
                 )
             else:
                 embeds.append(
@@ -250,14 +277,14 @@ def render_video_blocks(
                 )
         elif provider == "mux" and embed_url and not skip_mux_iframe:
             if use_synced:
-                embeds.append(render_synced_mux_player(vid, ui))
+                embeds.append(render_synced_video_player("mux", vid, lang, fallback_iframe=embed_url))
             else:
                 embeds.append(
                     f'<div class="video-frame"><iframe src="{e(embed_url)}" title="Video" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
                 )
 
         if use_synced:
-            transcripts.append(render_synced_transcript_box(sub_key, ui))
+            transcripts.append(render_synced_transcript_box(sub_key, lang, ui))
             continue
 
         t_rows = v.get("transcript") or []
@@ -314,8 +341,10 @@ def main() -> None:
         if (ASSETS_SRC / folder).exists():
             shutil.copytree(ASSETS_SRC / folder, dist_assets / folder)
 
-    zh_audio_manifest_p = ROOT / "data" / "audio" / "zh-CN" / "manifest.json"
-    zh_audio_items = load_json(zh_audio_manifest_p).get("items", {}) if zh_audio_manifest_p.is_file() else {}
+    audio_items_by_lang = {}
+    for code, _ in LANGS:
+        man_p = ROOT / "data" / "audio" / code / "manifest.json"
+        audio_items_by_lang[code] = load_json(man_p).get("items", {}) if man_p.is_file() else {}
 
     # Root files for GitHub Pages
     (DIST / "CNAME").write_text(f"{DOMAIN}\n", encoding="utf-8")
@@ -676,18 +705,15 @@ def main() -> None:
                 ltitle = meta.get("title") or lesson_title_map.get(lslug, l["title"])
                 videos = meta.get("videos") or []
                 en_videos = en_meta.get("videos") or []
-                if lang == "zh-CN":
-                    body_html = upgrade_zh_mux_embeds(body_html, ui)
+                body_html = upgrade_mux_embeds(body_html, lang)
                 has_mux_in_body = "player.mux.com" in body_html or 'data-provider="mux"' in body_html
                 embed_html, transcript_html = render_video_blocks(
                     videos, en_videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
                 )
-                audio_html = render_audio_card(zh_audio_items.get(f"{slug}/{lslug}"), ui) if lang == "zh-CN" else ""
+                audio_html = render_audio_card(audio_items_by_lang[lang].get(f"{slug}/{lslug}"), ui)
                 extra_scripts = ""
-                if 'data-provider="mux"' in body_html or 'data-provider="mux"' in embed_html:
+                if 'data-hls-src="' in body_html or 'data-hls-src="' in embed_html:
                     extra_scripts += '<script src="/assets/hls.min.js"></script>\n  '
-                if 'data-provider="wistia"' in embed_html:
-                    extra_scripts += '<script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>\n  '
 
                 area_lbl = ui["areas"].get(it["productArea"], it["productArea"])
                 type_lbl = ui["types"].get(it["contentType"], it["contentType"])
@@ -895,18 +921,15 @@ def main() -> None:
                 videos = meta.get("videos") or []
                 en_videos = en_meta.get("videos") or []
 
-                if lang == "zh-CN":
-                    body_html = upgrade_zh_mux_embeds(body_html, ui)
+                body_html = upgrade_mux_embeds(body_html, lang)
                 has_mux_in_body = "player.mux.com" in body_html or 'data-provider="mux"' in body_html
                 embed_html, transcript_html = render_video_blocks(
                     videos, en_videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
                 )
-                audio_html = render_audio_card(zh_audio_items.get(f"{slug}/{lslug}"), ui) if lang == "zh-CN" else ""
+                audio_html = render_audio_card(audio_items_by_lang[lang].get(f"{slug}/{lslug}"), ui)
                 extra_scripts = ""
-                if 'data-provider="mux"' in body_html or 'data-provider="mux"' in embed_html:
+                if 'data-hls-src="' in body_html or 'data-hls-src="' in embed_html:
                     extra_scripts += '<script src="/assets/hls.min.js"></script>\n  '
-                if 'data-provider="wistia"' in embed_html:
-                    extra_scripts += '<script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>\n  '
 
                 prev_link = (
                     f'<a class="btn-ghost" href="/{e(lang)}/{e(slug)}/{e(open_lessons[idx - 1]["slug"])}/">← {e(ui["prevLesson"])}</a>'
