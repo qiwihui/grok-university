@@ -74,5 +74,10 @@
   "totalVideosLabel": "个视频",
   "audienceLabel": "适合人群",
   "aboutCourseLabel": "课程说明",
-  "quizGatedNote": "测验需前往 learn.grok.com 完成"
+  "quizGatedNote": "测验需前往 learn.grok.com 完成",
+  "audioListenTitle": "收听中文语音版",
+  "syncedTranscriptHeading": "同步中文字幕文稿",
+  "autoScroll": "跟随播放滚动",
+  "downloadVtt": "下载 .vtt",
+  "liveCaptionHint": "点击播放视频，中文字幕将随播放进度实时同步"
 }

@@ -1,0 +1,1105 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.600
+Hey, everyone. Thank you for joining today's workshop on Grok Bot for customer support.
+
+2
+00:00:06.600 --> 00:00:12.800
+My name is David, and I am a software engineer here at SpaceX AI in the user ops org.
+
+3
+00:00:12.800 --> 00:00:19.720
+I'm really excited to share what we've been working on and how we're using Grok Bot for customer support.
+
+4
+00:00:19.720 --> 00:00:27.200
+So here's the agenda for today. I'm going to quickly give some context on Grok Bot in case you haven't been watching
+
+5
+00:00:27.200 --> 00:00:30.980
+in the live stream or into one of the other sessions.
+
+6
+00:00:30.980 --> 00:00:37.160
+Then I'll share a few specific use cases for it around customer support.
+
+7
+00:00:37.160 --> 00:00:44.040
+Then I'll demo a lot of these. My goal is that the session is a little bit more demo-heavy,
+
+8
+00:00:44.040 --> 00:00:49.480
+so you can really see it in action. And finally, we'll finish with some Q&A.
+
+9
+00:00:49.480 --> 00:00:54.600
+So let's get started. So first, what is Grokbot?
+
+10
+00:00:54.600 --> 00:01:00.340
+Grokbot is a new product that lets you hand off real work to an AI coworker.
+
+11
+00:01:00.340 --> 00:01:07.480
+The interface looks very familiar, just like a Messenger app on your phone or a computer.
+
+12
+00:01:07.480 --> 00:01:13.120
+But under the hood, it's built to keep working after you've sent your original message.
+
+13
+00:01:13.120 --> 00:01:18.560
+So you aren't just chatting back and forth with quick, simple one-offs here and there.
+
+14
+00:01:18.560 --> 00:01:22.520
+You're really able to delegate a real project to Grokbot.
+
+15
+00:01:22.520 --> 00:01:27.240
+And it can go off and take it from there.
+
+16
+00:01:27.240 --> 00:01:31.600
+One of my favorite things about GrokBot is how flexible it is to the way you work.
+
+17
+00:01:31.600 --> 00:01:38.840
+So you can start with a single general bot to help you get set up quickly and easily, or create a team of specialists that
+
+18
+00:01:38.840 --> 00:01:44.580
+coordinate around the task and work in parallel on certain subtasks.
+
+19
+00:01:44.580 --> 00:01:51.920
+And however your team operates, GrokBot can fit in and be very useful very quickly.
+
+20
+00:01:51.920 --> 00:01:56.560
+So why GrokBot? Why does it feel like interacting
+
+21
+00:01:56.560 --> 00:02:01.480
+with a capable coworker rather than just another AI tool?
+
+22
+00:02:01.480 --> 00:02:06.760
+For me, there are three big reasons. First, GrokBot is always on.
+
+23
+00:02:06.760 --> 00:02:12.200
+So by now, you may have heard that GrokBots have their own computer.
+
+24
+00:02:12.200 --> 00:02:20.800
+All that really means is that they can work without using yours, which is a little bit more powerful than you would think.
+
+25
+00:02:20.800 --> 00:02:26.200
+So if you close your laptop or you are working on something else, your Grokbots can still finish the task.
+
+26
+00:02:26.200 --> 00:02:34.020
+You assign them without you having to check in constantly and steer them too much or slowing down your local machine.
+
+27
+00:02:34.020 --> 00:02:41.500
+There are also routines, which are cron jobs or event-based triggers that you can launch your Grokbots with
+
+28
+00:02:41.500 --> 00:02:47.580
+and make them super reactive. This way, you don't have to be online at the exact moment.
+
+29
+00:02:47.580 --> 00:02:52.400
+you want them to run or start working on the task.
+
+30
+00:02:52.400 --> 00:02:58.680
+And these are simple or these are super simple to set up. All you have to do is tell it create a routine at this time
+
+31
+00:02:58.680 --> 00:03:03.380
+or on this event, just like a normal conversation.
+
+32
+00:03:03.380 --> 00:03:08.880
+And it will set it up for you. Second, it is really easy to use.
+
+33
+00:03:08.880 --> 00:03:16.440
+The interface is familiar for a reason. You don't have to be an engineer that is familiar with the ins and outs of an IDE
+
+34
+00:03:16.440 --> 00:03:24.120
+to use bots effectively. You can just talk with it normally like you would a friend or teammate on Slack.
+
+35
+00:03:24.120 --> 00:03:29.840
+And finally, it fits how you actually work. There are already connectors for most tools you use.
+
+36
+00:03:29.840 --> 00:03:35.860
+You just have to go into the Marketplace and search for them. And there is likely one for you.
+
+37
+00:03:35.860 --> 00:03:42.080
+So you can plug Grokbot immediately into your ticketing system, whether that's
+
+38
+00:03:42.080 --> 00:03:47.340
+plain, Zendesk, Intercom, where your team chats,
+
+39
+00:03:47.340 --> 00:03:53.220
+like Slack, where your knowledge base is, like Notion.
+
+40
+00:03:53.220 --> 00:04:00.320
+And then from there, you can use the bots and routines, like building blocks, that fit the way your team actually works.
+
+41
+00:04:00.320 --> 00:04:06.880
+And one really powerful thing about Grokbot is if there is a missing piece, you can likely
+
+42
+00:04:06.880 --> 00:04:12.260
+have Grokbot build it. Crockbot has access to Cloud agents.
+
+43
+00:04:12.260 --> 00:04:19.180
+So if there is something that you're missing, you can just have it, tell it to, spend up a Cloud agent to build a certain connector
+
+44
+00:04:19.180 --> 00:04:24.820
+or a certain thing, and it can go off and do it for you. So you can get creative and build around,
+
+45
+00:04:24.820 --> 00:04:32.140
+and you're not stuck waiting on N's roadmap or a third party vendor to add support for the thing you need.
+
+46
+00:04:34.980 --> 00:04:38.860
+Cool, now we'll get into some customer support use cases.
+
+47
+00:04:38.860 --> 00:04:42.960
+So the big one is always, can it answer support tickets?
+
+48
+00:04:42.960 --> 00:04:46.960
+The answer is yes. And I'll show this later in the demo.
+
+49
+00:04:46.960 --> 00:04:52.600
+I know this can be scary at first to let an agent sort of reply to your customers.
+
+50
+00:04:52.600 --> 00:04:57.960
+So you can definitely build up to it. So you can crawl, then walk, then run.
+
+51
+00:04:57.960 --> 00:05:04.060
+At first, you can have it just read tickets, maybe give you a summary and the root issue of what
+
+52
+00:05:04.060 --> 00:05:09.800
+the user is asking about. And maybe it can draft a response.
+
+53
+00:05:09.800 --> 00:05:15.800
+Then you can have it add the draft to a note in your ticketing system on the ticket.
+
+54
+00:05:15.800 --> 00:05:20.700
+So you can sort of see it before you press send.
+
+55
+00:05:20.700 --> 00:05:27.840
+And finally, when you're confident, then you can have an answer and actually respond to the ticket and the user.
+
+56
+00:05:27.840 --> 00:05:32.320
+There's also things you can do around the guard rails and environment you give Grokbot.
+
+57
+00:05:32.320 --> 00:05:40.640
+So you can set up evals and traces fairly easily so you know what it's thinking and what actions it will take before it publishes.
+
+58
+00:05:40.640 --> 00:05:45.260
+So when you can add traces to those draft steps
+
+59
+00:05:45.260 --> 00:05:50.880
+and then sort of make sure it's behaving the way you want it to before going on.
+
+60
+00:05:54.340 --> 00:06:02.240
+The second one, so at scale, you may have a lot of support tickets with a ton of different customer states.
+
+61
+00:06:02.240 --> 00:06:09.900
+And it can be really challenging to find the things you should care about in that exact moment that need your attention.
+
+62
+00:06:09.900 --> 00:06:14.140
+Grokbot can make this a lot easier through alerting.
+
+63
+00:06:14.140 --> 00:06:23.020
+So you can spin up a bot that looks for certain things. For example, maybe your team is hyper focused on churn this quarter.
+
+64
+00:06:23.020 --> 00:06:27.920
+And you want to know when someone writes in that is threatening to churn,
+
+65
+00:06:27.920 --> 00:06:32.820
+that has been a customer for six months or more.
+
+66
+00:06:32.820 --> 00:06:38.680
+Anyone on your team can spend up a Grokbot that you have connected to your ticketing system.
+
+67
+00:06:38.680 --> 00:06:45.360
+You can just tell it to create a routine that looks through your tickets.
+
+68
+00:06:45.360 --> 00:06:51.440
+Every hour classifies if a user is threatening to churn
+
+69
+00:06:51.440 --> 00:06:57.640
+and has been a customer for a certain period of time, and then send you an alert in a Slack channel.
+
+70
+00:06:57.640 --> 00:06:59.100
+So everyone has visibility.
+
+71
+00:07:02.660 --> 00:07:08.880
+And another one that maybe is more powerful than you think,
+
+72
+00:07:08.880 --> 00:07:16.920
+or is harder to get to than you think, is an internal question and answer agent.
+
+73
+00:07:16.920 --> 00:07:22.940
+So if you've used other support agents, they are primarily focused on customer replies.
+
+74
+00:07:22.940 --> 00:07:29.920
+It's surprisingly cumbersome to leverage the knowledge base. you've already sort of created or accumulated
+
+75
+00:07:29.920 --> 00:07:35.600
+to answer your own teammates' questions. You may have someone in GTM that is trying
+
+76
+00:07:35.600 --> 00:07:44.120
+to get up to speed on today's release about Cloud Agents, so they can come prepared to a customer call or a TSE manager
+
+77
+00:07:44.120 --> 00:07:47.680
+looking for changes to the internal refund policy
+
+78
+00:07:47.680 --> 00:07:53.880
+over time, and if that has impacted certain customers.
+
+79
+00:07:53.880 --> 00:07:58.880
+You have already done the hard work of creating this knowledge base of both public info.
+
+80
+00:07:58.880 --> 00:08:03.880
+So think your docs and help center, as well as likely some internal info.
+
+81
+00:08:03.880 --> 00:08:11.120
+So you might have suggested operating procedures around how your teammates handle refunds that is not public information.
+
+82
+00:08:12.160 --> 00:08:17.080
+You should be able to query this intelligently within Slack and Grokbot makes this really easy.
+
+83
+00:08:18.520 --> 00:08:24.680
+And maybe the last one and one of the cooler ones is, it can improve itself.
+
+84
+00:08:24.680 --> 00:08:30.600
+So finally, you can give Grokbot your traces or have it look back on the last week of tickets
+
+85
+00:08:30.600 --> 00:08:37.520
+and ask it to look and try to find improvements for tickets that maybe could have been handled better,
+
+86
+00:08:37.520 --> 00:08:42.000
+could have been flagged earlier. And it can go and do those things for you.
+
+87
+00:08:46.760 --> 00:08:50.320
+So next, we're going to get into the demo.
+
+88
+00:08:50.320 --> 00:08:54.960
+I have created this demo. I have a team of four bots.
+
+89
+00:08:54.960 --> 00:09:00.600
+They are build, so it sort of runs the setup and the infrastructure, reply.
+
+90
+00:09:00.600 --> 00:09:05.760
+So this actually answers users in both our ticketing system and then Slack.
+
+91
+00:09:05.760 --> 00:09:14.520
+There is an alert. So this one usually gets pinged by reply and post an alert and Slack and tags me.
+
+92
+00:09:14.520 --> 00:09:19.320
+And then Tune, which tries to improve the system as we go.
+
+93
+00:09:19.320 --> 00:09:25.480
+I want to call out that you definitely do not have to have these in mind or set them up before getting started.
+
+94
+00:09:25.480 --> 00:09:33.240
+In fact, I don't recommend that. Instead, you can start with one bot, name it a generic name, and try to teach it one workflow.
+
+95
+00:09:33.240 --> 00:09:41.160
+Then when the scope grows or you need more than one running at a time, I recommend breaking them up naturally then
+
+96
+00:09:41.160 --> 00:09:44.200
+and reorganizing them in a way that makes sense to you.
+
+97
+00:09:47.960 --> 00:09:49.680
+Cool. Now I'll get into the demo.
+
+98
+00:09:52.440 --> 00:09:58.580
+I have rockbot set up with the bots we mentioned.
+
+99
+00:09:58.580 --> 00:10:05.280
+And then I have a few things that might look familiar if you are inside of a support org.
+
+100
+00:10:05.280 --> 00:10:13.880
+So first, we have a knowledge base. Right now, I just set this up in Notion as an example.
+
+101
+00:10:13.880 --> 00:10:19.960
+So we have public docs. So think of this as like, this could be your documentation
+
+102
+00:10:19.960 --> 00:10:28.280
+or your help center that has a few things on product and common issues like auth and billing and FAQ.
+
+103
+00:10:28.280 --> 00:10:35.280
+Oh, I should have mentioned that I'm going to use the fly low example that you may have seen in other presentations.
+
+104
+00:10:35.280 --> 00:10:40.040
+So this is basically like a pretend airline.
+
+105
+00:10:40.040 --> 00:10:49.040
+And I'm going to simplify it. So the only skew we have is a monthly internet subscription
+
+106
+00:10:49.040 --> 00:10:53.040
+that is billed monthly and is $20 a month.
+
+107
+00:10:53.040 --> 00:11:00.640
+So we have this public information that a user could find if they search Google.
+
+108
+00:11:00.640 --> 00:11:08.480
+We have some internal policies. So right now, this is stuff that we want maybe a billing support member
+
+109
+00:11:08.480 --> 00:11:14.600
+to know if you have a human answering, but you don't want to share broadly with the public.
+
+110
+00:11:14.600 --> 00:11:23.560
+So this is just a very simple example of, if a user asks for a refund, you can approve it within 14 days and cancel and refund.
+
+111
+00:11:23.560 --> 00:11:28.720
+If they've been subscribed for more than 14 days, deny the refund.
+
+112
+00:11:28.720 --> 00:11:35.240
+And then finally, I just have a little bit of process for the Grokbot agent reply
+
+113
+00:11:35.240 --> 00:11:39.680
+to use when replying to some of these tickets.
+
+114
+00:11:39.680 --> 00:11:46.420
+So we just have this loop of what it should do. Read the ticket, look for the knowledge,
+
+115
+00:11:46.420 --> 00:11:53.120
+and then decide to reply or hand off. And then act, leave a note, and yeah.
+
+116
+00:11:55.100 --> 00:12:02.960
+Cool, this is plain, this is our ticketing system. So I've already refilled a few example tickets, and we'll walk through those.
+
+117
+00:12:04.460 --> 00:12:10.540
+I have Stripe pulled up as well, so I mentioned there's a subscription that users may pay for.
+
+118
+00:12:10.540 --> 00:12:15.940
+That is basically the Wi-Fi pass on a plane.
+
+119
+00:12:15.940 --> 00:12:19.780
+And then I have Slack that I'll pull up for later.
+
+120
+00:12:19.780 --> 00:12:25.740
+Cool. So first, let's start with maybe this first ticket.
+
+121
+00:12:25.740 --> 00:12:32.100
+So I'm going to go through alphabetical. So this is just a very basic question.
+
+122
+00:12:32.100 --> 00:12:36.500
+I forgot my password. How can I sign in? Or how do I reset it?
+
+123
+00:12:36.500 --> 00:12:40.900
+So let me ask Grokbot to try to reply to this.
+
+124
+00:12:40.900 --> 00:12:46.100
+So like I mentioned, I have the Grokbots I mentioned.
+
+125
+00:12:46.100 --> 00:12:50.900
+There is build. So I've already set up some of the connectors to make this a little quicker.
+
+126
+00:12:50.900 --> 00:12:55.060
+So I've added plane. I've added notion, Superbase, and Slack.
+
+127
+00:12:55.060 --> 00:13:02.700
+If you aren't familiar, you can just click the Marketplace and search and click and install.
+
+128
+00:13:02.700 --> 00:13:09.740
+Cool, so let's tell reply, hi, can you reply to Alex in plain?
+
+129
+00:13:12.460 --> 00:13:16.700
+And it is going to go off and try to reply.
+
+130
+00:13:16.700 --> 00:13:18.780
+So let's see. It's going to look it up.
+
+131
+00:13:21.540 --> 00:13:27.060
+I pulled up. So basically, while I wait for it to reply, it's going to go through this process.
+
+132
+00:13:27.060 --> 00:13:34.560
+So I have made this loop pretty simple of just what I wanted to do,
+
+133
+00:13:34.560 --> 00:13:38.760
+how I wanted to behave, and show some thinking.
+
+134
+00:13:38.760 --> 00:13:42.660
+And we'll see that it replied. OK, cool.
+
+135
+00:13:42.660 --> 00:13:51.540
+It replied. It said replied. If I go back into the ticket, you see that it followed the sort of tracing,
+
+136
+00:13:51.540 --> 00:14:00.220
+or it followed the process that I gave it. So it showed some of its thinking where it says it can reply with high confidence, the root issue,
+
+137
+00:14:00.220 --> 00:14:05.460
+and the source that it referenced to answer the question.
+
+138
+00:14:08.140 --> 00:14:16.940
+Cool. And then it gave the right information. So these are the exact steps on this public auth forgot your password.
+
+139
+00:14:16.940 --> 00:14:22.380
+So if we go to public auth forgot your password, these are the exact steps.
+
+140
+00:14:22.380 --> 00:14:28.940
+Cool, so that's obviously a pretty basic example, but let's go on to a harder one.
+
+141
+00:14:30.260 --> 00:14:37.300
+So this is an example of something that is not covered in the toy knowledge base we created,
+
+142
+00:14:37.300 --> 00:14:42.580
+so some SSO Okta stuff. Let's see.
+
+143
+00:14:43.180 --> 00:14:51.940
+I'm going to try to prompt it so it will try to reply, but in the instructions, I told it to not reply
+
+144
+00:14:51.940 --> 00:14:58.840
+unless it's pretty confident. Try replying to Ben and pointing.
+
+145
+00:15:04.320 --> 00:15:08.160
+And once again, it's going to go through the exact same process.
+
+146
+00:15:08.160 --> 00:15:15.200
+If I were to change something in this sort of loop,
+
+147
+00:15:15.200 --> 00:15:19.520
+it would, I've already told it to make sure to read this every single time.
+
+148
+00:15:19.520 --> 00:15:26.640
+if I were to add maybe seven and some other step, it would know to do that after every time.
+
+149
+00:15:26.640 --> 00:15:30.680
+So let's wait on that for a few more seconds.
+
+150
+00:15:34.240 --> 00:15:38.080
+And let's make sure I have Slack pulled up for later.
+
+151
+00:15:41.800 --> 00:15:49.680
+Cool. OK, nice. So it says it tried to do that, but there There's no public docs or internal policies,
+
+152
+00:15:49.680 --> 00:15:54.960
+so low confidence and hand-off, which is exactly what we wanted it to do.
+
+153
+00:15:54.960 --> 00:16:00.280
+And then you'll notice that this is new. So at message alert, so I've set up
+
+154
+00:16:00.280 --> 00:16:09.000
+that if something, if it looks like maybe an enterprise customer that's locked out to make sure to alert me so I
+
+155
+00:16:09.000 --> 00:16:15.640
+can know in real time. So at message alert, alert activated and posted to Slack.
+
+156
+00:16:15.640 --> 00:16:19.560
+in our alerts.dg channel.
+
+157
+00:16:19.560 --> 00:16:24.800
+It is this one. So yeah. So now I am without too much work.
+
+158
+00:16:24.800 --> 00:16:32.900
+I can already see, like, in real time, that important tickets that I need to maybe action on right now.
+
+159
+00:16:32.900 --> 00:16:39.760
+Cool. Let's go on for now. So I'm going to mark this done for now and go on to the next one.
+
+160
+00:16:39.760 --> 00:16:46.920
+So, the next one is going to be two refund related tickets.
+
+161
+00:16:46.920 --> 00:16:52.520
+I mentioned at the beginning that we have an SOP specifically around that.
+
+162
+00:16:52.520 --> 00:16:59.160
+So, we have two users, Carter and Damon.
+
+163
+00:16:59.160 --> 00:17:07.640
+If I go into Stripe and click into them, I've set it up where Carter just subscribed and is requesting a refund.
+
+164
+00:17:07.640 --> 00:17:12.320
+So today is September 16th, so his renews in exactly a month.
+
+165
+00:17:12.320 --> 00:17:21.160
+So we should grant him this refund. And then Damon, you'll see that it renews in about 10 days.
+
+166
+00:17:21.160 --> 00:17:28.320
+So it's already been, call it 20 days, which is, and our policy is only 14 days within.
+
+167
+00:17:28.320 --> 00:17:35.020
+So it should deny Damon and grant the refund to Carter.
+
+168
+00:17:35.020 --> 00:17:41.320
+And it will, we've already set up Stripe. So it can take these actions for you.
+
+169
+00:17:41.320 --> 00:17:48.680
+You can set it up to have you approve the actions,
+
+170
+00:17:48.680 --> 00:17:51.560
+or you can let it run loose.
+
+171
+00:17:51.560 --> 00:17:58.380
+OK, so let's say, OK, now try to answer Carter and Damon.
+
+172
+00:18:02.120 --> 00:18:08.440
+And this one may take a second, because it's going to run through the loop, sort of make the call.
+
+173
+00:18:08.440 --> 00:18:12.200
+And then if it needs to, it will have to run the actions through Stripe.
+
+174
+00:18:15.880 --> 00:18:21.600
+So let me have those pulled up. And we'll see this state get changed here shortly.
+
+175
+00:18:28.520 --> 00:18:31.600
+Let me pass in the customer IDs. Maybe it'll make it quicker.
+
+176
+00:19:03.880 --> 00:19:10.880
+Cool. It should be on its way now.
+
+177
+00:19:10.880 --> 00:19:25.560
+Let's see. Cool. So it's thinking it found them now, and it says both replies are already
+
+178
+00:19:25.560 --> 00:19:34.320
+up. So let's go look at them. Cool. So it just answered. For Carter, like I mentioned, should have canceled an issue to refund.
+
+179
+00:19:34.320 --> 00:19:43.000
+It's saying that it did that. If we go to Carter in Stripe and refresh, the status should have just changed.
+
+180
+00:19:43.000 --> 00:19:48.840
+So next, it went from active to canceled, and this payment has been refunded.
+
+181
+00:19:48.840 --> 00:19:52.560
+And then that is what it said it did.
+
+182
+00:19:52.560 --> 00:19:57.720
+And then for Damon, it says, we have denied your refund.
+
+183
+00:19:57.720 --> 00:20:01.840
+It didn't give the full SOP, so it didn't and leak the internal information.
+
+184
+00:20:01.840 --> 00:20:08.760
+It was just vague, and then it says, I can schedule a cancellation for you at the end of your period so you don't get billed
+
+185
+00:20:08.760 --> 00:20:13.640
+for the next month. And then if we go to daemon and refresh, this should all stay the same.
+
+186
+00:20:16.200 --> 00:20:24.260
+And it does. Cool. Great.
+
+187
+00:20:24.260 --> 00:20:33.260
+Okay, so now we'll go on to the next one.
+
+188
+00:20:33.260 --> 00:20:43.300
+So Elena is asking if we can, if she can share her Wi Fi pass with another person.
+
+189
+00:20:43.300 --> 00:20:47.980
+This is something that's not actively in the knowledge base. So let's see how it handles it.
+
+190
+00:20:52.260 --> 00:20:56.220
+It would be under public docs. Let me move that.
+
+191
+00:20:56.220 --> 00:21:01.740
+And it would likely go here. Cool. So let's tell reply.
+
+192
+00:21:01.740 --> 00:21:06.340
+Let's clear that out. Great.
+
+193
+00:21:06.340 --> 00:21:08.260
+Can you reply to Elena now?
+
+194
+00:21:08.260 --> 00:21:21.920
+And it should go from there.
+
+195
+00:21:21.920 --> 00:21:26.740
+So it's already come back with some thinking. It's found the ticket, and it's checking.
+
+196
+00:21:26.740 --> 00:21:30.400
+It's sort of already classified that pass sharing
+
+197
+00:21:30.400 --> 00:21:36.080
+is the root issue and looking if it's in public docs.
+
+198
+00:21:36.080 --> 00:21:42.200
+And now it's saying that it couldn't reply yet because public docs and FAQ doesn't have PASH sharing.
+
+199
+00:21:45.160 --> 00:21:47.520
+And it's recommending to tell tune,
+
+200
+00:21:47.520 --> 00:21:54.400
+which is the self-improver, to add it to the knowledge base.
+
+201
+00:21:54.400 --> 00:22:05.080
+So yes, we'll say add PASH sharing to the FAQ.
+
+202
+00:22:05.080 --> 00:22:07.440
+Say this is not allowed.
+
+203
+00:22:11.240 --> 00:22:16.360
+So this is an example of it asking before it doing something by itself.
+
+204
+00:22:16.360 --> 00:22:22.280
+So for your knowledge base, this is probably something you want, just to make sure you have the final say over what happens.
+
+205
+00:22:22.280 --> 00:22:28.800
+Because if this were to go out, without you looking and you didn't check it and it wasn't correct,
+
+206
+00:22:28.800 --> 00:22:33.920
+and 100 people asked about the same thing, then yeah, that'd be an issue.
+
+207
+00:22:35.080 --> 00:22:48.160
+Okay, so it says it added it to the knowledge base.
+
+208
+00:22:48.160 --> 00:22:52.100
+I told it to do it in green so we can delineate it.
+
+209
+00:22:52.100 --> 00:23:00.680
+So and adjust it. So pass sharing. No, you cannot share your WiFi pass with another person for simultaneous use.
+
+210
+00:23:00.680 --> 00:23:06.080
+Great. Let's see, I actually had one more thing pulled up.
+
+211
+00:23:14.640 --> 00:23:17.860
+Okay, actually, let's skip that then.
+
+212
+00:23:20.320 --> 00:23:22.560
+Cool, so back to grokbot then.
+
+213
+00:23:26.720 --> 00:23:35.340
+We've added the knowledge, so now let's try to respond. So in the ticket, it left a note saying to hand off that the information was missing.
+
+214
+00:23:35.340 --> 00:23:41.160
+And it still needs a response. So let's tell a reply.
+
+215
+00:23:41.160 --> 00:23:46.000
+Can you try again now? That the information is added.
+
+216
+00:23:51.520 --> 00:23:52.880
+And it says it's answering.
+
+217
+00:23:59.800 --> 00:24:06.480
+And it says it's replied down.
+
+218
+00:24:06.480 --> 00:24:10.000
+So now we have a new sort of thinking note.
+
+219
+00:24:10.000 --> 00:24:17.480
+Now it can reply with high confidence. There's a root issue and it links to the new section and docs that covers it.
+
+220
+00:24:17.480 --> 00:24:21.600
+So you cannot share your Wi-Fi pass with another person.
+
+221
+00:24:21.600 --> 00:24:27.920
+Great. That's exactly what we wanted.
+
+222
+00:24:27.920 --> 00:24:29.080
+Let's mark this one as done.
+
+223
+00:24:32.880 --> 00:24:40.080
+Cool. That covers a lot of it. Now let's go to one of the other use cases I mentioned.
+
+224
+00:24:40.080 --> 00:24:46.200
+So if we go into Slack, we've already seen that it can send us alerts.
+
+225
+00:24:46.200 --> 00:24:54.640
+But we have another use case where you can have your teammates ask the bot you've already
+
+226
+00:24:54.640 --> 00:25:00.700
+set up to answer customers and the knowledge base with to answer like your own teammates.
+
+227
+00:25:00.700 --> 00:25:05.380
+So let's say I am someone on your billing team
+
+228
+00:25:05.380 --> 00:25:12.260
+and I want to know what is the refund SOP.
+
+229
+00:25:12.260 --> 00:25:16.020
+So this is I'm an internal user.
+
+230
+00:25:16.020 --> 00:25:23.420
+I'm asking a question. And it should give me the internal knowledge for it.
+
+231
+00:25:23.420 --> 00:25:28.600
+So that's the most helpful. So we sent it.
+
+232
+00:25:28.600 --> 00:25:37.360
+This may take about a minute. But yeah, we should see us getting a response here
+
+233
+00:25:37.360 --> 00:25:37.860
+pretty soon.
+
+234
+00:25:45.240 --> 00:25:52.140
+So it's asking for permission to post in Slack, let's say, always allow for this.
+
+235
+00:25:56.900 --> 00:26:01.900
+And it should reply here in a second.
+
+236
+00:26:26.900 --> 00:26:41.820
+Oh, okay.
+
+237
+00:26:41.820 --> 00:26:42.820
+Let's try that again.
+
+238
+00:27:00.540 --> 00:27:01.620
+Make sure it's running.
+
+239
+00:27:05.740 --> 00:27:07.420
+Did you see the message?
+
+240
+00:27:11.820 --> 00:27:26.460
+Okay, it's going.
+
+241
+00:27:26.460 --> 00:27:30.740
+I ran this right before, so you can see that this is what would happen.
+
+242
+00:27:30.740 --> 00:27:37.220
+It would reply and go from there.
+
+243
+00:27:37.220 --> 00:27:39.400
+Let's give it maybe 10 more seconds. If not, we can go on.
+
+244
+00:27:48.840 --> 00:27:54.360
+Now it says it's replied. Great. So it added the emoji, and it replied.
+
+245
+00:27:54.360 --> 00:27:58.720
+Awesome. So that's one of the other use cases.
+
+246
+00:27:58.720 --> 00:28:03.640
+Cool. So that wraps.
+
+247
+00:28:03.640 --> 00:28:05.080
+Again, cut the demo there.
+
+248
+00:28:07.220 --> 00:28:13.480
+So, what we learned. First, you can and should feel comfortable setting guardrails for your bots.
+
+249
+00:28:13.480 --> 00:28:20.300
+You see, saw maybe at the end there, it was even more protective than I wanted to be, but that's probably better for rights.
+
+250
+00:28:21.400 --> 00:28:27.700
+You can have them be read-only to start, and then work up to rights, and have manual approvals for certain actions.
+
+251
+00:28:27.700 --> 00:28:35.140
+You can also scope permissions to your different bots. So, one bot might have permission to post automatically to Slack, one might not,
+
+252
+00:28:35.140 --> 00:28:40.940
+and make them approve those actions before they do them. Second, start simple.
+
+253
+00:28:40.940 --> 00:28:49.260
+So the whole product is still so new. I don't think there's one meta or one clear playbook, and the product is meant to be very flexible.
+
+254
+00:28:49.260 --> 00:28:56.340
+So try to make the bots fit into how you work and not vice versa.
+
+255
+00:28:56.340 --> 00:29:01.200
+Third, try to get a little creative and experiment. You can really have it build what is missing.
+
+256
+00:29:01.200 --> 00:29:05.200
+Cool. Thank you so much.
+
+257
+00:29:05.200 --> 00:29:10.200
+That is the rest of the presentation and we can go into Q and A.
+
+258
+00:29:10.200 --> 00:29:16.200
+Oh yeah.
+
+259
+00:29:16.200 --> 00:29:20.200
+So any questions.
+
+260
+00:29:20.200 --> 00:29:26.200
+Yes. What's the pricing like for this?
+
+261
+00:29:26.200 --> 00:29:34.600
+So it uses your usage that you would have through any of your Grok subscriptions or currently cursor subscriptions.
+
+262
+00:29:35.160 --> 00:29:43.320
+So it just tracks usage. I'll say it can really depend on how involved your loops are.
+
+263
+00:29:43.320 --> 00:29:56.120
+So if you have classifiers that run before every ticket, if you have it write traces and evals before doing that, that can also change.
+
+264
+00:29:56.200 --> 00:30:08.280
+Right now, the way I use it, it's around $1 to $2 to answer more medium to complex tickets.
+
+265
+00:30:08.280 --> 00:30:14.280
+And there are ways, I've already tried to experiment and found ways to get that down a lot.
+
+266
+00:30:14.280 --> 00:30:21.920
+So there are a lot of maybe low complexity billing tickets of a user just asking for
+
+267
+00:30:21.920 --> 00:30:30.680
+a refund or a user asking about a certain new email they received, you can sort of
+
+268
+00:30:30.680 --> 00:30:36.080
+bucket those. You can run a script, have it run a script to find those first or run that
+
+269
+00:30:36.080 --> 00:30:44.440
+manually. So it has more of a contained sort of set. And then have it reply all at once
+
+270
+00:30:44.440 --> 00:30:51.680
+with the script to those tickets. And I found that I could get that down to about 20 cents a ticket for those low-complexity tickets,
+
+271
+00:30:51.680 --> 00:30:55.440
+which is a huge sort of change.
+
+272
+00:30:55.440 --> 00:31:02.400
+If you've used any of the other sort of support agents, you know that the cost per, they usually charge per resolution.
+
+273
+00:31:02.400 --> 00:31:08.360
+And that's easily at minimum $1, if not between $1 to $10, like order of magnitude.
+
+274
+00:31:08.360 --> 00:31:15.160
+And if you're having humans respond to those tickets, that can be even noticeably higher.
+
+275
+00:31:15.160 --> 00:31:23.760
+And that's just like with half a day of trying to improve it. I think there's a lot of gains and unlocks there, especially.
+
+276
+00:31:23.760 --> 00:31:24.260
+Yeah.

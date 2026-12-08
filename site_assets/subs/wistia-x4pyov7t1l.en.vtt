@@ -1,0 +1,1949 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.440
+Awesome. All right, we will get started. So welcome to the Enterprise Admin
+
+2
+00:00:08.400 --> 00:00:11.520
+Control Workshop. Thank you all for joining today.
+
+3
+00:00:13.680 --> 00:00:21.680
+This session is going to be targeted mostly towards current and future admins of enterprises
+
+4
+00:00:21.680 --> 00:00:28.080
+using Cursor or anyone who is just interested in learning more about admin controls and
+
+5
+00:00:28.080 --> 00:00:33.360
+governance within Cursor's enterprise offering and I should say SpaceX AI's
+
+6
+00:00:33.360 --> 00:00:40.440
+enterprise offering. Our goal for today is to leave with a clear mental model
+
+7
+00:00:40.440 --> 00:00:48.240
+for how to set up governance of agentic work within Cursor as well as within
+
+8
+00:00:48.240 --> 00:00:56.880
+Grokbot, our newer product which I'll touch on later at your organization. So
+
+9
+00:00:56.880 --> 00:01:03.560
+So there are way too many admin controls for us to cover every single one in detail.
+
+10
+00:01:03.560 --> 00:01:07.240
+So I'm going to try to touch on the most important ones today.
+
+11
+00:01:07.240 --> 00:01:11.880
+If there are any that I didn't cover that you're interested in or want to dig a bit
+
+12
+00:01:11.880 --> 00:01:18.760
+deeper into, the best resource for that is going to be our docs page.
+
+13
+00:01:18.760 --> 00:01:25.520
+So if you go to cursor.com forward slash docs and then scroll down all the way to the bottom
+
+14
+00:01:25.520 --> 00:01:34.240
+here you'll see our enterprise docs which go into a ton of detail about setting all of this up.
+
+15
+00:01:37.440 --> 00:01:43.440
+But today what we'll be covering we'll be starting with Enterprise 101. So the basics of setting up
+
+16
+00:01:43.440 --> 00:01:51.360
+enterprise guardrails. We'll then talk about the organization's hierarchy. So how to split up your
+
+17
+00:01:51.360 --> 00:01:58.760
+your organization within Cursor to give you more fine-grained control over different users and groups
+
+18
+00:01:58.760 --> 00:02:06.200
+of users. Then we'll talk about model controls, model access, and spend.
+
+19
+00:02:06.200 --> 00:02:15.040
+We'll talk about putting guardrails and governance around agent actions, so run modes, the sandbox, MCP,
+
+20
+00:02:15.040 --> 00:02:23.960
+and hooks. We'll touch on cloud agents and automations, admin settings there, as well as on Grokbot, our new Knowledge
+
+21
+00:02:23.960 --> 00:02:32.240
+Book product. And then we'll close out with a quick overview of observability and then actually rolling this out at your team.
+
+22
+00:02:35.280 --> 00:02:43.000
+So before we dive in, I want to just first orient us within the SpaceX AI stack.
+
+23
+00:02:43.000 --> 00:02:47.600
+As you may know, Cursor was recently acquired by SpaceX AI.
+
+24
+00:02:47.600 --> 00:02:54.440
+And we are so excited to be part of this company and the stack.
+
+25
+00:02:54.440 --> 00:03:00.660
+SpaceX AI is in a super unique position to have this vertically integrated AI stack.
+
+26
+00:03:01.860 --> 00:03:09.140
+So we'll just cover quickly the different layers to give you a little bit of an understanding of what we're gonna be,
+
+27
+00:03:09.140 --> 00:03:16.120
+the products that we're gonna be talking about. So the SpaceX AI stack starts down here at the very bottom
+
+28
+00:03:16.120 --> 00:03:23.880
+with the compute and data layer. This is all of that compute that allows us to train models
+
+29
+00:03:25.940 --> 00:03:30.940
+and run model inference very quickly, massive scale,
+
+30
+00:03:31.520 --> 00:03:36.520
+as well as train on our proprietary data sources.
+
+31
+00:03:37.080 --> 00:03:46.060
+So integrated data from the X platform, now the cursor platform, as well as engineering data from SpaceX,
+
+32
+00:03:46.060 --> 00:03:54.520
+all contributes to this data layer down here that allows us to train our first-party frontier GROC models.
+
+33
+00:03:55.860 --> 00:03:59.380
+So GROC is trained on this compute with this data.
+
+34
+00:03:59.380 --> 00:04:05.620
+We're super excited about the release of GROC 4.7, which is hot off the press.
+
+35
+00:04:05.620 --> 00:04:13.660
+It's benchmarking super well right at the Pareto frontier of intelligence and cost.
+
+36
+00:04:13.660 --> 00:04:20.660
+All of that intelligence and cost efficiency bubbles up to our product offering.
+
+37
+00:04:20.660 --> 00:04:25.660
+So although we aren't going to talk about Grok main, which
+
+38
+00:04:25.660 --> 00:04:32.820
+is our chat product, or our Grok APIs, which cover text,
+
+39
+00:04:32.820 --> 00:04:38.980
+as well as voice and image, those are part of the product offering as well.
+
+40
+00:04:38.980 --> 00:04:45.420
+We're going to mainly focus on Grokbot and Cursor or Grokbuild for today.
+
+41
+00:04:53.500 --> 00:05:01.220
+So before we dive in, I also want to touch quickly on why bother spending a bunch of time
+
+42
+00:05:01.220 --> 00:05:09.320
+on admin controls. What is the investment going to be worth for us to set these up.
+
+43
+00:05:09.320 --> 00:05:16.000
+And to understand this, we want to think in terms of this AI maturity curve.
+
+44
+00:05:16.000 --> 00:05:22.760
+So where is our enterprise at in our journey of adopting AI?
+
+45
+00:05:22.760 --> 00:05:29.680
+So at the bottom here, this is where everybody was just a few years ago.
+
+46
+00:05:29.680 --> 00:05:36.600
+We had chat bots, and we were accelerating our coding work with things like tab auto complete,
+
+47
+00:05:36.600 --> 00:05:38.800
+but we were kind of just starting the journey.
+
+48
+00:05:41.000 --> 00:05:45.640
+Then we advanced a little bit, models got better, harnesses got better.
+
+49
+00:05:45.640 --> 00:05:51.400
+Co-pilot started coming out where we could start actually doing tasks with agents.
+
+50
+00:05:51.400 --> 00:06:00.040
+On the coding side, we could all of a sudden pair program with agents and have full conversations with them as we both worked on the code.
+
+51
+00:06:00.040 --> 00:06:09.880
+Then we started actually automating full jobs end-to-end with bots on the knowledge
+
+52
+00:06:09.880 --> 00:06:17.640
+work side. On the coding side, we started seeing these asynchronous cloud agents were able to push
+
+53
+00:06:17.640 --> 00:06:24.760
+background work to these agents and run multiple in parallel at a time.
+
+54
+00:06:24.760 --> 00:06:30.380
+And then at the very top of the curve, kind of at the bleeding edge of things, we have
+
+55
+00:06:30.380 --> 00:06:39.000
+high adoption, kind of first mover enterprises doing things like running teams of bots to
+
+56
+00:06:39.000 --> 00:06:48.580
+extend their staff and building these self-driving code bases in a kind of factory setup where
+
+57
+00:06:48.580 --> 00:06:56.420
+the code is self-healing and there is very little actually hands-on keyboard work.
+
+58
+00:06:56.420 --> 00:07:02.300
+So a lot of enterprises that we talk to are sitting somewhere around here,
+
+59
+00:07:02.300 --> 00:07:07.660
+maybe between pair programming and this async stage.
+
+60
+00:07:07.660 --> 00:07:15.740
+And why admin controls are so important is because as we go up this AI maturity curve,
+
+61
+00:07:15.740 --> 00:07:21.180
+the autonomy of our agents needs to increase. We need to trust them to do a lot more.
+
+62
+00:07:21.180 --> 00:07:25.900
+We need to give them a longer leash, more rain, so that they can actually start doing
+
+63
+00:07:25.900 --> 00:07:32.940
+these things end to end without our constant input and our constant babysitting.
+
+64
+00:07:32.940 --> 00:07:38.620
+With that increased autonomy, it opens us up to a lot of risk.
+
+65
+00:07:38.620 --> 00:07:43.260
+And if we don't trust that our agents are going to be properly guard railed, or we
+
+66
+00:07:43.260 --> 00:07:48.260
+don't trust that they're not going to do something malicious in our environments, we can't give
+
+67
+00:07:48.260 --> 00:07:53.620
+them this autonomy. So that's where these admin controls come in. We need to reduce
+
+68
+00:07:53.620 --> 00:08:04.300
+this downward pressure of control in order to climb this curve.
+
+69
+00:08:04.300 --> 00:08:12.140
+So with that, we'll get into the basics with the Enterprise 101. The first things that
+
+70
+00:08:12.140 --> 00:08:15.660
+that you need to think about when setting this up.
+
+71
+00:08:15.660 --> 00:08:22.500
+Very first thing is privacy mode. So this guarantees zero data retention,
+
+72
+00:08:22.500 --> 00:08:30.500
+sometimes called ZDR, which is essentially a guarantee that we as a company or any of our subprocessors,
+
+73
+00:08:30.500 --> 00:08:35.460
+meaning AI models that you might use within the product,
+
+74
+00:08:35.460 --> 00:08:41.460
+will never be permanently storing or training on your data.
+
+75
+00:08:41.460 --> 00:08:47.540
+This is enabled by default for enterprises. So first thing you can check off the list, you don't need to really worry about this.
+
+76
+00:08:50.220 --> 00:08:56.260
+Second thing to set up is going to be a SSO connection if you use that.
+
+77
+00:08:56.260 --> 00:09:03.020
+So once you integrate this, your users can authenticate with their corporate credentials.
+
+78
+00:09:03.020 --> 00:09:10.300
+You can also optionally require this so that your users aren't able to use a maybe less secure
+
+79
+00:09:10.300 --> 00:09:12.100
+password-based authentication method.
+
+80
+00:09:15.300 --> 00:09:20.980
+Next, you can set up auto provisioning with MapToYourSkim groups.
+
+81
+00:09:20.980 --> 00:09:28.340
+And this will automatically manage membership provisioning. So as people join or leave your identity provider,
+
+82
+00:09:28.340 --> 00:09:31.500
+this will all be synced within Cursor.
+
+83
+00:09:31.500 --> 00:09:45.500
+And then lastly, MDM, mobile device management. If you do choose to set this up, this is kind
+
+84
+00:09:45.500 --> 00:09:50.740
+of controls over these corporate devices that Cursor might be or Grokbot might be deployed
+
+85
+00:09:50.740 --> 00:09:57.220
+on. You would want to set up this allowed team IDs. And this will prevent your users
+
+86
+00:09:57.220 --> 00:10:03.540
+from logging into personal cursor accounts on these devices that are under this MDM policy,
+
+87
+00:10:05.060 --> 00:10:11.140
+which will ensure that any agent action on this corporate device is subject to
+
+88
+00:10:12.020 --> 00:10:14.420
+your enterprise admin controls that you set up.
+
+89
+00:10:18.260 --> 00:10:26.020
+All right. So now that we've talked about the basics, let's get into setting up our organization hierarchy.
+
+90
+00:10:27.220 --> 00:10:56.220
+So organizations are super important to set up because they define essentially who is in your team, who is in your org, where they sit, what the structure of that org is, what each person has access to from a spend angle as well as from a policy and governance angle.
+
+91
+00:10:56.220 --> 00:10:59.940
+And then who can change things and who can see things.
+
+92
+00:10:59.940 --> 00:11:06.080
+So how do we get visibility into and across our entire organization?
+
+93
+00:11:06.080 --> 00:11:09.980
+And how do we get that visibility to the right people at each level?
+
+94
+00:11:13.060 --> 00:11:18.040
+So we're gonna talk about the different levels of the organization that you can set up
+
+95
+00:11:18.040 --> 00:11:27.000
+and then how you can give really fine tune access to each person in your organization depending on kind of where they sit.
+
+96
+00:11:28.780 --> 00:11:33.120
+So at the very top level, you have your organization.
+
+97
+00:11:33.120 --> 00:11:41.320
+This is the contract level. Everybody who will be drawing from your contract will be under your organization.
+
+98
+00:11:46.600 --> 00:11:50.640
+The level beneath the organization is the team level.
+
+99
+00:11:50.640 --> 00:11:55.640
+So teams are where all of the default settings live.
+
+100
+00:11:55.640 --> 00:12:05.640
+Each organization by default will have one default team where if you don't set up anything else, all of your users will land in.
+
+101
+00:12:05.640 --> 00:12:10.640
+So at least one sub team is required that will be set up by default.
+
+102
+00:12:10.640 --> 00:12:17.640
+If it makes sense to your org, you can optionally break into sub teams.
+
+103
+00:12:17.640 --> 00:12:21.400
+So multiple teams under your organization.
+
+104
+00:12:22.520 --> 00:12:28.440
+These teams can represent different departments, business units, regions, or roles.
+
+105
+00:12:29.840 --> 00:12:37.580
+Each team maintains its own membership, settings, spend limits, et cetera, which we'll get into in a minute.
+
+106
+00:12:39.200 --> 00:12:45.160
+This purple guy here is showing that you can have users that belong to different teams.
+
+107
+00:12:45.160 --> 00:12:49.640
+So he is a member of the search team as well as a member of the workspace team.
+
+108
+00:12:50.440 --> 00:12:54.920
+He can have different roles as well on each team. So he might be an admin of the search team,
+
+109
+00:12:54.920 --> 00:13:01.320
+but just a member of the workspace team. That is totally fine. The only thing about multiple team
+
+110
+00:13:01.320 --> 00:13:06.360
+membership is that when you are part of multiple teams, you just have to keep in mind that you'll
+
+111
+00:13:06.360 --> 00:13:11.000
+be drawing from one team at a time when you're working within these tools. So you have to be
+
+112
+00:13:11.000 --> 00:13:16.000
+when you are signed in, you'll have a selector.
+
+113
+00:13:17.760 --> 00:13:23.920
+You will choose the team that you're drawing from. So it's only one team at a time, but you can be part of multiple teams.
+
+114
+00:13:29.400 --> 00:13:37.680
+Another important feature is that teams can be given their own team scoped pool of usage to draw down from.
+
+115
+00:13:37.680 --> 00:13:42.680
+So this is kind of carved out from the organization's usage pool.
+
+116
+00:13:43.680 --> 00:13:50.680
+Now we can spread that across just a single team. And that team can manage their budget however they see fit.
+
+117
+00:13:54.680 --> 00:14:00.680
+Per team, some of the controls that we have are we have the ability to create admins for the team.
+
+118
+00:14:01.680 --> 00:14:06.680
+And these admins can be, we can delegate the team settings to these admins.
+
+119
+00:14:06.680 --> 00:14:13.560
+these admins, they can change things, they can have the visibility over usage, et cetera.
+
+120
+00:14:13.560 --> 00:14:21.800
+We have models and default settings, agent controls, privacy defaults, marketplace integrations,
+
+121
+00:14:21.800 --> 00:14:25.480
+as well as analytics that can all live on the team level.
+
+122
+00:14:31.600 --> 00:14:34.960
+So that is Teams.
+
+123
+00:14:34.960 --> 00:14:41.680
+Now, teams are great, but they don't quite give us enough flexibility by themselves.
+
+124
+00:14:42.800 --> 00:14:46.960
+And that is because some cohorts of people can live across different teams.
+
+125
+00:14:48.160 --> 00:14:55.120
+So imagine you have a group of power users that you want to give access to the newest models that come out,
+
+126
+00:14:55.840 --> 00:15:00.400
+but you don't want to give them to everybody and you don't want to put these users in their own team
+
+127
+00:15:00.400 --> 00:15:06.400
+because you don't want to segregate them from their existing team.
+
+128
+00:15:07.400 --> 00:15:13.400
+So for this use case, we have the concept of groups.
+
+129
+00:15:13.400 --> 00:15:19.400
+So organization groups can span across teams,
+
+130
+00:15:19.400 --> 00:15:24.400
+and users can be in multiple groups at one time.
+
+131
+00:15:24.400 --> 00:15:29.400
+And you can think of these groups as kind of like a badge on the user.
+
+132
+00:15:29.400 --> 00:15:32.400
+So the user is collecting these group badges,
+
+133
+00:15:32.400 --> 00:15:42.400
+and that is determining their ultimate end access and end limits.
+
+134
+00:15:42.400 --> 00:15:51.400
+So we see this user here is part of the pilot models group, as well as the engineering group here.
+
+135
+00:15:51.400 --> 00:16:00.360
+And your membership of your various groups, as well as your team, will ultimately determine, as I mentioned,
+
+136
+00:16:00.360 --> 00:16:08.920
+your spend limits, access, and settings. Something that's really important to internalize
+
+137
+00:16:08.920 --> 00:16:13.920
+is that group access is always additive.
+
+138
+00:16:15.080 --> 00:16:19.780
+So groups can give you more access, but they can't take access away.
+
+139
+00:16:21.020 --> 00:16:26.020
+So what I mean by that is that everything
+
+140
+00:16:26.020 --> 00:16:33.020
+Everything a group offers you is operates on a least permissive precedent model.
+
+141
+00:16:33.020 --> 00:16:37.020
+So let's take this guy here.
+
+142
+00:16:37.020 --> 00:16:45.020
+He's part of the cloud team, and he has an $100 spend limit by virtue of being part of that team.
+
+143
+00:16:45.020 --> 00:16:48.020
+So that is a team setting of $100.
+
+144
+00:16:48.020 --> 00:16:55.020
+This pilot models group that he is also a part of has a $200 team limit.
+
+145
+00:16:55.020 --> 00:17:01.780
+Because this is a more permissive, higher budget, this becomes his budget.
+
+146
+00:17:01.780 --> 00:17:09.100
+So now his capacity has expanded, he has $200 now.
+
+147
+00:17:09.100 --> 00:17:17.620
+If this group for some reason had a $80 spend limit, this user would still get $100 a month
+
+148
+00:17:17.620 --> 00:17:22.300
+because this team membership has the most permissive amount.
+
+149
+00:17:25.620 --> 00:17:34.620
+And what is under control in this group model are per user spend ceilings, as we just saw in that example,
+
+150
+00:17:34.620 --> 00:17:40.180
+model access, MCP configuration, as well as sandbox mode.
+
+151
+00:17:40.180 --> 00:17:44.540
+And we'll get into all of these in a little bit more detail in a minute, but just want to make sure
+
+152
+00:17:44.540 --> 00:17:51.900
+that we get down how the settings all
+
+153
+00:17:51.900 --> 00:17:58.140
+combine so that we understand how these groups combine.
+
+154
+00:17:58.140 --> 00:18:02.540
+So take this person in the Cloud team.
+
+155
+00:18:02.540 --> 00:18:09.020
+You can see he's in the pilot models as well as in the engineer group.
+
+156
+00:18:09.020 --> 00:18:15.620
+So we already talked about this spend per month limit. he's going to get the highest spending limit
+
+157
+00:18:15.620 --> 00:18:18.780
+that he has access to.
+
+158
+00:18:18.780 --> 00:18:24.720
+Any model allow, any models that he has access to will union.
+
+159
+00:18:24.720 --> 00:18:33.380
+So if he has been granted any model by any team or group that he is in, he gets access to that model.
+
+160
+00:18:33.380 --> 00:18:39.820
+And then for settings, the looser or most permissive setting wins.
+
+161
+00:18:39.820 --> 00:18:48.780
+So for autorun, for example, if it's off for his team, but on for his group, then it will be on,
+
+162
+00:18:48.780 --> 00:18:54.340
+because that is the loosest or most permissive.
+
+163
+00:18:58.180 --> 00:19:04.260
+So as a design rule, what you want to do is keep your team defaults strict,
+
+164
+00:19:04.260 --> 00:19:12.340
+kind of use them as like the base, what the floor is going to be, and then use groups to expand
+
+165
+00:19:12.340 --> 00:19:15.300
+permissions and to raise spend limits.
+
+166
+00:19:21.380 --> 00:19:27.540
+Groups also can serve another purpose in that they can drive team membership.
+
+167
+00:19:27.540 --> 00:19:41.540
+So this is a slightly different usage of groups, but this is another very flexible way to keep your organization synced with your SCIM groups in your IDP.
+
+168
+00:19:41.540 --> 00:19:50.540
+So I can create this search group and sync it to this search team.
+
+169
+00:19:50.540 --> 00:19:59.500
+And this search group will be synced to my SCIM group. group. And then whenever somebody leaves or joins this, that skim group, it will sync
+
+170
+00:19:59.500 --> 00:20:05.460
+to this cursor organization group, and that will drive this team membership in the search
+
+171
+00:20:05.460 --> 00:20:10.860
+team. So really important to remember, groups can be used this way, but they don't have
+
+172
+00:20:10.860 --> 00:20:16.860
+to be. So this search group can drive this team organization, this team membership, but
+
+173
+00:20:16.860 --> 00:20:22.700
+This engineer's one doesn't necessarily have to drive team membership.
+
+174
+00:20:22.700 --> 00:20:26.900
+I can also map multiple groups to a team if I wanted to.
+
+175
+00:20:26.900 --> 00:20:32.620
+I could have search engines, this group of these top two, and maybe search product as the bottom two here.
+
+176
+00:20:32.620 --> 00:20:35.580
+And they can both drive the search team membership.
+
+177
+00:20:40.140 --> 00:20:46.380
+A couple other groups that you might encounter that we haven't covered, and we'll just cover briefly here.
+
+178
+00:20:46.380 --> 00:20:51.540
+So we talked about organization groups. You can also have team groups.
+
+179
+00:20:51.540 --> 00:20:57.940
+This is the same concept as an organization group, but they just live within one team.
+
+180
+00:20:57.940 --> 00:21:05.340
+Same combination model, going to be the most permissive
+
+181
+00:21:05.340 --> 00:21:10.300
+with the team. And then billing groups.
+
+182
+00:21:10.300 --> 00:21:18.240
+And this one is groups that are synced from your IDP that don't affect anything that you can do,
+
+183
+00:21:18.240 --> 00:21:23.300
+don't affect any limits or permissions. They're really just for reporting.
+
+184
+00:21:28.440 --> 00:21:34.120
+All right, so now that we have the organization structure down, we're gonna get a little bit deeper
+
+185
+00:21:34.120 --> 00:21:39.120
+into each of these controls and permissions that we can set.
+
+186
+00:21:41.960 --> 00:21:50.900
+So first we're gonna talk about models and spend. So why talk about models and spend?
+
+187
+00:21:50.900 --> 00:22:02.900
+This is probably the number one most used configuration we have on organizations and teams is to control model access.
+
+188
+00:22:02.900 --> 00:22:10.900
+This is because models are expensive. They vary widely in cost and effectiveness.
+
+189
+00:22:10.900 --> 00:22:22.900
+We want to ensure that everybody in our, who's using the product, is set up for success and has an appropriate model mix to choose from.
+
+190
+00:22:22.900 --> 00:22:34.900
+So we offer very granular configurations at the team level as well as at the group level for model selection.
+
+191
+00:22:34.900 --> 00:22:43.900
+So you can see in this model page here, we allow toggling on and off entire providers at a time.
+
+192
+00:22:43.900 --> 00:22:49.900
+So say I didn't want to use any moonshot models, for example, I could toggle that entire group off.
+
+193
+00:22:49.900 --> 00:22:53.900
+And then I can also toggle off specific models.
+
+194
+00:22:53.900 --> 00:23:00.900
+So if I don't want to use Cloud3 Opus for some reason, I could toggle this off here.
+
+195
+00:23:00.900 --> 00:23:11.900
+Models also nowadays come with many different variants and options, and we allow configuration of all of those two.
+
+196
+00:23:11.900 --> 00:23:17.900
+So some models come with a thinking option, which tends to be a bit more expensive.
+
+197
+00:23:17.900 --> 00:23:23.900
+Some models come with a fast option, also tends to be quite a bit more expensive.
+
+198
+00:23:23.900 --> 00:23:26.900
+We allow configuration of those.
+
+199
+00:23:26.900 --> 00:23:34.260
+of those. Both of those can be toggled off. As well as, you can see here, you can toggle off
+
+200
+00:23:34.900 --> 00:23:39.700
+expanded context windows, which will also tend to be a little bit more token hungry,
+
+201
+00:23:40.420 --> 00:23:45.300
+cost a bit more. So if you want to allow Fable but only at a 300k context window,
+
+202
+00:23:45.300 --> 00:23:49.220
+you can toggle off this 1 million if your team doesn't really need it.
+
+203
+00:23:49.220 --> 00:24:02.580
+And then last, the variance, so the effort levels. Some models will have effort levels,
+
+204
+00:24:02.580 --> 00:24:07.980
+and you can see it here. Actually, this is what each of these points are, are different effort
+
+205
+00:24:07.980 --> 00:24:15.700
+levels under a specific model. You can see just how much they vary in cost from the max effort
+
+206
+00:24:15.700 --> 00:24:23.340
+level up here, around $17 for Fable compared to a low effort level, just under $6 here.
+
+207
+00:24:23.340 --> 00:24:27.100
+So kind of three times the cost.
+
+208
+00:24:27.100 --> 00:24:32.620
+Admins can pick and choose what they want to make available from those as well.
+
+209
+00:24:38.820 --> 00:24:45.940
+After models are selected, you can also select your monthly spend limits and alerts.
+
+210
+00:24:45.940 --> 00:24:50.940
+Again, this is configurable on the team level as well as the group level.
+
+211
+00:24:50.940 --> 00:24:59.940
+You can set a team spend limit for the month as well as a per member spend limit for the month.
+
+212
+00:24:59.940 --> 00:25:06.980
+And this can be either a hard spend limit where the user is cut off once they hit that limit.
+
+213
+00:25:06.980 --> 00:25:11.720
+Or it can just be a soft spend limit where they're alerted that they've hit their budget
+
+214
+00:25:11.720 --> 00:25:16.020
+and they get an email or a Slack warning about that.
+
+215
+00:25:17.240 --> 00:25:22.800
+You can also kind of proactively get ahead of this with spend alerts.
+
+216
+00:25:22.800 --> 00:25:30.640
+You can configure an alert to send you an email or a Slack if you've hit a certain percentage of your spend
+
+217
+00:25:32.840 --> 00:25:39.680
+as you're going through the month so that you know how to maybe rein it in a little bit
+
+218
+00:25:39.680 --> 00:25:43.920
+or select different models if you are spending faster than expected.
+
+219
+00:25:48.800 --> 00:25:57.200
+The last model and spend control I want to talk about is the cursor router.
+
+220
+00:25:57.200 --> 00:26:02.560
+So the cursor router shows up as a model option
+
+221
+00:26:02.560 --> 00:26:07.200
+in the IDE and agents window in CLI.
+
+222
+00:26:07.200 --> 00:26:13.840
+And the cursor router is essentially a product that chooses the model for you based
+
+223
+00:26:13.840 --> 00:26:19.960
+on what you are optimizing for. So there are three modes.
+
+224
+00:26:19.960 --> 00:26:25.760
+You can optimize for intelligence, and the router will optimize to more frontier,
+
+225
+00:26:25.760 --> 00:26:30.160
+kind of more expensive models if the task warrants it.
+
+226
+00:26:30.160 --> 00:26:38.240
+And it'll be a little bit more pricey. You can also optimize for cost, and it'll do its best to find the best model at a efficient token
+
+227
+00:26:38.240 --> 00:26:41.760
+rate. Or you can optimize for a balance.
+
+228
+00:26:44.480 --> 00:26:48.980
+You can turn off each of these or offer
+
+229
+00:26:48.980 --> 00:26:53.720
+a subset of these different modes in the admin settings
+
+230
+00:26:53.720 --> 00:27:00.040
+under the router tab, as well as you can push users
+
+231
+00:27:00.040 --> 00:27:08.640
+to use the router by having new agents default to the router selection.
+
+232
+00:27:08.640 --> 00:27:16.640
+So that helps if people, your users, tend to maybe only use one model that might be a little bit of a more expensive model.
+
+233
+00:27:16.640 --> 00:27:22.960
+You can gently nudge them to maybe start on a more cost efficient router mode.
+
+234
+00:27:27.360 --> 00:27:33.120
+All right. Next thing we're going to talk about is now that we've selected the model,
+
+235
+00:27:33.120 --> 00:27:42.160
+how do we actually control the agent and make sure it's acting safely within the constraints
+
+236
+00:27:42.160 --> 00:27:48.320
+of our systems and not doing anything malicious or dangerous in our environments.
+
+237
+00:27:48.320 --> 00:27:52.480
+So we'll talk about run modes, sandbox, MCP, and hooks.
+
+238
+00:27:52.480 --> 00:27:57.480
+And we'll start with run modes.
+
+239
+00:27:57.480 --> 00:28:10.480
+So a run mode essentially is in charge of dictating which actions your agent needs approval to attempt to run.
+
+240
+00:28:10.480 --> 00:28:15.480
+So we have three different options here for this setting.
+
+241
+00:28:15.480 --> 00:28:21.480
+And I'll call out this setting is available on a team and a group level.
+
+242
+00:28:21.480 --> 00:28:28.480
+The kind of most restrictive option for this is the allow list setting.
+
+243
+00:28:28.480 --> 00:28:35.480
+And essentially what this does is you define a allow list of commands.
+
+244
+00:28:35.480 --> 00:28:42.480
+And these are things that the agent could run like shell commands, MCP commands or fetches.
+
+245
+00:28:42.480 --> 00:28:49.480
+You give the agent a preset list of these and then anything that the agent wants to run that's outside of this list.
+
+246
+00:28:49.480 --> 00:28:54.480
+it's going to ask the user for approval for before it runs it.
+
+247
+00:28:55.480 --> 00:28:58.480
+So this is...
+
+248
+00:29:01.480 --> 00:29:04.480
+We don't recommend using this. It's a little bit overly restrictive.
+
+249
+00:29:04.480 --> 00:29:15.480
+And it's quite hindering to the developer because it's always asking you to approve certain tool calls
+
+250
+00:29:15.480 --> 00:29:25.960
+calls and certain shell commands that are usually overwhelmingly harmless.
+
+251
+00:29:25.960 --> 00:29:33.880
+On the other side of the spectrum, we have the run everything setting, and this is the YOLO mode.
+
+252
+00:29:33.880 --> 00:29:38.520
+We also don't recommend this for probably obvious reasons.
+
+253
+00:29:38.520 --> 00:29:47.160
+It's good to have some guardrails. So what we do recommend is this Goldilocks setting here,
+
+254
+00:29:47.160 --> 00:29:56.160
+the auto review setting. And auto review takes a little bit more of an intelligent approach.
+
+255
+00:29:56.160 --> 00:30:02.480
+It will allow you to run allow listed calls immediately.
+
+256
+00:30:02.480 --> 00:30:09.320
+And then for any other commands that the agent might try to run, it will, when possible,
+
+257
+00:30:09.320 --> 00:30:13.680
+run them in the sandbox, which we'll talk about in a minute.
+
+258
+00:30:13.680 --> 00:30:18.600
+And then for whatever reason, if it can't run it in the sandbox, if it maybe needs access
+
+259
+00:30:18.600 --> 00:30:24.040
+outside of the sandbox, then a classifier in LLM
+
+260
+00:30:24.040 --> 00:30:31.040
+will review the request to run and will either allow it
+
+261
+00:30:31.040 --> 00:30:36.360
+or deny it or ask the user for permission.
+
+262
+00:30:36.360 --> 00:30:43.080
+So the prompts that run through this are configurable as well.
+
+263
+00:30:43.080 --> 00:30:50.320
+You can give it specific things to look for to kind of guide that classifier behavior.
+
+264
+00:30:50.320 --> 00:30:57.120
+But this is going to be the best mode for user experience as well as for safety.
+
+265
+00:30:57.120 --> 00:31:03.440
+It kind of balances the two, makes the tool usable while keeping it safe.
+
+266
+00:31:03.440 --> 00:31:05.440
+One thing I want to call out also is just
+
+267
+00:31:05.440 --> 00:31:12.480
+because the auto reviewer approves the tool to be run,
+
+268
+00:31:12.480 --> 00:31:16.720
+does not mean the sandbox will actually allow you to run it.
+
+269
+00:31:16.720 --> 00:31:18.440
+So we'll talk about the sandbox next.
+
+270
+00:31:23.720 --> 00:31:32.680
+OK, so whereas the run mode decides whether a command requires your approval to run or not,
+
+271
+00:31:32.680 --> 00:31:38.800
+the sandbox decides what can actually run and what the boundaries or the blast radius
+
+272
+00:31:38.800 --> 00:31:47.480
+of the agent execution are. So you can enable this again at a team or a group level.
+
+273
+00:31:48.680 --> 00:31:55.760
+And when you enable this, you essentially get a operating system level isolation of the command execution.
+
+274
+00:31:58.320 --> 00:32:03.200
+So this essentially decides what the agent can touch, what it's allowed to run.
+
+275
+00:32:03.200 --> 00:32:10.240
+This extends to the file system. So in the sandbox, the agent can only touch certain files
+
+276
+00:32:10.240 --> 00:32:14.060
+that are inside of the workspace.
+
+277
+00:32:14.060 --> 00:32:19.680
+You can, as an admin, also define these protected paths using CursorIgnore.
+
+278
+00:32:20.600 --> 00:32:27.000
+And those will always be blocked from agent editing or reading.
+
+279
+00:32:28.360 --> 00:32:33.320
+Also protected under the sandbox our network calls.
+
+280
+00:32:33.320 --> 00:32:35.980
+The network will be blocked by default.
+
+281
+00:32:35.980 --> 00:32:42.380
+You can configure network access to specific domains
+
+282
+00:32:42.380 --> 00:32:47.540
+in the sandbox.json file in the workspace
+
+283
+00:32:47.540 --> 00:32:52.780
+or as an admin control in the admin dashboard.
+
+284
+00:32:52.780 --> 00:33:00.780
+You can configure these as an admin for your entire team.
+
+285
+00:33:00.780 --> 00:33:08.780
+You can also configure them personally as a user. If your user configures these, just keep in mind as an admin,
+
+286
+00:33:08.780 --> 00:33:19.780
+your admin controls will never be able to be superseded or worked around by user controls.
+
+287
+00:33:19.780 --> 00:33:28.620
+So the team policy takes precedent.
+
+288
+00:33:28.620 --> 00:33:35.260
+So here is just a flow chart of the execution lifecycle.
+
+289
+00:33:35.260 --> 00:33:42.000
+This is the auto review working with the sandbox.
+
+290
+00:33:42.000 --> 00:33:48.660
+And we'll just go through kind of a couple of different flows quickly.
+
+291
+00:33:48.660 --> 00:33:55.560
+So for a happy path, something like, I don't know, ls list files, we're going to start here.
+
+292
+00:33:55.560 --> 00:34:04.480
+That is going to be on the allow list because Cursor has preconfigured allowed a very safe set of commands.
+
+293
+00:34:04.480 --> 00:34:08.040
+That's going to be on the allow list. It's going to run outside of the sandbox.
+
+294
+00:34:08.040 --> 00:34:08.840
+It will be allowed.
+
+295
+00:34:11.400 --> 00:34:17.920
+Let's say we try to run a network call to a malicious website.
+
+296
+00:34:18.660 --> 00:34:19.660
+a cURL command.
+
+297
+00:34:22.420 --> 00:34:27.140
+That cURL is not gonna be on the allow list, is a shell command.
+
+298
+00:34:27.140 --> 00:34:31.240
+I can or I cannot run it in the sandbox.
+
+299
+00:34:31.240 --> 00:34:35.740
+My LLM is going to look at it and then either allow it or block it.
+
+300
+00:34:36.620 --> 00:34:45.220
+Even if my LLM allows it, it's going to, well, my LLM would actually block that in this case
+
+301
+00:34:45.220 --> 00:34:51.540
+because it would see, curl, I'm trying to get to this malicious website.
+
+302
+00:34:51.540 --> 00:34:57.380
+It will, at the very least, ask for my approval. And I'll be blocked from running that.
+
+303
+00:35:02.060 --> 00:35:09.580
+Next thing is MCPs. MCPs are how the agent reaches outside tools.
+
+304
+00:35:09.580 --> 00:35:18.220
+So things like Jira, Datadog, internal APIs, et cetera, whatever your team is connected to.
+
+305
+00:35:21.220 --> 00:35:29.220
+MCPs, you can configure as an admin, whether they're A, allowed at all, you can turn them off entirely.
+
+306
+00:35:30.860 --> 00:35:35.180
+You can also turn them off, or you can turn off specific tools
+
+307
+00:35:35.180 --> 00:35:39.900
+within specific MCP servers for really fine grained control
+
+308
+00:35:39.900 --> 00:35:44.900
+over what you want your Teams agent to be able to access.
+
+309
+00:35:48.660 --> 00:35:57.060
+Something to call out, even if you allow certain tools, these MCP tool calls will still follow the same run modes
+
+310
+00:35:57.060 --> 00:36:01.400
+and sandboxing as anything else.
+
+311
+00:36:01.400 --> 00:36:09.540
+So if something is blocked under your other admin policies, your MCP tools will still not be allowed to do that
+
+312
+00:36:09.540 --> 00:36:10.540
+in your environment.
+
+313
+00:36:16.140 --> 00:36:23.140
+So as we've gone through those last three things,
+
+314
+00:36:23.140 --> 00:36:31.500
+the auto run, sandboxing, and the MCP configs, we can see that we're taking kind of like a layered approach
+
+315
+00:36:31.500 --> 00:36:36.580
+to this agent governance and safety.
+
+316
+00:36:36.580 --> 00:36:45.540
+And we have one kind of last deterministic control as like a hard stop to ensure
+
+317
+00:36:48.820 --> 00:36:56.740
+that we block really critically dangerous or destructive behavior. And that can be
+
+318
+00:36:56.740 --> 00:37:03.700
+configured with hooks. So hooks give us deterministic control because they hook into certain
+
+319
+00:37:03.700 --> 00:37:10.660
+lifecycle events of the agent. So essentially, as the agent is running its agent loop before
+
+320
+00:37:10.660 --> 00:37:15.700
+it's submitting the prompt, when the LLM response is coming back before it executes tool calls,
+
+321
+00:37:15.700 --> 00:37:24.180
+those are all stages of the agent lifecycle that we can hook into and run a script before
+
+322
+00:37:25.060 --> 00:37:32.660
+allowing the agent to execute the next step. So we can, for example, hook into this before shell
+
+323
+00:37:32.660 --> 00:37:36.380
+execution lifecycle stage.
+
+324
+00:37:36.380 --> 00:37:45.340
+So this is before an agent runs a terminal command. And we can ensure that we're not running a certain command
+
+325
+00:37:45.340 --> 00:37:50.380
+and optionally block it if we need to.
+
+326
+00:37:50.380 --> 00:37:57.740
+So when the hook fails, we can have this configuration fail closed, which will stop the agent in its tracks,
+
+327
+00:37:57.740 --> 00:38:06.140
+not let it go any farther. So this is kind of our final level of defense are these hooks.
+
+328
+00:38:13.100 --> 00:38:18.860
+All right, so that was agent, agent actions.
+
+329
+00:38:18.860 --> 00:38:27.140
+Now we're going to talk about kind of as we move up the maturity curve a bit to more asynchronous cloud agents,
+
+330
+00:38:27.140 --> 00:38:34.100
+how do we get the same level of governance and trust in them,
+
+331
+00:38:34.100 --> 00:38:36.500
+even as we give them more autonomy.
+
+332
+00:38:39.860 --> 00:38:46.620
+So a brief overview of what cloud agents are, what they do.
+
+333
+00:38:46.620 --> 00:38:52.940
+Cloud agents are essentially the same agents that run locally,
+
+334
+00:38:52.940 --> 00:38:56.860
+the same harness, same power, same intelligence.
+
+335
+00:38:56.860 --> 00:38:59.060
+But instead of running on your local machine,
+
+336
+00:38:59.060 --> 00:39:06.140
+they run in a cloud environment, in a dedicated virtual machine.
+
+337
+00:39:06.140 --> 00:39:11.500
+So when you spin up a cloud agent, what happens is we spin up this VM.
+
+338
+00:39:11.500 --> 00:39:17.700
+We check out your code. And then an agent operates in that isolated VM
+
+339
+00:39:17.700 --> 00:39:23.300
+until the work is done, at which point it tears down the VM, deletes your code checkout.
+
+340
+00:39:23.300 --> 00:39:36.300
+These cloud agents are, as I mentioned, a little bit more autonomous in that they are able to run for longer unattended,
+
+341
+00:39:36.300 --> 00:39:45.300
+which allows you to kick off jobs maybe at the end of the day before you go home, shut your laptop, and then go and check it in the morning.
+
+342
+00:39:45.300 --> 00:39:56.300
+So that long running unattended behavior allows us to keep our agents running 24-7 and get the most use out of them that we can.
+
+343
+00:39:56.300 --> 00:40:08.300
+And as I alluded to before, with this increased autonomy, we have to make sure that these agents are also under our governance,
+
+344
+00:40:08.300 --> 00:40:12.300
+even though we're giving them a little bit more rope.
+
+345
+00:40:12.300 --> 00:40:16.660
+So how do we do that?
+
+346
+00:40:16.660 --> 00:40:21.100
+First is going to be repo access.
+
+347
+00:40:21.100 --> 00:40:28.900
+So as an admin, you can control which repositories the cloud agents on your team will have access to.
+
+348
+00:40:28.900 --> 00:40:37.300
+Again, because that repository is cloned at agent startup in the cloud off of the user's local machine.
+
+349
+00:40:37.300 --> 00:40:45.740
+Admins can have repo level control, say we don't want these repos that are maybe a little bit more sensitive
+
+350
+00:40:45.740 --> 00:40:49.620
+or contain certain data.
+
+351
+00:40:49.620 --> 00:40:53.360
+You can stop cloud agents from being invoked on those.
+
+352
+00:40:56.900 --> 00:41:04.900
+The retention policy. So by configure how long your agent conversations
+
+353
+00:41:04.900 --> 00:41:11.340
+Our agent conversations in Cloud agents are retained.
+
+354
+00:41:11.340 --> 00:41:13.380
+Cloud agents are great because they
+
+355
+00:41:13.380 --> 00:41:22.020
+have kind of a seamless workflow of you can take a Cloud agent
+
+356
+00:41:22.020 --> 00:41:29.240
+and pull it down to your local and test it out. You can also ask follow-up questions to a Cloud agent.
+
+357
+00:41:29.240 --> 00:41:33.980
+And all of that requires storing the conversation for a little bit of time.
+
+358
+00:41:33.980 --> 00:41:38.180
+Eventually, all of that information is torn down.
+
+359
+00:41:38.180 --> 00:41:46.540
+And the VM snapshots are torn down after a certain period of an activity.
+
+360
+00:41:46.540 --> 00:41:51.580
+But as an admin, you can configure how long that retention period is.
+
+361
+00:41:51.580 --> 00:41:56.860
+And you can always delete agents if you want everything cleaned up immediately on demand.
+
+362
+00:42:00.300 --> 00:42:03.100
+This might be the biggest one, the network egress controls.
+
+363
+00:42:03.980 --> 00:42:10.860
+This is going to be similar to your sandbox allowed destinations,
+
+364
+00:42:10.860 --> 00:42:18.620
+and you can copy that configuration over. If you click this, use sandbox allow list for your Cloud agents.
+
+365
+00:42:18.620 --> 00:42:25.300
+But this is essentially going to be what your Cloud agent can reach from that isolated VM.
+
+366
+00:42:29.580 --> 00:42:33.260
+Then lastly, private networking.
+
+367
+00:42:33.260 --> 00:42:38.260
+If you have something like a resource that's behind a VPC,
+
+368
+00:42:40.260 --> 00:42:47.040
+or you have a private code repository, you can set up private networking
+
+369
+00:42:47.040 --> 00:42:55.080
+through Cloudflare tunnel or PrivateLink to be able to access those resources in a safe, secure way.
+
+370
+00:42:55.080 --> 00:43:01.440
+And that is, you can set up once for your team and then it's kind of a one and done setup.
+
+371
+00:43:01.440 --> 00:43:03.680
+Nobody on your team has to worry about that.
+
+372
+00:43:09.920 --> 00:43:17.120
+So these cloud agents that I've been talking about have been cursor hosted.
+
+373
+00:43:17.120 --> 00:43:24.520
+We also do offer a self-hosted path if that is necessary for you.
+
+374
+00:43:24.520 --> 00:43:30.920
+If you have a data residency requirement or special hardware or machine requirements
+
+375
+00:43:30.920 --> 00:43:35.640
+that our cursor hosted VMs can't fulfill.
+
+376
+00:43:35.640 --> 00:43:43.400
+You can choose to stand this up yourself. There's obviously some additional overhead associated
+
+377
+00:43:43.400 --> 00:43:47.040
+with that as well as cost to run those containers.
+
+378
+00:43:47.040 --> 00:43:51.400
+So we don't recommend it if you can avoid it, but it is an option.
+
+379
+00:43:57.040 --> 00:44:00.680
+I'm gonna skip automations actually, just in the interest of time.
+
+380
+00:44:00.920 --> 00:44:03.840
+because I want to make sure that we get to GrokBot.
+
+381
+00:44:08.000 --> 00:44:14.560
+So GrokBot is our new knowledge work product.
+
+382
+00:44:14.560 --> 00:44:19.240
+GrokBot is an application that runs a special general
+
+383
+00:44:19.240 --> 00:44:23.840
+knowledge work harness, separate from the cursor product.
+
+384
+00:44:23.840 --> 00:44:31.080
+And what it allows you to do is stand up these teams of bots that you can hand actual work to.
+
+385
+00:44:32.300 --> 00:44:36.920
+These bots can run your entire workflows end to end.
+
+386
+00:44:36.920 --> 00:44:43.280
+They can self-delegate, self-prioritize, they can talk to each other,
+
+387
+00:44:43.280 --> 00:44:48.120
+and each of them has access to a cursor-hosted computer
+
+388
+00:44:49.920 --> 00:44:55.320
+that they all share. And this allows them to reach certain tools
+
+389
+00:44:55.320 --> 00:45:02.160
+that are inaccessible by API or MCP.
+
+390
+00:45:02.160 --> 00:45:08.160
+And this is going to make them just a lot more capable than some other general knowledge work products.
+
+391
+00:45:11.840 --> 00:45:16.880
+I'll explain a little bit about the architecture of these bots.
+
+392
+00:45:16.880 --> 00:45:23.800
+And hopefully, that will give you kind of a sense of how they work under the hood and how all of the admin controls that we've
+
+393
+00:45:23.800 --> 00:45:31.040
+been talking about thus far will be very easily applicable to this product as well.
+
+394
+00:45:31.040 --> 00:45:37.880
+And just tying back to that AI maturity curve, this Grockbot product is definitely
+
+395
+00:45:37.880 --> 00:45:45.480
+kind of pushing us up. These are agents that can take over your entire workflows.
+
+396
+00:45:45.480 --> 00:45:52.520
+And so we need to be able to give them a looser rain, but also in a safe, secure way.
+
+397
+00:45:56.240 --> 00:46:01.640
+So the different layers of the GrokBot product,
+
+398
+00:46:01.640 --> 00:46:07.440
+it starts where you interact with it in a desktop or mobile app.
+
+399
+00:46:07.440 --> 00:46:12.840
+This is where you chat with GrokBot, make approvals.
+
+400
+00:46:12.840 --> 00:46:18.400
+And the bots can, optionally, but not required.
+
+401
+00:46:18.400 --> 00:46:23.400
+they can access your local machine when permitted.
+
+402
+00:46:24.440 --> 00:46:29.440
+But by nature, by default, these bots are cloud-based.
+
+403
+00:46:29.800 --> 00:46:36.880
+So when you have a conversation with a bot, you can kick off a prompt and shut your computer and they'll keep working under the hood.
+
+404
+00:46:37.680 --> 00:46:45.280
+And this is because they use the computer that is hosted in Cursors Cloud.
+
+405
+00:46:45.280 --> 00:46:51.660
+So all of your bots share one computer. They have isolated memories and access
+
+406
+00:46:51.660 --> 00:46:57.500
+to isolated file systems that they maintain themselves.
+
+407
+00:46:57.500 --> 00:47:03.500
+But they can share things like credentials and logins on that one VM.
+
+408
+00:47:07.140 --> 00:47:11.540
+Then you have the bot, which is the agent harness.
+
+409
+00:47:11.540 --> 00:47:19.260
+And this bot is going to be doing things like executing shell commands using the browser on that VM,
+
+410
+00:47:19.900 --> 00:47:26.860
+clicking around. And the bot doesn't have any access by default
+
+411
+00:47:26.860 --> 00:47:33.180
+to any of your tools on the browser. Every time it needs to log into something for the first time,
+
+412
+00:47:33.180 --> 00:47:39.180
+it will either hand you back the computer and you can take control over it, enter in your credentials
+
+413
+00:47:39.180 --> 00:47:42.240
+and then give it back to the bot to keep going.
+
+414
+00:47:42.240 --> 00:47:48.740
+Or you can you can enter a secure token that the LLM never sees.
+
+415
+00:47:52.240 --> 00:47:58.740
+After that, you can extend your bot's reach and abilities by connecting plugins.
+
+416
+00:47:58.740 --> 00:48:03.240
+And these are the same plugins that you would use in Cursor.
+
+417
+00:48:03.240 --> 00:48:07.740
+So they're subject to the same admin controls that those would be.
+
+418
+00:48:07.740 --> 00:48:18.640
+So MCP policies, plugins from the marketplace, all of those can be used by Grokbot.
+
+419
+00:48:18.640 --> 00:48:22.580
+And then optionally, Grokbot can also launch Cloud agents.
+
+420
+00:48:22.580 --> 00:48:30.020
+It can delegate coding tasks to Cloud agents, kick them off straight from Grokbot.
+
+421
+00:48:30.020 --> 00:48:36.660
+This is an optional configuration that you can set up as an admin if you would like to.
+
+422
+00:48:36.660 --> 00:48:44.340
+So tons of cool engineering use cases with the use of Cloud agents straight from Grokbot, which is very exciting.
+
+423
+00:48:47.100 --> 00:48:53.180
+Just to talk about some of the admin controls here that I alluded to as we were going through that.
+
+424
+00:48:53.180 --> 00:49:01.980
+Network controls, so you can control the egress from Grokbots built-in VM.
+
+425
+00:49:01.980 --> 00:49:09.900
+Connectors and MCPs talked about. Team rules you can give to members of your team
+
+426
+00:49:09.900 --> 00:49:14.900
+using Grokbot that will apply to every chat,
+
+427
+00:49:15.340 --> 00:49:19.660
+every team member and members can't turn them off.
+
+428
+00:49:19.660 --> 00:49:28.300
+And this might be something like, never send an email from a user's email, only save it in draft.
+
+429
+00:49:28.300 --> 00:49:35.700
+So they'd be kind of like natural language rules. And then auto review can also be enforced.
+
+430
+00:49:35.700 --> 00:49:40.700
+So by default, bots will always ask for approval
+
+431
+00:49:40.700 --> 00:49:46.700
+when they want to run a command that could be potentially risky.
+
+432
+00:49:50.700 --> 00:49:57.700
+So with GrokBot, hopefully you can see from some of those controls that should look familiar.
+
+433
+00:49:57.700 --> 00:50:11.700
+as we provide the tools to build out this knowledge work factory that might start looking kind of similar to your software factory on that AI maturity curve.
+
+434
+00:50:11.700 --> 00:50:26.700
+We have the same governance mindset. So all of the same concepts also apply to GrokBot and you can be confident when you use it that it's going to be just as secure as the systems that you trust your code with.
+
+435
+00:50:27.700 --> 00:50:36.520
+Lastly, we'll speed run observability here.
+
+436
+00:50:36.520 --> 00:50:44.140
+Some options that we have for observability, we provide a audit log for admin and security events.
+
+437
+00:50:44.140 --> 00:50:51.820
+So things like API key creation, Cloud Agent Secrets, setting changes, all available in
+
+438
+00:50:51.820 --> 00:50:55.900
+the audit log on the dashboard.
+
+439
+00:50:55.900 --> 00:51:01.500
+logging and really granular logging, kind of as granular as you can get, can be accomplished
+
+440
+00:51:01.500 --> 00:51:10.620
+through hooks. We have a great example on the docs under compliance logging. And you can hook
+
+441
+00:51:10.620 --> 00:51:17.500
+these up directly to your systems to flush your logs to by pointing them at a collector.
+
+442
+00:51:17.500 --> 00:51:25.500
+We also have a relatively new open telemetry integration.
+
+443
+00:51:25.500 --> 00:51:33.500
+If you want to port metrics and usage information through that.
+
+444
+00:51:33.500 --> 00:51:41.500
+And then, almost all of this, lots of things available through the admin API.
+
+445
+00:51:41.500 --> 00:51:49.660
+API. So audit information as well as usage information spend. All of that is available
+
+446
+00:51:49.660 --> 00:52:01.500
+programmatically for admins. And then we also offer analytics to at the team and org level.
+
+447
+00:52:01.500 --> 00:52:08.260
+So conversation insights, what types of work your team is doing, their intent with it,
+
+448
+00:52:08.260 --> 00:52:11.820
+all of that broken down by category here.
+
+449
+00:52:15.460 --> 00:52:23.820
+And then a bit more granular so that you can see across different models, what are we using the tool for over time?
+
+450
+00:52:23.820 --> 00:52:32.380
+How is that progressing to get insights on where your team is getting benefit, where there might be opportunity to change some levers, maybe
+
+451
+00:52:32.380 --> 00:52:37.540
+on model selection or spend allowance?
+
+452
+00:52:37.540 --> 00:52:40.300
+all of that available in the Admin dashboard.
+
+453
+00:52:43.880 --> 00:52:49.400
+I will wrap up just about a few minutes early, two minutes for questions,
+
+454
+00:52:49.400 --> 00:52:53.600
+but just for some quick next steps,
+
+455
+00:52:53.600 --> 00:52:58.600
+if you are interested in a pilot or a POC,
+
+456
+00:52:59.160 --> 00:53:06.240
+definitely reach out to your Grok account team for more info on Grokbot or Cursor.
+
+457
+00:53:06.240 --> 00:53:11.240
+We would love to work with you on setting these things up.
+
+458
+00:53:15.200 --> 00:53:16.840
+I will stop my share here.
+
+459
+00:53:19.200 --> 00:53:25.640
+We have just about two minutes left. We have time for maybe one question, maybe two questions.
+
+460
+00:53:27.040 --> 00:53:31.120
+Julia, is there anything that you did get a chance to answer?
+
+461
+00:53:31.120 --> 00:53:37.160
+There's just one, you went really fast on the automation piece.
+
+462
+00:53:37.160 --> 00:53:41.880
+Maybe we can talk a little bit about this one for the next two minutes.
+
+463
+00:53:41.880 --> 00:53:50.880
+Yeah. So, what I skipped on automations is automations are essentially cloud agents that can be
+
+464
+00:53:50.880 --> 00:53:54.600
+run on a schedule or on an event trigger.
+
+465
+00:53:54.600 --> 00:53:57.560
+You can run automations as a user.
+
+466
+00:53:57.560 --> 00:54:06.320
+So that means that the underlying agent is pulling from your user's token pool.
+
+467
+00:54:06.320 --> 00:54:10.000
+But you can also run automations under a service account if you're an admin.
+
+468
+00:54:10.000 --> 00:54:14.600
+So you can set that up for automations that maybe span across your whole team.
+
+469
+00:54:14.600 --> 00:54:22.680
+Things like automated incident triage or code review.
+
+470
+00:54:22.680 --> 00:54:28.760
+can all pull from a service account so that it's not drawing down from one user's spend.
+
+471
+00:54:32.040 --> 00:54:36.440
+Do we have any other question in the chat? We have one more minute.
+
+472
+00:54:40.520 --> 00:54:46.440
+Anyone wants to add a quick question here? Otherwise, that was a good question at the
+
+473
+00:54:46.440 --> 00:54:54.040
+beginning that I think would be interesting for the team. Can you give us an example of an
+
+474
+00:54:54.040 --> 00:55:02.760
+account that needs to use organizations for, let's say, 3,000, 5,000 developers? How would they need
+
+475
+00:55:02.760 --> 00:55:11.560
+to organize their organization per team? Yeah, I mean, it really depends on what the setup is
+
+476
+00:55:11.560 --> 00:55:17.360
+kind of internally. I think it's meant to kind of like meet you where you are with
+
+477
+00:55:17.360 --> 00:55:27.760
+your organization setup and kind of allow you to like work within your systems and paradigms.
+
+478
+00:55:27.760 --> 00:55:36.440
+So yeah, it's kind of dependent on what you need. Yeah, it's not a great answer.
+
+479
+00:55:36.440 --> 00:55:42.440
+You can always reach out to our support or to your ADMs if you have an ADM.
+
+480
+00:55:42.440 --> 00:55:49.440
+To go in details, we're more than happy to help you set up the organization that is really linked to your use case.
+
+481
+00:55:49.440 --> 00:55:56.440
+I know that we're at the end of our time here. If you have any other question, let us know.
+
+482
+00:55:56.440 --> 00:56:00.440
+We try to answer all of the questions in the Q&A.
+
+483
+00:56:00.440 --> 00:56:05.760
+And yeah, I hope everyone will have a great day and that this session was pretty useful.
+
+484
+00:56:05.760 --> 00:56:13.760
+Thank you Julia for presenting. There is a lot of information as Julia mentioned on our website and this session has been recorded
+
+485
+00:56:13.760 --> 00:56:17.840
+and will be available on our workshop website. Thank you for all the hearts.
+
+486
+00:56:17.840 --> 00:56:22.320
+We love the hearts. Have a good day.
+
+487
+00:56:22.320 --> 00:56:23.320
+Thank you.

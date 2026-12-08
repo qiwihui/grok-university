@@ -1,0 +1,329 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.550
+Coding agents can write a lot of code, which means they can also produce tech debt or introduce an accidental bug.
+
+2
+00:00:06.550 --> 00:00:12.970
+Your standards for what gets merged should be the same, whether it was written by an agent or written by hand.
+
+3
+00:00:12.970 --> 00:00:17.560
+This AI generated code can look correct, but just be slightly wrong.
+
+4
+00:00:17.560 --> 00:00:24.610
+It might follow all your existing patterns, compile past test, yet still have an issue somewhere in your codebase.
+
+5
+00:00:24.610 --> 00:00:30.160
+This is why code review is so, so important. You need to put the right process in place to keep a high quality
+
+6
+00:00:30.160 --> 00:00:36.410
+codebase and catch issues before they reach production. It's your job as an engineer to invest in making code
+
+7
+00:00:36.410 --> 00:00:42.830
+review successful.
+
+8
+00:00:42.830 --> 00:00:47.800
+[Intro] Before we ask anyone else
+
+9
+00:00:47.800 --> 00:00:53.970
+to look at our code, we should do a thorough self review ourselves. So inside Cursor building off our last chapter.
+
+10
+00:00:53.970 --> 00:01:00.980
+I went ahead and clicked Find Issues to ask the agent to go through the code that we just generated, and it did find an issue.
+
+11
+00:01:00.980 --> 00:01:08.570
+Actually, it said that for the list of models in our sidebar, we're using plain strings instead of the translated messages.
+
+12
+00:01:08.570 --> 00:01:12.950
+So if we're reviewing these docs in another language, it would show the English versions.
+
+13
+00:01:12.950 --> 00:01:16.080
+So I think this is actually a bug. I agree with this.
+
+14
+00:01:16.080 --> 00:01:21.540
+I'm going to click fix with agent, and it will actually tag in the specific line of the change.
+
+15
+00:01:21.540 --> 00:01:26.460
+And we can ask the agent to go and fix this issue. I'm doing all of these checks and balances locally.
+
+16
+00:01:26.460 --> 00:01:32.930
+Before I ask anyone on my team to go and take a look at the PR. If you've been writing a lot of code with the agent, it can be hard
+
+17
+00:01:32.930 --> 00:01:39.100
+to review and understand a big chunk of code. So one tip that I recommend is to ask the agent.
+
+18
+00:01:39.100 --> 00:01:46.360
+I will just go into voice mode here, take my working changes and break these down into smaller, more semantic commits
+
+19
+00:01:46.360 --> 00:01:49.360
+and then push this change and create a new PR for me.
+
+20
+00:01:51.360 --> 00:01:58.450
+I find that when you break it down into more semantic commits, it's much easier for a human reviewer to step through the commits
+
+21
+00:01:58.450 --> 00:02:04.580
+and understand things if they have more questions and the agent actually does a pretty decent job of separating out
+
+22
+00:02:04.580 --> 00:02:08.960
+more of the boilerplate parts and the commits that are actually more relevant to review.
+
+23
+00:02:08.960 --> 00:02:12.130
+So we're going to push this up to a PR on GitHub, and we're going
+
+24
+00:02:12.130 --> 00:02:15.970
+to start the process of sending over to our team to review these changes.
+
+25
+00:02:15.970 --> 00:02:21.810
+All right, so we have the PR open on GitHub. And before I send to anyone else on my team, I like to do two things.
+
+26
+00:02:21.810 --> 00:02:28.110
+First one is I review the code myself on the PR, which is just a good best practice in general.
+
+27
+00:02:28.110 --> 00:02:32.860
+But secondly, I use I code review tools to do yet another pass
+
+28
+00:02:32.860 --> 00:02:36.700
+and make sure that I haven't introduced any regressions or logic errors.
+
+29
+00:02:36.700 --> 00:02:41.030
+And Cursor is able to review my PR and comment if it finds any errors.
+
+30
+00:02:41.030 --> 00:02:46.370
+Using a product we have called Bugbot. There's a number of tools that can do this, and they're very, very helpful
+
+31
+00:02:46.370 --> 00:02:50.210
+for another line of defense against introducing regressions.
+
+32
+00:02:50.210 --> 00:02:56.590
+Okay, so it looks like Bugbot did find two issues with our pull request. The first one is a logic bug that it classifies
+
+33
+00:02:56.590 --> 00:03:04.020
+as medium severity, where this info icon was clipped. And then the second one is this duplicated function across two files.
+
+34
+00:03:04.020 --> 00:03:08.940
+And for this one, this is the type of thing that would definitely be caught in code review, where a human would notice this.
+
+35
+00:03:08.940 --> 00:03:15.150
+And it's great that we can fix this ahead of time. Before we ask anyone on our team to take a look at this pull request.
+
+36
+00:03:15.150 --> 00:03:18.530
+Now, Cursor can also automatically fix these issues.
+
+37
+00:03:18.530 --> 00:03:23.490
+So with just one line you can comment and push the changes directly on the PR.
+
+38
+00:03:23.490 --> 00:03:27.210
+And if you want, you can even click and see the specific diff of the preview here.
+
+39
+00:03:27.210 --> 00:03:31.840
+So this is super helpful. I use it all the time to make sure my code is very high quality.
+
+40
+00:03:31.840 --> 00:03:34.250
+Before I ask anyone on my team to take a look.
+
+41
+00:03:34.250 --> 00:03:39.050
+Another way that we can prevent regressions is asking the agents to help us write test.
+
+42
+00:03:39.050 --> 00:03:43.470
+In the past, building this very thorough test coverage took quite a bit of work,
+
+43
+00:03:43.470 --> 00:03:47.520
+and most teams would only add tests after something broke, or they had this
+
+44
+00:03:47.520 --> 00:03:52.520
+heavy process in place for ensuring that a certain percentage of test coverage was met.
+
+45
+00:03:52.520 --> 00:03:56.190
+But I found that agents make writing tests much more approachable.
+
+46
+00:03:56.190 --> 00:04:02.200
+When you can ask the agent not only to write the test for a new feature, but also verify that they're correct.
+
+47
+00:04:02.200 --> 00:04:07.620
+And when you get these very high quality tests, it gives you a lot more confidence to let the
+
+48
+00:04:07.620 --> 00:04:12.420
+agent work more autonomously and make changes without introducing regressions in the future.
+
+49
+00:04:12.420 --> 00:04:15.550
+So back inside Cursor, I'm actually going to ask the agents
+
+50
+00:04:15.550 --> 00:04:19.880
+to let's write some new tests for the new functionality that we've added.
+
+51
+00:04:19.880 --> 00:04:25.260
+For the new individual model pages, you can use our existing testing infrastructure,
+
+52
+00:04:25.260 --> 00:04:29.440
+and in this case, I already have some tests set up in our application. But agents are also great.
+
+53
+00:04:29.440 --> 00:04:34.020
+If you don't yet have tests set up, you can ask it to set up unit test or playwright
+
+54
+00:04:34.020 --> 00:04:37.940
+integration tests or whatever your test framework of choice is and can help
+
+55
+00:04:37.940 --> 00:04:44.780
+you get started building this high quality, robust system So I asked the agent in Cursor to write some new test.
+
+56
+00:04:44.780 --> 00:04:48.700
+It's going and checking and seeing how we have tests set up in our application.
+
+57
+00:04:48.700 --> 00:04:53.290
+And then it's deciding to write a few unit tests to prevent regressions in the future.
+
+58
+00:04:53.290 --> 00:04:56.460
+Now, going forward, on every single PR that I run,
+
+59
+00:04:56.460 --> 00:05:00.880
+this can be part of our CI process to make sure that we don't have any regressions here
+
+60
+00:05:00.880 --> 00:05:04.640
+Another way that I ensure my code is very high quality is I use agents
+
+61
+00:05:04.640 --> 00:05:08.770
+to test and fuzz many different variations of our application.
+
+62
+00:05:08.770 --> 00:05:12.690
+So in this example, I asked the agent to go test through
+
+63
+00:05:12.690 --> 00:05:16.980
+and make sure everything is working in the docs the search, copying pages, sharing
+
+64
+00:05:16.980 --> 00:05:21.400
+feedback and navigating between pages, switching themes, basically everything.
+
+65
+00:05:21.400 --> 00:05:26.780
+And it worked for almost an hour, 45 minutes and it comes back with these
+
+66
+00:05:26.780 --> 00:05:31.960
+really high quality artifacts, videos and photos to ensure that everything works as expected.
+
+67
+00:05:31.960 --> 00:05:34.330
+So when I'm building new features and I'm doing code review,
+
+68
+00:05:34.330 --> 00:05:38.170
+I often will kick off a few agents to go and really test everything for me.
+
+69
+00:05:38.170 --> 00:05:42.180
+as you start working more with coding agents, you can only move as fast as the slowest part
+
+70
+00:05:42.180 --> 00:05:46.850
+of your system, and that's often waiting for a test suite to finish or running.
+
+71
+00:05:46.850 --> 00:05:51.390
+Type or lint checks across your entire codebase or other steps in your CI pipeline.
+
+72
+00:05:51.390 --> 00:05:56.940
+If you make improvements here, they pay off across every session you or your teammates have with the agent,
+
+73
+00:05:56.940 --> 00:06:04.570
+so you can ask to improve things like speeding up your test suite or trimming your dependency tree, optimizing your CI pipeline,
+
+74
+00:06:04.570 --> 00:06:08.160
+making your type checks faster, or just reducing your build times.
+
+75
+00:06:08.160 --> 00:06:12.410
+These are the kind of things that might have gotten deprioritized in the past.
+
+76
+00:06:12.410 --> 00:06:19.670
+But when agents are going to run these commands dozens or hundreds of times a day, the savings here really, really compound.
+
+77
+00:06:19.670 --> 00:06:22.670
+And the best part is that agents can just do this work for you.
+
+78
+00:06:22.670 --> 00:06:28.760
+You can ask an agent to profile your test or audit your dependencies and strip away things that's unused.
+
+79
+00:06:28.760 --> 00:06:34.690
+And because these are all very well scoped, verifiable task agents can do very well here.
+
+80
+00:06:34.690 --> 00:06:37.480
+So I highly recommend doing this to speed up your entire team.
+
+81
+00:06:37.480 --> 00:06:43.690
+You now understand how to ship new features, debug when things go wrong in review code to ensure that it's high quality.
+
+82
+00:06:43.690 --> 00:06:49.320
+The last piece is making your workflow faster by customizing agents to work with your codebase.

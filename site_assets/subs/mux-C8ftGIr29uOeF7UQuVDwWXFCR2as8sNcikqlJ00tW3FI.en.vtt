@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.170 --> 00:00:04.840
+Developers are now writing a lot of code with agents instead of typing every line by hand.
+
+2
+00:00:04.840 --> 00:00:08.220
+They now talk to an agent and have it write the code for them.
+
+3
+00:00:08.220 --> 00:00:12.220
+In the last course, we learned the core behavior behind agents, giving them
+
+4
+00:00:12.220 --> 00:00:15.930
+these powerful tools and letting them run autonomously in a loop.
+
+5
+00:00:15.930 --> 00:00:21.560
+In this course, we're going to cover strategies to work effectively with coding agents to build software.
+
+6
+00:00:21.560 --> 00:00:22.730
+Let's get started.
+
+7
+00:00:31.240 --> 00:00:36.290
+Cursor is an AI editor with a built in coding agent. This agent runs inside what's called a harness,
+
+8
+00:00:36.290 --> 00:00:41.040
+which is made up of three things. First are the instructions that you give to the model
+
+9
+00:00:41.040 --> 00:00:47.050
+so the system prompt, or any rules that guide its behavior. The second are the tools that you provide to the model.
+
+10
+00:00:47.050 --> 00:00:51.930
+So maybe to edit files or to search your codebase or to run terminal commands.
+
+11
+00:00:51.930 --> 00:00:56.260
+And the third is the model that the harness uses. So you get to pick as a user
+
+12
+00:00:56.260 --> 00:00:59.810
+between many different frontier models inside of cursor.
+
+13
+00:00:59.810 --> 00:01:04.610
+Now these coding agents can take on very ambitious tasks based on the goals that you give them.
+
+14
+00:01:04.610 --> 00:01:08.610
+And every harness is slightly different. You don't really need to think about those details.
+
+15
+00:01:08.610 --> 00:01:13.490
+Cursor is going to take care of that for you. What's more important is that you learn how to effectively use
+
+16
+00:01:13.490 --> 00:01:19.410
+these models, which starts with the prompts that you give them. Let's compare two different approaches for how we might talk to
+
+17
+00:01:19.410 --> 00:01:23.880
+or prompt these models. You could write a very simple prompt like this.
+
+18
+00:01:23.880 --> 00:01:30.260
+But the agent is going to have to guess what layout you wanted, or the components you want to use, or the styling approach.
+
+19
+00:01:30.260 --> 00:01:36.010
+And this might work, but often you need to be much more specific with the intent you provide the models.
+
+20
+00:01:36.010 --> 00:01:39.970
+If you compare that to a much more detailed prompt that can reference existing patterns
+
+21
+00:01:39.970 --> 00:01:44.020
+in your code base, or maybe you provide additional information like logs,
+
+22
+00:01:44.020 --> 00:01:48.650
+you have a much higher chance of getting a high quality output from the model.
+
+23
+00:01:48.650 --> 00:01:53.910
+Now we're going to talk about this much more in depth when we go into developing new features and using plan mode,
+
+24
+00:01:53.910 --> 00:01:56.830
+but it's important to note that the intent you provide the models through
+
+25
+00:01:56.830 --> 00:01:59.830
+prompting really makes a difference in the quality that you get out.
+
+26
+00:01:59.830 --> 00:02:06.040
+As you work with an agent, your conversation builds up context. So the messages you send back and forth, the tool calls
+
+27
+00:02:06.040 --> 00:02:12.550
+that the agent makes, or the file contents that get read. And this context is kind of like the agent's working memory.
+
+28
+00:02:12.550 --> 00:02:19.510
+It's very powerful, but it does have some limitations. So you want to be mindful of how much context the agent is using.
+
+29
+00:02:19.510 --> 00:02:24.810
+And I typically recommend if you're starting a new feature, you should probably start a new conversation with the agent.
+
+30
+00:02:24.810 --> 00:02:30.400
+Or if you see the agent kind of going off track and making mistakes, that's also a good sign to start a new conversation.
+
+31
+00:02:30.400 --> 00:02:35.110
+The latest models are getting very good at finding the right context for you,
+
+32
+00:02:35.110 --> 00:02:39.490
+and when you give them these very high quality tools, like being able to search
+
+33
+00:02:39.490 --> 00:02:43.200
+over to the code base, it can pull in all the relevant files as needed.
+
+34
+00:02:43.200 --> 00:02:47.040
+So if you know the exact file, you can tag it and include it in the prompt.
+
+35
+00:02:47.040 --> 00:02:51.670
+But otherwise, the agents are getting pretty good at being able to find the right files for you.
+
+36
+00:02:51.670 --> 00:02:56.760
+Okay. Now you have a better understanding of how to work with agents, how to think about what makes a good prompt
+
+37
+00:02:56.760 --> 00:03:01.430
+and how to manage your context effectively. In the next chapter, we're going to go much deeper
+
+38
+00:03:01.430 --> 00:03:07.850
+on how agents actually search your code base and help you better understand the code in the architecture that you're working with.

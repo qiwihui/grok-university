@@ -1,0 +1,427 @@
+{
+  "id": "mux-lV01vHZrA4Y8JWAbiRnCF95GhgqwQcw1H7T7bXCRFrAY",
+  "provider": "mux",
+  "videoId": "lV01vHZrA4Y8JWAbiRnCF95GhgqwQcw1H7T7bXCRFrAY",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.75,
+      "text": "Okay, now that you understand the codebase, it's time to build some new features."
+    },
+    {
+      "start": 3.75,
+      "end": 10.76,
+      "text": "And the key to doing this effectively with coding agents is to break the work into steps that the agent can verify on its own."
+    },
+    {
+      "start": 10.76,
+      "end": 17.06,
+      "text": "So I recommend starting every new feature with a plan, and then setting up the right guardrails so the agent can verify"
+    },
+    {
+      "start": 17.06,
+      "end": 21.56,
+      "text": "and fix its own mistakes, and coding agents are actually pretty good at helping"
+    },
+    {
+      "start": 21.56,
+      "end": 25.61,
+      "text": "you think through all of the decisions that you need to make as part of the plan"
+    },
+    {
+      "start": 25.61,
+      "end": 28.32,
+      "text": "before you actually go and generate all of the code."
+    },
+    {
+      "start": 28.32,
+      "end": 32.66,
+      "text": "So in Curser, we have something called Plan Mode that helps you research your codebase,"
+    },
+    {
+      "start": 32.66,
+      "end": 37.04,
+      "text": "ask and answer these clarifying questions, and then produce this step by step plan."
+    },
+    {
+      "start": 37.04,
+      "end": 41.33,
+      "text": "You can edit and modify it before you generate code. So let's actually take a look at this."
+    },
+    {
+      "start": 49.84,
+      "end": 53.59,
+      "text": "So I have Cursor open, and I have a great idea for our documentation."
+    },
+    {
+      "start": 53.59,
+      "end": 58.81,
+      "text": "I want to add pages for every model that we support so you can see more details on the model."
+    },
+    {
+      "start": 58.81,
+      "end": 63.52,
+      "text": "So looking at the agent input I'm going to shift tab to go into Plan Mode."
+    },
+    {
+      "start": 63.52,
+      "end": 71.32,
+      "text": "And I'm going to say let's add dedicated pages for each model that we support."
+    },
+    {
+      "start": 71.32,
+      "end": 77.62,
+      "text": "And apps/docs. And I'm intentionally going to leave this prompt a little vague."
+    },
+    {
+      "start": 77.62,
+      "end": 81.29,
+      "text": "I want to work with the model to figure out the requirements here"
+    },
+    {
+      "start": 81.29,
+      "end": 85.13,
+      "text": "and to go back and forth on the plan so we can make this very high quality."
+    },
+    {
+      "start": 85.13,
+      "end": 89.8,
+      "text": "So the agent starts and you can see that it actually kicked off some of these subagents."
+    },
+    {
+      "start": 89.8,
+      "end": 95.8,
+      "text": "We just talked about the explore subagent to go and understand the docs site structure,"
+    },
+    {
+      "start": 95.8,
+      "end": 99.81,
+      "text": "how the codebase works today and what code we can reuse,"
+    },
+    {
+      "start": 99.81,
+      "end": 104.35,
+      "text": "and then what things we'll need to add or modify, inside of our codebase."
+    },
+    {
+      "start": 104.35,
+      "end": 108.02,
+      "text": "And when we're looking at the log here, we can see some of the tools that we mentioned"
+    },
+    {
+      "start": 108.02,
+      "end": 114.24,
+      "text": "like grep is being used to find these exact file matches or reading specific files."
+    },
+    {
+      "start": 114.24,
+      "end": 118.78,
+      "text": "And the model is thinking about the best way to accomplish the plan that we have now."
+    },
+    {
+      "start": 118.78,
+      "end": 123.21,
+      "text": "It can also run shell commands to go find more complex patterns."
+    },
+    {
+      "start": 123.21,
+      "end": 128.42,
+      "text": "And it's going to come back to me with some questions to hopefully clarify what we want."
+    },
+    {
+      "start": 128.42,
+      "end": 133.05,
+      "text": "So the first question we get is which models should get dedicated pages."
+    },
+    {
+      "start": 133.05,
+      "end": 136.84,
+      "text": "So I want to include let's do only the non hidden models."
+    },
+    {
+      "start": 136.84,
+      "end": 142.43,
+      "text": "There's a lot of models we support. So we try to keep just a smaller focused set at the start."
+    },
+    {
+      "start": 142.43,
+      "end": 147.15,
+      "text": "Now one nice thing about the interface and Cursor is we can create these"
+    },
+    {
+      "start": 147.15,
+      "end": 153.15,
+      "text": "very interactive markdown plans where we can go in and edit and change things as needed."
+    },
+    {
+      "start": 153.15,
+      "end": 156.95,
+      "text": "And then when we're ready, we can actually click to go build the plan."
+    },
+    {
+      "start": 156.95,
+      "end": 162.37,
+      "text": "So let's actually read through this plan and go over it together and make sure that it seems about right."
+    },
+    {
+      "start": 162.37,
+      "end": 166.42,
+      "text": "So we have this models page that lists all of our models."
+    },
+    {
+      "start": 166.42,
+      "end": 170.42,
+      "text": "And the suggestion of the model here is that we're going to use a dynamic route"
+    },
+    {
+      "start": 170.42,
+      "end": 173.92,
+      "text": "for all of the different pages that we support, which seems right."
+    },
+    {
+      "start": 173.92,
+      "end": 177.63,
+      "text": "It's going to look up the model by ID and our configuration."
+    },
+    {
+      "start": 177.63,
+      "end": 183.22,
+      "text": "It's going to create this new component that shows the capabilities of the model that seems okay."
+    },
+    {
+      "start": 183.22,
+      "end": 189.94,
+      "text": "It's going to wire this up in the navigation on the side. And here are some of the files it might change."
+    },
+    {
+      "start": 189.94,
+      "end": 193.48,
+      "text": "And we also have this nice mermaid diagram that we talked about."
+    },
+    {
+      "start": 193.48,
+      "end": 198.41,
+      "text": "And understanding your codebase to help visualize how the data flows inside of our application."
+    },
+    {
+      "start": 198.41,
+      "end": 201.16,
+      "text": "And if I want inside of here I can make changes directly."
+    },
+    {
+      "start": 201.16,
+      "end": 204.62,
+      "text": "But for the sake of brevity here we're going to actually just click build."
+    },
+    {
+      "start": 204.62,
+      "end": 210.59,
+      "text": "And we're going to kick this plan off and start building things. Okay, so it we can click in and look at the diff if we wanted."
+    },
+    {
+      "start": 210.59,
+      "end": 215.63,
+      "text": "But instead I want to say, let's start this,"
+    },
+    {
+      "start": 215.63,
+      "end": 220.47,
+      "text": "local dev server to test the changes."
+    },
+    {
+      "start": 220.47,
+      "end": 224.43,
+      "text": "And we can just tell the agent now that we have this code written,"
+    },
+    {
+      "start": 224.43,
+      "end": 228.1,
+      "text": "it can actually go and understand how to start our software, how to start our application."
+    },
+    {
+      "start": 228.1,
+      "end": 232.69,
+      "text": "And because we're working on a web application here for this docs app,"
+    },
+    {
+      "start": 232.69,
+      "end": 237.07,
+      "text": "it can run the dev server in the background, started on that port, and then open"
+    },
+    {
+      "start": 237.07,
+      "end": 241.57,
+      "text": "the integrated browser inside of Cursor so we can go and verify our changes."
+    },
+    {
+      "start": 241.57,
+      "end": 246.62,
+      "text": "So we see the documentation has been opened and it's running on our localhost."
+    },
+    {
+      "start": 246.62,
+      "end": 252.92,
+      "text": "So let me make this just a little bit bigger. And inside of the left sidebar right now we have this model's drop down."
+    },
+    {
+      "start": 252.92,
+      "end": 257.05,
+      "text": "And we see that we have some new models. So we can navigate to one of these pages."
+    },
+    {
+      "start": 257.05,
+      "end": 261.64,
+      "text": "It's going to compile that new page. And we have an error which is great."
+    },
+    {
+      "start": 261.64,
+      "end": 265.68,
+      "text": "This is a good example of how we can provide feedback back to the model."
+    },
+    {
+      "start": 265.72,
+      "end": 270.64,
+      "text": "So in this case it looks like we have a function error."
+    },
+    {
+      "start": 270.64,
+      "end": 276.07,
+      "text": "So this manifest is not a function. So I'm going to click copy on this error."
+    },
+    {
+      "start": 276.07,
+      "end": 280.24,
+      "text": "I'm going to paste it and give it back to the model I'm going to hit enter."
+    },
+    {
+      "start": 280.24,
+      "end": 283.74,
+      "text": "This is the really nice thing about using typed languages"
+    },
+    {
+      "start": 283.74,
+      "end": 288.29,
+      "text": "or linters or other things that can give this feedback back to the models,"
+    },
+    {
+      "start": 288.29,
+      "end": 291.87,
+      "text": "as you can just quickly throw that error back and it knows how to fix things."
+    },
+    {
+      "start": 291.87,
+      "end": 296.42,
+      "text": "So now our application is compiling hot reloads so we can see the new version."
+    },
+    {
+      "start": 296.42,
+      "end": 301.05,
+      "text": "And it works. The first version of our plan is created and finished as we're reviewing"
+    },
+    {
+      "start": 301.05,
+      "end": 306.85,
+      "text": "the output of the model, there might be some things that we want to tweak and iterate. So the design here is okay."
+    },
+    {
+      "start": 306.85,
+      "end": 310.81,
+      "text": "I think it could be a little bit better. So I'm actually going to take a screenshot of this."
+    },
+    {
+      "start": 310.81,
+      "end": 314.56,
+      "text": "And we're just going to paste it in and say actually"
+    },
+    {
+      "start": 314.56,
+      "end": 319.49,
+      "text": "let's make the pills for the features"
+    },
+    {
+      "start": 319.49,
+      "end": 324.74,
+      "text": "nicer looking, with better icons."
+    },
+    {
+      "start": 324.74,
+      "end": 326.78,
+      "text": "And we're going to see what it does here."
+    },
+    {
+      "start": 326.78,
+      "end": 330.91,
+      "text": "The great thing about providing images or other context that you can provide to the models"
+    },
+    {
+      "start": 330.91,
+      "end": 335.38,
+      "text": "is it just gives a much more rich signal for the model to understand what you're looking at."
+    },
+    {
+      "start": 335.38,
+      "end": 342.09,
+      "text": "And inside of Cursor. We also have some nice features in this integrated browser to be able to pick specific elements on the page."
+    },
+    {
+      "start": 342.09,
+      "end": 347.81,
+      "text": "or to actually go and open up the DevTools, just like if you were using an external Chrome browser as well."
+    },
+    {
+      "start": 347.81,
+      "end": 353.19,
+      "text": "So the model's making some changes here. We're going to see that it's decided"
+    },
+    {
+      "start": 353.19,
+      "end": 357.4,
+      "text": "to use some fancy colors for our pills, which I think are okay."
+    },
+    {
+      "start": 357.4,
+      "end": 363.03,
+      "text": "I like the icons. The icons are definitely much better, but now I might want to say, I'm going to use voice mode."
+    },
+    {
+      "start": 363.03,
+      "end": 368.53,
+      "text": "This time I'm going to hit the voice input. Let's keep the colors more on brand with our design system."
+    },
+    {
+      "start": 368.53,
+      "end": 372.87,
+      "text": "And we're going to submit that just because we don't really have a lot of purples"
+    },
+    {
+      "start": 372.87,
+      "end": 377.38,
+      "text": "or greens and other places in our docs, and it's going to go and make these changes."
+    },
+    {
+      "start": 377.38,
+      "end": 381.21,
+      "text": "This workflow of starting with a plan, and then going back and forth with the agent"
+    },
+    {
+      "start": 381.21,
+      "end": 385.38,
+      "text": "to iterate on the design details is how I build most new things."
+    },
+    {
+      "start": 385.38,
+      "end": 391.22,
+      "text": "And honestly, I'm pretty happy with how this has turned out so far. We could probably now get this to a shippable state."
+    },
+    {
+      "start": 391.22,
+      "end": 398.65,
+      "text": "So we built a new feature. But software has bugs, and some of those bugs are very tricky to find, and understand."
+    },
+    {
+      "start": 398.65,
+      "end": 404.74,
+      "text": "And in the next chapter, we're going to learn some systematic approaches we can take to find and fix bugs with agents."
+    }
+  ]
+}

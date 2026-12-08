@@ -1,0 +1,197 @@
+{
+  "id": "mux-C8ftGIr29uOeF7UQuVDwWXFCR2as8sNcikqlJ00tW3FI",
+  "provider": "mux",
+  "videoId": "C8ftGIr29uOeF7UQuVDwWXFCR2as8sNcikqlJ00tW3FI",
+  "cues": [
+    {
+      "start": 0.17,
+      "end": 4.84,
+      "text": "Developers are now writing a lot of code with agents instead of typing every line by hand."
+    },
+    {
+      "start": 4.84,
+      "end": 8.22,
+      "text": "They now talk to an agent and have it write the code for them."
+    },
+    {
+      "start": 8.22,
+      "end": 12.22,
+      "text": "In the last course, we learned the core behavior behind agents, giving them"
+    },
+    {
+      "start": 12.22,
+      "end": 15.93,
+      "text": "these powerful tools and letting them run autonomously in a loop."
+    },
+    {
+      "start": 15.93,
+      "end": 21.56,
+      "text": "In this course, we're going to cover strategies to work effectively with coding agents to build software."
+    },
+    {
+      "start": 21.56,
+      "end": 22.73,
+      "text": "Let's get started."
+    },
+    {
+      "start": 31.24,
+      "end": 36.29,
+      "text": "Cursor is an AI editor with a built in coding agent. This agent runs inside what's called a harness,"
+    },
+    {
+      "start": 36.29,
+      "end": 41.04,
+      "text": "which is made up of three things. First are the instructions that you give to the model"
+    },
+    {
+      "start": 41.04,
+      "end": 47.05,
+      "text": "so the system prompt, or any rules that guide its behavior. The second are the tools that you provide to the model."
+    },
+    {
+      "start": 47.05,
+      "end": 51.93,
+      "text": "So maybe to edit files or to search your codebase or to run terminal commands."
+    },
+    {
+      "start": 51.93,
+      "end": 56.26,
+      "text": "And the third is the model that the harness uses. So you get to pick as a user"
+    },
+    {
+      "start": 56.26,
+      "end": 59.81,
+      "text": "between many different frontier models inside of cursor."
+    },
+    {
+      "start": 59.81,
+      "end": 64.61,
+      "text": "Now these coding agents can take on very ambitious tasks based on the goals that you give them."
+    },
+    {
+      "start": 64.61,
+      "end": 68.61,
+      "text": "And every harness is slightly different. You don't really need to think about those details."
+    },
+    {
+      "start": 68.61,
+      "end": 73.49,
+      "text": "Cursor is going to take care of that for you. What's more important is that you learn how to effectively use"
+    },
+    {
+      "start": 73.49,
+      "end": 79.41,
+      "text": "these models, which starts with the prompts that you give them. Let's compare two different approaches for how we might talk to"
+    },
+    {
+      "start": 79.41,
+      "end": 83.88,
+      "text": "or prompt these models. You could write a very simple prompt like this."
+    },
+    {
+      "start": 83.88,
+      "end": 90.26,
+      "text": "But the agent is going to have to guess what layout you wanted, or the components you want to use, or the styling approach."
+    },
+    {
+      "start": 90.26,
+      "end": 96.01,
+      "text": "And this might work, but often you need to be much more specific with the intent you provide the models."
+    },
+    {
+      "start": 96.01,
+      "end": 99.97,
+      "text": "If you compare that to a much more detailed prompt that can reference existing patterns"
+    },
+    {
+      "start": 99.97,
+      "end": 104.02,
+      "text": "in your code base, or maybe you provide additional information like logs,"
+    },
+    {
+      "start": 104.02,
+      "end": 108.65,
+      "text": "you have a much higher chance of getting a high quality output from the model."
+    },
+    {
+      "start": 108.65,
+      "end": 113.91,
+      "text": "Now we're going to talk about this much more in depth when we go into developing new features and using plan mode,"
+    },
+    {
+      "start": 113.91,
+      "end": 116.83,
+      "text": "but it's important to note that the intent you provide the models through"
+    },
+    {
+      "start": 116.83,
+      "end": 119.83,
+      "text": "prompting really makes a difference in the quality that you get out."
+    },
+    {
+      "start": 119.83,
+      "end": 126.04,
+      "text": "As you work with an agent, your conversation builds up context. So the messages you send back and forth, the tool calls"
+    },
+    {
+      "start": 126.04,
+      "end": 132.55,
+      "text": "that the agent makes, or the file contents that get read. And this context is kind of like the agent's working memory."
+    },
+    {
+      "start": 132.55,
+      "end": 139.51,
+      "text": "It's very powerful, but it does have some limitations. So you want to be mindful of how much context the agent is using."
+    },
+    {
+      "start": 139.51,
+      "end": 144.81,
+      "text": "And I typically recommend if you're starting a new feature, you should probably start a new conversation with the agent."
+    },
+    {
+      "start": 144.81,
+      "end": 150.4,
+      "text": "Or if you see the agent kind of going off track and making mistakes, that's also a good sign to start a new conversation."
+    },
+    {
+      "start": 150.4,
+      "end": 155.11,
+      "text": "The latest models are getting very good at finding the right context for you,"
+    },
+    {
+      "start": 155.11,
+      "end": 159.49,
+      "text": "and when you give them these very high quality tools, like being able to search"
+    },
+    {
+      "start": 159.49,
+      "end": 163.2,
+      "text": "over to the code base, it can pull in all the relevant files as needed."
+    },
+    {
+      "start": 163.2,
+      "end": 167.04,
+      "text": "So if you know the exact file, you can tag it and include it in the prompt."
+    },
+    {
+      "start": 167.04,
+      "end": 171.67,
+      "text": "But otherwise, the agents are getting pretty good at being able to find the right files for you."
+    },
+    {
+      "start": 171.67,
+      "end": 176.76,
+      "text": "Okay. Now you have a better understanding of how to work with agents, how to think about what makes a good prompt"
+    },
+    {
+      "start": 176.76,
+      "end": 181.43,
+      "text": "and how to manage your context effectively. In the next chapter, we're going to go much deeper"
+    },
+    {
+      "start": 181.43,
+      "end": 187.85,
+      "text": "on how agents actually search your code base and help you better understand the code in the architecture that you're working with."
+    }
+  ]
+}

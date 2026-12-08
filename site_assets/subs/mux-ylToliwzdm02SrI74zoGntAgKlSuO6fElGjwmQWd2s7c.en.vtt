@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.170 --> 00:00:03.630
+Okay, congratulations. You've learned how to work with coding agents.
+
+2
+00:00:03.630 --> 00:00:07.340
+You now know how you can use agents to understand your codebase
+
+3
+00:00:07.340 --> 00:00:13.390
+create features quickly, search and find bugs, review code, and customize agents to your needs.
+
+4
+00:00:13.390 --> 00:00:16.680
+Now I want to put all the pieces together that we've learned so far.
+
+5
+00:00:25.150 --> 00:00:31.110
+So let's just imagine for a minute that you've joined a team that runs an ecommerce platform and in your first week,
+
+6
+00:00:31.110 --> 00:00:34.910
+you're tasked with adding discount codes to the checkout.
+
+7
+00:00:34.910 --> 00:00:37.790
+Now this codebase is unfamiliar. You just joined.
+
+8
+00:00:37.790 --> 00:00:42.540
+So before we write any code, the first thing you need to do is to understand the codebase.
+
+9
+00:00:42.540 --> 00:00:49.340
+So you might prompt something like I need to add discount codes to our checkout flow before I make any changes.
+
+10
+00:00:49.340 --> 00:00:53.390
+Can you walk me through how the checkout works now? What services are involved?
+
+11
+00:00:53.390 --> 00:00:59.980
+Can you show me the data flow and you might read that output and then ask some follow up questions to fill in the gaps?
+
+12
+00:00:59.980 --> 00:01:05.520
+How does the pricing calculation work, and where exactly do we compute that order total.
+
+13
+00:01:05.520 --> 00:01:11.860
+And if you look at the output you notice that this combines grep and semantic search that we talked about earlier in the course.
+
+14
+00:01:11.860 --> 00:01:16.240
+To go trace the specific parts of the codebase and help you understand how it works.
+
+15
+00:01:16.240 --> 00:01:20.160
+Now that you understand the codebase, we can create a plan and start developing the feature.
+
+16
+00:01:20.160 --> 00:01:24.750
+So we're going to shift tab into that plan. And we can look at what is generated.
+
+17
+00:01:24.750 --> 00:01:31.420
+Now this is where again we review the plan. We remove steps that are maybe too ambitious for this first iteration.
+
+18
+00:01:31.420 --> 00:01:35.220
+And we kind of focus on the core thing that we're trying to do, which is applying
+
+19
+00:01:35.220 --> 00:01:38.350
+this code to calculate the discount and show it in the summary.
+
+20
+00:01:38.350 --> 00:01:42.890
+And then when we're ready, we can click build and we can create the first version of that feature.
+
+21
+00:01:42.890 --> 00:01:47.060
+After the plan is finished, we notice there's one test that keeps failing.
+
+22
+00:01:47.060 --> 00:01:52.690
+When you give a set of discounts, it gives different results depending on the order that they arrive in.
+
+23
+00:01:52.690 --> 00:01:55.780
+This is a pretty tricky bug, and it's a good opportunity for us
+
+24
+00:01:55.780 --> 00:02:00.200
+to switch into Debug Mode and to have the agent investigate the root cause.
+
+25
+00:02:00.200 --> 00:02:03.960
+This is going to use all of the debugging principles that we talked about back
+
+26
+00:02:03.960 --> 00:02:09.000
+in the Finding and Fixing Bugs chapter, to help us get to the root cause and find a fix.
+
+27
+00:02:09.000 --> 00:02:13.380
+After pushing my code to GitHub and opening a PR, I can use AI code review tools
+
+28
+00:02:13.380 --> 00:02:17.510
+to do another round of reviews to make sure there are no more regressions
+
+29
+00:02:17.510 --> 00:02:20.760
+before I merge the code in, And now that this code is merged
+
+30
+00:02:20.760 --> 00:02:23.770
+and the feature is complete, we learned something that we want to apply
+
+31
+00:02:23.770 --> 00:02:31.070
+back to our shared knowledge our whole team can benefit from. So we go back to our rules file and we can add in a specific note
+
+32
+00:02:31.070 --> 00:02:35.490
+for something we learned, and we can commit it to get so that in the future, if anyone else
+
+33
+00:02:35.490 --> 00:02:39.370
+is trying to work with discount codes and it can benefit from the shared knowledge.
+
+34
+00:02:39.370 --> 00:02:43.540
+hopefully this example was helpful to cover everything we talked about in the course so far.
+
+35
+00:02:43.540 --> 00:02:48.210
+But honestly, my best advice is to take what you've learned today and go apply it.
+
+36
+00:02:48.210 --> 00:02:54.800
+Go build something for real. The tools and the models are improving so rapidly that all of the specifics
+
+37
+00:02:54.800 --> 00:02:59.720
+will change over time, but this core skill that you're learning of how to work with a coding agent
+
+38
+00:02:59.720 --> 00:03:03.770
+is quickly becoming one of the most important parts of software engineering.
+
+39
+00:03:03.770 --> 00:03:06.310
+By pushing the limits of what these coding agents can do,
+
+40
+00:03:06.310 --> 00:03:10.480
+you're going to get the most out of the latest tools and models as they improve.
+
+41
+00:03:10.480 --> 00:03:13.530
+So good luck, stay curious, and keep building.

@@ -61,6 +61,29 @@ def verify_files() -> list[str]:
                     if not lp.is_file():
                         errs.append(f"missing lesson page: /{lang}/{slug}/{lt['slug']}/index.html")
 
+    if not (DIST / "assets" / "hls.min.js").is_file():
+        errs.append("dist/assets/hls.min.js missing")
+
+    audio_manifest_p = ROOT / "data" / "audio" / "zh-CN" / "manifest.json"
+    if audio_manifest_p.is_file():
+        man = json.loads(audio_manifest_p.read_text("utf-8")).get("items") or {}
+        for key, info in man.items():
+            cs, ls = key.split("/", 1)
+            page_p = (DIST / "zh-CN" / cs / "index.html") if ls == "main" else (DIST / "zh-CN" / cs / ls / "index.html")
+            if not page_p.is_file():
+                errs.append(f"missing zh-CN audio lesson page: {page_p}")
+            elif info["path"] not in page_p.read_text("utf-8"):
+                errs.append(f"missing audio link {info['path']} in {page_p.relative_to(DIST)}")
+
+    subs_dir = ROOT / "site_assets" / "subs"
+    if subs_dir.is_dir():
+        for jf in subs_dir.glob("*.json"):
+            if not (DIST / "assets" / "subs" / jf.name).is_file():
+                errs.append(f"missing dist/assets/subs/{jf.name}")
+        for vf in subs_dir.glob("*.vtt"):
+            if not (DIST / "assets" / "subs" / vf.name).is_file():
+                errs.append(f"missing dist/assets/subs/{vf.name}")
+
     html_files = list(DIST.rglob("*.html"))
     for hf in html_files:
         txt = hf.read_text("utf-8")
@@ -109,10 +132,16 @@ def verify_http() -> list[str]:
             "/en/meet-grok-bot-your-team-of-ai-agents/",
             "/zh-CN/ai-foundations/",
             "/zh-CN/ai-foundations/intro-to-ai-models/",
+            "/zh-CN/ai-foundations/spotting-hallucinations/",
+            "/zh-CN/meet-grok-bot-your-team-of-ai-agents/watch-the-recording/",
             "/zh-CN/grok-bot-best-practices/",
             "/ja/cloud-agents-and-automations-building-a-self-driving-codebase/",
             "/assets/style.css",
             "/assets/app.js",
+            "/assets/hls.min.js",
+            "/assets/audio/zh-CN/grok-bot-best-practices__main.mp3",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.zh-CN.vtt",
+            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.json",
         ]
         for r in routes:
             url = f"http://127.0.0.1:{port}{r}"

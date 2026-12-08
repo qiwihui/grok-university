@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.540
+Coding agents are very intelligent without needing any customization.
+
+2
+00:00:03.540 --> 00:00:08.720
+They have a great understanding of software engineering and generally make the correct decisions.
+
+3
+00:00:08.720 --> 00:00:13.800
+However, they don't know how your team likes to write software or the broader context of your business.
+
+4
+00:00:13.800 --> 00:00:20.770
+And that's where customization comes in. You can modify agents to help them be more effective and produce higher quality output.
+
+5
+00:00:20.770 --> 00:00:25.900
+Cursor provides two layers of customization that map to how you'd onboard a new team.
+
+6
+00:00:25.900 --> 00:00:30.570
+You have rules for things they should always know and skills for specialized knowledge.
+
+7
+00:00:30.570 --> 00:00:32.780
+They can pull in whenever relevant.
+
+8
+00:00:41.290 --> 00:00:45.590
+Rules are markdown files that the agent sees at the start of every conversation.
+
+9
+00:00:45.590 --> 00:00:51.090
+You can think of them like always included instructions that shape how the agent works with your code.
+
+10
+00:00:51.090 --> 00:00:57.720
+A great rules file is short, it's specific, and it points to examples in your codebase that you want the agent to reference.
+
+11
+00:00:57.720 --> 00:01:03.060
+So I find rules work best for maybe the build or test commands the agent needs to know
+
+12
+00:01:03.060 --> 00:01:09.150
+code conventions I want the agent to follow, or just pointers to the canonical patterns and our codebase.
+
+13
+00:01:09.150 --> 00:01:12.570
+When I find these, I put them in a rules file, and I check this in the git
+
+14
+00:01:12.570 --> 00:01:15.870
+so that my entire team can benefit from the shared knowledge.
+
+15
+00:01:15.870 --> 00:01:20.080
+Now, you might be tempted to write rules for everything, but you should really resist this.
+
+16
+00:01:20.080 --> 00:01:26.040
+Too many rules will consume just an unnecessary amount of context, and it might honestly confuse the agent.
+
+17
+00:01:26.040 --> 00:01:29.760
+So I recommend keeping your rules very minimal and high quality.
+
+18
+00:01:29.760 --> 00:01:35.430
+This is a shared artifact that you and your team are constantly updating, and they're included in every conversation.
+
+19
+00:01:35.430 --> 00:01:39.930
+So if you only need something occasionally, you should put it in a skill instead.
+
+20
+00:01:39.930 --> 00:01:44.100
+Skills extend when your agents can do with specialized knowledge and workflows.
+
+21
+00:01:44.100 --> 00:01:48.480
+Unlike rules which are included all the time, skills are loaded dynamically,
+
+22
+00:01:48.480 --> 00:01:52.610
+so the agent decides when to use them in their most basic form.
+
+23
+00:01:52.610 --> 00:01:59.330
+Skills are just a markdown file, but they can also include custom assets or even scripts that an agent can run.
+
+24
+00:01:59.330 --> 00:02:05.580
+You can also run skills like workflows. So I have a slash PR skill which tells the agent
+
+25
+00:02:05.580 --> 00:02:11.340
+to make a commit push to a branch and open a pull request. For me, which is very, very helpful.
+
+26
+00:02:11.340 --> 00:02:18.100
+Now, our community has created a lot of very helpful rules and skills and other capabilities to extend Cursor.
+
+27
+00:02:18.100 --> 00:02:23.020
+And we've created a plugin system that allows you to easily install all of this functionality.
+
+28
+00:02:23.020 --> 00:02:28.360
+So everything we've talked about so far rules, skills, MCP servers, subagents,
+
+29
+00:02:28.360 --> 00:02:35.070
+these things can be nicely packaged together and shared with your team or the broader Curser community through our marketplace.
+
+30
+00:02:35.070 --> 00:02:39.370
+So you can go inside of our app or on the web and find new plugins to install.
+
+31
+00:02:39.370 --> 00:02:45.750
+My last tip for customizing agents is that you can ask them to use basically any CLI tool that's installed in your terminal.
+
+32
+00:02:45.750 --> 00:02:51.630
+So maybe the GitHub CLI or AWS, Kubernetes, Docker, all of these things agents
+
+33
+00:02:51.630 --> 00:02:55.680
+are pretty good at using, and you can just ask for them to use them directly.
+
+34
+00:02:55.680 --> 00:02:58.680
+I find this very helpful, especially when I'm debugging things.
+
+35
+00:02:58.680 --> 00:03:02.060
+Instead of having to go out to GitHub, I can just say, hey, go check why the CI
+
+36
+00:03:02.060 --> 00:03:06.270
+failed on this PR and it uses the GitHub CLI and pulls back the information.
+
+37
+00:03:06.270 --> 00:03:08.730
+So I find that really, really helpful. Okay.
+
+38
+00:03:08.730 --> 00:03:13.990
+You've customized your agents with rules and skills or maybe plugins that you installed.
+
+39
+00:03:13.990 --> 00:03:18.240
+And in this final chapter, we'll tie everything together that we've learned throughout the course.

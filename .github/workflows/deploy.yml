@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
       - name: Validate translations
         run: python3 scripts/validate_translations.py
+      - name: Validate media assets
+        run: python3 scripts/validate_media.py
       - name: Build static site
         run: python3 scripts/build_site.py
       - name: Verify built site

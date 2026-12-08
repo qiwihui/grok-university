@@ -1,0 +1,2744 @@
+{
+  "id": "wistia-a23zcwvmho",
+  "provider": "wistia",
+  "videoId": "a23zcwvmho",
+  "durationSeconds": 3461.4,
+  "model": "/Users/qiwihui/.cache/mlx-whisper-small-en-q4",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.0,
+      "text": "Hi, everyone. Good morning. We're just waiting for everyone to trickle in here."
+    },
+    {
+      "start": 5.2,
+      "end": 10.32,
+      "text": "My name is Santi. Nice to meet you all. I'm a senior field engineer here at SpaceX AI."
+    },
+    {
+      "start": 10.32,
+      "end": 16.32,
+      "text": "I come from the cursor side, so excited to walk you all through this. But first, Leandra,"
+    },
+    {
+      "start": 16.32,
+      "end": 22.24,
+      "text": "I don't know if you'd like to just present yourself. Yeah, of course. Hi, everyone. My name"
+    },
+    {
+      "start": 22.24,
+      "end": 30.64,
+      "text": "is Leandra. I am an AI deployment manager here, also from the cursor side. Now, SpaceX AI, and I'll be the moderator."
+    },
+    {
+      "start": 30.64,
+      "end": 36.8,
+      "text": "So I'll be answering questions in the chat or if I'm seeing kind of broader themes that I want Santi to talk through,"
+    },
+    {
+      "start": 36.8,
+      "end": 41.36,
+      "text": "we'll hold sections throughout this for him to answer those questions live."
+    },
+    {
+      "start": 43.28,
+      "end": 50.08,
+      "text": "All right, thank you. So yeah, before I begin, just a little bit about my role."
+    },
+    {
+      "start": 50.08,
+      "end": 54.96,
+      "text": "I generally help enterprises, help teams get the most out of cursor."
+    },
+    {
+      "start": 55.6,
+      "end": 62.96,
+      "text": "But more importantly, my role is really to make sure that our customers are experts in how to best build with AI."
+    },
+    {
+      "start": 62.96,
+      "end": 67.52,
+      "text": "This world is moving very quickly, and it really pays off to be at the cutting edge."
+    },
+    {
+      "start": 67.52,
+      "end": 71.76,
+      "text": "So we're going to start today with a story."
+    },
+    {
+      "start": 71.76,
+      "end": 77.28,
+      "text": "Before I do, let me make sure I'm sharing my screen, and you can all see it."
+    },
+    {
+      "start": 77.28,
+      "end": 82.4,
+      "text": "All right, there we go. So yeah, we'll start with a true story from this year."
+    },
+    {
+      "start": 82.4,
+      "end": 86.24,
+      "text": "So earlier this year, COO of one of the world's"
+    },
+    {
+      "start": 86.24,
+      "end": 92.64,
+      "text": "Zargis tech companies went public saying that they burned through their entire yearly spend"
+    },
+    {
+      "start": 92.64,
+      "end": 100.92,
+      "text": "for their AI budget in just four months. People are calling this the token maxing problem, but it's not just happening at enterprises."
+    },
+    {
+      "start": 100.92,
+      "end": 106.92,
+      "text": "Actually independent developers all over the world are building real end-to-end projects"
+    },
+    {
+      "start": 106.92,
+      "end": 112.72,
+      "text": "with agents and architecting automations, and they're hitting their limits."
+    },
+    {
+      "start": 112.72,
+      "end": 117.46,
+      "text": "The good news is that today we're going to take a peek under the hood and really do"
+    },
+    {
+      "start": 117.46,
+      "end": 125.22,
+      "text": "a deep dive on not just how cost is calculated, but also all the tips and tricks to get the"
+    },
+    {
+      "start": 125.22,
+      "end": 133.02,
+      "text": "most out of every agent run. So you'll walk away from today's session knowing how to cut your spend, but also how to move"
+    },
+    {
+      "start": 133.02,
+      "end": 135.54,
+      "text": "faster and more efficiently."
+    },
+    {
+      "start": 135.54,
+      "end": 142.48,
+      "text": "So without further ado, we will start with the basics."
+    },
+    {
+      "start": 142.48,
+      "end": 149.98,
+      "text": "Many of you may already know this, but tokens are essentially what the model takes in and spits out."
+    },
+    {
+      "start": 149.98,
+      "end": 156.56,
+      "text": "So these are the units that you're going to be building, and it's important to know what they are."
+    },
+    {
+      "start": 156.56,
+      "end": 161.4,
+      "text": "You can think of them as kind of like a word or a subword, but basically words are broken"
+    },
+    {
+      "start": 161.4,
+      "end": 168.86,
+      "text": "down into tokens, and that is what the model is able to, that's the language the model speaks essentially."
+    },
+    {
+      "start": 168.86,
+      "end": 176.6,
+      "text": "So images and files, those get broken down into tokens as well."
+    },
+    {
+      "start": 176.6,
+      "end": 181.88,
+      "text": "And it's important to understand that on the right hand side here, you can see that tokens"
+    },
+    {
+      "start": 181.88,
+      "end": 185.9,
+      "text": "are basically what the model will read and output."
+    },
+    {
+      "start": 185.9,
+      "end": 192.56,
+      "text": "And it's going to be what is going to cost you money. This is primarily what you're paying for."
+    },
+    {
+      "start": 192.56,
+      "end": 196.46,
+      "text": "Between you and the model is something called the Agent Harness."
+    },
+    {
+      "start": 196.46,
+      "end": 202.5,
+      "text": "A lot of people talk about the harness on social without quite knowing what it is."
+    },
+    {
+      "start": 202.5,
+      "end": 209.02,
+      "text": "So I just want to demystify that first. So the agent harness handles not just the agent loop"
+    },
+    {
+      "start": 209.02,
+      "end": 216.3,
+      "text": "and how basically orchestrates and communicates with the model, but it also handles context management,"
+    },
+    {
+      "start": 216.3,
+      "end": 220.26,
+      "text": "tool calls, state, API requests, file reads."
+    },
+    {
+      "start": 220.26,
+      "end": 227.9,
+      "text": "So all of the orchestration, I like to think of the model as the brain and the harness as sort of like the hands."
+    },
+    {
+      "start": 227.9,
+      "end": 233.54,
+      "text": "And so it's able to go and pull context and then pass it back to the model."
+    },
+    {
+      "start": 233.54,
+      "end": 240.9,
+      "text": "One thing to note here is that when you prompt the agent, the agent actually goes back and forth with the model."
+    },
+    {
+      "start": 240.9,
+      "end": 249.78,
+      "text": "And if you ever pop open the agent trace, which is that kind of light gray text that lets you look at what the model is thinking,"
+    },
+    {
+      "start": 249.78,
+      "end": 255.46,
+      "text": "you'll see that there are quite a few tool calls there. And that's basically the harness at work and orchestrating with the model."
+    },
+    {
+      "start": 256.06,
+      "end": 264.12,
+      "text": "One analogy I like to use is if the model is the engine, the harness is the car."
+    },
+    {
+      "start": 264.12,
+      "end": 268.86,
+      "text": "So there's a lot that goes into getting the most out of each model."
+    },
+    {
+      "start": 268.86,
+      "end": 274.54,
+      "text": "And here at Cursor, we actually tune the harness to each model."
+    },
+    {
+      "start": 274.54,
+      "end": 282.9,
+      "text": "And so when you use models through Cursor, you're actually using them highly optimized through our harness."
+    },
+    {
+      "start": 282.9,
+      "end": 289.9,
+      "text": "Another thing that a lot of people don't know is that the model actually has amnesia."
+    },
+    {
+      "start": 289.9,
+      "end": 292.9,
+      "text": "So models don't remember anything you just told them."
+    },
+    {
+      "start": 292.9,
+      "end": 304.9,
+      "text": "And so basically what happens is when you prompt, the harness will pull context and kind of engineer the prompt for the model."
+    },
+    {
+      "start": 304.9,
+      "end": 311.9,
+      "text": "And then it'll speak to the model and it'll say, hey, here's what we've got in the model and the agent will actually go back and forth quite a bit."
+    },
+    {
+      "start": 311.9,
+      "end": 318.82,
+      "text": "quite a bit, but every time the model gets hit, it actually doesn't remember anything prior to that conversation."
+    },
+    {
+      "start": 318.82,
+      "end": 326.66,
+      "text": "So it's the agent's job to feed back in the context necessary for the model to take its next step."
+    },
+    {
+      "start": 326.66,
+      "end": 334.7,
+      "text": "And you don't have to worry about this because the agent handles this, but one thing you should be aware of is that"
+    },
+    {
+      "start": 334.7,
+      "end": 343.32,
+      "text": "the context grows over time. And so as you continue to prompt it, but also as the agent and the model start to pull more"
+    },
+    {
+      "start": 343.32,
+      "end": 347.94,
+      "text": "and more context, you start reaching the context limit."
+    },
+    {
+      "start": 347.94,
+      "end": 356.0,
+      "text": "So models have a context window. This is nature of the beast, and it just, they have a maximum that you can feed them."
+    },
+    {
+      "start": 356.0,
+      "end": 364.24,
+      "text": "And so when you start to approach the maximum, the agent will actually compact the conversation."
+    },
+    {
+      "start": 364.24,
+      "end": 369.26,
+      "text": "So it'll summarize parts of the conversation to make room for more input."
+    },
+    {
+      "start": 370.38,
+      "end": 377.42,
+      "text": "This is really important for you to know because if you continue to use the same chat for,"
+    },
+    {
+      "start": 377.42,
+      "end": 383.42,
+      "text": "I've seen people use the same chat for months, which is one of the greatest sins in AI,"
+    },
+    {
+      "start": 384.86,
+      "end": 391.1,
+      "text": "I think a lot of people assume that because that conversation has accumulated all of the context"
+    },
+    {
+      "start": 391.1,
+      "end": 398.94,
+      "text": "that that's the best place to go. In reality, what happens is you summarize enough times and and you lose all those details."
+    },
+    {
+      "start": 398.94,
+      "end": 403.1,
+      "text": "And so it's important to start a new conversation whenever you can."
+    },
+    {
+      "start": 405.34,
+      "end": 406.18,
+      "text": "All right."
+    },
+    {
+      "start": 408.34,
+      "end": 415.14,
+      "text": "Pricing can be a little more complicated than it needs to be, but I'll explain why in a second."
+    },
+    {
+      "start": 415.14,
+      "end": 423.5,
+      "text": "Here I've pulled a few models for comparison. So you have first of all, input token costs."
+    },
+    {
+      "start": 423.5,
+      "end": 431.88,
+      "text": "So tokens that are fed like freshly into the model, that's going to be the left most column here."
+    },
+    {
+      "start": 431.88,
+      "end": 438.52,
+      "text": "So 50 cents for composer at one end, $2 for grok 4.7 and $10 for fable."
+    },
+    {
+      "start": 438.52,
+      "end": 446.62,
+      "text": "So this is what the model reads. And skipping over to the third column, or sorry, the fourth column,"
+    },
+    {
+      "start": 447.66,
+      "end": 451.34,
+      "text": "it doesn't have to reread everything fresh every time."
+    },
+    {
+      "start": 451.34,
+      "end": 459.66,
+      "text": "there are caches on the provider level, which means that the agent will store the input,"
+    },
+    {
+      "start": 460.9,
+      "end": 468.42,
+      "text": "so that it doesn't have to keep reading it freshly every time. That cache read is going to be a lot cheaper, and it's gonna save you money."
+    },
+    {
+      "start": 468.42,
+      "end": 475.42,
+      "text": "So don't worry, that fresh input cost only happens on a new prompt,"
+    },
+    {
+      "start": 475.42,
+      "end": 481.22,
+      "text": "or when you switch models, for example. The output tokens are going to be more expensive."
+    },
+    {
+      "start": 481.22,
+      "end": 489.46,
+      "text": "So $2.50 for Composer, $6 for Grok, $50, these are all per million tokens, by the way,"
+    },
+    {
+      "start": 489.46,
+      "end": 495.32,
+      "text": "$50 for Fable. That is, the reason those are more expensive"
+    },
+    {
+      "start": 495.32,
+      "end": 500.82,
+      "text": "is because the model actually has to think and reason, and so the output is more valuable."
+    },
+    {
+      "start": 500.82,
+      "end": 505.02,
+      "text": "But there's a pretty wide range here of the output tokens."
+    },
+    {
+      "start": 505.02,
+      "end": 511.14,
+      "text": "These output tokens include tokens that may not make it all the way to your prompt response."
+    },
+    {
+      "start": 511.14,
+      "end": 518.64,
+      "text": "So when the agent and the model are going back and forth, there are output tokens in the form of reasoning and thinking and orchestration."
+    },
+    {
+      "start": 519.78,
+      "end": 522.0,
+      "text": "So I'm gonna keep moving here."
+    },
+    {
+      "start": 526.1,
+      "end": 535.02,
+      "text": "Let's talk about what actually consumes the tokens. So there's a myth that everything that you do consumes tokens."
+    },
+    {
+      "start": 535.02,
+      "end": 542.14,
+      "text": "Actually the agent's actions are largely free. So when the agent is pulling files,"
+    },
+    {
+      "start": 542.14,
+      "end": 550.52,
+      "text": "grepping, things like that, that's all free. What costs money is essentially what goes in and out of the model, which are tokens."
+    },
+    {
+      "start": 550.52,
+      "end": 555.22,
+      "text": "And so definitely reasoning, prompt responses, things like that."
+    },
+    {
+      "start": 557.22,
+      "end": 564.24,
+      "text": "All right, this is the cursor bench, which is our bench."
+    },
+    {
+      "start": 564.24,
+      "end": 567.84,
+      "text": "And this is from last month."
+    },
+    {
+      "start": 567.84,
+      "end": 574.86,
+      "text": "So last month, Grok 4.6 was at what's called the Pareto Frontier, which is basically,"
+    },
+    {
+      "start": 574.86,
+      "end": 581.5,
+      "text": "if you look at this chart here, you have the Y-axis, which is the score on that particular bench for each model."
+    },
+    {
+      "start": 581.5,
+      "end": 587.5,
+      "text": "And then on the X-axis, you have the price. So if you look over to the right, that's cheaper."
+    },
+    {
+      "start": 587.5,
+      "end": 591.78,
+      "text": "If you look over to the left, that's more expensive. This was just last month."
+    },
+    {
+      "start": 591.78,
+      "end": 595.3,
+      "text": "Every month is a whole new game. It's unbelievable."
+    },
+    {
+      "start": 595.3,
+      "end": 603.58,
+      "text": "for the last couple of years, we've seen the Frontier swap hands, I believe eight times, six to eight times."
+    },
+    {
+      "start": 603.58,
+      "end": 610.82,
+      "text": "So this is a fast, quickly moving space, but you can see that there's quite a lot of range."
+    },
+    {
+      "start": 610.82,
+      "end": 618.66,
+      "text": "Last month, there was a 40X difference between the cheaper model of Composer 2.5, which is our kind of workhorse,"
+    },
+    {
+      "start": 618.66,
+      "end": 622.24,
+      "text": "efficient workhorse model here at Cursor, and Fable 5."
+    },
+    {
+      "start": 622.24,
+      "end": 625.96,
+      "text": "So pretty significant spread here."
+    },
+    {
+      "start": 625.96,
+      "end": 631.02,
+      "text": "This year, sorry, this month, Cursor 4.0 launch, which is our new bench."
+    },
+    {
+      "start": 632.76,
+      "end": 636.32,
+      "text": "This bench focuses more on long running tasks."
+    },
+    {
+      "start": 636.32,
+      "end": 644.96,
+      "text": "So we are internally optimizing our models for, I'm sure some of you have played around with cloud agents,"
+    },
+    {
+      "start": 644.96,
+      "end": 646.88,
+      "text": "automations, computer use."
+    },
+    {
+      "start": 646.88,
+      "end": 656.96,
+      "text": "the breadth of model capabilities is quickly spreading out into work across the whole STLC."
+    },
+    {
+      "start": 656.96,
+      "end": 665.52,
+      "text": "And so we've adjusted our bench to be more, I guess you could say more real in that it"
+    },
+    {
+      "start": 665.52,
+      "end": 673.12,
+      "text": "mimics kind of like human work. For that reason, it's a lot more competitive. And so you'll see see a lot of the scores change."
+    },
+    {
+      "start": 674.56,
+      "end": 682.4,
+      "text": "Opus 5.5 just launched this week, and which is a major improvement over Opus 5."
+    },
+    {
+      "start": 682.8,
+      "end": 687.2,
+      "text": "And you can see that here on the chart. Please keep your eyes on this."
+    },
+    {
+      "start": 687.2,
+      "end": 692.44,
+      "text": "You can see it at cursor.com slash evals. These are gonna be a lot more like,"
+    },
+    {
+      "start": 692.44,
+      "end": 699.56,
+      "text": "we use sometimes vague inputs that mirror how people actually use cursor,"
+    },
+    {
+      "start": 699.56,
+      "end": 707.52,
+      "text": "and more real software development tasks. So keep your eyes on the bench, changes very often."
+    },
+    {
+      "start": 707.52,
+      "end": 715.84,
+      "text": "One thing I wanna call out here is that with Cursor, you get to use models across multiple providers."
+    },
+    {
+      "start": 715.84,
+      "end": 724.14,
+      "text": "And this is one of our, I guess, one of our greatest features really, is that we are model agnostic."
+    },
+    {
+      "start": 724.14,
+      "end": 728.28,
+      "text": "And so you can pull in models from across the frontier."
+    },
+    {
+      "start": 728.28,
+      "end": 733.12,
+      "text": "And as this continues to change and swap hands, you can always leverage those models here at Cursor."
+    },
+    {
+      "start": 733.12,
+      "end": 741.04,
+      "text": "So when people lock into one provider, I always say, oh, that's, you know, to me that's a little dangerous in such a quickly moving space."
+    },
+    {
+      "start": 741.04,
+      "end": 744.84,
+      "text": "And so with Cursor, you really do get to use all of these models every month."
+    },
+    {
+      "start": 746.62,
+      "end": 751.62,
+      "text": "All right, so different evals and different benches"
+    },
+    {
+      "start": 753.62,
+      "end": 762.06,
+      "text": "use different harnesses. I just want to say here at Cursor, we have, like I said, a tuned harness for every single"
+    },
+    {
+      "start": 762.06,
+      "end": 768.58,
+      "text": "model. And so you're going to see a difference across different evals."
+    },
+    {
+      "start": 768.58,
+      "end": 778.44,
+      "text": "We recommend you look at evals across the entire AI space, but also try to run your"
+    },
+    {
+      "start": 778.44,
+      "end": 786.7,
+      "text": "own evaluations. You can do this with our SDK, but you can also do it even manually, spot checking."
+    },
+    {
+      "start": 786.7,
+      "end": 792.46,
+      "text": "So I personally have some favorite models just because I like how they work, I like how they think, I like how they write."
+    },
+    {
+      "start": 792.46,
+      "end": 798.12,
+      "text": "And so you're going to see differences across the different benches."
+    },
+    {
+      "start": 798.12,
+      "end": 804.36,
+      "text": "One quick call out around Grok 4.7 is that it is unusually fast."
+    },
+    {
+      "start": 804.36,
+      "end": 808.6,
+      "text": "So the time to first token is under a second for Grok."
+    },
+    {
+      "start": 808.6,
+      "end": 817.72,
+      "text": "And so if speed is important to you, that's one of the outliers there."
+    },
+    {
+      "start": 817.72,
+      "end": 824.04,
+      "text": "Fable takes a lot more time to kick up, but it's great for certain tasks."
+    },
+    {
+      "start": 824.04,
+      "end": 830.96,
+      "text": "One thing I've noticed I get to play around with models quite a lot is that there is no one model that wins at everything."
+    },
+    {
+      "start": 830.96,
+      "end": 835.28,
+      "text": "There are trade-offs, there are strengths, there are limitations."
+    },
+    {
+      "start": 835.28,
+      "end": 837.28,
+      "text": "!"
+    },
+    {
+      "start": 837.28,
+      "end": 847.28,
+      "text": "The clock 4.7 has become my everyday default just because it is very cost effective, fast, and at the same time, scores really high on a lot of the coding benchmarks."
+    },
+    {
+      "start": 847.28,
+      "end": 854.28,
+      "text": "It's not just coding though. It's planning, it's QA, it's testing, it's design."
+    },
+    {
+      "start": 854.28,
+      "end": 860.88,
+      "text": "So it's great across the whole SDLC. Cloud, Opus 5.5, which just launched,"
+    },
+    {
+      "start": 860.88,
+      "end": 868.76,
+      "text": "is the new ceiling as of this month. I'm sure it'll change next month, but I've been playing around with it and it's great."
+    },
+    {
+      "start": 868.76,
+      "end": 873.76,
+      "text": "Fable is a lot better for, I would say, complex issues,"
+    },
+    {
+      "start": 875.92,
+      "end": 881.64,
+      "text": "refactors, debugging, things that you would imagine would have a really large context window."
+    },
+    {
+      "start": 882.52,
+      "end": 887.54,
+      "text": "It's good at visual work too. It is unusually expensive, so just be careful."
+    },
+    {
+      "start": 887.54,
+      "end": 892.1,
+      "text": "I would reserve it for things that are really broad and complex."
+    },
+    {
+      "start": 893.54,
+      "end": 899.7,
+      "text": "GPT Sol, great for planning and reading code bases. Luna is really cost-effective."
+    },
+    {
+      "start": 899.7,
+      "end": 908.06,
+      "text": "And Composer 2.5, it continues to be one of the models I use the most just because it is so specialized, it's so fast."
+    },
+    {
+      "start": 908.06,
+      "end": 914.54,
+      "text": "And it's great at exploratory work within a code base and execution work when the plan is well-scoped."
+    },
+    {
+      "start": 916.2,
+      "end": 920.08,
+      "text": "You get to choose, it's not just the model."
+    },
+    {
+      "start": 920.08,
+      "end": 923.74,
+      "text": "You actually have other knobs that you can control."
+    },
+    {
+      "start": 923.74,
+      "end": 931.76,
+      "text": "One knob is the effort levels. So if you've ever seen something like, Opus High or Grok,"
+    },
+    {
+      "start": 931.76,
+      "end": 938.92,
+      "text": "Extra High or Max, these are the effort levels. Each model provider has a different set of effort levels,"
+    },
+    {
+      "start": 938.92,
+      "end": 942.74,
+      "text": "but they generally go from low to max or something like that, load extra high."
+    },
+    {
+      "start": 942.74,
+      "end": 950.3,
+      "text": "And what an effort level is, it's how many times a model kind of like stops"
+    },
+    {
+      "start": 950.3,
+      "end": 958.58,
+      "text": "and thinks a little deeper. So a model will typically have its first kind of trans thought, its first reasoning,"
+    },
+    {
+      "start": 960.92,
+      "end": 968.74,
+      "text": "I guess you could say pass. And then if you increase the effort level, for each of those kind of reasoning stages,"
+    },
+    {
+      "start": 968.74,
+      "end": 974.82,
+      "text": "it'll actually stop and say, let me think about that a little more or play a little devil's advocate or dig in a little deeper."
+    },
+    {
+      "start": 975.7,
+      "end": 984.42,
+      "text": "And if you go back and look at the the evals, for a lot of cases, increasing the effort level"
+    },
+    {
+      "start": 984.42,
+      "end": 989.54,
+      "text": "beyond high is, you know, you're going to get diminishing returns because the models are"
+    },
+    {
+      "start": 989.54,
+      "end": 993.94,
+      "text": "getting quite good. And so even if they think about something six times, they might still"
+    },
+    {
+      "start": 993.94,
+      "end": 999.3,
+      "text": "come to the same conclusion. So I would be careful maxing out the effort levels every time."
+    },
+    {
+      "start": 999.3,
+      "end": 1006.68,
+      "text": "This is great when things are really critical, like a serious refactor or a complex UI UX issue,"
+    },
+    {
+      "start": 1006.68,
+      "end": 1011.32,
+      "text": "something like that. The second knob you get to control is fast versus standard."
+    },
+    {
+      "start": 1011.32,
+      "end": 1016.06,
+      "text": "So fast does not mean the model works faster."
+    },
+    {
+      "start": 1016.06,
+      "end": 1023.36,
+      "text": "It's gonna work at the same speed. What fast does is it prioritizes your request in the queue."
+    },
+    {
+      "start": 1023.76,
+      "end": 1031.24,
+      "text": "So it lets you skip the line. And that's really only going to affect the time to first token."
+    },
+    {
+      "start": 1031.24,
+      "end": 1038.56,
+      "text": "So for most cases, I would say probably not worth it."
+    },
+    {
+      "start": 1038.56,
+      "end": 1043.92,
+      "text": "I know with some of the anthropic and GPT models,"
+    },
+    {
+      "start": 1043.92,
+      "end": 1049.56,
+      "text": "it's 2x, 5x, more expensive sometimes to switch on the fast mode."
+    },
+    {
+      "start": 1049.56,
+      "end": 1057.24,
+      "text": "And so I use fast mode in my demos because I don't want people sitting there tap in their foot and waiting."
+    },
+    {
+      "start": 1057.24,
+      "end": 1062.56,
+      "text": "But in most cases, unless something is really speed critical, I would generally stick to standard."
+    },
+    {
+      "start": 1062.56,
+      "end": 1067.6,
+      "text": "It's going to save you a lot of money in the long run. Another thing you get to control is whether or not"
+    },
+    {
+      "start": 1067.6,
+      "end": 1074.48,
+      "text": "you want to auto route to the best model for each job or select the model manually."
+    },
+    {
+      "start": 1074.48,
+      "end": 1079.24,
+      "text": "For nerds like me, I love playing around with models, and I like selecting models."
+    },
+    {
+      "start": 1079.24,
+      "end": 1086.0,
+      "text": "But I would say 99% of people don't want to have to stop and think what's the best model for this job."
+    },
+    {
+      "start": 1086.0,
+      "end": 1094.84,
+      "text": "So one of our most popular features is that you can actually route requests automatically to the best model for the job."
+    },
+    {
+      "start": 1094.84,
+      "end": 1101.44,
+      "text": "So we call this the cursor router. And I'll show you a demo during the demo section of how to use this."
+    },
+    {
+      "start": 1101.44,
+      "end": 1108.08,
+      "text": "But the cursor router lets you optimize for certain priorities."
+    },
+    {
+      "start": 1108.08,
+      "end": 1112.96,
+      "text": "Balance is the one we recommend, but you can optimize for intelligence or cost."
+    },
+    {
+      "start": 1112.96,
+      "end": 1120.56,
+      "text": "And enterprises see massive cost savings overnight when they turn this on as a policy."
+    },
+    {
+      "start": 1120.56,
+      "end": 1129.2,
+      "text": "So we have a soft default for admins out there where a new conversation will start"
+    },
+    {
+      "start": 1131.36,
+      "end": 1135.36,
+      "text": "as an auto router conversation."
+    },
+    {
+      "start": 1135.36,
+      "end": 1139.56,
+      "text": "This is important because a lot of people forget to turn off like Fable or something."
+    },
+    {
+      "start": 1139.56,
+      "end": 1146.12,
+      "text": "And so then they just start ripping Fable on every request. It gets very expensive and maybe they just forgot to change the model."
+    },
+    {
+      "start": 1146.12,
+      "end": 1153.88,
+      "text": "And so that soft default is what we recommend. There is a hard default, which is like, it locks into the router."
+    },
+    {
+      "start": 1153.88,
+      "end": 1160.28,
+      "text": "This might be good for certain groups that maybe aren't as specialized in choosing AI models."
+    },
+    {
+      "start": 1160.28,
+      "end": 1163.86,
+      "text": "So you can do that on the groups or teams version as well."
+    },
+    {
+      "start": 1163.86,
+      "end": 1168.86,
+      "text": "All right. You can choose your router as I mentioned."
+    },
+    {
+      "start": 1168.86,
+      "end": 1172.86,
+      "text": "You have three choices. You have cost, balance and intelligence."
+    },
+    {
+      "start": 1172.86,
+      "end": 1179.86,
+      "text": "And they're pretty self-explanatory. I tend to stay on balance for most things."
+    },
+    {
+      "start": 1179.86,
+      "end": 1184.86,
+      "text": "If you're a little more cost sensitive or your team is more cost sensitive, we do have that option."
+    },
+    {
+      "start": 1184.86,
+      "end": 1193.26,
+      "text": "And if your team works with very critical capacities or needs that extra that extra intelligence on each run."
+    },
+    {
+      "start": 1193.26,
+      "end": 1199.18,
+      "text": "You can tune it to that as well. Okay, so I'm going to give you,"
+    },
+    {
+      "start": 1199.18,
+      "end": 1207.26,
+      "text": "this believe it or not is the biggest tip of all. This is going to, if you walk away with one thing, I would walk away with this."
+    },
+    {
+      "start": 1207.26,
+      "end": 1216.18,
+      "text": "Which is that early on in the presentation, I mentioned that the context grows and grows and grows and grows with each conversation."
+    },
+    {
+      "start": 1216.18,
+      "end": 1224.5,
+      "text": "Your agent, because the model has amnesia, your, the model needs to figure out where we're at in the conversation."
+    },
+    {
+      "start": 1224.5,
+      "end": 1230.42,
+      "text": "And so if you take a wrong turn, let's say I give a very vague request"
+    },
+    {
+      "start": 1230.42,
+      "end": 1236.58,
+      "text": "and I'm like, update the UI to be better in this part of the app."
+    },
+    {
+      "start": 1236.58,
+      "end": 1240.14,
+      "text": "The model will, first of all, it can't read my mind."
+    },
+    {
+      "start": 1240.14,
+      "end": 1246.12,
+      "text": "So it doesn't quite know what I mean by that. And so it's gonna take its best guess and it'll probably come back with something"
+    },
+    {
+      "start": 1246.12,
+      "end": 1249.64,
+      "text": "that I wanna iterate on. So I'll say, oh, no, no, no. That's not what I meant."
+    },
+    {
+      "start": 1249.64,
+      "end": 1257.48,
+      "text": "And I'll get more and more specific. I think we all do this because it's become really frictionless to prompt a model."
+    },
+    {
+      "start": 1257.48,
+      "end": 1261.82,
+      "text": "It's become so easy that we've all gotten, I would say, a little lazy."
+    },
+    {
+      "start": 1261.82,
+      "end": 1267.14,
+      "text": "They're so good at inferring what we mean that we are oftentimes not very specific."
+    },
+    {
+      "start": 1267.14,
+      "end": 1270.98,
+      "text": "What ends up happening is the model comes back with the result you don't like."
+    },
+    {
+      "start": 1270.98,
+      "end": 1275.02,
+      "text": "And then you steer the model. And you steer the model again. And you steer the model again."
+    },
+    {
+      "start": 1275.02,
+      "end": 1280.02,
+      "text": "And that long and winding road gets fed into the model on every single agent turn."
+    },
+    {
+      "start": 1280.02,
+      "end": 1284.22,
+      "text": "And the model has to spend a lot of tokens trying to figure out what you did and didn't mean."
+    },
+    {
+      "start": 1284.22,
+      "end": 1289.62,
+      "text": "And you're going to get diminishing returns. It's actually going to get worse and worse. So what you should do is you should"
+    },
+    {
+      "start": 1289.62,
+      "end": 1295.22,
+      "text": "start by planning your shot. Work with ask mode, work with plan mode."
+    },
+    {
+      "start": 1295.22,
+      "end": 1300.78,
+      "text": "These are modes in cursor that I'm going to show you to make sure that you plan the shop first."
+    },
+    {
+      "start": 1300.78,
+      "end": 1306.9,
+      "text": "If you give the model a clear line, It's going to do a really, really good job at delivering."
+    },
+    {
+      "start": 1306.9,
+      "end": 1310.34,
+      "text": "So try not to be too vague. And if you are too vague, start over."
+    },
+    {
+      "start": 1313.3,
+      "end": 1317.42,
+      "text": "I want to show you a little side by side comparison here."
+    },
+    {
+      "start": 1317.42,
+      "end": 1323.26,
+      "text": "So this is, I chose a very cost effective model, Composer 2.5."
+    },
+    {
+      "start": 1323.26,
+      "end": 1329.74,
+      "text": "And on the left hand side, you see a vague, probably familiar prompt."
+    },
+    {
+      "start": 1329.74,
+      "end": 1334.96,
+      "text": "I've done this before. We say, oh my god, there are errors. Can you please go fix them?"
+    },
+    {
+      "start": 1334.96,
+      "end": 1342.02,
+      "text": "On the right hand side, you see a much more precise prompt. So please fix the error handling here."
+    },
+    {
+      "start": 1342.02,
+      "end": 1349.22,
+      "text": "I ground it in the file, I give it the error type, and I'm just giving it more specific context to ground on."
+    },
+    {
+      "start": 1349.22,
+      "end": 1356.44,
+      "text": "That's a 12X cost. So you can see down at the bottom, the difference in token spend, the difference in cost,"
+    },
+    {
+      "start": 1356.44,
+      "end": 1363.02,
+      "text": "and also the difference in time. The reason why is because the agent has to do quite a lot of exploration to try to figure out"
+    },
+    {
+      "start": 1363.02,
+      "end": 1369.82,
+      "text": "what you're talking about. And if you point it in the right direction and ground it, it's gonna cover a lot less surface area upfront."
+    },
+    {
+      "start": 1369.82,
+      "end": 1374.82,
+      "text": "And so that's gonna compound as the turns continue to loop."
+    },
+    {
+      "start": 1375.5,
+      "end": 1380.5,
+      "text": "So this is a big tip is to pull context first with ask mode."
+    },
+    {
+      "start": 1383.56,
+      "end": 1389.86,
+      "text": "I'm going to make this a little more dramatic by changing the model as well."
+    },
+    {
+      "start": 1389.86,
+      "end": 1394.74,
+      "text": "So on the left, now you see Fable, on the right you see Composer, so two ends of the spectrum."
+    },
+    {
+      "start": 1394.74,
+      "end": 1400.14,
+      "text": "Now you're looking at 175 times the cost on the left-hand side."
+    },
+    {
+      "start": 1400.14,
+      "end": 1407.46,
+      "text": "So be careful, a lot of people will use a beefy model for a broad task like this or a nebulous task"
+    },
+    {
+      "start": 1407.46,
+      "end": 1414.18,
+      "text": "and it will figure out what you're talking about probably. But this took two minutes on the left-hand side and eight seconds on the right."
+    },
+    {
+      "start": 1414.18,
+      "end": 1419.14,
+      "text": "And $3.50 on the left-hand side and 2 cents on the right."
+    },
+    {
+      "start": 1419.14,
+      "end": 1424.14,
+      "text": "So be careful and do try to ground your context."
+    },
+    {
+      "start": 1425.8,
+      "end": 1432.64,
+      "text": "All right, this is what good prompting looks like. So be specific, you can at mention specific files"
+    },
+    {
+      "start": 1432.64,
+      "end": 1438.82,
+      "text": "or folders, you can give it line numbers, you can give it specific error types."
+    },
+    {
+      "start": 1438.82,
+      "end": 1443.28,
+      "text": "Focus your context. So instead of saying, can you explain how the app works?"
+    },
+    {
+      "start": 1443.28,
+      "end": 1450.66,
+      "text": "You can say, explain how the login flow works or explain how auth works. Try to keep it to a single task per turn."
+    },
+    {
+      "start": 1450.66,
+      "end": 1455.46,
+      "text": "So don't try to overload the model with a million tasks in one."
+    },
+    {
+      "start": 1455.46,
+      "end": 1460.78,
+      "text": "Try to keep it to one per turn. And make sure that you define what done looks like."
+    },
+    {
+      "start": 1460.78,
+      "end": 1469.78,
+      "text": "So make sure that you specify tests, you specify errors, you specify success criteria,"
+    },
+    {
+      "start": 1469.78,
+      "end": 1474.06,
+      "text": "match spec, agents are really, really good at checking against these."
+    },
+    {
+      "start": 1474.06,
+      "end": 1481.82,
+      "text": "And so it helps when you specify those. And lastly, don't grab the entire 30,000 line log"
+    },
+    {
+      "start": 1482.18,
+      "end": 1487.2,
+      "text": "and paste it into the context window. Just pull the few logs you need, for example."
+    },
+    {
+      "start": 1487.2,
+      "end": 1490.76,
+      "text": "That helps because that compounds as the conversation grows."
+    },
+    {
+      "start": 1491.98,
+      "end": 1498.42,
+      "text": "A couple of tips and tricks. One is start a new chat for every task."
+    },
+    {
+      "start": 1498.42,
+      "end": 1504.28,
+      "text": "I'll show you that in the demo. At mention, pass chats if you need to pull in context."
+    },
+    {
+      "start": 1504.28,
+      "end": 1510.42,
+      "text": "Go check your rules. So if you use Cursor, especially if you're on a team, go take a look at your rules."
+    },
+    {
+      "start": 1510.42,
+      "end": 1514.58,
+      "text": "Rules are passed into every single turn."
+    },
+    {
+      "start": 1514.58,
+      "end": 1519.48,
+      "text": "So a model will never violate your rules because it will always be aware of them."
+    },
+    {
+      "start": 1519.48,
+      "end": 1525.22,
+      "text": "That also means that you're pulling in a bunch of context in every turn. So your rules are supposed to be pretty short."
+    },
+    {
+      "start": 1525.22,
+      "end": 1532.12,
+      "text": "For example, I have a rule that says no emojis in the UI because models always do that, drives me crazy."
+    },
+    {
+      "start": 1532.12,
+      "end": 1535.66,
+      "text": "So that's a great rule because it's a short direct rule."
+    },
+    {
+      "start": 1535.66,
+      "end": 1539.6,
+      "text": "If you have large paragraphs, that's gonna be pulled into every context."
+    },
+    {
+      "start": 1539.6,
+      "end": 1544.04,
+      "text": "Check your MCP servers, check your tools, make sure you're still using them."
+    },
+    {
+      "start": 1544.04,
+      "end": 1548.56,
+      "text": "If you're not using them, you can improve them. And always choose skills over rules"
+    },
+    {
+      "start": 1548.56,
+      "end": 1553.26,
+      "text": "for kind of more elaborate workflows."
+    },
+    {
+      "start": 1553.26,
+      "end": 1560.62,
+      "text": "All right, these are your golden paths for very common scenarios."
+    },
+    {
+      "start": 1560.62,
+      "end": 1568.94,
+      "text": "So for a small direct task, you can scope it, name a file, name a folder, and use one prompt."
+    },
+    {
+      "start": 1568.94,
+      "end": 1575.02,
+      "text": "For unfamiliar area, so let's say I'm thinking about building a new feature, or I'm not quite"
+    },
+    {
+      "start": 1575.02,
+      "end": 1580.98,
+      "text": "sure what's causing the bug, you can start in ask mode, then open up a new chat and plan mode."
+    },
+    {
+      "start": 1580.98,
+      "end": 1584.7,
+      "text": "at mention like I mentioned previous chats for context and then you can build."
+    },
+    {
+      "start": 1585.72,
+      "end": 1593.06,
+      "text": "If you're building out a feature, always pull in all the necessary context, go into plan mode, make sure you edit plan mode"
+    },
+    {
+      "start": 1593.06,
+      "end": 1598.68,
+      "text": "and then you can split it down into sub tasks. So you can ask it, hey, please create tickets in linear."
+    },
+    {
+      "start": 1598.68,
+      "end": 1604.28,
+      "text": "We're gonna work off those or you can switch into multitask mode which I'll show you today."
+    },
+    {
+      "start": 1605.26,
+      "end": 1612.12,
+      "text": "For refactors, this is where it's probably worth cranking up the spend in my opinion."
+    },
+    {
+      "start": 1612.12,
+      "end": 1616.74,
+      "text": "So you want to first of all, test driven development is great here."
+    },
+    {
+      "start": 1616.74,
+      "end": 1624.52,
+      "text": "So make sure you write tests, make sure that the tests are passing before you start the refactor."
+    },
+    {
+      "start": 1624.52,
+      "end": 1631.6,
+      "text": "You want to define success criteria. And then I would use a model with a larger context window"
+    },
+    {
+      "start": 1632.46,
+      "end": 1640.54,
+      "text": "to go through and reason all every step of the way. Lastly, for a hard bug, Highly recommend you use debug mode."
+    },
+    {
+      "start": 1640.54,
+      "end": 1647.24,
+      "text": "Agents will try to guess. And we created debug mode to help fix this"
+    },
+    {
+      "start": 1647.24,
+      "end": 1652.4,
+      "text": "by grounding the debugging in evidence-based repress steps."
+    },
+    {
+      "start": 1652.4,
+      "end": 1658.48,
+      "text": "So sometimes the agent will say, OK, can you reproduce it? And it will log specifically for this debug trace."
+    },
+    {
+      "start": 1658.48,
+      "end": 1662.76,
+      "text": "And then it'll go and fix it. It'll save you a lot of time."
+    },
+    {
+      "start": 1662.76,
+      "end": 1667.84,
+      "text": "All right, without further ado, we're going to run the demo."
+    },
+    {
+      "start": 1667.84,
+      "end": 1673.82,
+      "text": "Before I do, I just want to check in with Q&A and see if there's anything specific"
+    },
+    {
+      "start": 1673.82,
+      "end": 1678.84,
+      "text": "we should talk about first. Thanks, Santi."
+    },
+    {
+      "start": 1678.84,
+      "end": 1683.34,
+      "text": "I have a quick one for you that I think is good to talk about at this point in time."
+    },
+    {
+      "start": 1683.34,
+      "end": 1690.32,
+      "text": "There was a question, do you have any tips on token efficiency when working with attachments such as PDFs or images?"
+    },
+    {
+      "start": 1690.32,
+      "end": 1695.2,
+      "text": "Yeah, great question. So like I mentioned, those get tokenized as well."
+    },
+    {
+      "start": 1695.2,
+      "end": 1706.2,
+      "text": "I guess my tips are, first of all, if there's something specific in the PDF or in the image that could be just copied into text and into the prompt, that's always easier."
+    },
+    {
+      "start": 1706.2,
+      "end": 1716.2,
+      "text": "The models have gotten quite good at interpreting images in PDFs. And so if you absolutely need it, I do recommend pulling it in."
+    },
+    {
+      "start": 1716.2,
+      "end": 1723.2,
+      "text": "One thing I do, for example, is when I'm, let's say I'm creating a settings page for my application."
+    },
+    {
+      "start": 1723.2,
+      "end": 1729.2,
+      "text": "So rather than telling the model, can you please create a settings page?"
+    },
+    {
+      "start": 1729.2,
+      "end": 1734.2,
+      "text": "I'll say, hey, here, because what the model will do is it'll say, oh, I know what a settings page looks like."
+    },
+    {
+      "start": 1734.2,
+      "end": 1738.2,
+      "text": "And it'll grab kind of like an average looking settings page."
+    },
+    {
+      "start": 1738.2,
+      "end": 1743.2,
+      "text": "So what I do is I go and find setting pages that are beautiful or designs that are beautiful."
+    },
+    {
+      "start": 1743.2,
+      "end": 1748.32,
+      "text": "I pull them in and I add them in as images. And I say, this is the style I like."
+    },
+    {
+      "start": 1748.32,
+      "end": 1752.64,
+      "text": "Can you create a settings page? You might think, oh, that's more tokens."
+    },
+    {
+      "start": 1752.64,
+      "end": 1761.08,
+      "text": "That's true, but it's actually in the long run, fewer tokens because I'm not gonna have to like, steer the agent back from a long run."
+    },
+    {
+      "start": 1761.08,
+      "end": 1768.88,
+      "text": "And so it's definitely worth pulling in that context up front, even if it's, you know, a bit of a larger input cost."
+    },
+    {
+      "start": 1768.88,
+      "end": 1772.96,
+      "text": "Also remember that input tokens cost a lot less than output tokens."
+    },
+    {
+      "start": 1772.96,
+      "end": 1780.76,
+      "text": "So it's better to specify and give that kind of context upfront than it is to go and review bad output, basically."
+    },
+    {
+      "start": 1784.0,
+      "end": 1787.6,
+      "text": "All right, thank you. Yeah."
+    },
+    {
+      "start": 1787.6,
+      "end": 1792.6,
+      "text": "All right, so let's look at, let's open up cursor and..."
+    },
+    {
+      "start": 1796.36,
+      "end": 1800.56,
+      "text": "All right, so I'm gonna create a new chat here."
+    },
+    {
+      "start": 1800.56,
+      "end": 1809.44,
+      "text": "And before I start, let me just, if I can run this, hold on one second."
+    },
+    {
+      "start": 1810.6,
+      "end": 1814.24,
+      "text": "There we go. So this is the project that we're gonna be working on."
+    },
+    {
+      "start": 1814.24,
+      "end": 1819.68,
+      "text": "It's called TLDraw. It's an open source infinite canvas."
+    },
+    {
+      "start": 1819.68,
+      "end": 1823.72,
+      "text": "So I can open it up a little bit more so you guys can see."
+    },
+    {
+      "start": 1823.72,
+      "end": 1830.1,
+      "text": "But it's gonna be like, you know, kind of like similar to FigJam. So you can have post-it notes and you can have shapes"
+    },
+    {
+      "start": 1830.1,
+      "end": 1834.34,
+      "text": "and things like that, kind of like a whiteboard."
+    },
+    {
+      "start": 1834.34,
+      "end": 1841.52,
+      "text": "And so we're gonna run a real feature end to end here, and I'm gonna show you some tips along the way."
+    },
+    {
+      "start": 1841.52,
+      "end": 1846.26,
+      "text": "So first off, I'm just gonna close this so we have a little more space."
+    },
+    {
+      "start": 1846.26,
+      "end": 1853.86,
+      "text": "All right, so here in the prompt box, for anyone not familiar with Cursor, I'll just give a very, very brief tour."
+    },
+    {
+      "start": 1853.86,
+      "end": 1859.82,
+      "text": "So you have your prompt box here, and here in the plus, you'll have different modes."
+    },
+    {
+      "start": 1859.82,
+      "end": 1866.62,
+      "text": "So the default mode is going to be your build mode. The agent has the full tool belt, and it will be able to get most tasks done."
+    },
+    {
+      "start": 1866.62,
+      "end": 1870.66,
+      "text": "But you have some specialized modes too. So ask mode is a safe mode."
+    },
+    {
+      "start": 1870.66,
+      "end": 1877.78,
+      "text": "It's not going to make any file edits. And so this is a great place to ask questions, pull context."
+    },
+    {
+      "start": 1877.78,
+      "end": 1882.22,
+      "text": "Plan mode will help create a technical spec."
+    },
+    {
+      "start": 1882.22,
+      "end": 1887.7,
+      "text": "Debug mode will help with those pesky bugs, because it'll actually log and then ask you to reproduce it."
+    },
+    {
+      "start": 1887.7,
+      "end": 1893.58,
+      "text": "and it'll get the bug fixed right away. And multitask mode turns the agent into an orchestrator"
+    },
+    {
+      "start": 1893.58,
+      "end": 1898.58,
+      "text": "that can phase out different agent runs in parallel."
+    },
+    {
+      "start": 1899.24,
+      "end": 1904.24,
+      "text": "And so you can, yeah, kind of almost like swarm a project."
+    },
+    {
+      "start": 1905.22,
+      "end": 1911.62,
+      "text": "I will say this is gonna be a little more expensive, but it preserves context a lot better."
+    },
+    {
+      "start": 1911.62,
+      "end": 1920.5,
+      "text": "So each agent has its own context window. And so it's able to have high fidelity detail at every step of the way."
+    },
+    {
+      "start": 1920.5,
+      "end": 1926.72,
+      "text": "Up here, you can choose your repository, your branch. And today we'll be working on my Mac, but I encourage you to go to the workshops"
+    },
+    {
+      "start": 1926.72,
+      "end": 1931.86,
+      "text": "and check out some of the more advanced sessions on cloud and on automations."
+    },
+    {
+      "start": 1931.86,
+      "end": 1939.38,
+      "text": "This is really how you take your workflows from 10x to 100x, is starting to create systems, starting"
+    },
+    {
+      "start": 1939.38,
+      "end": 1943.74,
+      "text": "to have an agent run end to end, and seeing the output in the form of artifacts."
+    },
+    {
+      "start": 1943.74,
+      "end": 1947.42,
+      "text": "So I highly recommend you go check out those workshops on our page."
+    },
+    {
+      "start": 1948.34,
+      "end": 1954.4,
+      "text": "All right. We're going to start in ask mode. So, uh, I'll just do shift tab to cycle through the modes here."
+    },
+    {
+      "start": 1954.92,
+      "end": 1958.68,
+      "text": "And, um, I'm going to ask."
+    },
+    {
+      "start": 1960.86,
+      "end": 1964.82,
+      "text": "How would I add a custom color picker under the preset swatches?"
+    },
+    {
+      "start": 1964.96,
+      "end": 1967.02,
+      "text": "Any context I should know before starting."
+    },
+    {
+      "start": 1969.98,
+      "end": 1977.32,
+      "text": "All right. So I'm going to switch to, actually Grok is a very cost efficient model, but just to show you the model picker."
+    },
+    {
+      "start": 1977.32,
+      "end": 1985.32,
+      "text": "I'm going to switch to Composer 2.5. And so you just hover over the model and you have access to all these models."
+    },
+    {
+      "start": 1985.32,
+      "end": 1988.32,
+      "text": "You have access on cursor the day they release."
+    },
+    {
+      "start": 1988.32,
+      "end": 1995.32,
+      "text": "You can even pull in other models or specify the models you want for your exploratory subagents."
+    },
+    {
+      "start": 1995.32,
+      "end": 2002.56,
+      "text": "You have a lot of control over models if you want it. We're going to go to Composer 2.5, and I'm just going to run this prompt."
+    },
+    {
+      "start": 2003.44,
+      "end": 2011.24,
+      "text": "Just to be clear, these are the color pickers, and what I'm asking for is I want a custom button under here so I can choose my own colors."
+    },
+    {
+      "start": 2012.5,
+      "end": 2019.96,
+      "text": "While this is running, I'm just going to close this here, it's pulling context, and so I can actually create a side chat."
+    },
+    {
+      "start": 2019.96,
+      "end": 2027.56,
+      "text": "So if I do slash by the way, or slash side, I can create a sub-task, a side chat here,"
+    },
+    {
+      "start": 2027.56,
+      "end": 2033.4,
+      "text": "and I can say, what about saving colors or referencing document colors?"
+    },
+    {
+      "start": 2034.64,
+      "end": 2041.9,
+      "text": "Oops, I pressed that a little too fast, there we go. All right, so why would I want a side chat?"
+    },
+    {
+      "start": 2041.9,
+      "end": 2046.8,
+      "text": "For one, I may not want to interrupt the agent while it's working."
+    },
+    {
+      "start": 2046.8,
+      "end": 2055.24,
+      "text": "So you see on the left-hand side, we have a very, very helpful output here, But I may not have wanted to interrupt that."
+    },
+    {
+      "start": 2055.24,
+      "end": 2061.76,
+      "text": "That's one. This is really helpful on long agent runs. But also, side chat will inherit the context from the parents,"
+    },
+    {
+      "start": 2061.76,
+      "end": 2069.04,
+      "text": "so you don't have to re-explain everything, without muddying up or polluting the parents' context window."
+    },
+    {
+      "start": 2069.04,
+      "end": 2073.12,
+      "text": "So you're able to preserve that whole window for high fidelity details."
+    },
+    {
+      "start": 2073.12,
+      "end": 2078.04,
+      "text": "And so you can see here that the side chat also brought in a bunch of context."
+    },
+    {
+      "start": 2078.04,
+      "end": 2084.68,
+      "text": "Now, I won't make you read all this during our session, But I will say that what just happened"
+    },
+    {
+      "start": 2084.68,
+      "end": 2093.24,
+      "text": "is that the agent pulled important gotchas context, it pulled files and folders that are relevant."
+    },
+    {
+      "start": 2093.24,
+      "end": 2098.64,
+      "text": "It did a lot of exploratory work that we can leverage in our next agent run."
+    },
+    {
+      "start": 2098.64,
+      "end": 2102.52,
+      "text": "So when I say be specific, a lot of people say, I don't have time for that."
+    },
+    {
+      "start": 2102.52,
+      "end": 2108.08,
+      "text": "I'm not gonna go and find all of the specific files. You don't have to, with cursor you can switch to ask mode"
+    },
+    {
+      "start": 2108.08,
+      "end": 2115.28,
+      "text": "and it'll actually pull that context for you. Okay, so I'm going to create a new chat."
+    },
+    {
+      "start": 2115.28,
+      "end": 2125.28,
+      "text": "And the reason I'm doing this is because I want as much of a context window as I can get on each discrete run."
+    },
+    {
+      "start": 2125.28,
+      "end": 2128.28,
+      "text": "This time I'm going to shift tab into plan mode."
+    },
+    {
+      "start": 2128.28,
+      "end": 2138.28,
+      "text": "And I'll say, and so what that does is it lets me ground the context in specific."
+    },
+    {
+      "start": 2138.28,
+      "end": 2143.32,
+      "text": "So for example, I can go in and I can say, hey, I just had a relevant chat here."
+    },
+    {
+      "start": 2144.44,
+      "end": 2151.96,
+      "text": "Let me pull it in. And here's my chat. And now the agent has a pointer to that chat conversation."
+    },
+    {
+      "start": 2151.96,
+      "end": 2158.92,
+      "text": "So it doesn't just import and dump the whole chat. Cursor agents are very efficient with these chat pointers."
+    },
+    {
+      "start": 2158.92,
+      "end": 2165.64,
+      "text": "And so you're able to navigate that chat without muddying up the context window."
+    },
+    {
+      "start": 2165.64,
+      "end": 2176.04,
+      "text": "And I'll say, plan a custom color picker button under the preset swatches."
+    },
+    {
+      "start": 2176.04,
+      "end": 2185.12,
+      "text": "Some constraints are, I just want a basic example, one grid, just scope it to sessions."
+    },
+    {
+      "start": 2185.12,
+      "end": 2193.16,
+      "text": "And for the output in the plan, I'd love to see success criteria, UX for the picker,"
+    },
+    {
+      "start": 2193.16,
+      "end": 2196.16,
+      "text": "and test plans and also risks."
+    },
+    {
+      "start": 2199.64,
+      "end": 2204.12,
+      "text": "Okay, so we're almost ready to go here."
+    },
+    {
+      "start": 2204.12,
+      "end": 2209.0,
+      "text": "One thing I created a long time ago is a skill."
+    },
+    {
+      "start": 2209.0,
+      "end": 2216.8,
+      "text": "So you can create skills so that you don't have to re-explain yourself every time by doing slash create skill."
+    },
+    {
+      "start": 2217.48,
+      "end": 2224.56,
+      "text": "So slash create skill is a cursor command that will where you can work with the agent"
+    },
+    {
+      "start": 2224.56,
+      "end": 2232.12,
+      "text": "to create a sort of like a recipe or a workflow that other agents can leverage in the future."
+    },
+    {
+      "start": 2232.12,
+      "end": 2240.32,
+      "text": "So one thing I found myself explaining often over and over is, you know, I want good UI UX design."
+    },
+    {
+      "start": 2240.32,
+      "end": 2246.36,
+      "text": "I used to work in product and design as well. And so it really bothers me when an agent"
+    },
+    {
+      "start": 2246.36,
+      "end": 2250.0,
+      "text": "gives mediocre user experience or interface."
+    },
+    {
+      "start": 2250.0,
+      "end": 2258.48,
+      "text": "So I pulled in a bunch of references. I pulled in specific considerations,"
+    },
+    {
+      "start": 2258.84,
+      "end": 2267.32,
+      "text": "and I bundled it all into a skill. Now, whenever I want to create a new feature, I'll pull this skill in manually."
+    },
+    {
+      "start": 2267.32,
+      "end": 2271.1,
+      "text": "One thing to note is that I don't have to pull it in to invoke it manually."
+    },
+    {
+      "start": 2271.1,
+      "end": 2279.8,
+      "text": "If I said use good design principles, the agent is smart enough to essentially pull a skill off the shelf."
+    },
+    {
+      "start": 2279.8,
+      "end": 2286.56,
+      "text": "So you can think of skills sort of like, imagine a library shell for your agent, where the agent can see titles and descriptions"
+    },
+    {
+      "start": 2286.56,
+      "end": 2294.64,
+      "text": "without having to read the whole book every time. So it's able to pull it off the shelf and read it into memory when it's relevant."
+    },
+    {
+      "start": 2294.64,
+      "end": 2302.84,
+      "text": "But in this case, I'm manually invoking. All right, so for plan mode, if we're not on auto mode,"
+    },
+    {
+      "start": 2302.84,
+      "end": 2308.08,
+      "text": "which I showed you earlier, you can always select what to optimize for here."
+    },
+    {
+      "start": 2308.08,
+      "end": 2315.92,
+      "text": "If I'm not on auto mode, what I would highly recommend is choosing a general reasoning model at the frontier for plan mode."
+    },
+    {
+      "start": 2315.92,
+      "end": 2322.92,
+      "text": "This is where to spend your tokens in plan mode. So I usually use Grok 4.7."
+    },
+    {
+      "start": 2322.92,
+      "end": 2328.84,
+      "text": "I like Opus for this as well. But you can choose whichever you like."
+    },
+    {
+      "start": 2328.84,
+      "end": 2334.64,
+      "text": "I'm going to use 4.7 high fast. And let me show you the effort levels too."
+    },
+    {
+      "start": 2334.64,
+      "end": 2337.32,
+      "text": "So I mentioned that each model has a different set of effort"
+    },
+    {
+      "start": 2337.32,
+      "end": 2344.26,
+      "text": "levels. And so you can hover here and change those. I'm going to keep it on high. And"
+    },
+    {
+      "start": 2344.26,
+      "end": 2348.18,
+      "text": "then the context window. So each model is going to have a different context window."
+    },
+    {
+      "start": 2348.18,
+      "end": 2356.3,
+      "text": "Some of them have a million. Some of them have 500, 300. And here's that fast mode I talked about, which I'll leave on for the demo."
+    },
+    {
+      "start": 2356.3,
+      "end": 2364.58,
+      "text": "Okay. So that you don't have to watch the paint dry. I ran this earlier today. And what's"
+    },
+    {
+      "start": 2364.58,
+      "end": 2372.9,
+      "text": "what's going to happen is it's going to create a plan. Now, this is a little different from a PRD for all the product people out there."
+    },
+    {
+      "start": 2372.9,
+      "end": 2377.78,
+      "text": "This is more like a technical spec that the agent can use to build."
+    },
+    {
+      "start": 2378.8,
+      "end": 2385.5,
+      "text": "If you do have a PRD, let's say you have a PRD on Notion, you can actually just give the Notion link"
+    },
+    {
+      "start": 2385.5,
+      "end": 2391.1,
+      "text": "or even just reference Notion and the agent will find it if you have your Notion MCP hooked up."
+    },
+    {
+      "start": 2391.1,
+      "end": 2397.86,
+      "text": "And so the agent will be able to turn the PRD into a technical spec here"
+    },
+    {
+      "start": 2397.86,
+      "end": 2404.0,
+      "text": "that future agents can actually work off of. You'll notice that the plan includes mermaid diagrams"
+    },
+    {
+      "start": 2404.0,
+      "end": 2410.86,
+      "text": "and flows, implementation plan, and most importantly, the success criteria and the test plan."
+    },
+    {
+      "start": 2410.86,
+      "end": 2416.12,
+      "text": "If you don't see these in here, you can actually edit this plan yourself manually and then save it,"
+    },
+    {
+      "start": 2416.12,
+      "end": 2422.28,
+      "text": "or you can work with the agent to iterate on the plan. Once you're ready to build, you have a couple options."
+    },
+    {
+      "start": 2422.28,
+      "end": 2430.0,
+      "text": "You can choose your model up here. You can build locally, which lets you build in parallel"
+    },
+    {
+      "start": 2430.48,
+      "end": 2435.92,
+      "text": "with multitask mode or with one-agent run. So if it's a larger plan, I would recommend multitask."
+    },
+    {
+      "start": 2435.92,
+      "end": 2441.0,
+      "text": "Or you can build in the cloud. So building in the cloud, once you set up your cloud environment,"
+    },
+    {
+      "start": 2441.0,
+      "end": 2448.16,
+      "text": "lets the agent actually have its own computer. And if you haven't tried this, I highly recommend it"
+    },
+    {
+      "start": 2448.16,
+      "end": 2454.64,
+      "text": "because when the agent has its own computer, not only is it a lot less of a fickle run,"
+    },
+    {
+      "start": 2454.64,
+      "end": 2460.48,
+      "text": "but it can also work the way a human can. So it doesn't have to respect you on the keyboard."
+    },
+    {
+      "start": 2460.48,
+      "end": 2468.7,
+      "text": "It can actually check its work and navigate the entire browser and take screen recordings, take screenshots for you,"
+    },
+    {
+      "start": 2468.7,
+      "end": 2473.28,
+      "text": "and take the feature end to end. So I highly recommend trying that."
+    },
+    {
+      "start": 2474.28,
+      "end": 2480.84,
+      "text": "Here we can build locally. I'm going to hit that button there,"
+    },
+    {
+      "start": 2480.84,
+      "end": 2486.92,
+      "text": "and it's going to take this plan and start building. I already ran this for you as well."
+    },
+    {
+      "start": 2486.92,
+      "end": 2492.16,
+      "text": "So we can, let me see if I can find it."
+    },
+    {
+      "start": 2492.16,
+      "end": 2499.04,
+      "text": "OK, here it is. So you'll see the agent will actually take screenshots of its work, light mode, dark mode,"
+    },
+    {
+      "start": 2499.04,
+      "end": 2505.0,
+      "text": "and the custom picker looks great. So that's generally how those runs go."
+    },
+    {
+      "start": 2505.0,
+      "end": 2507.72,
+      "text": "I want to show you a couple more things."
+    },
+    {
+      "start": 2507.72,
+      "end": 2515.96,
+      "text": "So I mentioned you can actually ground it in files as well."
+    },
+    {
+      "start": 2515.96,
+      "end": 2523.68,
+      "text": "So for example, let's say I knew of the, I believe it's called, what is this called?"
+    },
+    {
+      "start": 2523.68,
+      "end": 2529.44,
+      "text": "Well, you get the idea. If you know the file that you're working in, you can add the exact files."
+    },
+    {
+      "start": 2529.44,
+      "end": 2537.36,
+      "text": "You can add the exact folders that way. And yeah, for this workshop, I also created a skill."
+    },
+    {
+      "start": 2541.96,
+      "end": 2549.1,
+      "text": "So if you guys haven't used Canvas yet, what Canvas does is it creates a React application right here in Cursor."
+    },
+    {
+      "start": 2549.1,
+      "end": 2556.62,
+      "text": "So if you work with data or you wanna see metrics or something like that, you can use Canvas mode to get a visual on it."
+    },
+    {
+      "start": 2556.62,
+      "end": 2561.62,
+      "text": "And so I created a skill called View Context Report."
+    },
+    {
+      "start": 2561.62,
+      "end": 2568.42,
+      "text": "And what it does is it uses the canvas to show how,"
+    },
+    {
+      "start": 2570.18,
+      "end": 2574.26,
+      "text": "breakdown context by cost, by item."
+    },
+    {
+      "start": 2574.26,
+      "end": 2580.58,
+      "text": "And I ran it here for you all to kind of get an X-ray vision of what's going on in the context window."
+    },
+    {
+      "start": 2580.58,
+      "end": 2584.32,
+      "text": "So before I show you that, I just wanna show you what is available."
+    },
+    {
+      "start": 2584.32,
+      "end": 2591.5,
+      "text": "Down here on the bottom right, there's a context string. So as you use up your context, you'll see that start to fill up."
+    },
+    {
+      "start": 2591.5,
+      "end": 2597.58,
+      "text": "And you can pop it open at any time and see where you're at and what the breakdown is."
+    },
+    {
+      "start": 2597.58,
+      "end": 2605.26,
+      "text": "And when you get to 90%, the agent is going to start compacting and summarizing, like I said."
+    },
+    {
+      "start": 2605.26,
+      "end": 2609.58,
+      "text": "What's going to happen is it's going to keep the prefix, which includes the system prompt,"
+    },
+    {
+      "start": 2609.58,
+      "end": 2613.34,
+      "text": "what tools the model has at its disposal, the rules, the skills."
+    },
+    {
+      "start": 2613.34,
+      "end": 2619.82,
+      "text": "It'll keep that because the model needs to be aware of that. And it'll keep your most recent message in full fidelity"
+    },
+    {
+      "start": 2619.82,
+      "end": 2624.42,
+      "text": "because that's what you just asked it. And it'll compact the middle."
+    },
+    {
+      "start": 2624.42,
+      "end": 2628.22,
+      "text": "And so right around 90%, it starts to do that compaction."
+    },
+    {
+      "start": 2628.22,
+      "end": 2635.46,
+      "text": "So that's when you might want to switch to a new chat. This is pretty opaque."
+    },
+    {
+      "start": 2635.46,
+      "end": 2639.54,
+      "text": "So I created this, which you can create too, by the way."
+    },
+    {
+      "start": 2639.54,
+      "end": 2644.5,
+      "text": "And I'll show you what it output. This context report right here."
+    },
+    {
+      "start": 2646.14,
+      "end": 2647.9,
+      "text": "Let me pop it open."
+    },
+    {
+      "start": 2647.9,
+      "end": 2656.98,
+      "text": "It created this very cool breakdown of where the context went in a particular conversation."
+    },
+    {
+      "start": 2656.98,
+      "end": 2664.74,
+      "text": "I can actually look at each category and see, kind of like do an audit and make sure that"
+    },
+    {
+      "start": 2664.74,
+      "end": 2670.66,
+      "text": "no one skill is too big. For example, here my skills look pretty reasonable."
+    },
+    {
+      "start": 2670.66,
+      "end": 2675.02,
+      "text": "I can check my rules and make sure that there aren't any massive rules in here."
+    },
+    {
+      "start": 2675.02,
+      "end": 2682.58,
+      "text": "They look good. And I can go in and see if there are any tools or MCPs that I no longer need."
+    },
+    {
+      "start": 2682.58,
+      "end": 2688.02,
+      "text": "For example, if I'm no longer using one of these, I can disconnect them to free up space."
+    },
+    {
+      "start": 2688.02,
+      "end": 2695.54,
+      "text": "And at the bottom, you'll be able to pull up in the conversation and actually look at the different agent turns here."
+    },
+    {
+      "start": 2695.54,
+      "end": 2699.58,
+      "text": "So you can see exactly what the agent did and what cost so many tokens."
+    },
+    {
+      "start": 2699.58,
+      "end": 2703.42,
+      "text": "It's kind of a fun little X-ray vision there."
+    },
+    {
+      "start": 2703.42,
+      "end": 2710.06,
+      "text": "Before the admin is in the room, I want to show you something else that you can do here."
+    },
+    {
+      "start": 2710.06,
+      "end": 2716.5,
+      "text": "Let me pop this open for you one second."
+    },
+    {
+      "start": 2716.5,
+      "end": 2730.58,
+      "text": "If you go to your dashboard, persure.com slash dashboard, you'll be able to check usage."
+    },
+    {
+      "start": 2730.58,
+      "end": 2737.18,
+      "text": "if you go down here to the usage tab. And you can break this down by model, you can look at it by users."
+    },
+    {
+      "start": 2737.18,
+      "end": 2745.74,
+      "text": "And obviously, you know, I'm in a very fortunate position here, this is free, but if you pop it open on your team,"
+    },
+    {
+      "start": 2745.74,
+      "end": 2753.38,
+      "text": "you'll be able to hover over the cost and see exactly how much was spent per run."
+    },
+    {
+      "start": 2755.14,
+      "end": 2763.5,
+      "text": "Another thing I'd like to point you all towards is we do have a models and pricing section where you can go in and see the limitations,"
+    },
+    {
+      "start": 2763.5,
+      "end": 2765.82,
+      "text": "the costs, the strengths of each model."
+    },
+    {
+      "start": 2768.06,
+      "end": 2773.06,
+      "text": "All right, so that's it."
+    },
+    {
+      "start": 2773.18,
+      "end": 2779.74,
+      "text": "The last thing I'll show actually is for the admins in the room who want to turn on the cursor router,"
+    },
+    {
+      "start": 2779.74,
+      "end": 2786.58,
+      "text": "that is here and you can enable it and you can set your soft or hard default here if you like as well."
+    },
+    {
+      "start": 2786.58,
+      "end": 2792.46,
+      "text": "All right, I want to leave a little bit of time here for Q&A. So I'll stop there."
+    },
+    {
+      "start": 2792.46,
+      "end": 2795.1,
+      "text": "And do we have any questions in the chat?"
+    },
+    {
+      "start": 2799.98,
+      "end": 2805.98,
+      "text": "Thanks, Aunty. There's a question in chat, but I think I'll actually expand it a little bit more."
+    },
+    {
+      "start": 2805.98,
+      "end": 2812.02,
+      "text": "The question was, are there any cursor published examples of shorthand off docs or skills?"
+    },
+    {
+      "start": 2812.02,
+      "end": 2818.5,
+      "text": "And I think more broadly, any best practices on finding good skills to use out there on the web."
+    },
+    {
+      "start": 2818.5,
+      "end": 2822.58,
+      "text": "would be interesting to hear your perspective on? Yeah, great question."
+    },
+    {
+      "start": 2822.58,
+      "end": 2828.66,
+      "text": "So the very first place I would point you is this Customize tab within Cursor."
+    },
+    {
+      "start": 2828.66,
+      "end": 2836.54,
+      "text": "So if you go up here to Customize, you can hit the Browse Marketplace button, and you can see very popular skills."
+    },
+    {
+      "start": 2837.54,
+      "end": 2846.02,
+      "text": "So I'd love to point you all towards one of our most notable developers here, Lauren Tan."
+    },
+    {
+      "start": 2846.02,
+      "end": 2852.7,
+      "text": "I believe her username is potato with an E, but look up Lauren Tan,"
+    },
+    {
+      "start": 2852.7,
+      "end": 2856.82,
+      "text": "she speaks a lot about skills that are generally useful."
+    },
+    {
+      "start": 2856.82,
+      "end": 2861.82,
+      "text": "She actually released this marketplace plugin."
+    },
+    {
+      "start": 2864.82,
+      "end": 2871.54,
+      "text": "So it includes 47 skills that are super helpful broadly for development."
+    },
+    {
+      "start": 2871.54,
+      "end": 2876.06,
+      "text": "And so this is a great place to start."
+    },
+    {
+      "start": 2876.06,
+      "end": 2883.66,
+      "text": "And what I recommend is you go in and you check out each of these skills, but even importing the plugin will automatically"
+    },
+    {
+      "start": 2883.66,
+      "end": 2889.76,
+      "text": "enable the agent to pull in its own, invoke it on its own automatically."
+    },
+    {
+      "start": 2890.68,
+      "end": 2899.46,
+      "text": "You can also create plugins for your team. So if you work with other developers, you can publish your Marketplace plugins internally."
+    },
+    {
+      "start": 2899.46,
+      "end": 2906.02,
+      "text": "And last thing I'll say is let's say, you know, I'll grab Figma, which is a design software as an example."
+    },
+    {
+      "start": 2907.34,
+      "end": 2914.38,
+      "text": "We have a very rich ecosystem of, you know, first-party plugins on the marketplace."
+    },
+    {
+      "start": 2914.38,
+      "end": 2919.9,
+      "text": "And so you can actually go in here and you can see all the tools that Figma exposes as part of its MCP and"
+    },
+    {
+      "start": 2919.9,
+      "end": 2926.56,
+      "text": "all of the skills. These are very, very powerful. And we have them for linear and for a lot of the other large providers."
+    },
+    {
+      "start": 2929.46,
+      "end": 2938.02,
+      "text": "And you can also create your own skill with the agent with slash create skill."
+    },
+    {
+      "start": 2938.02,
+      "end": 2942.78,
+      "text": "And you can do this, by the way, to create rules hooks, which by the way, if you're new"
+    },
+    {
+      "start": 2942.78,
+      "end": 2947.3,
+      "text": "to all this, you can go to our workshops page and dig into these a little bit more."
+    },
+    {
+      "start": 2947.3,
+      "end": 2951.54,
+      "text": "But you can create rules, skills hooks and more with the slash command as well."
+    },
+    {
+      "start": 2951.54,
+      "end": 2957.34,
+      "text": "All right. Any other questions? Yes, I'm actually going to follow up on P stack and potato."
+    },
+    {
+      "start": 2957.34,
+      "end": 2961.34,
+      "text": "So one of the question was, how do you ensure you don't overspend when using P-stack?"
+    },
+    {
+      "start": 2961.34,
+      "end": 2966.34,
+      "text": "It can use a lot of tokens due to its rigor. Great question."
+    },
+    {
+      "start": 2966.34,
+      "end": 2973.34,
+      "text": "So yeah, great question. I think that you have a few options."
+    },
+    {
+      "start": 2973.34,
+      "end": 2977.34,
+      "text": "If you, one thing you do is create a rule."
+    },
+    {
+      "start": 2977.34,
+      "end": 2983.34,
+      "text": "So you may want to, if you're more cost sensitive, you may want to create a rule that says, you know,"
+    },
+    {
+      "start": 2983.34,
+      "end": 2988.34,
+      "text": "make sure to optimize for spend when invoking skills"
+    },
+    {
+      "start": 2989.24,
+      "end": 2993.32,
+      "text": "or let me know if you're going to invoke a skill first."
+    },
+    {
+      "start": 2993.32,
+      "end": 3000.76,
+      "text": "That's another thing you can do. You can also, like I said, you can go to your dashboard and you'll be able to hover over each run."
+    },
+    {
+      "start": 3000.76,
+      "end": 3007.7,
+      "text": "And so if you see a run that went a little over, you can go in and inspect it and make a rule that way."
+    },
+    {
+      "start": 3008.68,
+      "end": 3014.52,
+      "text": "Yeah, it's true. I mean, there are some very, very helpful skills,"
+    },
+    {
+      "start": 3014.72,
+      "end": 3022.16,
+      "text": "like for example, slash goal or slash orchestrate, that are helpful for very large complex runs."
+    },
+    {
+      "start": 3023.08,
+      "end": 3026.72,
+      "text": "Generally the agent is not going to invoke those on its own."
+    },
+    {
+      "start": 3026.72,
+      "end": 3030.44,
+      "text": "So you'd have to manually invoke those. But yeah, great question."
+    },
+    {
+      "start": 3034.78,
+      "end": 3042.68,
+      "text": "Excellent, okay, another question for you. How does changing reasoning from none to extra high impact token usage?"
+    },
+    {
+      "start": 3042.68,
+      "end": 3048.96,
+      "text": "Great question. So let me show you. Let's pop this one open."
+    },
+    {
+      "start": 3048.96,
+      "end": 3056.32,
+      "text": "This run is still going. And if you look here at thought, like I'm pressing, I'm popping open the agent trace here."
+    },
+    {
+      "start": 3056.32,
+      "end": 3061.88,
+      "text": "And by the way, you can do this on any agent trace. So you can go in and dig in."
+    },
+    {
+      "start": 3061.88,
+      "end": 3067.96,
+      "text": "We have like, it's basically an audit trail for the agent. Whenever you see these thinking sections,"
+    },
+    {
+      "start": 3069.14,
+      "end": 3073.2,
+      "text": "the model is essentially trying to reason"
+    },
+    {
+      "start": 3074.24,
+      "end": 3080.32,
+      "text": "around a particular phase or part of the problem or of the solution."
+    },
+    {
+      "start": 3080.32,
+      "end": 3089.0,
+      "text": "And so reducing the effort level means that there will be less loops on that reasoning."
+    },
+    {
+      "start": 3089.0,
+      "end": 3093.0,
+      "text": "So let me pop open the e-vals one more time."
+    },
+    {
+      "start": 3093.0,
+      "end": 3099.96,
+      "text": "I wanna show you something. If you go to cursor.com slash evals,"
+    },
+    {
+      "start": 3099.96,
+      "end": 3105.42,
+      "text": "I'm going to take Opus 5.5, which just launched. So this is the medium effort level."
+    },
+    {
+      "start": 3105.42,
+      "end": 3110.32,
+      "text": "That's going to be the default for that model. If you go to a higher effort level,"
+    },
+    {
+      "start": 3110.32,
+      "end": 3114.56,
+      "text": "you actually jump four points, which is pretty good."
+    },
+    {
+      "start": 3114.56,
+      "end": 3120.08,
+      "text": "So if you're doing something important, might be worth higher effort. Makes the agent think a little longer."
+    },
+    {
+      "start": 3120.08,
+      "end": 3125.8,
+      "text": "But then going from high to extra high gets you nothing, at least in our E-Vals."
+    },
+    {
+      "start": 3125.8,
+      "end": 3130.62,
+      "text": "So there's like a cap. Like if you ask the agent to think about something 200 times,"
+    },
+    {
+      "start": 3130.62,
+      "end": 3136.5,
+      "text": "it'll probably just end up on the third or fourth solution there."
+    },
+    {
+      "start": 3136.5,
+      "end": 3145.18,
+      "text": "So there are diminishing returns. You can see how much more expensive Max is, way more expensive, $13 per task on average."
+    },
+    {
+      "start": 3145.18,
+      "end": 3149.8,
+      "text": "And it's essentially the same score as high."
+    },
+    {
+      "start": 3149.8,
+      "end": 3156.76,
+      "text": "So do come and check these out at cursor.com slash evals and you can be the judge of whether or not"
+    },
+    {
+      "start": 3156.76,
+      "end": 3159.9,
+      "text": "you think it's worth paying extra for that effort level."
+    },
+    {
+      "start": 3163.8,
+      "end": 3167.72,
+      "text": "Any other questions? Awesome."
+    },
+    {
+      "start": 3167.72,
+      "end": 3173.1,
+      "text": "Okay, this is more of a theoretical question, but I'm interested to hear your thoughts."
+    },
+    {
+      "start": 3173.1,
+      "end": 3179.52,
+      "text": "Can project documentation be deliberately compressed for AI consumption without sacrificing reason and quality?"
+    },
+    {
+      "start": 3179.52,
+      "end": 3183.28,
+      "text": "where do you see as an optimal balance between compression and human readability?"
+    },
+    {
+      "start": 3184.54,
+      "end": 3190.9,
+      "text": "Wow, great question. Tough one, right? It's actually, I do have the answer though, but it is a tough one."
+    },
+    {
+      "start": 3190.9,
+      "end": 3195.28,
+      "text": "It's a very specific one. So let me show you, okay."
+    },
+    {
+      "start": 3196.18,
+      "end": 3198.1,
+      "text": "You know how I mentioned the,"
+    },
+    {
+      "start": 3201.22,
+      "end": 3207.1,
+      "text": "you can call a chat this way and pull in a pointer to the chat."
+    },
+    {
+      "start": 3207.1,
+      "end": 3211.86,
+      "text": "I briefly mentioned that it's not like it imports the entire chat into the context window."
+    },
+    {
+      "start": 3211.86,
+      "end": 3218.34,
+      "text": "It actually imports a pointer that the agent then uses to very efficiently navigate the chat."
+    },
+    {
+      "start": 3218.34,
+      "end": 3226.3,
+      "text": "If you pop one of these open, which I'm not sure if you can do from this view, you'll see that it looks a little bit like a JSON object."
+    },
+    {
+      "start": 3226.3,
+      "end": 3229.94,
+      "text": "And it's not just all the plain text."
+    },
+    {
+      "start": 3229.94,
+      "end": 3236.54,
+      "text": "And when an agent runs and you pop open the agent trace,"
+    },
+    {
+      "start": 3236.54,
+      "end": 3240.3,
+      "text": "Let me see if I can find a version of this."
+    },
+    {
+      "start": 3240.3,
+      "end": 3246.74,
+      "text": "So whenever you see it, say, read or grep, yeah, here you go."
+    },
+    {
+      "start": 3246.74,
+      "end": 3253.54,
+      "text": "So grep, read, et cetera. The agent is actually very efficiently looking for context"
+    },
+    {
+      "start": 3253.54,
+      "end": 3262.08,
+      "text": "without burning model tokens. It's using tools, kind of like the worker tools essentially,"
+    },
+    {
+      "start": 3262.8,
+      "end": 3265.74,
+      "text": "to pull in context efficiently without burning tokens."
+    },
+    {
+      "start": 3265.74,
+      "end": 3273.5,
+      "text": "And so let's say you have a ton of your context in documentation, notion, etc."
+    },
+    {
+      "start": 3274.46,
+      "end": 3280.58,
+      "text": "Cursor agents and the cursor harness is like one of the big benefits of using cursor is it's highly optimized."
+    },
+    {
+      "start": 3280.58,
+      "end": 3282.86,
+      "text": "We've been dealing with these problems for a long time."
+    },
+    {
+      "start": 3283.06,
+      "end": 3289.86,
+      "text": "It's hard to get a non-deterministic AI model to do deterministic work efficiently."
+    },
+    {
+      "start": 3290.14,
+      "end": 3296.5,
+      "text": "And so rather than just hitting the model provider or the general, you know, kind a general purpose model directly."
+    },
+    {
+      "start": 3296.5,
+      "end": 3301.18,
+      "text": "We highly recommend the harness for this reason. And that's how it does it efficiently."
+    },
+    {
+      "start": 3303.78,
+      "end": 3307.82,
+      "text": "Awesome. Do you think we have time for one quick final question?"
+    },
+    {
+      "start": 3307.82,
+      "end": 3312.82,
+      "text": "Sure, yeah. Okay. Final question is, what are the skills that you commonly use?"
+    },
+    {
+      "start": 3313.66,
+      "end": 3320.9,
+      "text": "Ooh. Okay. Fun question. So I mentioned the good UI UX design,"
+    },
+    {
+      "start": 3320.9,
+      "end": 3327.7,
+      "text": "which by the way, I believe we published. So I think there's a workshop link somewhere."
+    },
+    {
+      "start": 3331.1,
+      "end": 3335.48,
+      "text": "If you follow me on LinkedIn, I'll publish it this week, or I'll send you a link this week."
+    },
+    {
+      "start": 3335.48,
+      "end": 3343.52,
+      "text": "But this one's really cool because it takes UI principles from some of the best designers in the history of design."
+    },
+    {
+      "start": 3343.52,
+      "end": 3348.52,
+      "text": "And it also pulls in kind of user psychology."
+    },
+    {
+      "start": 3349.08,
+      "end": 3353.96,
+      "text": "So I love this skill. It's very helpful."
+    },
+    {
+      "start": 3353.96,
+      "end": 3360.56,
+      "text": "I actually used that skill in a skill called Santi Slides, which, my name is Santi,"
+    },
+    {
+      "start": 3360.56,
+      "end": 3369.1,
+      "text": "but there's a personal skill that uses the Figma MCP, uses good UI UX design and uses certain principles"
+    },
+    {
+      "start": 3369.1,
+      "end": 3377.78,
+      "text": "and branding to create the slides that you saw today. So I use that one quite a lot for my job as I do a lot of presentations."
+    },
+    {
+      "start": 3377.78,
+      "end": 3384.92,
+      "text": "I also have a quick answer, which is like if I'm on a call and someone asks me a question and I wanna make sure that I get the right"
+    },
+    {
+      "start": 3384.92,
+      "end": 3390.18,
+      "text": "answer but I don't want the agent to go off and do a long thing, it'll just give me a two sentence answer"
+    },
+    {
+      "start": 3390.18,
+      "end": 3395.18,
+      "text": "and that way I can offer the right, the truest facts."
+    },
+    {
+      "start": 3396.5,
+      "end": 3402.4,
+      "text": "And then another one I use is called Devil's Advocate. So what Devil's Advocate does is it like stress"
+    },
+    {
+      "start": 3402.4,
+      "end": 3406.72,
+      "text": "tests a plan by taking two sides or even more sides of an argument."
+    },
+    {
+      "start": 3406.72,
+      "end": 3414.16,
+      "text": "And so it'll steel man all the arguments and it helps me arrive to a better conclusion rather than like the first agent run."
+    },
+    {
+      "start": 3414.16,
+      "end": 3415.96,
+      "text": "So those are some of my favorites."
+    },
+    {
+      "start": 3417.84,
+      "end": 3421.84,
+      "text": "All right. Thank you so much, Sanjay. Of course, thank you."
+    },
+    {
+      "start": 3421.84,
+      "end": 3425.92,
+      "text": "And thank you all for joining. I hope that was helpful."
+    },
+    {
+      "start": 3425.92,
+      "end": 3431.72,
+      "text": "I know that these things can oftentimes feel like black boxes. And so I always like popping open the hood"
+    },
+    {
+      "start": 3431.72,
+      "end": 3439.76,
+      "text": "and demystifying everything for you all. And yeah, just wanna give one more shout out to our workshops page."
+    },
+    {
+      "start": 3439.76,
+      "end": 3444.76,
+      "text": "So the link is here, it's cursor.com slash workshops"
+    },
+    {
+      "start": 3445.96,
+      "end": 3453.26,
+      "text": "and we regularly do live sessions but we also publish sessions there that you can go back and look at."
+    },
+    {
+      "start": 3453.26,
+      "end": 3459.16,
+      "text": "So please check that out and I hope you all continue to love and use Cursor and Grok."
+    }
+  ]
+}

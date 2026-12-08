@@ -1,0 +1,2189 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Hi, everyone. Good morning. We're just waiting for everyone to trickle in here.
+
+2
+00:00:05.200 --> 00:00:10.320
+My name is Santi. Nice to meet you all. I'm a senior field engineer here at SpaceX AI.
+
+3
+00:00:10.320 --> 00:00:16.320
+I come from the cursor side, so excited to walk you all through this. But first, Leandra,
+
+4
+00:00:16.320 --> 00:00:22.240
+I don't know if you'd like to just present yourself. Yeah, of course. Hi, everyone. My name
+
+5
+00:00:22.240 --> 00:00:30.640
+is Leandra. I am an AI deployment manager here, also from the cursor side. Now, SpaceX AI, and I'll be the moderator.
+
+6
+00:00:30.640 --> 00:00:36.800
+So I'll be answering questions in the chat or if I'm seeing kind of broader themes that I want Santi to talk through,
+
+7
+00:00:36.800 --> 00:00:41.360
+we'll hold sections throughout this for him to answer those questions live.
+
+8
+00:00:43.280 --> 00:00:50.080
+All right, thank you. So yeah, before I begin, just a little bit about my role.
+
+9
+00:00:50.080 --> 00:00:54.960
+I generally help enterprises, help teams get the most out of cursor.
+
+10
+00:00:55.600 --> 00:01:02.960
+But more importantly, my role is really to make sure that our customers are experts in how to best build with AI.
+
+11
+00:01:02.960 --> 00:01:07.520
+This world is moving very quickly, and it really pays off to be at the cutting edge.
+
+12
+00:01:07.520 --> 00:01:11.760
+So we're going to start today with a story.
+
+13
+00:01:11.760 --> 00:01:17.280
+Before I do, let me make sure I'm sharing my screen, and you can all see it.
+
+14
+00:01:17.280 --> 00:01:22.400
+All right, there we go. So yeah, we'll start with a true story from this year.
+
+15
+00:01:22.400 --> 00:01:26.240
+So earlier this year, COO of one of the world's
+
+16
+00:01:26.240 --> 00:01:32.640
+Zargis tech companies went public saying that they burned through their entire yearly spend
+
+17
+00:01:32.640 --> 00:01:40.920
+for their AI budget in just four months. People are calling this the token maxing problem, but it's not just happening at enterprises.
+
+18
+00:01:40.920 --> 00:01:46.920
+Actually independent developers all over the world are building real end-to-end projects
+
+19
+00:01:46.920 --> 00:01:52.720
+with agents and architecting automations, and they're hitting their limits.
+
+20
+00:01:52.720 --> 00:01:57.460
+The good news is that today we're going to take a peek under the hood and really do
+
+21
+00:01:57.460 --> 00:02:05.220
+a deep dive on not just how cost is calculated, but also all the tips and tricks to get the
+
+22
+00:02:05.220 --> 00:02:13.020
+most out of every agent run. So you'll walk away from today's session knowing how to cut your spend, but also how to move
+
+23
+00:02:13.020 --> 00:02:15.540
+faster and more efficiently.
+
+24
+00:02:15.540 --> 00:02:22.480
+So without further ado, we will start with the basics.
+
+25
+00:02:22.480 --> 00:02:29.980
+Many of you may already know this, but tokens are essentially what the model takes in and spits out.
+
+26
+00:02:29.980 --> 00:02:36.560
+So these are the units that you're going to be building, and it's important to know what they are.
+
+27
+00:02:36.560 --> 00:02:41.400
+You can think of them as kind of like a word or a subword, but basically words are broken
+
+28
+00:02:41.400 --> 00:02:48.860
+down into tokens, and that is what the model is able to, that's the language the model speaks essentially.
+
+29
+00:02:48.860 --> 00:02:56.600
+So images and files, those get broken down into tokens as well.
+
+30
+00:02:56.600 --> 00:03:01.880
+And it's important to understand that on the right hand side here, you can see that tokens
+
+31
+00:03:01.880 --> 00:03:05.900
+are basically what the model will read and output.
+
+32
+00:03:05.900 --> 00:03:12.560
+And it's going to be what is going to cost you money. This is primarily what you're paying for.
+
+33
+00:03:12.560 --> 00:03:16.460
+Between you and the model is something called the Agent Harness.
+
+34
+00:03:16.460 --> 00:03:22.500
+A lot of people talk about the harness on social without quite knowing what it is.
+
+35
+00:03:22.500 --> 00:03:29.020
+So I just want to demystify that first. So the agent harness handles not just the agent loop
+
+36
+00:03:29.020 --> 00:03:36.300
+and how basically orchestrates and communicates with the model, but it also handles context management,
+
+37
+00:03:36.300 --> 00:03:40.260
+tool calls, state, API requests, file reads.
+
+38
+00:03:40.260 --> 00:03:47.900
+So all of the orchestration, I like to think of the model as the brain and the harness as sort of like the hands.
+
+39
+00:03:47.900 --> 00:03:53.540
+And so it's able to go and pull context and then pass it back to the model.
+
+40
+00:03:53.540 --> 00:04:00.900
+One thing to note here is that when you prompt the agent, the agent actually goes back and forth with the model.
+
+41
+00:04:00.900 --> 00:04:09.780
+And if you ever pop open the agent trace, which is that kind of light gray text that lets you look at what the model is thinking,
+
+42
+00:04:09.780 --> 00:04:15.460
+you'll see that there are quite a few tool calls there. And that's basically the harness at work and orchestrating with the model.
+
+43
+00:04:16.060 --> 00:04:24.120
+One analogy I like to use is if the model is the engine, the harness is the car.
+
+44
+00:04:24.120 --> 00:04:28.860
+So there's a lot that goes into getting the most out of each model.
+
+45
+00:04:28.860 --> 00:04:34.540
+And here at Cursor, we actually tune the harness to each model.
+
+46
+00:04:34.540 --> 00:04:42.900
+And so when you use models through Cursor, you're actually using them highly optimized through our harness.
+
+47
+00:04:42.900 --> 00:04:49.900
+Another thing that a lot of people don't know is that the model actually has amnesia.
+
+48
+00:04:49.900 --> 00:04:52.900
+So models don't remember anything you just told them.
+
+49
+00:04:52.900 --> 00:05:04.900
+And so basically what happens is when you prompt, the harness will pull context and kind of engineer the prompt for the model.
+
+50
+00:05:04.900 --> 00:05:11.900
+And then it'll speak to the model and it'll say, hey, here's what we've got in the model and the agent will actually go back and forth quite a bit.
+
+51
+00:05:11.900 --> 00:05:18.820
+quite a bit, but every time the model gets hit, it actually doesn't remember anything prior to that conversation.
+
+52
+00:05:18.820 --> 00:05:26.660
+So it's the agent's job to feed back in the context necessary for the model to take its next step.
+
+53
+00:05:26.660 --> 00:05:34.700
+And you don't have to worry about this because the agent handles this, but one thing you should be aware of is that
+
+54
+00:05:34.700 --> 00:05:43.320
+the context grows over time. And so as you continue to prompt it, but also as the agent and the model start to pull more
+
+55
+00:05:43.320 --> 00:05:47.940
+and more context, you start reaching the context limit.
+
+56
+00:05:47.940 --> 00:05:56.000
+So models have a context window. This is nature of the beast, and it just, they have a maximum that you can feed them.
+
+57
+00:05:56.000 --> 00:06:04.240
+And so when you start to approach the maximum, the agent will actually compact the conversation.
+
+58
+00:06:04.240 --> 00:06:09.260
+So it'll summarize parts of the conversation to make room for more input.
+
+59
+00:06:10.380 --> 00:06:17.420
+This is really important for you to know because if you continue to use the same chat for,
+
+60
+00:06:17.420 --> 00:06:23.420
+I've seen people use the same chat for months, which is one of the greatest sins in AI,
+
+61
+00:06:24.860 --> 00:06:31.100
+I think a lot of people assume that because that conversation has accumulated all of the context
+
+62
+00:06:31.100 --> 00:06:38.940
+that that's the best place to go. In reality, what happens is you summarize enough times and and you lose all those details.
+
+63
+00:06:38.940 --> 00:06:43.100
+And so it's important to start a new conversation whenever you can.
+
+64
+00:06:45.340 --> 00:06:46.180
+All right.
+
+65
+00:06:48.340 --> 00:06:55.140
+Pricing can be a little more complicated than it needs to be, but I'll explain why in a second.
+
+66
+00:06:55.140 --> 00:07:03.500
+Here I've pulled a few models for comparison. So you have first of all, input token costs.
+
+67
+00:07:03.500 --> 00:07:11.880
+So tokens that are fed like freshly into the model, that's going to be the left most column here.
+
+68
+00:07:11.880 --> 00:07:18.520
+So 50 cents for composer at one end, $2 for grok 4.7 and $10 for fable.
+
+69
+00:07:18.520 --> 00:07:26.620
+So this is what the model reads. And skipping over to the third column, or sorry, the fourth column,
+
+70
+00:07:27.660 --> 00:07:31.340
+it doesn't have to reread everything fresh every time.
+
+71
+00:07:31.340 --> 00:07:39.660
+there are caches on the provider level, which means that the agent will store the input,
+
+72
+00:07:40.900 --> 00:07:48.420
+so that it doesn't have to keep reading it freshly every time. That cache read is going to be a lot cheaper, and it's gonna save you money.
+
+73
+00:07:48.420 --> 00:07:55.420
+So don't worry, that fresh input cost only happens on a new prompt,
+
+74
+00:07:55.420 --> 00:08:01.220
+or when you switch models, for example. The output tokens are going to be more expensive.
+
+75
+00:08:01.220 --> 00:08:09.460
+So $2.50 for Composer, $6 for Grok, $50, these are all per million tokens, by the way,
+
+76
+00:08:09.460 --> 00:08:15.320
+$50 for Fable. That is, the reason those are more expensive
+
+77
+00:08:15.320 --> 00:08:20.820
+is because the model actually has to think and reason, and so the output is more valuable.
+
+78
+00:08:20.820 --> 00:08:25.020
+But there's a pretty wide range here of the output tokens.
+
+79
+00:08:25.020 --> 00:08:31.140
+These output tokens include tokens that may not make it all the way to your prompt response.
+
+80
+00:08:31.140 --> 00:08:38.640
+So when the agent and the model are going back and forth, there are output tokens in the form of reasoning and thinking and orchestration.
+
+81
+00:08:39.780 --> 00:08:42.000
+So I'm gonna keep moving here.
+
+82
+00:08:46.100 --> 00:08:55.020
+Let's talk about what actually consumes the tokens. So there's a myth that everything that you do consumes tokens.
+
+83
+00:08:55.020 --> 00:09:02.140
+Actually the agent's actions are largely free. So when the agent is pulling files,
+
+84
+00:09:02.140 --> 00:09:10.520
+grepping, things like that, that's all free. What costs money is essentially what goes in and out of the model, which are tokens.
+
+85
+00:09:10.520 --> 00:09:15.220
+And so definitely reasoning, prompt responses, things like that.
+
+86
+00:09:17.220 --> 00:09:24.240
+All right, this is the cursor bench, which is our bench.
+
+87
+00:09:24.240 --> 00:09:27.840
+And this is from last month.
+
+88
+00:09:27.840 --> 00:09:34.860
+So last month, Grok 4.6 was at what's called the Pareto Frontier, which is basically,
+
+89
+00:09:34.860 --> 00:09:41.500
+if you look at this chart here, you have the Y-axis, which is the score on that particular bench for each model.
+
+90
+00:09:41.500 --> 00:09:47.500
+And then on the X-axis, you have the price. So if you look over to the right, that's cheaper.
+
+91
+00:09:47.500 --> 00:09:51.780
+If you look over to the left, that's more expensive. This was just last month.
+
+92
+00:09:51.780 --> 00:09:55.300
+Every month is a whole new game. It's unbelievable.
+
+93
+00:09:55.300 --> 00:10:03.580
+for the last couple of years, we've seen the Frontier swap hands, I believe eight times, six to eight times.
+
+94
+00:10:03.580 --> 00:10:10.820
+So this is a fast, quickly moving space, but you can see that there's quite a lot of range.
+
+95
+00:10:10.820 --> 00:10:18.660
+Last month, there was a 40X difference between the cheaper model of Composer 2.5, which is our kind of workhorse,
+
+96
+00:10:18.660 --> 00:10:22.240
+efficient workhorse model here at Cursor, and Fable 5.
+
+97
+00:10:22.240 --> 00:10:25.960
+So pretty significant spread here.
+
+98
+00:10:25.960 --> 00:10:31.020
+This year, sorry, this month, Cursor 4.0 launch, which is our new bench.
+
+99
+00:10:32.760 --> 00:10:36.320
+This bench focuses more on long running tasks.
+
+100
+00:10:36.320 --> 00:10:44.960
+So we are internally optimizing our models for, I'm sure some of you have played around with cloud agents,
+
+101
+00:10:44.960 --> 00:10:46.880
+automations, computer use.
+
+102
+00:10:46.880 --> 00:10:56.960
+the breadth of model capabilities is quickly spreading out into work across the whole STLC.
+
+103
+00:10:56.960 --> 00:11:05.520
+And so we've adjusted our bench to be more, I guess you could say more real in that it
+
+104
+00:11:05.520 --> 00:11:13.120
+mimics kind of like human work. For that reason, it's a lot more competitive. And so you'll see see a lot of the scores change.
+
+105
+00:11:14.560 --> 00:11:22.400
+Opus 5.5 just launched this week, and which is a major improvement over Opus 5.
+
+106
+00:11:22.800 --> 00:11:27.200
+And you can see that here on the chart. Please keep your eyes on this.
+
+107
+00:11:27.200 --> 00:11:32.440
+You can see it at cursor.com slash evals. These are gonna be a lot more like,
+
+108
+00:11:32.440 --> 00:11:39.560
+we use sometimes vague inputs that mirror how people actually use cursor,
+
+109
+00:11:39.560 --> 00:11:47.520
+and more real software development tasks. So keep your eyes on the bench, changes very often.
+
+110
+00:11:47.520 --> 00:11:55.840
+One thing I wanna call out here is that with Cursor, you get to use models across multiple providers.
+
+111
+00:11:55.840 --> 00:12:04.140
+And this is one of our, I guess, one of our greatest features really, is that we are model agnostic.
+
+112
+00:12:04.140 --> 00:12:08.280
+And so you can pull in models from across the frontier.
+
+113
+00:12:08.280 --> 00:12:13.120
+And as this continues to change and swap hands, you can always leverage those models here at Cursor.
+
+114
+00:12:13.120 --> 00:12:21.040
+So when people lock into one provider, I always say, oh, that's, you know, to me that's a little dangerous in such a quickly moving space.
+
+115
+00:12:21.040 --> 00:12:24.840
+And so with Cursor, you really do get to use all of these models every month.
+
+116
+00:12:26.620 --> 00:12:31.620
+All right, so different evals and different benches
+
+117
+00:12:33.620 --> 00:12:42.060
+use different harnesses. I just want to say here at Cursor, we have, like I said, a tuned harness for every single
+
+118
+00:12:42.060 --> 00:12:48.580
+model. And so you're going to see a difference across different evals.
+
+119
+00:12:48.580 --> 00:12:58.440
+We recommend you look at evals across the entire AI space, but also try to run your
+
+120
+00:12:58.440 --> 00:13:06.700
+own evaluations. You can do this with our SDK, but you can also do it even manually, spot checking.
+
+121
+00:13:06.700 --> 00:13:12.460
+So I personally have some favorite models just because I like how they work, I like how they think, I like how they write.
+
+122
+00:13:12.460 --> 00:13:18.120
+And so you're going to see differences across the different benches.
+
+123
+00:13:18.120 --> 00:13:24.360
+One quick call out around Grok 4.7 is that it is unusually fast.
+
+124
+00:13:24.360 --> 00:13:28.600
+So the time to first token is under a second for Grok.
+
+125
+00:13:28.600 --> 00:13:37.720
+And so if speed is important to you, that's one of the outliers there.
+
+126
+00:13:37.720 --> 00:13:44.040
+Fable takes a lot more time to kick up, but it's great for certain tasks.
+
+127
+00:13:44.040 --> 00:13:50.960
+One thing I've noticed I get to play around with models quite a lot is that there is no one model that wins at everything.
+
+128
+00:13:50.960 --> 00:13:55.280
+There are trade-offs, there are strengths, there are limitations.
+
+129
+00:13:55.280 --> 00:13:57.280
+!
+
+130
+00:13:57.280 --> 00:14:07.280
+The clock 4.7 has become my everyday default just because it is very cost effective, fast, and at the same time, scores really high on a lot of the coding benchmarks.
+
+131
+00:14:07.280 --> 00:14:14.280
+It's not just coding though. It's planning, it's QA, it's testing, it's design.
+
+132
+00:14:14.280 --> 00:14:20.880
+So it's great across the whole SDLC. Cloud, Opus 5.5, which just launched,
+
+133
+00:14:20.880 --> 00:14:28.760
+is the new ceiling as of this month. I'm sure it'll change next month, but I've been playing around with it and it's great.
+
+134
+00:14:28.760 --> 00:14:33.760
+Fable is a lot better for, I would say, complex issues,
+
+135
+00:14:35.920 --> 00:14:41.640
+refactors, debugging, things that you would imagine would have a really large context window.
+
+136
+00:14:42.520 --> 00:14:47.540
+It's good at visual work too. It is unusually expensive, so just be careful.
+
+137
+00:14:47.540 --> 00:14:52.100
+I would reserve it for things that are really broad and complex.
+
+138
+00:14:53.540 --> 00:14:59.700
+GPT Sol, great for planning and reading code bases. Luna is really cost-effective.
+
+139
+00:14:59.700 --> 00:15:08.060
+And Composer 2.5, it continues to be one of the models I use the most just because it is so specialized, it's so fast.
+
+140
+00:15:08.060 --> 00:15:14.540
+And it's great at exploratory work within a code base and execution work when the plan is well-scoped.
+
+141
+00:15:16.200 --> 00:15:20.080
+You get to choose, it's not just the model.
+
+142
+00:15:20.080 --> 00:15:23.740
+You actually have other knobs that you can control.
+
+143
+00:15:23.740 --> 00:15:31.760
+One knob is the effort levels. So if you've ever seen something like, Opus High or Grok,
+
+144
+00:15:31.760 --> 00:15:38.920
+Extra High or Max, these are the effort levels. Each model provider has a different set of effort levels,
+
+145
+00:15:38.920 --> 00:15:42.740
+but they generally go from low to max or something like that, load extra high.
+
+146
+00:15:42.740 --> 00:15:50.300
+And what an effort level is, it's how many times a model kind of like stops
+
+147
+00:15:50.300 --> 00:15:58.580
+and thinks a little deeper. So a model will typically have its first kind of trans thought, its first reasoning,
+
+148
+00:16:00.920 --> 00:16:08.740
+I guess you could say pass. And then if you increase the effort level, for each of those kind of reasoning stages,
+
+149
+00:16:08.740 --> 00:16:14.820
+it'll actually stop and say, let me think about that a little more or play a little devil's advocate or dig in a little deeper.
+
+150
+00:16:15.700 --> 00:16:24.420
+And if you go back and look at the the evals, for a lot of cases, increasing the effort level
+
+151
+00:16:24.420 --> 00:16:29.540
+beyond high is, you know, you're going to get diminishing returns because the models are
+
+152
+00:16:29.540 --> 00:16:33.940
+getting quite good. And so even if they think about something six times, they might still
+
+153
+00:16:33.940 --> 00:16:39.300
+come to the same conclusion. So I would be careful maxing out the effort levels every time.
+
+154
+00:16:39.300 --> 00:16:46.680
+This is great when things are really critical, like a serious refactor or a complex UI UX issue,
+
+155
+00:16:46.680 --> 00:16:51.320
+something like that. The second knob you get to control is fast versus standard.
+
+156
+00:16:51.320 --> 00:16:56.060
+So fast does not mean the model works faster.
+
+157
+00:16:56.060 --> 00:17:03.360
+It's gonna work at the same speed. What fast does is it prioritizes your request in the queue.
+
+158
+00:17:03.760 --> 00:17:11.240
+So it lets you skip the line. And that's really only going to affect the time to first token.
+
+159
+00:17:11.240 --> 00:17:18.560
+So for most cases, I would say probably not worth it.
+
+160
+00:17:18.560 --> 00:17:23.920
+I know with some of the anthropic and GPT models,
+
+161
+00:17:23.920 --> 00:17:29.560
+it's 2x, 5x, more expensive sometimes to switch on the fast mode.
+
+162
+00:17:29.560 --> 00:17:37.240
+And so I use fast mode in my demos because I don't want people sitting there tap in their foot and waiting.
+
+163
+00:17:37.240 --> 00:17:42.560
+But in most cases, unless something is really speed critical, I would generally stick to standard.
+
+164
+00:17:42.560 --> 00:17:47.600
+It's going to save you a lot of money in the long run. Another thing you get to control is whether or not
+
+165
+00:17:47.600 --> 00:17:54.480
+you want to auto route to the best model for each job or select the model manually.
+
+166
+00:17:54.480 --> 00:17:59.240
+For nerds like me, I love playing around with models, and I like selecting models.
+
+167
+00:17:59.240 --> 00:18:06.000
+But I would say 99% of people don't want to have to stop and think what's the best model for this job.
+
+168
+00:18:06.000 --> 00:18:14.840
+So one of our most popular features is that you can actually route requests automatically to the best model for the job.
+
+169
+00:18:14.840 --> 00:18:21.440
+So we call this the cursor router. And I'll show you a demo during the demo section of how to use this.
+
+170
+00:18:21.440 --> 00:18:28.080
+But the cursor router lets you optimize for certain priorities.
+
+171
+00:18:28.080 --> 00:18:32.960
+Balance is the one we recommend, but you can optimize for intelligence or cost.
+
+172
+00:18:32.960 --> 00:18:40.560
+And enterprises see massive cost savings overnight when they turn this on as a policy.
+
+173
+00:18:40.560 --> 00:18:49.200
+So we have a soft default for admins out there where a new conversation will start
+
+174
+00:18:51.360 --> 00:18:55.360
+as an auto router conversation.
+
+175
+00:18:55.360 --> 00:18:59.560
+This is important because a lot of people forget to turn off like Fable or something.
+
+176
+00:18:59.560 --> 00:19:06.120
+And so then they just start ripping Fable on every request. It gets very expensive and maybe they just forgot to change the model.
+
+177
+00:19:06.120 --> 00:19:13.880
+And so that soft default is what we recommend. There is a hard default, which is like, it locks into the router.
+
+178
+00:19:13.880 --> 00:19:20.280
+This might be good for certain groups that maybe aren't as specialized in choosing AI models.
+
+179
+00:19:20.280 --> 00:19:23.860
+So you can do that on the groups or teams version as well.
+
+180
+00:19:23.860 --> 00:19:28.860
+All right. You can choose your router as I mentioned.
+
+181
+00:19:28.860 --> 00:19:32.860
+You have three choices. You have cost, balance and intelligence.
+
+182
+00:19:32.860 --> 00:19:39.860
+And they're pretty self-explanatory. I tend to stay on balance for most things.
+
+183
+00:19:39.860 --> 00:19:44.860
+If you're a little more cost sensitive or your team is more cost sensitive, we do have that option.
+
+184
+00:19:44.860 --> 00:19:53.260
+And if your team works with very critical capacities or needs that extra that extra intelligence on each run.
+
+185
+00:19:53.260 --> 00:19:59.180
+You can tune it to that as well. Okay, so I'm going to give you,
+
+186
+00:19:59.180 --> 00:20:07.260
+this believe it or not is the biggest tip of all. This is going to, if you walk away with one thing, I would walk away with this.
+
+187
+00:20:07.260 --> 00:20:16.180
+Which is that early on in the presentation, I mentioned that the context grows and grows and grows and grows with each conversation.
+
+188
+00:20:16.180 --> 00:20:24.500
+Your agent, because the model has amnesia, your, the model needs to figure out where we're at in the conversation.
+
+189
+00:20:24.500 --> 00:20:30.420
+And so if you take a wrong turn, let's say I give a very vague request
+
+190
+00:20:30.420 --> 00:20:36.580
+and I'm like, update the UI to be better in this part of the app.
+
+191
+00:20:36.580 --> 00:20:40.140
+The model will, first of all, it can't read my mind.
+
+192
+00:20:40.140 --> 00:20:46.120
+So it doesn't quite know what I mean by that. And so it's gonna take its best guess and it'll probably come back with something
+
+193
+00:20:46.120 --> 00:20:49.640
+that I wanna iterate on. So I'll say, oh, no, no, no. That's not what I meant.
+
+194
+00:20:49.640 --> 00:20:57.480
+And I'll get more and more specific. I think we all do this because it's become really frictionless to prompt a model.
+
+195
+00:20:57.480 --> 00:21:01.820
+It's become so easy that we've all gotten, I would say, a little lazy.
+
+196
+00:21:01.820 --> 00:21:07.140
+They're so good at inferring what we mean that we are oftentimes not very specific.
+
+197
+00:21:07.140 --> 00:21:10.980
+What ends up happening is the model comes back with the result you don't like.
+
+198
+00:21:10.980 --> 00:21:15.020
+And then you steer the model. And you steer the model again. And you steer the model again.
+
+199
+00:21:15.020 --> 00:21:20.020
+And that long and winding road gets fed into the model on every single agent turn.
+
+200
+00:21:20.020 --> 00:21:24.220
+And the model has to spend a lot of tokens trying to figure out what you did and didn't mean.
+
+201
+00:21:24.220 --> 00:21:29.620
+And you're going to get diminishing returns. It's actually going to get worse and worse. So what you should do is you should
+
+202
+00:21:29.620 --> 00:21:35.220
+start by planning your shot. Work with ask mode, work with plan mode.
+
+203
+00:21:35.220 --> 00:21:40.780
+These are modes in cursor that I'm going to show you to make sure that you plan the shop first.
+
+204
+00:21:40.780 --> 00:21:46.900
+If you give the model a clear line, It's going to do a really, really good job at delivering.
+
+205
+00:21:46.900 --> 00:21:50.340
+So try not to be too vague. And if you are too vague, start over.
+
+206
+00:21:53.300 --> 00:21:57.420
+I want to show you a little side by side comparison here.
+
+207
+00:21:57.420 --> 00:22:03.260
+So this is, I chose a very cost effective model, Composer 2.5.
+
+208
+00:22:03.260 --> 00:22:09.740
+And on the left hand side, you see a vague, probably familiar prompt.
+
+209
+00:22:09.740 --> 00:22:14.960
+I've done this before. We say, oh my god, there are errors. Can you please go fix them?
+
+210
+00:22:14.960 --> 00:22:22.020
+On the right hand side, you see a much more precise prompt. So please fix the error handling here.
+
+211
+00:22:22.020 --> 00:22:29.220
+I ground it in the file, I give it the error type, and I'm just giving it more specific context to ground on.
+
+212
+00:22:29.220 --> 00:22:36.440
+That's a 12X cost. So you can see down at the bottom, the difference in token spend, the difference in cost,
+
+213
+00:22:36.440 --> 00:22:43.020
+and also the difference in time. The reason why is because the agent has to do quite a lot of exploration to try to figure out
+
+214
+00:22:43.020 --> 00:22:49.820
+what you're talking about. And if you point it in the right direction and ground it, it's gonna cover a lot less surface area upfront.
+
+215
+00:22:49.820 --> 00:22:54.820
+And so that's gonna compound as the turns continue to loop.
+
+216
+00:22:55.500 --> 00:23:00.500
+So this is a big tip is to pull context first with ask mode.
+
+217
+00:23:03.560 --> 00:23:09.860
+I'm going to make this a little more dramatic by changing the model as well.
+
+218
+00:23:09.860 --> 00:23:14.740
+So on the left, now you see Fable, on the right you see Composer, so two ends of the spectrum.
+
+219
+00:23:14.740 --> 00:23:20.140
+Now you're looking at 175 times the cost on the left-hand side.
+
+220
+00:23:20.140 --> 00:23:27.460
+So be careful, a lot of people will use a beefy model for a broad task like this or a nebulous task
+
+221
+00:23:27.460 --> 00:23:34.180
+and it will figure out what you're talking about probably. But this took two minutes on the left-hand side and eight seconds on the right.
+
+222
+00:23:34.180 --> 00:23:39.140
+And $3.50 on the left-hand side and 2 cents on the right.
+
+223
+00:23:39.140 --> 00:23:44.140
+So be careful and do try to ground your context.
+
+224
+00:23:45.800 --> 00:23:52.640
+All right, this is what good prompting looks like. So be specific, you can at mention specific files
+
+225
+00:23:52.640 --> 00:23:58.820
+or folders, you can give it line numbers, you can give it specific error types.
+
+226
+00:23:58.820 --> 00:24:03.280
+Focus your context. So instead of saying, can you explain how the app works?
+
+227
+00:24:03.280 --> 00:24:10.660
+You can say, explain how the login flow works or explain how auth works. Try to keep it to a single task per turn.
+
+228
+00:24:10.660 --> 00:24:15.460
+So don't try to overload the model with a million tasks in one.
+
+229
+00:24:15.460 --> 00:24:20.780
+Try to keep it to one per turn. And make sure that you define what done looks like.
+
+230
+00:24:20.780 --> 00:24:29.780
+So make sure that you specify tests, you specify errors, you specify success criteria,
+
+231
+00:24:29.780 --> 00:24:34.060
+match spec, agents are really, really good at checking against these.
+
+232
+00:24:34.060 --> 00:24:41.820
+And so it helps when you specify those. And lastly, don't grab the entire 30,000 line log
+
+233
+00:24:42.180 --> 00:24:47.200
+and paste it into the context window. Just pull the few logs you need, for example.
+
+234
+00:24:47.200 --> 00:24:50.760
+That helps because that compounds as the conversation grows.
+
+235
+00:24:51.980 --> 00:24:58.420
+A couple of tips and tricks. One is start a new chat for every task.
+
+236
+00:24:58.420 --> 00:25:04.280
+I'll show you that in the demo. At mention, pass chats if you need to pull in context.
+
+237
+00:25:04.280 --> 00:25:10.420
+Go check your rules. So if you use Cursor, especially if you're on a team, go take a look at your rules.
+
+238
+00:25:10.420 --> 00:25:14.580
+Rules are passed into every single turn.
+
+239
+00:25:14.580 --> 00:25:19.480
+So a model will never violate your rules because it will always be aware of them.
+
+240
+00:25:19.480 --> 00:25:25.220
+That also means that you're pulling in a bunch of context in every turn. So your rules are supposed to be pretty short.
+
+241
+00:25:25.220 --> 00:25:32.120
+For example, I have a rule that says no emojis in the UI because models always do that, drives me crazy.
+
+242
+00:25:32.120 --> 00:25:35.660
+So that's a great rule because it's a short direct rule.
+
+243
+00:25:35.660 --> 00:25:39.600
+If you have large paragraphs, that's gonna be pulled into every context.
+
+244
+00:25:39.600 --> 00:25:44.040
+Check your MCP servers, check your tools, make sure you're still using them.
+
+245
+00:25:44.040 --> 00:25:48.560
+If you're not using them, you can improve them. And always choose skills over rules
+
+246
+00:25:48.560 --> 00:25:53.260
+for kind of more elaborate workflows.
+
+247
+00:25:53.260 --> 00:26:00.620
+All right, these are your golden paths for very common scenarios.
+
+248
+00:26:00.620 --> 00:26:08.940
+So for a small direct task, you can scope it, name a file, name a folder, and use one prompt.
+
+249
+00:26:08.940 --> 00:26:15.020
+For unfamiliar area, so let's say I'm thinking about building a new feature, or I'm not quite
+
+250
+00:26:15.020 --> 00:26:20.980
+sure what's causing the bug, you can start in ask mode, then open up a new chat and plan mode.
+
+251
+00:26:20.980 --> 00:26:24.700
+at mention like I mentioned previous chats for context and then you can build.
+
+252
+00:26:25.720 --> 00:26:33.060
+If you're building out a feature, always pull in all the necessary context, go into plan mode, make sure you edit plan mode
+
+253
+00:26:33.060 --> 00:26:38.680
+and then you can split it down into sub tasks. So you can ask it, hey, please create tickets in linear.
+
+254
+00:26:38.680 --> 00:26:44.280
+We're gonna work off those or you can switch into multitask mode which I'll show you today.
+
+255
+00:26:45.260 --> 00:26:52.120
+For refactors, this is where it's probably worth cranking up the spend in my opinion.
+
+256
+00:26:52.120 --> 00:26:56.740
+So you want to first of all, test driven development is great here.
+
+257
+00:26:56.740 --> 00:27:04.520
+So make sure you write tests, make sure that the tests are passing before you start the refactor.
+
+258
+00:27:04.520 --> 00:27:11.600
+You want to define success criteria. And then I would use a model with a larger context window
+
+259
+00:27:12.460 --> 00:27:20.540
+to go through and reason all every step of the way. Lastly, for a hard bug, Highly recommend you use debug mode.
+
+260
+00:27:20.540 --> 00:27:27.240
+Agents will try to guess. And we created debug mode to help fix this
+
+261
+00:27:27.240 --> 00:27:32.400
+by grounding the debugging in evidence-based repress steps.
+
+262
+00:27:32.400 --> 00:27:38.480
+So sometimes the agent will say, OK, can you reproduce it? And it will log specifically for this debug trace.
+
+263
+00:27:38.480 --> 00:27:42.760
+And then it'll go and fix it. It'll save you a lot of time.
+
+264
+00:27:42.760 --> 00:27:47.840
+All right, without further ado, we're going to run the demo.
+
+265
+00:27:47.840 --> 00:27:53.820
+Before I do, I just want to check in with Q&A and see if there's anything specific
+
+266
+00:27:53.820 --> 00:27:58.840
+we should talk about first. Thanks, Santi.
+
+267
+00:27:58.840 --> 00:28:03.340
+I have a quick one for you that I think is good to talk about at this point in time.
+
+268
+00:28:03.340 --> 00:28:10.320
+There was a question, do you have any tips on token efficiency when working with attachments such as PDFs or images?
+
+269
+00:28:10.320 --> 00:28:15.200
+Yeah, great question. So like I mentioned, those get tokenized as well.
+
+270
+00:28:15.200 --> 00:28:26.200
+I guess my tips are, first of all, if there's something specific in the PDF or in the image that could be just copied into text and into the prompt, that's always easier.
+
+271
+00:28:26.200 --> 00:28:36.200
+The models have gotten quite good at interpreting images in PDFs. And so if you absolutely need it, I do recommend pulling it in.
+
+272
+00:28:36.200 --> 00:28:43.200
+One thing I do, for example, is when I'm, let's say I'm creating a settings page for my application.
+
+273
+00:28:43.200 --> 00:28:49.200
+So rather than telling the model, can you please create a settings page?
+
+274
+00:28:49.200 --> 00:28:54.200
+I'll say, hey, here, because what the model will do is it'll say, oh, I know what a settings page looks like.
+
+275
+00:28:54.200 --> 00:28:58.200
+And it'll grab kind of like an average looking settings page.
+
+276
+00:28:58.200 --> 00:29:03.200
+So what I do is I go and find setting pages that are beautiful or designs that are beautiful.
+
+277
+00:29:03.200 --> 00:29:08.320
+I pull them in and I add them in as images. And I say, this is the style I like.
+
+278
+00:29:08.320 --> 00:29:12.640
+Can you create a settings page? You might think, oh, that's more tokens.
+
+279
+00:29:12.640 --> 00:29:21.080
+That's true, but it's actually in the long run, fewer tokens because I'm not gonna have to like, steer the agent back from a long run.
+
+280
+00:29:21.080 --> 00:29:28.880
+And so it's definitely worth pulling in that context up front, even if it's, you know, a bit of a larger input cost.
+
+281
+00:29:28.880 --> 00:29:32.960
+Also remember that input tokens cost a lot less than output tokens.
+
+282
+00:29:32.960 --> 00:29:40.760
+So it's better to specify and give that kind of context upfront than it is to go and review bad output, basically.
+
+283
+00:29:44.000 --> 00:29:47.600
+All right, thank you. Yeah.
+
+284
+00:29:47.600 --> 00:29:52.600
+All right, so let's look at, let's open up cursor and...
+
+285
+00:29:56.360 --> 00:30:00.560
+All right, so I'm gonna create a new chat here.
+
+286
+00:30:00.560 --> 00:30:09.440
+And before I start, let me just, if I can run this, hold on one second.
+
+287
+00:30:10.600 --> 00:30:14.240
+There we go. So this is the project that we're gonna be working on.
+
+288
+00:30:14.240 --> 00:30:19.680
+It's called TLDraw. It's an open source infinite canvas.
+
+289
+00:30:19.680 --> 00:30:23.720
+So I can open it up a little bit more so you guys can see.
+
+290
+00:30:23.720 --> 00:30:30.100
+But it's gonna be like, you know, kind of like similar to FigJam. So you can have post-it notes and you can have shapes
+
+291
+00:30:30.100 --> 00:30:34.340
+and things like that, kind of like a whiteboard.
+
+292
+00:30:34.340 --> 00:30:41.520
+And so we're gonna run a real feature end to end here, and I'm gonna show you some tips along the way.
+
+293
+00:30:41.520 --> 00:30:46.260
+So first off, I'm just gonna close this so we have a little more space.
+
+294
+00:30:46.260 --> 00:30:53.860
+All right, so here in the prompt box, for anyone not familiar with Cursor, I'll just give a very, very brief tour.
+
+295
+00:30:53.860 --> 00:30:59.820
+So you have your prompt box here, and here in the plus, you'll have different modes.
+
+296
+00:30:59.820 --> 00:31:06.620
+So the default mode is going to be your build mode. The agent has the full tool belt, and it will be able to get most tasks done.
+
+297
+00:31:06.620 --> 00:31:10.660
+But you have some specialized modes too. So ask mode is a safe mode.
+
+298
+00:31:10.660 --> 00:31:17.780
+It's not going to make any file edits. And so this is a great place to ask questions, pull context.
+
+299
+00:31:17.780 --> 00:31:22.220
+Plan mode will help create a technical spec.
+
+300
+00:31:22.220 --> 00:31:27.700
+Debug mode will help with those pesky bugs, because it'll actually log and then ask you to reproduce it.
+
+301
+00:31:27.700 --> 00:31:33.580
+and it'll get the bug fixed right away. And multitask mode turns the agent into an orchestrator
+
+302
+00:31:33.580 --> 00:31:38.580
+that can phase out different agent runs in parallel.
+
+303
+00:31:39.240 --> 00:31:44.240
+And so you can, yeah, kind of almost like swarm a project.
+
+304
+00:31:45.220 --> 00:31:51.620
+I will say this is gonna be a little more expensive, but it preserves context a lot better.
+
+305
+00:31:51.620 --> 00:32:00.500
+So each agent has its own context window. And so it's able to have high fidelity detail at every step of the way.
+
+306
+00:32:00.500 --> 00:32:06.720
+Up here, you can choose your repository, your branch. And today we'll be working on my Mac, but I encourage you to go to the workshops
+
+307
+00:32:06.720 --> 00:32:11.860
+and check out some of the more advanced sessions on cloud and on automations.
+
+308
+00:32:11.860 --> 00:32:19.380
+This is really how you take your workflows from 10x to 100x, is starting to create systems, starting
+
+309
+00:32:19.380 --> 00:32:23.740
+to have an agent run end to end, and seeing the output in the form of artifacts.
+
+310
+00:32:23.740 --> 00:32:27.420
+So I highly recommend you go check out those workshops on our page.
+
+311
+00:32:28.340 --> 00:32:34.400
+All right. We're going to start in ask mode. So, uh, I'll just do shift tab to cycle through the modes here.
+
+312
+00:32:34.920 --> 00:32:38.680
+And, um, I'm going to ask.
+
+313
+00:32:40.860 --> 00:32:44.820
+How would I add a custom color picker under the preset swatches?
+
+314
+00:32:44.960 --> 00:32:47.020
+Any context I should know before starting.
+
+315
+00:32:49.980 --> 00:32:57.320
+All right. So I'm going to switch to, actually Grok is a very cost efficient model, but just to show you the model picker.
+
+316
+00:32:57.320 --> 00:33:05.320
+I'm going to switch to Composer 2.5. And so you just hover over the model and you have access to all these models.
+
+317
+00:33:05.320 --> 00:33:08.320
+You have access on cursor the day they release.
+
+318
+00:33:08.320 --> 00:33:15.320
+You can even pull in other models or specify the models you want for your exploratory subagents.
+
+319
+00:33:15.320 --> 00:33:22.560
+You have a lot of control over models if you want it. We're going to go to Composer 2.5, and I'm just going to run this prompt.
+
+320
+00:33:23.440 --> 00:33:31.240
+Just to be clear, these are the color pickers, and what I'm asking for is I want a custom button under here so I can choose my own colors.
+
+321
+00:33:32.500 --> 00:33:39.960
+While this is running, I'm just going to close this here, it's pulling context, and so I can actually create a side chat.
+
+322
+00:33:39.960 --> 00:33:47.560
+So if I do slash by the way, or slash side, I can create a sub-task, a side chat here,
+
+323
+00:33:47.560 --> 00:33:53.400
+and I can say, what about saving colors or referencing document colors?
+
+324
+00:33:54.640 --> 00:34:01.900
+Oops, I pressed that a little too fast, there we go. All right, so why would I want a side chat?
+
+325
+00:34:01.900 --> 00:34:06.800
+For one, I may not want to interrupt the agent while it's working.
+
+326
+00:34:06.800 --> 00:34:15.240
+So you see on the left-hand side, we have a very, very helpful output here, But I may not have wanted to interrupt that.
+
+327
+00:34:15.240 --> 00:34:21.760
+That's one. This is really helpful on long agent runs. But also, side chat will inherit the context from the parents,
+
+328
+00:34:21.760 --> 00:34:29.040
+so you don't have to re-explain everything, without muddying up or polluting the parents' context window.
+
+329
+00:34:29.040 --> 00:34:33.120
+So you're able to preserve that whole window for high fidelity details.
+
+330
+00:34:33.120 --> 00:34:38.040
+And so you can see here that the side chat also brought in a bunch of context.
+
+331
+00:34:38.040 --> 00:34:44.680
+Now, I won't make you read all this during our session, But I will say that what just happened
+
+332
+00:34:44.680 --> 00:34:53.240
+is that the agent pulled important gotchas context, it pulled files and folders that are relevant.
+
+333
+00:34:53.240 --> 00:34:58.640
+It did a lot of exploratory work that we can leverage in our next agent run.
+
+334
+00:34:58.640 --> 00:35:02.520
+So when I say be specific, a lot of people say, I don't have time for that.
+
+335
+00:35:02.520 --> 00:35:08.080
+I'm not gonna go and find all of the specific files. You don't have to, with cursor you can switch to ask mode
+
+336
+00:35:08.080 --> 00:35:15.280
+and it'll actually pull that context for you. Okay, so I'm going to create a new chat.
+
+337
+00:35:15.280 --> 00:35:25.280
+And the reason I'm doing this is because I want as much of a context window as I can get on each discrete run.
+
+338
+00:35:25.280 --> 00:35:28.280
+This time I'm going to shift tab into plan mode.
+
+339
+00:35:28.280 --> 00:35:38.280
+And I'll say, and so what that does is it lets me ground the context in specific.
+
+340
+00:35:38.280 --> 00:35:43.320
+So for example, I can go in and I can say, hey, I just had a relevant chat here.
+
+341
+00:35:44.440 --> 00:35:51.960
+Let me pull it in. And here's my chat. And now the agent has a pointer to that chat conversation.
+
+342
+00:35:51.960 --> 00:35:58.920
+So it doesn't just import and dump the whole chat. Cursor agents are very efficient with these chat pointers.
+
+343
+00:35:58.920 --> 00:36:05.640
+And so you're able to navigate that chat without muddying up the context window.
+
+344
+00:36:05.640 --> 00:36:16.040
+And I'll say, plan a custom color picker button under the preset swatches.
+
+345
+00:36:16.040 --> 00:36:25.120
+Some constraints are, I just want a basic example, one grid, just scope it to sessions.
+
+346
+00:36:25.120 --> 00:36:33.160
+And for the output in the plan, I'd love to see success criteria, UX for the picker,
+
+347
+00:36:33.160 --> 00:36:36.160
+and test plans and also risks.
+
+348
+00:36:39.640 --> 00:36:44.120
+Okay, so we're almost ready to go here.
+
+349
+00:36:44.120 --> 00:36:49.000
+One thing I created a long time ago is a skill.
+
+350
+00:36:49.000 --> 00:36:56.800
+So you can create skills so that you don't have to re-explain yourself every time by doing slash create skill.
+
+351
+00:36:57.480 --> 00:37:04.560
+So slash create skill is a cursor command that will where you can work with the agent
+
+352
+00:37:04.560 --> 00:37:12.120
+to create a sort of like a recipe or a workflow that other agents can leverage in the future.
+
+353
+00:37:12.120 --> 00:37:20.320
+So one thing I found myself explaining often over and over is, you know, I want good UI UX design.
+
+354
+00:37:20.320 --> 00:37:26.360
+I used to work in product and design as well. And so it really bothers me when an agent
+
+355
+00:37:26.360 --> 00:37:30.000
+gives mediocre user experience or interface.
+
+356
+00:37:30.000 --> 00:37:38.480
+So I pulled in a bunch of references. I pulled in specific considerations,
+
+357
+00:37:38.840 --> 00:37:47.320
+and I bundled it all into a skill. Now, whenever I want to create a new feature, I'll pull this skill in manually.
+
+358
+00:37:47.320 --> 00:37:51.100
+One thing to note is that I don't have to pull it in to invoke it manually.
+
+359
+00:37:51.100 --> 00:37:59.800
+If I said use good design principles, the agent is smart enough to essentially pull a skill off the shelf.
+
+360
+00:37:59.800 --> 00:38:06.560
+So you can think of skills sort of like, imagine a library shell for your agent, where the agent can see titles and descriptions
+
+361
+00:38:06.560 --> 00:38:14.640
+without having to read the whole book every time. So it's able to pull it off the shelf and read it into memory when it's relevant.
+
+362
+00:38:14.640 --> 00:38:22.840
+But in this case, I'm manually invoking. All right, so for plan mode, if we're not on auto mode,
+
+363
+00:38:22.840 --> 00:38:28.080
+which I showed you earlier, you can always select what to optimize for here.
+
+364
+00:38:28.080 --> 00:38:35.920
+If I'm not on auto mode, what I would highly recommend is choosing a general reasoning model at the frontier for plan mode.
+
+365
+00:38:35.920 --> 00:38:42.920
+This is where to spend your tokens in plan mode. So I usually use Grok 4.7.
+
+366
+00:38:42.920 --> 00:38:48.840
+I like Opus for this as well. But you can choose whichever you like.
+
+367
+00:38:48.840 --> 00:38:54.640
+I'm going to use 4.7 high fast. And let me show you the effort levels too.
+
+368
+00:38:54.640 --> 00:38:57.320
+So I mentioned that each model has a different set of effort
+
+369
+00:38:57.320 --> 00:39:04.260
+levels. And so you can hover here and change those. I'm going to keep it on high. And
+
+370
+00:39:04.260 --> 00:39:08.180
+then the context window. So each model is going to have a different context window.
+
+371
+00:39:08.180 --> 00:39:16.300
+Some of them have a million. Some of them have 500, 300. And here's that fast mode I talked about, which I'll leave on for the demo.
+
+372
+00:39:16.300 --> 00:39:24.580
+Okay. So that you don't have to watch the paint dry. I ran this earlier today. And what's
+
+373
+00:39:24.580 --> 00:39:32.900
+what's going to happen is it's going to create a plan. Now, this is a little different from a PRD for all the product people out there.
+
+374
+00:39:32.900 --> 00:39:37.780
+This is more like a technical spec that the agent can use to build.
+
+375
+00:39:38.800 --> 00:39:45.500
+If you do have a PRD, let's say you have a PRD on Notion, you can actually just give the Notion link
+
+376
+00:39:45.500 --> 00:39:51.100
+or even just reference Notion and the agent will find it if you have your Notion MCP hooked up.
+
+377
+00:39:51.100 --> 00:39:57.860
+And so the agent will be able to turn the PRD into a technical spec here
+
+378
+00:39:57.860 --> 00:40:04.000
+that future agents can actually work off of. You'll notice that the plan includes mermaid diagrams
+
+379
+00:40:04.000 --> 00:40:10.860
+and flows, implementation plan, and most importantly, the success criteria and the test plan.
+
+380
+00:40:10.860 --> 00:40:16.120
+If you don't see these in here, you can actually edit this plan yourself manually and then save it,
+
+381
+00:40:16.120 --> 00:40:22.280
+or you can work with the agent to iterate on the plan. Once you're ready to build, you have a couple options.
+
+382
+00:40:22.280 --> 00:40:30.000
+You can choose your model up here. You can build locally, which lets you build in parallel
+
+383
+00:40:30.480 --> 00:40:35.920
+with multitask mode or with one-agent run. So if it's a larger plan, I would recommend multitask.
+
+384
+00:40:35.920 --> 00:40:41.000
+Or you can build in the cloud. So building in the cloud, once you set up your cloud environment,
+
+385
+00:40:41.000 --> 00:40:48.160
+lets the agent actually have its own computer. And if you haven't tried this, I highly recommend it
+
+386
+00:40:48.160 --> 00:40:54.640
+because when the agent has its own computer, not only is it a lot less of a fickle run,
+
+387
+00:40:54.640 --> 00:41:00.480
+but it can also work the way a human can. So it doesn't have to respect you on the keyboard.
+
+388
+00:41:00.480 --> 00:41:08.700
+It can actually check its work and navigate the entire browser and take screen recordings, take screenshots for you,
+
+389
+00:41:08.700 --> 00:41:13.280
+and take the feature end to end. So I highly recommend trying that.
+
+390
+00:41:14.280 --> 00:41:20.840
+Here we can build locally. I'm going to hit that button there,
+
+391
+00:41:20.840 --> 00:41:26.920
+and it's going to take this plan and start building. I already ran this for you as well.
+
+392
+00:41:26.920 --> 00:41:32.160
+So we can, let me see if I can find it.
+
+393
+00:41:32.160 --> 00:41:39.040
+OK, here it is. So you'll see the agent will actually take screenshots of its work, light mode, dark mode,
+
+394
+00:41:39.040 --> 00:41:45.000
+and the custom picker looks great. So that's generally how those runs go.
+
+395
+00:41:45.000 --> 00:41:47.720
+I want to show you a couple more things.
+
+396
+00:41:47.720 --> 00:41:55.960
+So I mentioned you can actually ground it in files as well.
+
+397
+00:41:55.960 --> 00:42:03.680
+So for example, let's say I knew of the, I believe it's called, what is this called?
+
+398
+00:42:03.680 --> 00:42:09.440
+Well, you get the idea. If you know the file that you're working in, you can add the exact files.
+
+399
+00:42:09.440 --> 00:42:17.360
+You can add the exact folders that way. And yeah, for this workshop, I also created a skill.
+
+400
+00:42:21.960 --> 00:42:29.100
+So if you guys haven't used Canvas yet, what Canvas does is it creates a React application right here in Cursor.
+
+401
+00:42:29.100 --> 00:42:36.620
+So if you work with data or you wanna see metrics or something like that, you can use Canvas mode to get a visual on it.
+
+402
+00:42:36.620 --> 00:42:41.620
+And so I created a skill called View Context Report.
+
+403
+00:42:41.620 --> 00:42:48.420
+And what it does is it uses the canvas to show how,
+
+404
+00:42:50.180 --> 00:42:54.260
+breakdown context by cost, by item.
+
+405
+00:42:54.260 --> 00:43:00.580
+And I ran it here for you all to kind of get an X-ray vision of what's going on in the context window.
+
+406
+00:43:00.580 --> 00:43:04.320
+So before I show you that, I just wanna show you what is available.
+
+407
+00:43:04.320 --> 00:43:11.500
+Down here on the bottom right, there's a context string. So as you use up your context, you'll see that start to fill up.
+
+408
+00:43:11.500 --> 00:43:17.580
+And you can pop it open at any time and see where you're at and what the breakdown is.
+
+409
+00:43:17.580 --> 00:43:25.260
+And when you get to 90%, the agent is going to start compacting and summarizing, like I said.
+
+410
+00:43:25.260 --> 00:43:29.580
+What's going to happen is it's going to keep the prefix, which includes the system prompt,
+
+411
+00:43:29.580 --> 00:43:33.340
+what tools the model has at its disposal, the rules, the skills.
+
+412
+00:43:33.340 --> 00:43:39.820
+It'll keep that because the model needs to be aware of that. And it'll keep your most recent message in full fidelity
+
+413
+00:43:39.820 --> 00:43:44.420
+because that's what you just asked it. And it'll compact the middle.
+
+414
+00:43:44.420 --> 00:43:48.220
+And so right around 90%, it starts to do that compaction.
+
+415
+00:43:48.220 --> 00:43:55.460
+So that's when you might want to switch to a new chat. This is pretty opaque.
+
+416
+00:43:55.460 --> 00:43:59.540
+So I created this, which you can create too, by the way.
+
+417
+00:43:59.540 --> 00:44:04.500
+And I'll show you what it output. This context report right here.
+
+418
+00:44:06.140 --> 00:44:07.900
+Let me pop it open.
+
+419
+00:44:07.900 --> 00:44:16.980
+It created this very cool breakdown of where the context went in a particular conversation.
+
+420
+00:44:16.980 --> 00:44:24.740
+I can actually look at each category and see, kind of like do an audit and make sure that
+
+421
+00:44:24.740 --> 00:44:30.660
+no one skill is too big. For example, here my skills look pretty reasonable.
+
+422
+00:44:30.660 --> 00:44:35.020
+I can check my rules and make sure that there aren't any massive rules in here.
+
+423
+00:44:35.020 --> 00:44:42.580
+They look good. And I can go in and see if there are any tools or MCPs that I no longer need.
+
+424
+00:44:42.580 --> 00:44:48.020
+For example, if I'm no longer using one of these, I can disconnect them to free up space.
+
+425
+00:44:48.020 --> 00:44:55.540
+And at the bottom, you'll be able to pull up in the conversation and actually look at the different agent turns here.
+
+426
+00:44:55.540 --> 00:44:59.580
+So you can see exactly what the agent did and what cost so many tokens.
+
+427
+00:44:59.580 --> 00:45:03.420
+It's kind of a fun little X-ray vision there.
+
+428
+00:45:03.420 --> 00:45:10.060
+Before the admin is in the room, I want to show you something else that you can do here.
+
+429
+00:45:10.060 --> 00:45:16.500
+Let me pop this open for you one second.
+
+430
+00:45:16.500 --> 00:45:30.580
+If you go to your dashboard, persure.com slash dashboard, you'll be able to check usage.
+
+431
+00:45:30.580 --> 00:45:37.180
+if you go down here to the usage tab. And you can break this down by model, you can look at it by users.
+
+432
+00:45:37.180 --> 00:45:45.740
+And obviously, you know, I'm in a very fortunate position here, this is free, but if you pop it open on your team,
+
+433
+00:45:45.740 --> 00:45:53.380
+you'll be able to hover over the cost and see exactly how much was spent per run.
+
+434
+00:45:55.140 --> 00:46:03.500
+Another thing I'd like to point you all towards is we do have a models and pricing section where you can go in and see the limitations,
+
+435
+00:46:03.500 --> 00:46:05.820
+the costs, the strengths of each model.
+
+436
+00:46:08.060 --> 00:46:13.060
+All right, so that's it.
+
+437
+00:46:13.180 --> 00:46:19.740
+The last thing I'll show actually is for the admins in the room who want to turn on the cursor router,
+
+438
+00:46:19.740 --> 00:46:26.580
+that is here and you can enable it and you can set your soft or hard default here if you like as well.
+
+439
+00:46:26.580 --> 00:46:32.460
+All right, I want to leave a little bit of time here for Q&A. So I'll stop there.
+
+440
+00:46:32.460 --> 00:46:35.100
+And do we have any questions in the chat?
+
+441
+00:46:39.980 --> 00:46:45.980
+Thanks, Aunty. There's a question in chat, but I think I'll actually expand it a little bit more.
+
+442
+00:46:45.980 --> 00:46:52.020
+The question was, are there any cursor published examples of shorthand off docs or skills?
+
+443
+00:46:52.020 --> 00:46:58.500
+And I think more broadly, any best practices on finding good skills to use out there on the web.
+
+444
+00:46:58.500 --> 00:47:02.580
+would be interesting to hear your perspective on? Yeah, great question.
+
+445
+00:47:02.580 --> 00:47:08.660
+So the very first place I would point you is this Customize tab within Cursor.
+
+446
+00:47:08.660 --> 00:47:16.540
+So if you go up here to Customize, you can hit the Browse Marketplace button, and you can see very popular skills.
+
+447
+00:47:17.540 --> 00:47:26.020
+So I'd love to point you all towards one of our most notable developers here, Lauren Tan.
+
+448
+00:47:26.020 --> 00:47:32.700
+I believe her username is potato with an E, but look up Lauren Tan,
+
+449
+00:47:32.700 --> 00:47:36.820
+she speaks a lot about skills that are generally useful.
+
+450
+00:47:36.820 --> 00:47:41.820
+She actually released this marketplace plugin.
+
+451
+00:47:44.820 --> 00:47:51.540
+So it includes 47 skills that are super helpful broadly for development.
+
+452
+00:47:51.540 --> 00:47:56.060
+And so this is a great place to start.
+
+453
+00:47:56.060 --> 00:48:03.660
+And what I recommend is you go in and you check out each of these skills, but even importing the plugin will automatically
+
+454
+00:48:03.660 --> 00:48:09.760
+enable the agent to pull in its own, invoke it on its own automatically.
+
+455
+00:48:10.680 --> 00:48:19.460
+You can also create plugins for your team. So if you work with other developers, you can publish your Marketplace plugins internally.
+
+456
+00:48:19.460 --> 00:48:26.020
+And last thing I'll say is let's say, you know, I'll grab Figma, which is a design software as an example.
+
+457
+00:48:27.340 --> 00:48:34.380
+We have a very rich ecosystem of, you know, first-party plugins on the marketplace.
+
+458
+00:48:34.380 --> 00:48:39.900
+And so you can actually go in here and you can see all the tools that Figma exposes as part of its MCP and
+
+459
+00:48:39.900 --> 00:48:46.560
+all of the skills. These are very, very powerful. And we have them for linear and for a lot of the other large providers.
+
+460
+00:48:49.460 --> 00:48:58.020
+And you can also create your own skill with the agent with slash create skill.
+
+461
+00:48:58.020 --> 00:49:02.780
+And you can do this, by the way, to create rules hooks, which by the way, if you're new
+
+462
+00:49:02.780 --> 00:49:07.300
+to all this, you can go to our workshops page and dig into these a little bit more.
+
+463
+00:49:07.300 --> 00:49:11.540
+But you can create rules, skills hooks and more with the slash command as well.
+
+464
+00:49:11.540 --> 00:49:17.340
+All right. Any other questions? Yes, I'm actually going to follow up on P stack and potato.
+
+465
+00:49:17.340 --> 00:49:21.340
+So one of the question was, how do you ensure you don't overspend when using P-stack?
+
+466
+00:49:21.340 --> 00:49:26.340
+It can use a lot of tokens due to its rigor. Great question.
+
+467
+00:49:26.340 --> 00:49:33.340
+So yeah, great question. I think that you have a few options.
+
+468
+00:49:33.340 --> 00:49:37.340
+If you, one thing you do is create a rule.
+
+469
+00:49:37.340 --> 00:49:43.340
+So you may want to, if you're more cost sensitive, you may want to create a rule that says, you know,
+
+470
+00:49:43.340 --> 00:49:48.340
+make sure to optimize for spend when invoking skills
+
+471
+00:49:49.240 --> 00:49:53.320
+or let me know if you're going to invoke a skill first.
+
+472
+00:49:53.320 --> 00:50:00.760
+That's another thing you can do. You can also, like I said, you can go to your dashboard and you'll be able to hover over each run.
+
+473
+00:50:00.760 --> 00:50:07.700
+And so if you see a run that went a little over, you can go in and inspect it and make a rule that way.
+
+474
+00:50:08.680 --> 00:50:14.520
+Yeah, it's true. I mean, there are some very, very helpful skills,
+
+475
+00:50:14.720 --> 00:50:22.160
+like for example, slash goal or slash orchestrate, that are helpful for very large complex runs.
+
+476
+00:50:23.080 --> 00:50:26.720
+Generally the agent is not going to invoke those on its own.
+
+477
+00:50:26.720 --> 00:50:30.440
+So you'd have to manually invoke those. But yeah, great question.
+
+478
+00:50:34.780 --> 00:50:42.680
+Excellent, okay, another question for you. How does changing reasoning from none to extra high impact token usage?
+
+479
+00:50:42.680 --> 00:50:48.960
+Great question. So let me show you. Let's pop this one open.
+
+480
+00:50:48.960 --> 00:50:56.320
+This run is still going. And if you look here at thought, like I'm pressing, I'm popping open the agent trace here.
+
+481
+00:50:56.320 --> 00:51:01.880
+And by the way, you can do this on any agent trace. So you can go in and dig in.
+
+482
+00:51:01.880 --> 00:51:07.960
+We have like, it's basically an audit trail for the agent. Whenever you see these thinking sections,
+
+483
+00:51:09.140 --> 00:51:13.200
+the model is essentially trying to reason
+
+484
+00:51:14.240 --> 00:51:20.320
+around a particular phase or part of the problem or of the solution.
+
+485
+00:51:20.320 --> 00:51:29.000
+And so reducing the effort level means that there will be less loops on that reasoning.
+
+486
+00:51:29.000 --> 00:51:33.000
+So let me pop open the e-vals one more time.
+
+487
+00:51:33.000 --> 00:51:39.960
+I wanna show you something. If you go to cursor.com slash evals,
+
+488
+00:51:39.960 --> 00:51:45.420
+I'm going to take Opus 5.5, which just launched. So this is the medium effort level.
+
+489
+00:51:45.420 --> 00:51:50.320
+That's going to be the default for that model. If you go to a higher effort level,
+
+490
+00:51:50.320 --> 00:51:54.560
+you actually jump four points, which is pretty good.
+
+491
+00:51:54.560 --> 00:52:00.080
+So if you're doing something important, might be worth higher effort. Makes the agent think a little longer.
+
+492
+00:52:00.080 --> 00:52:05.800
+But then going from high to extra high gets you nothing, at least in our E-Vals.
+
+493
+00:52:05.800 --> 00:52:10.620
+So there's like a cap. Like if you ask the agent to think about something 200 times,
+
+494
+00:52:10.620 --> 00:52:16.500
+it'll probably just end up on the third or fourth solution there.
+
+495
+00:52:16.500 --> 00:52:25.180
+So there are diminishing returns. You can see how much more expensive Max is, way more expensive, $13 per task on average.
+
+496
+00:52:25.180 --> 00:52:29.800
+And it's essentially the same score as high.
+
+497
+00:52:29.800 --> 00:52:36.760
+So do come and check these out at cursor.com slash evals and you can be the judge of whether or not
+
+498
+00:52:36.760 --> 00:52:39.900
+you think it's worth paying extra for that effort level.
+
+499
+00:52:43.800 --> 00:52:47.720
+Any other questions? Awesome.
+
+500
+00:52:47.720 --> 00:52:53.100
+Okay, this is more of a theoretical question, but I'm interested to hear your thoughts.
+
+501
+00:52:53.100 --> 00:52:59.520
+Can project documentation be deliberately compressed for AI consumption without sacrificing reason and quality?
+
+502
+00:52:59.520 --> 00:53:03.280
+where do you see as an optimal balance between compression and human readability?
+
+503
+00:53:04.540 --> 00:53:10.900
+Wow, great question. Tough one, right? It's actually, I do have the answer though, but it is a tough one.
+
+504
+00:53:10.900 --> 00:53:15.280
+It's a very specific one. So let me show you, okay.
+
+505
+00:53:16.180 --> 00:53:18.100
+You know how I mentioned the,
+
+506
+00:53:21.220 --> 00:53:27.100
+you can call a chat this way and pull in a pointer to the chat.
+
+507
+00:53:27.100 --> 00:53:31.860
+I briefly mentioned that it's not like it imports the entire chat into the context window.
+
+508
+00:53:31.860 --> 00:53:38.340
+It actually imports a pointer that the agent then uses to very efficiently navigate the chat.
+
+509
+00:53:38.340 --> 00:53:46.300
+If you pop one of these open, which I'm not sure if you can do from this view, you'll see that it looks a little bit like a JSON object.
+
+510
+00:53:46.300 --> 00:53:49.940
+And it's not just all the plain text.
+
+511
+00:53:49.940 --> 00:53:56.540
+And when an agent runs and you pop open the agent trace,
+
+512
+00:53:56.540 --> 00:54:00.300
+Let me see if I can find a version of this.
+
+513
+00:54:00.300 --> 00:54:06.740
+So whenever you see it, say, read or grep, yeah, here you go.
+
+514
+00:54:06.740 --> 00:54:13.540
+So grep, read, et cetera. The agent is actually very efficiently looking for context
+
+515
+00:54:13.540 --> 00:54:22.080
+without burning model tokens. It's using tools, kind of like the worker tools essentially,
+
+516
+00:54:22.800 --> 00:54:25.740
+to pull in context efficiently without burning tokens.
+
+517
+00:54:25.740 --> 00:54:33.500
+And so let's say you have a ton of your context in documentation, notion, etc.
+
+518
+00:54:34.460 --> 00:54:40.580
+Cursor agents and the cursor harness is like one of the big benefits of using cursor is it's highly optimized.
+
+519
+00:54:40.580 --> 00:54:42.860
+We've been dealing with these problems for a long time.
+
+520
+00:54:43.060 --> 00:54:49.860
+It's hard to get a non-deterministic AI model to do deterministic work efficiently.
+
+521
+00:54:50.140 --> 00:54:56.500
+And so rather than just hitting the model provider or the general, you know, kind a general purpose model directly.
+
+522
+00:54:56.500 --> 00:55:01.180
+We highly recommend the harness for this reason. And that's how it does it efficiently.
+
+523
+00:55:03.780 --> 00:55:07.820
+Awesome. Do you think we have time for one quick final question?
+
+524
+00:55:07.820 --> 00:55:12.820
+Sure, yeah. Okay. Final question is, what are the skills that you commonly use?
+
+525
+00:55:13.660 --> 00:55:20.900
+Ooh. Okay. Fun question. So I mentioned the good UI UX design,
+
+526
+00:55:20.900 --> 00:55:27.700
+which by the way, I believe we published. So I think there's a workshop link somewhere.
+
+527
+00:55:31.100 --> 00:55:35.480
+If you follow me on LinkedIn, I'll publish it this week, or I'll send you a link this week.
+
+528
+00:55:35.480 --> 00:55:43.520
+But this one's really cool because it takes UI principles from some of the best designers in the history of design.
+
+529
+00:55:43.520 --> 00:55:48.520
+And it also pulls in kind of user psychology.
+
+530
+00:55:49.080 --> 00:55:53.960
+So I love this skill. It's very helpful.
+
+531
+00:55:53.960 --> 00:56:00.560
+I actually used that skill in a skill called Santi Slides, which, my name is Santi,
+
+532
+00:56:00.560 --> 00:56:09.100
+but there's a personal skill that uses the Figma MCP, uses good UI UX design and uses certain principles
+
+533
+00:56:09.100 --> 00:56:17.780
+and branding to create the slides that you saw today. So I use that one quite a lot for my job as I do a lot of presentations.
+
+534
+00:56:17.780 --> 00:56:24.920
+I also have a quick answer, which is like if I'm on a call and someone asks me a question and I wanna make sure that I get the right
+
+535
+00:56:24.920 --> 00:56:30.180
+answer but I don't want the agent to go off and do a long thing, it'll just give me a two sentence answer
+
+536
+00:56:30.180 --> 00:56:35.180
+and that way I can offer the right, the truest facts.
+
+537
+00:56:36.500 --> 00:56:42.400
+And then another one I use is called Devil's Advocate. So what Devil's Advocate does is it like stress
+
+538
+00:56:42.400 --> 00:56:46.720
+tests a plan by taking two sides or even more sides of an argument.
+
+539
+00:56:46.720 --> 00:56:54.160
+And so it'll steel man all the arguments and it helps me arrive to a better conclusion rather than like the first agent run.
+
+540
+00:56:54.160 --> 00:56:55.960
+So those are some of my favorites.
+
+541
+00:56:57.840 --> 00:57:01.840
+All right. Thank you so much, Sanjay. Of course, thank you.
+
+542
+00:57:01.840 --> 00:57:05.920
+And thank you all for joining. I hope that was helpful.
+
+543
+00:57:05.920 --> 00:57:11.720
+I know that these things can oftentimes feel like black boxes. And so I always like popping open the hood
+
+544
+00:57:11.720 --> 00:57:19.760
+and demystifying everything for you all. And yeah, just wanna give one more shout out to our workshops page.
+
+545
+00:57:19.760 --> 00:57:24.760
+So the link is here, it's cursor.com slash workshops
+
+546
+00:57:25.960 --> 00:57:33.260
+and we regularly do live sessions but we also publish sessions there that you can go back and look at.
+
+547
+00:57:33.260 --> 00:57:39.160
+So please check that out and I hope you all continue to love and use Cursor and Grok.

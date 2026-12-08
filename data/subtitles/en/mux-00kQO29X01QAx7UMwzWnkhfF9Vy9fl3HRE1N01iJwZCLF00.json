@@ -1,0 +1,267 @@
+{
+  "id": "mux-00kQO29X01QAx7UMwzWnkhfF9Vy9fl3HRE1N01iJwZCLF00",
+  "provider": "mux",
+  "videoId": "00kQO29X01QAx7UMwzWnkhfF9Vy9fl3HRE1N01iJwZCLF00",
+  "cues": [
+    {
+      "start": 0.04,
+      "end": 4.88,
+      "text": "- So we've learned that AI models can call tools to extend their capabilities."
+    },
+    {
+      "start": 4.88,
+      "end": 11.39,
+      "text": "But what if we can let them call multiple tools, make decisions about what tools to use"
+    },
+    {
+      "start": 11.39,
+      "end": 14.56,
+      "text": "and even learn from the results? That's where agents come in."
+    },
+    {
+      "start": 23.77,
+      "end": 29.45,
+      "text": "If you've been following along so far, you've already seen multiple demos of using the Cursor agent."
+    },
+    {
+      "start": 29.45,
+      "end": 34.03,
+      "text": "At its core, an agent is simply running tools in a loop."
+    },
+    {
+      "start": 34.03,
+      "end": 41.37,
+      "text": "You can kind of think about it like this. Instead of you having to tell the AI what to do step by step, you give it a goal"
+    },
+    {
+      "start": 41.37,
+      "end": 47.59,
+      "text": "and you let it figure out the steps itself. It's kind of like the difference between giving someone turn"
+    },
+    {
+      "start": 47.59,
+      "end": 53.39,
+      "text": "by turn directions versus just giving them the destination and then they use the GPS to figure it out."
+    },
+    {
+      "start": 53.39,
+      "end": 60.81,
+      "text": "So back in Cursor, I'm gonna say, let's pop confetti when a chat finishes."
+    },
+    {
+      "start": 61.06,
+      "end": 67.32,
+      "text": "Notice I didn't say, go look at this file and read this text and then add this new package."
+    },
+    {
+      "start": 67.32,
+      "end": 71.61,
+      "text": "I just gave it a ambitious goal. Let's pop this confetti when the chat finishes,"
+    },
+    {
+      "start": 71.61,
+      "end": 78.2,
+      "text": "and I'm gonna let the agent figure out everything else between my intent and the code that gets output."
+    },
+    {
+      "start": 78.2,
+      "end": 85.17,
+      "text": "Now, when we look through the output of the agent log here, we're gonna see all of the concepts that we've talked about"
+    },
+    {
+      "start": 85.17,
+      "end": 91.76,
+      "text": "so far, stacking and building on each other. We see a prompt that we give to the model."
+    },
+    {
+      "start": 91.76,
+      "end": 96.85,
+      "text": "We see tool calls that the agent is able to make, like searching and reading files."
+    },
+    {
+      "start": 96.85,
+      "end": 103.23,
+      "text": "We see the agent managing a to-do list and kind of walking through step by step everything that we need to do."
+    },
+    {
+      "start": 103.23,
+      "end": 110.65,
+      "text": "It's running commands, like adding new dependencies into our application and checking things off along the way."
+    },
+    {
+      "start": 110.65,
+      "end": 114.49,
+      "text": "It generates some code and it checks and makes sure that things work."
+    },
+    {
+      "start": 114.49,
+      "end": 120.04,
+      "text": "By checking for linting errors, everything seems good. So it's able to actually start up our dev server in the"
+    },
+    {
+      "start": 120.04,
+      "end": 126.88,
+      "text": "background, and now we can actually step through the code in the editor and make sure that things look like what we expected."
+    },
+    {
+      "start": 126.88,
+      "end": 132.67,
+      "text": "So we have this trigger confetti function that gets called when it finishes."
+    },
+    {
+      "start": 132.67,
+      "end": 136.18,
+      "text": "It seems fine to me. And then we have this trigger confetti function."
+    },
+    {
+      "start": 136.18,
+      "end": 141.31,
+      "text": "It decided to use a package called canvas confetti. Sure, I didn't even know that existed."
+    },
+    {
+      "start": 141.31,
+      "end": 147.6,
+      "text": "So yeah, let's do that. And I can do a quick look over this code and this all seems fine to me."
+    },
+    {
+      "start": 147.6,
+      "end": 152.28,
+      "text": "Now we see on the right that this finished and we can actually go to port 3000 and validate"
+    },
+    {
+      "start": 152.28,
+      "end": 157.41,
+      "text": "and make sure that this works successfully. So we have our application open on local host here."
+    },
+    {
+      "start": 157.41,
+      "end": 161.7,
+      "text": "It's kind of meta since this is what you're looking at right now, but we can just say, Hey,"
+    },
+    {
+      "start": 161.7,
+      "end": 165.5,
+      "text": "and when this finishes, we get our confetti."
+    },
+    {
+      "start": 165.5,
+      "end": 171.84,
+      "text": "So it's awesome to see that it works successfully. Agents work well when there are clear objectives and established patterns."
+    },
+    {
+      "start": 171.84,
+      "end": 177.76,
+      "text": "So adding test to an existing code base or adding new documentation as you add a new feature."
+    },
+    {
+      "start": 177.76,
+      "end": 185.27,
+      "text": "However, they still struggle with complex debugging. That requires this deep understanding of how the code base works."
+    },
+    {
+      "start": 185.27,
+      "end": 190.81,
+      "text": "Also, if you give it a mockup or some design and you ask the agent to make this pixel perfect,"
+    },
+    {
+      "start": 190.81,
+      "end": 197.36,
+      "text": "make no mistakes, they're probably not gonna be a good fit for that either. You need to think about agents like very fast junior"
+    },
+    {
+      "start": 197.36,
+      "end": 203.75,
+      "text": "developers who require clear direction and oversight to make sure that they don't get stuck in these loops"
+    },
+    {
+      "start": 203.75,
+      "end": 207.83,
+      "text": "where they're repeating the same issue over and over again without stepping back"
+    },
+    {
+      "start": 207.83,
+      "end": 211.88,
+      "text": "and realizing there was a completely different strategy that they could have taken."
+    },
+    {
+      "start": 211.88,
+      "end": 218.76,
+      "text": "You as the developer, as the manager of the agents are still responsible for verifying the code works correctly"
+    },
+    {
+      "start": 218.76,
+      "end": 225.27,
+      "text": "and critically that it meets your standards. Working effectively with these agents is about learning what"
+    },
+    {
+      "start": 225.27,
+      "end": 232.65,
+      "text": "to delegate and when. So as you're just ramping up to working with agents, start with smaller well-defined tasks"
+    },
+    {
+      "start": 232.65,
+      "end": 236.36,
+      "text": "and build up your confidence in managing your fleet of agents."
+    },
+    {
+      "start": 236.36,
+      "end": 242.62,
+      "text": "As you get comfortable, you can delegate out larger chunks of work, but you should always do this with validating"
+    },
+    {
+      "start": 242.62,
+      "end": 247.08,
+      "text": "and checking the work along the way. Now, in the future, we're gonna cover more practical"
+    },
+    {
+      "start": 247.08,
+      "end": 252.88,
+      "text": "examples of how you can best utilize working with agents. But for now, hopefully this is a good intro into"
+    },
+    {
+      "start": 252.88,
+      "end": 256.46,
+      "text": "how agents work and how you can think about using an agent."
+    },
+    {
+      "start": 256.46,
+      "end": 262.93,
+      "text": "The goal isn't to remove the human involvement in any way, but to help augment you and allow you to get more done"
+    },
+    {
+      "start": 262.93,
+      "end": 268.77,
+      "text": "and delegate different parts of the software creation process. Now you have this foundational knowledge about how"
+    },
+    {
+      "start": 268.77,
+      "end": 272.27,
+      "text": "to build software with AI, but the next step is up to you."
+    },
+    {
+      "start": 272.27,
+      "end": 279.07,
+      "text": "I want you to take this knowledge and go apply it. Go build something with AI tools, whether it's a completely new project"
+    },
+    {
+      "start": 279.07,
+      "end": 284.28,
+      "text": "or adding an existing feature into your application. The best way to really solidify this knowledge is"
+    },
+    {
+      "start": 284.28,
+      "end": 291.29,
+      "text": "to go actually get hands on the keyboard and build some things. So please do that and stay tuned as we create more content"
+    },
+    {
+      "start": 291.29,
+      "end": 295.21,
+      "text": "to teach practical application of using AI tools to build software."
+    },
+    {
+      "start": 295.21,
+      "end": 300.38,
+      "text": "We'd love to hear what you want us to talk about and teach. So let us know and stay tuned for the next one."
+    }
+  ]
+}

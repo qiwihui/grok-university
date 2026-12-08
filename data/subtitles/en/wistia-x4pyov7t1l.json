@@ -1,0 +1,2444 @@
+{
+  "id": "wistia-x4pyov7t1l",
+  "provider": "wistia",
+  "videoId": "x4pyov7t1l",
+  "durationSeconds": 3383.4,
+  "model": "/Users/qiwihui/.cache/mlx-whisper-small-en-q4",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 7.44,
+      "text": "Awesome. All right, we will get started. So welcome to the Enterprise Admin"
+    },
+    {
+      "start": 8.4,
+      "end": 11.52,
+      "text": "Control Workshop. Thank you all for joining today."
+    },
+    {
+      "start": 13.68,
+      "end": 21.68,
+      "text": "This session is going to be targeted mostly towards current and future admins of enterprises"
+    },
+    {
+      "start": 21.68,
+      "end": 28.08,
+      "text": "using Cursor or anyone who is just interested in learning more about admin controls and"
+    },
+    {
+      "start": 28.08,
+      "end": 33.36,
+      "text": "governance within Cursor's enterprise offering and I should say SpaceX AI's"
+    },
+    {
+      "start": 33.36,
+      "end": 40.44,
+      "text": "enterprise offering. Our goal for today is to leave with a clear mental model"
+    },
+    {
+      "start": 40.44,
+      "end": 48.24,
+      "text": "for how to set up governance of agentic work within Cursor as well as within"
+    },
+    {
+      "start": 48.24,
+      "end": 56.88,
+      "text": "Grokbot, our newer product which I'll touch on later at your organization. So"
+    },
+    {
+      "start": 56.88,
+      "end": 63.56,
+      "text": "So there are way too many admin controls for us to cover every single one in detail."
+    },
+    {
+      "start": 63.56,
+      "end": 67.24,
+      "text": "So I'm going to try to touch on the most important ones today."
+    },
+    {
+      "start": 67.24,
+      "end": 71.88,
+      "text": "If there are any that I didn't cover that you're interested in or want to dig a bit"
+    },
+    {
+      "start": 71.88,
+      "end": 78.76,
+      "text": "deeper into, the best resource for that is going to be our docs page."
+    },
+    {
+      "start": 78.76,
+      "end": 85.52,
+      "text": "So if you go to cursor.com forward slash docs and then scroll down all the way to the bottom"
+    },
+    {
+      "start": 85.52,
+      "end": 94.24,
+      "text": "here you'll see our enterprise docs which go into a ton of detail about setting all of this up."
+    },
+    {
+      "start": 97.44,
+      "end": 103.44,
+      "text": "But today what we'll be covering we'll be starting with Enterprise 101. So the basics of setting up"
+    },
+    {
+      "start": 103.44,
+      "end": 111.36,
+      "text": "enterprise guardrails. We'll then talk about the organization's hierarchy. So how to split up your"
+    },
+    {
+      "start": 111.36,
+      "end": 118.76,
+      "text": "your organization within Cursor to give you more fine-grained control over different users and groups"
+    },
+    {
+      "start": 118.76,
+      "end": 126.2,
+      "text": "of users. Then we'll talk about model controls, model access, and spend."
+    },
+    {
+      "start": 126.2,
+      "end": 135.04,
+      "text": "We'll talk about putting guardrails and governance around agent actions, so run modes, the sandbox, MCP,"
+    },
+    {
+      "start": 135.04,
+      "end": 143.96,
+      "text": "and hooks. We'll touch on cloud agents and automations, admin settings there, as well as on Grokbot, our new Knowledge"
+    },
+    {
+      "start": 143.96,
+      "end": 152.24,
+      "text": "Book product. And then we'll close out with a quick overview of observability and then actually rolling this out at your team."
+    },
+    {
+      "start": 155.28,
+      "end": 163.0,
+      "text": "So before we dive in, I want to just first orient us within the SpaceX AI stack."
+    },
+    {
+      "start": 163.0,
+      "end": 167.6,
+      "text": "As you may know, Cursor was recently acquired by SpaceX AI."
+    },
+    {
+      "start": 167.6,
+      "end": 174.44,
+      "text": "And we are so excited to be part of this company and the stack."
+    },
+    {
+      "start": 174.44,
+      "end": 180.66,
+      "text": "SpaceX AI is in a super unique position to have this vertically integrated AI stack."
+    },
+    {
+      "start": 181.86,
+      "end": 189.14,
+      "text": "So we'll just cover quickly the different layers to give you a little bit of an understanding of what we're gonna be,"
+    },
+    {
+      "start": 189.14,
+      "end": 196.12,
+      "text": "the products that we're gonna be talking about. So the SpaceX AI stack starts down here at the very bottom"
+    },
+    {
+      "start": 196.12,
+      "end": 203.88,
+      "text": "with the compute and data layer. This is all of that compute that allows us to train models"
+    },
+    {
+      "start": 205.94,
+      "end": 210.94,
+      "text": "and run model inference very quickly, massive scale,"
+    },
+    {
+      "start": 211.52,
+      "end": 216.52,
+      "text": "as well as train on our proprietary data sources."
+    },
+    {
+      "start": 217.08,
+      "end": 226.06,
+      "text": "So integrated data from the X platform, now the cursor platform, as well as engineering data from SpaceX,"
+    },
+    {
+      "start": 226.06,
+      "end": 234.52,
+      "text": "all contributes to this data layer down here that allows us to train our first-party frontier GROC models."
+    },
+    {
+      "start": 235.86,
+      "end": 239.38,
+      "text": "So GROC is trained on this compute with this data."
+    },
+    {
+      "start": 239.38,
+      "end": 245.62,
+      "text": "We're super excited about the release of GROC 4.7, which is hot off the press."
+    },
+    {
+      "start": 245.62,
+      "end": 253.66,
+      "text": "It's benchmarking super well right at the Pareto frontier of intelligence and cost."
+    },
+    {
+      "start": 253.66,
+      "end": 260.66,
+      "text": "All of that intelligence and cost efficiency bubbles up to our product offering."
+    },
+    {
+      "start": 260.66,
+      "end": 265.66,
+      "text": "So although we aren't going to talk about Grok main, which"
+    },
+    {
+      "start": 265.66,
+      "end": 272.82,
+      "text": "is our chat product, or our Grok APIs, which cover text,"
+    },
+    {
+      "start": 272.82,
+      "end": 278.98,
+      "text": "as well as voice and image, those are part of the product offering as well."
+    },
+    {
+      "start": 278.98,
+      "end": 285.42,
+      "text": "We're going to mainly focus on Grokbot and Cursor or Grokbuild for today."
+    },
+    {
+      "start": 293.5,
+      "end": 301.22,
+      "text": "So before we dive in, I also want to touch quickly on why bother spending a bunch of time"
+    },
+    {
+      "start": 301.22,
+      "end": 309.32,
+      "text": "on admin controls. What is the investment going to be worth for us to set these up."
+    },
+    {
+      "start": 309.32,
+      "end": 316.0,
+      "text": "And to understand this, we want to think in terms of this AI maturity curve."
+    },
+    {
+      "start": 316.0,
+      "end": 322.76,
+      "text": "So where is our enterprise at in our journey of adopting AI?"
+    },
+    {
+      "start": 322.76,
+      "end": 329.68,
+      "text": "So at the bottom here, this is where everybody was just a few years ago."
+    },
+    {
+      "start": 329.68,
+      "end": 336.6,
+      "text": "We had chat bots, and we were accelerating our coding work with things like tab auto complete,"
+    },
+    {
+      "start": 336.6,
+      "end": 338.8,
+      "text": "but we were kind of just starting the journey."
+    },
+    {
+      "start": 341.0,
+      "end": 345.64,
+      "text": "Then we advanced a little bit, models got better, harnesses got better."
+    },
+    {
+      "start": 345.64,
+      "end": 351.4,
+      "text": "Co-pilot started coming out where we could start actually doing tasks with agents."
+    },
+    {
+      "start": 351.4,
+      "end": 360.04,
+      "text": "On the coding side, we could all of a sudden pair program with agents and have full conversations with them as we both worked on the code."
+    },
+    {
+      "start": 360.04,
+      "end": 369.88,
+      "text": "Then we started actually automating full jobs end-to-end with bots on the knowledge"
+    },
+    {
+      "start": 369.88,
+      "end": 377.64,
+      "text": "work side. On the coding side, we started seeing these asynchronous cloud agents were able to push"
+    },
+    {
+      "start": 377.64,
+      "end": 384.76,
+      "text": "background work to these agents and run multiple in parallel at a time."
+    },
+    {
+      "start": 384.76,
+      "end": 390.38,
+      "text": "And then at the very top of the curve, kind of at the bleeding edge of things, we have"
+    },
+    {
+      "start": 390.38,
+      "end": 399.0,
+      "text": "high adoption, kind of first mover enterprises doing things like running teams of bots to"
+    },
+    {
+      "start": 399.0,
+      "end": 408.58,
+      "text": "extend their staff and building these self-driving code bases in a kind of factory setup where"
+    },
+    {
+      "start": 408.58,
+      "end": 416.42,
+      "text": "the code is self-healing and there is very little actually hands-on keyboard work."
+    },
+    {
+      "start": 416.42,
+      "end": 422.3,
+      "text": "So a lot of enterprises that we talk to are sitting somewhere around here,"
+    },
+    {
+      "start": 422.3,
+      "end": 427.66,
+      "text": "maybe between pair programming and this async stage."
+    },
+    {
+      "start": 427.66,
+      "end": 435.74,
+      "text": "And why admin controls are so important is because as we go up this AI maturity curve,"
+    },
+    {
+      "start": 435.74,
+      "end": 441.18,
+      "text": "the autonomy of our agents needs to increase. We need to trust them to do a lot more."
+    },
+    {
+      "start": 441.18,
+      "end": 445.9,
+      "text": "We need to give them a longer leash, more rain, so that they can actually start doing"
+    },
+    {
+      "start": 445.9,
+      "end": 452.94,
+      "text": "these things end to end without our constant input and our constant babysitting."
+    },
+    {
+      "start": 452.94,
+      "end": 458.62,
+      "text": "With that increased autonomy, it opens us up to a lot of risk."
+    },
+    {
+      "start": 458.62,
+      "end": 463.26,
+      "text": "And if we don't trust that our agents are going to be properly guard railed, or we"
+    },
+    {
+      "start": 463.26,
+      "end": 468.26,
+      "text": "don't trust that they're not going to do something malicious in our environments, we can't give"
+    },
+    {
+      "start": 468.26,
+      "end": 473.62,
+      "text": "them this autonomy. So that's where these admin controls come in. We need to reduce"
+    },
+    {
+      "start": 473.62,
+      "end": 484.3,
+      "text": "this downward pressure of control in order to climb this curve."
+    },
+    {
+      "start": 484.3,
+      "end": 492.14,
+      "text": "So with that, we'll get into the basics with the Enterprise 101. The first things that"
+    },
+    {
+      "start": 492.14,
+      "end": 495.66,
+      "text": "that you need to think about when setting this up."
+    },
+    {
+      "start": 495.66,
+      "end": 502.5,
+      "text": "Very first thing is privacy mode. So this guarantees zero data retention,"
+    },
+    {
+      "start": 502.5,
+      "end": 510.5,
+      "text": "sometimes called ZDR, which is essentially a guarantee that we as a company or any of our subprocessors,"
+    },
+    {
+      "start": 510.5,
+      "end": 515.46,
+      "text": "meaning AI models that you might use within the product,"
+    },
+    {
+      "start": 515.46,
+      "end": 521.46,
+      "text": "will never be permanently storing or training on your data."
+    },
+    {
+      "start": 521.46,
+      "end": 527.54,
+      "text": "This is enabled by default for enterprises. So first thing you can check off the list, you don't need to really worry about this."
+    },
+    {
+      "start": 530.22,
+      "end": 536.26,
+      "text": "Second thing to set up is going to be a SSO connection if you use that."
+    },
+    {
+      "start": 536.26,
+      "end": 543.02,
+      "text": "So once you integrate this, your users can authenticate with their corporate credentials."
+    },
+    {
+      "start": 543.02,
+      "end": 550.3,
+      "text": "You can also optionally require this so that your users aren't able to use a maybe less secure"
+    },
+    {
+      "start": 550.3,
+      "end": 552.1,
+      "text": "password-based authentication method."
+    },
+    {
+      "start": 555.3,
+      "end": 560.98,
+      "text": "Next, you can set up auto provisioning with MapToYourSkim groups."
+    },
+    {
+      "start": 560.98,
+      "end": 568.34,
+      "text": "And this will automatically manage membership provisioning. So as people join or leave your identity provider,"
+    },
+    {
+      "start": 568.34,
+      "end": 571.5,
+      "text": "this will all be synced within Cursor."
+    },
+    {
+      "start": 571.5,
+      "end": 585.5,
+      "text": "And then lastly, MDM, mobile device management. If you do choose to set this up, this is kind"
+    },
+    {
+      "start": 585.5,
+      "end": 590.74,
+      "text": "of controls over these corporate devices that Cursor might be or Grokbot might be deployed"
+    },
+    {
+      "start": 590.74,
+      "end": 597.22,
+      "text": "on. You would want to set up this allowed team IDs. And this will prevent your users"
+    },
+    {
+      "start": 597.22,
+      "end": 603.54,
+      "text": "from logging into personal cursor accounts on these devices that are under this MDM policy,"
+    },
+    {
+      "start": 605.06,
+      "end": 611.14,
+      "text": "which will ensure that any agent action on this corporate device is subject to"
+    },
+    {
+      "start": 612.02,
+      "end": 614.42,
+      "text": "your enterprise admin controls that you set up."
+    },
+    {
+      "start": 618.26,
+      "end": 626.02,
+      "text": "All right. So now that we've talked about the basics, let's get into setting up our organization hierarchy."
+    },
+    {
+      "start": 627.22,
+      "end": 656.22,
+      "text": "So organizations are super important to set up because they define essentially who is in your team, who is in your org, where they sit, what the structure of that org is, what each person has access to from a spend angle as well as from a policy and governance angle."
+    },
+    {
+      "start": 656.22,
+      "end": 659.94,
+      "text": "And then who can change things and who can see things."
+    },
+    {
+      "start": 659.94,
+      "end": 666.08,
+      "text": "So how do we get visibility into and across our entire organization?"
+    },
+    {
+      "start": 666.08,
+      "end": 669.98,
+      "text": "And how do we get that visibility to the right people at each level?"
+    },
+    {
+      "start": 673.06,
+      "end": 678.04,
+      "text": "So we're gonna talk about the different levels of the organization that you can set up"
+    },
+    {
+      "start": 678.04,
+      "end": 687.0,
+      "text": "and then how you can give really fine tune access to each person in your organization depending on kind of where they sit."
+    },
+    {
+      "start": 688.78,
+      "end": 693.12,
+      "text": "So at the very top level, you have your organization."
+    },
+    {
+      "start": 693.12,
+      "end": 701.32,
+      "text": "This is the contract level. Everybody who will be drawing from your contract will be under your organization."
+    },
+    {
+      "start": 706.6,
+      "end": 710.64,
+      "text": "The level beneath the organization is the team level."
+    },
+    {
+      "start": 710.64,
+      "end": 715.64,
+      "text": "So teams are where all of the default settings live."
+    },
+    {
+      "start": 715.64,
+      "end": 725.64,
+      "text": "Each organization by default will have one default team where if you don't set up anything else, all of your users will land in."
+    },
+    {
+      "start": 725.64,
+      "end": 730.64,
+      "text": "So at least one sub team is required that will be set up by default."
+    },
+    {
+      "start": 730.64,
+      "end": 737.64,
+      "text": "If it makes sense to your org, you can optionally break into sub teams."
+    },
+    {
+      "start": 737.64,
+      "end": 741.4,
+      "text": "So multiple teams under your organization."
+    },
+    {
+      "start": 742.52,
+      "end": 748.44,
+      "text": "These teams can represent different departments, business units, regions, or roles."
+    },
+    {
+      "start": 749.84,
+      "end": 757.58,
+      "text": "Each team maintains its own membership, settings, spend limits, et cetera, which we'll get into in a minute."
+    },
+    {
+      "start": 759.2,
+      "end": 765.16,
+      "text": "This purple guy here is showing that you can have users that belong to different teams."
+    },
+    {
+      "start": 765.16,
+      "end": 769.64,
+      "text": "So he is a member of the search team as well as a member of the workspace team."
+    },
+    {
+      "start": 770.44,
+      "end": 774.92,
+      "text": "He can have different roles as well on each team. So he might be an admin of the search team,"
+    },
+    {
+      "start": 774.92,
+      "end": 781.32,
+      "text": "but just a member of the workspace team. That is totally fine. The only thing about multiple team"
+    },
+    {
+      "start": 781.32,
+      "end": 786.36,
+      "text": "membership is that when you are part of multiple teams, you just have to keep in mind that you'll"
+    },
+    {
+      "start": 786.36,
+      "end": 791.0,
+      "text": "be drawing from one team at a time when you're working within these tools. So you have to be"
+    },
+    {
+      "start": 791.0,
+      "end": 796.0,
+      "text": "when you are signed in, you'll have a selector."
+    },
+    {
+      "start": 797.76,
+      "end": 803.92,
+      "text": "You will choose the team that you're drawing from. So it's only one team at a time, but you can be part of multiple teams."
+    },
+    {
+      "start": 809.4,
+      "end": 817.68,
+      "text": "Another important feature is that teams can be given their own team scoped pool of usage to draw down from."
+    },
+    {
+      "start": 817.68,
+      "end": 822.68,
+      "text": "So this is kind of carved out from the organization's usage pool."
+    },
+    {
+      "start": 823.68,
+      "end": 830.68,
+      "text": "Now we can spread that across just a single team. And that team can manage their budget however they see fit."
+    },
+    {
+      "start": 834.68,
+      "end": 840.68,
+      "text": "Per team, some of the controls that we have are we have the ability to create admins for the team."
+    },
+    {
+      "start": 841.68,
+      "end": 846.68,
+      "text": "And these admins can be, we can delegate the team settings to these admins."
+    },
+    {
+      "start": 846.68,
+      "end": 853.56,
+      "text": "these admins, they can change things, they can have the visibility over usage, et cetera."
+    },
+    {
+      "start": 853.56,
+      "end": 861.8,
+      "text": "We have models and default settings, agent controls, privacy defaults, marketplace integrations,"
+    },
+    {
+      "start": 861.8,
+      "end": 865.48,
+      "text": "as well as analytics that can all live on the team level."
+    },
+    {
+      "start": 871.6,
+      "end": 874.96,
+      "text": "So that is Teams."
+    },
+    {
+      "start": 874.96,
+      "end": 881.68,
+      "text": "Now, teams are great, but they don't quite give us enough flexibility by themselves."
+    },
+    {
+      "start": 882.8,
+      "end": 886.96,
+      "text": "And that is because some cohorts of people can live across different teams."
+    },
+    {
+      "start": 888.16,
+      "end": 895.12,
+      "text": "So imagine you have a group of power users that you want to give access to the newest models that come out,"
+    },
+    {
+      "start": 895.84,
+      "end": 900.4,
+      "text": "but you don't want to give them to everybody and you don't want to put these users in their own team"
+    },
+    {
+      "start": 900.4,
+      "end": 906.4,
+      "text": "because you don't want to segregate them from their existing team."
+    },
+    {
+      "start": 907.4,
+      "end": 913.4,
+      "text": "So for this use case, we have the concept of groups."
+    },
+    {
+      "start": 913.4,
+      "end": 919.4,
+      "text": "So organization groups can span across teams,"
+    },
+    {
+      "start": 919.4,
+      "end": 924.4,
+      "text": "and users can be in multiple groups at one time."
+    },
+    {
+      "start": 924.4,
+      "end": 929.4,
+      "text": "And you can think of these groups as kind of like a badge on the user."
+    },
+    {
+      "start": 929.4,
+      "end": 932.4,
+      "text": "So the user is collecting these group badges,"
+    },
+    {
+      "start": 932.4,
+      "end": 942.4,
+      "text": "and that is determining their ultimate end access and end limits."
+    },
+    {
+      "start": 942.4,
+      "end": 951.4,
+      "text": "So we see this user here is part of the pilot models group, as well as the engineering group here."
+    },
+    {
+      "start": 951.4,
+      "end": 960.36,
+      "text": "And your membership of your various groups, as well as your team, will ultimately determine, as I mentioned,"
+    },
+    {
+      "start": 960.36,
+      "end": 968.92,
+      "text": "your spend limits, access, and settings. Something that's really important to internalize"
+    },
+    {
+      "start": 968.92,
+      "end": 973.92,
+      "text": "is that group access is always additive."
+    },
+    {
+      "start": 975.08,
+      "end": 979.78,
+      "text": "So groups can give you more access, but they can't take access away."
+    },
+    {
+      "start": 981.02,
+      "end": 986.02,
+      "text": "So what I mean by that is that everything"
+    },
+    {
+      "start": 986.02,
+      "end": 993.02,
+      "text": "Everything a group offers you is operates on a least permissive precedent model."
+    },
+    {
+      "start": 993.02,
+      "end": 997.02,
+      "text": "So let's take this guy here."
+    },
+    {
+      "start": 997.02,
+      "end": 1005.02,
+      "text": "He's part of the cloud team, and he has an $100 spend limit by virtue of being part of that team."
+    },
+    {
+      "start": 1005.02,
+      "end": 1008.02,
+      "text": "So that is a team setting of $100."
+    },
+    {
+      "start": 1008.02,
+      "end": 1015.02,
+      "text": "This pilot models group that he is also a part of has a $200 team limit."
+    },
+    {
+      "start": 1015.02,
+      "end": 1021.78,
+      "text": "Because this is a more permissive, higher budget, this becomes his budget."
+    },
+    {
+      "start": 1021.78,
+      "end": 1029.1,
+      "text": "So now his capacity has expanded, he has $200 now."
+    },
+    {
+      "start": 1029.1,
+      "end": 1037.62,
+      "text": "If this group for some reason had a $80 spend limit, this user would still get $100 a month"
+    },
+    {
+      "start": 1037.62,
+      "end": 1042.3,
+      "text": "because this team membership has the most permissive amount."
+    },
+    {
+      "start": 1045.62,
+      "end": 1054.62,
+      "text": "And what is under control in this group model are per user spend ceilings, as we just saw in that example,"
+    },
+    {
+      "start": 1054.62,
+      "end": 1060.18,
+      "text": "model access, MCP configuration, as well as sandbox mode."
+    },
+    {
+      "start": 1060.18,
+      "end": 1064.54,
+      "text": "And we'll get into all of these in a little bit more detail in a minute, but just want to make sure"
+    },
+    {
+      "start": 1064.54,
+      "end": 1071.9,
+      "text": "that we get down how the settings all"
+    },
+    {
+      "start": 1071.9,
+      "end": 1078.14,
+      "text": "combine so that we understand how these groups combine."
+    },
+    {
+      "start": 1078.14,
+      "end": 1082.54,
+      "text": "So take this person in the Cloud team."
+    },
+    {
+      "start": 1082.54,
+      "end": 1089.02,
+      "text": "You can see he's in the pilot models as well as in the engineer group."
+    },
+    {
+      "start": 1089.02,
+      "end": 1095.62,
+      "text": "So we already talked about this spend per month limit. he's going to get the highest spending limit"
+    },
+    {
+      "start": 1095.62,
+      "end": 1098.78,
+      "text": "that he has access to."
+    },
+    {
+      "start": 1098.78,
+      "end": 1104.72,
+      "text": "Any model allow, any models that he has access to will union."
+    },
+    {
+      "start": 1104.72,
+      "end": 1113.38,
+      "text": "So if he has been granted any model by any team or group that he is in, he gets access to that model."
+    },
+    {
+      "start": 1113.38,
+      "end": 1119.82,
+      "text": "And then for settings, the looser or most permissive setting wins."
+    },
+    {
+      "start": 1119.82,
+      "end": 1128.78,
+      "text": "So for autorun, for example, if it's off for his team, but on for his group, then it will be on,"
+    },
+    {
+      "start": 1128.78,
+      "end": 1134.34,
+      "text": "because that is the loosest or most permissive."
+    },
+    {
+      "start": 1138.18,
+      "end": 1144.26,
+      "text": "So as a design rule, what you want to do is keep your team defaults strict,"
+    },
+    {
+      "start": 1144.26,
+      "end": 1152.34,
+      "text": "kind of use them as like the base, what the floor is going to be, and then use groups to expand"
+    },
+    {
+      "start": 1152.34,
+      "end": 1155.3,
+      "text": "permissions and to raise spend limits."
+    },
+    {
+      "start": 1161.38,
+      "end": 1167.54,
+      "text": "Groups also can serve another purpose in that they can drive team membership."
+    },
+    {
+      "start": 1167.54,
+      "end": 1181.54,
+      "text": "So this is a slightly different usage of groups, but this is another very flexible way to keep your organization synced with your SCIM groups in your IDP."
+    },
+    {
+      "start": 1181.54,
+      "end": 1190.54,
+      "text": "So I can create this search group and sync it to this search team."
+    },
+    {
+      "start": 1190.54,
+      "end": 1199.5,
+      "text": "And this search group will be synced to my SCIM group. group. And then whenever somebody leaves or joins this, that skim group, it will sync"
+    },
+    {
+      "start": 1199.5,
+      "end": 1205.46,
+      "text": "to this cursor organization group, and that will drive this team membership in the search"
+    },
+    {
+      "start": 1205.46,
+      "end": 1210.86,
+      "text": "team. So really important to remember, groups can be used this way, but they don't have"
+    },
+    {
+      "start": 1210.86,
+      "end": 1216.86,
+      "text": "to be. So this search group can drive this team organization, this team membership, but"
+    },
+    {
+      "start": 1216.86,
+      "end": 1222.7,
+      "text": "This engineer's one doesn't necessarily have to drive team membership."
+    },
+    {
+      "start": 1222.7,
+      "end": 1226.9,
+      "text": "I can also map multiple groups to a team if I wanted to."
+    },
+    {
+      "start": 1226.9,
+      "end": 1232.62,
+      "text": "I could have search engines, this group of these top two, and maybe search product as the bottom two here."
+    },
+    {
+      "start": 1232.62,
+      "end": 1235.58,
+      "text": "And they can both drive the search team membership."
+    },
+    {
+      "start": 1240.14,
+      "end": 1246.38,
+      "text": "A couple other groups that you might encounter that we haven't covered, and we'll just cover briefly here."
+    },
+    {
+      "start": 1246.38,
+      "end": 1251.54,
+      "text": "So we talked about organization groups. You can also have team groups."
+    },
+    {
+      "start": 1251.54,
+      "end": 1257.94,
+      "text": "This is the same concept as an organization group, but they just live within one team."
+    },
+    {
+      "start": 1257.94,
+      "end": 1265.34,
+      "text": "Same combination model, going to be the most permissive"
+    },
+    {
+      "start": 1265.34,
+      "end": 1270.3,
+      "text": "with the team. And then billing groups."
+    },
+    {
+      "start": 1270.3,
+      "end": 1278.24,
+      "text": "And this one is groups that are synced from your IDP that don't affect anything that you can do,"
+    },
+    {
+      "start": 1278.24,
+      "end": 1283.3,
+      "text": "don't affect any limits or permissions. They're really just for reporting."
+    },
+    {
+      "start": 1288.44,
+      "end": 1294.12,
+      "text": "All right, so now that we have the organization structure down, we're gonna get a little bit deeper"
+    },
+    {
+      "start": 1294.12,
+      "end": 1299.12,
+      "text": "into each of these controls and permissions that we can set."
+    },
+    {
+      "start": 1301.96,
+      "end": 1310.9,
+      "text": "So first we're gonna talk about models and spend. So why talk about models and spend?"
+    },
+    {
+      "start": 1310.9,
+      "end": 1322.9,
+      "text": "This is probably the number one most used configuration we have on organizations and teams is to control model access."
+    },
+    {
+      "start": 1322.9,
+      "end": 1330.9,
+      "text": "This is because models are expensive. They vary widely in cost and effectiveness."
+    },
+    {
+      "start": 1330.9,
+      "end": 1342.9,
+      "text": "We want to ensure that everybody in our, who's using the product, is set up for success and has an appropriate model mix to choose from."
+    },
+    {
+      "start": 1342.9,
+      "end": 1354.9,
+      "text": "So we offer very granular configurations at the team level as well as at the group level for model selection."
+    },
+    {
+      "start": 1354.9,
+      "end": 1363.9,
+      "text": "So you can see in this model page here, we allow toggling on and off entire providers at a time."
+    },
+    {
+      "start": 1363.9,
+      "end": 1369.9,
+      "text": "So say I didn't want to use any moonshot models, for example, I could toggle that entire group off."
+    },
+    {
+      "start": 1369.9,
+      "end": 1373.9,
+      "text": "And then I can also toggle off specific models."
+    },
+    {
+      "start": 1373.9,
+      "end": 1380.9,
+      "text": "So if I don't want to use Cloud3 Opus for some reason, I could toggle this off here."
+    },
+    {
+      "start": 1380.9,
+      "end": 1391.9,
+      "text": "Models also nowadays come with many different variants and options, and we allow configuration of all of those two."
+    },
+    {
+      "start": 1391.9,
+      "end": 1397.9,
+      "text": "So some models come with a thinking option, which tends to be a bit more expensive."
+    },
+    {
+      "start": 1397.9,
+      "end": 1403.9,
+      "text": "Some models come with a fast option, also tends to be quite a bit more expensive."
+    },
+    {
+      "start": 1403.9,
+      "end": 1406.9,
+      "text": "We allow configuration of those."
+    },
+    {
+      "start": 1406.9,
+      "end": 1414.26,
+      "text": "of those. Both of those can be toggled off. As well as, you can see here, you can toggle off"
+    },
+    {
+      "start": 1414.9,
+      "end": 1419.7,
+      "text": "expanded context windows, which will also tend to be a little bit more token hungry,"
+    },
+    {
+      "start": 1420.42,
+      "end": 1425.3,
+      "text": "cost a bit more. So if you want to allow Fable but only at a 300k context window,"
+    },
+    {
+      "start": 1425.3,
+      "end": 1429.22,
+      "text": "you can toggle off this 1 million if your team doesn't really need it."
+    },
+    {
+      "start": 1429.22,
+      "end": 1442.58,
+      "text": "And then last, the variance, so the effort levels. Some models will have effort levels,"
+    },
+    {
+      "start": 1442.58,
+      "end": 1447.98,
+      "text": "and you can see it here. Actually, this is what each of these points are, are different effort"
+    },
+    {
+      "start": 1447.98,
+      "end": 1455.7,
+      "text": "levels under a specific model. You can see just how much they vary in cost from the max effort"
+    },
+    {
+      "start": 1455.7,
+      "end": 1463.34,
+      "text": "level up here, around $17 for Fable compared to a low effort level, just under $6 here."
+    },
+    {
+      "start": 1463.34,
+      "end": 1467.1,
+      "text": "So kind of three times the cost."
+    },
+    {
+      "start": 1467.1,
+      "end": 1472.62,
+      "text": "Admins can pick and choose what they want to make available from those as well."
+    },
+    {
+      "start": 1478.82,
+      "end": 1485.94,
+      "text": "After models are selected, you can also select your monthly spend limits and alerts."
+    },
+    {
+      "start": 1485.94,
+      "end": 1490.94,
+      "text": "Again, this is configurable on the team level as well as the group level."
+    },
+    {
+      "start": 1490.94,
+      "end": 1499.94,
+      "text": "You can set a team spend limit for the month as well as a per member spend limit for the month."
+    },
+    {
+      "start": 1499.94,
+      "end": 1506.98,
+      "text": "And this can be either a hard spend limit where the user is cut off once they hit that limit."
+    },
+    {
+      "start": 1506.98,
+      "end": 1511.72,
+      "text": "Or it can just be a soft spend limit where they're alerted that they've hit their budget"
+    },
+    {
+      "start": 1511.72,
+      "end": 1516.02,
+      "text": "and they get an email or a Slack warning about that."
+    },
+    {
+      "start": 1517.24,
+      "end": 1522.8,
+      "text": "You can also kind of proactively get ahead of this with spend alerts."
+    },
+    {
+      "start": 1522.8,
+      "end": 1530.64,
+      "text": "You can configure an alert to send you an email or a Slack if you've hit a certain percentage of your spend"
+    },
+    {
+      "start": 1532.84,
+      "end": 1539.68,
+      "text": "as you're going through the month so that you know how to maybe rein it in a little bit"
+    },
+    {
+      "start": 1539.68,
+      "end": 1543.92,
+      "text": "or select different models if you are spending faster than expected."
+    },
+    {
+      "start": 1548.8,
+      "end": 1557.2,
+      "text": "The last model and spend control I want to talk about is the cursor router."
+    },
+    {
+      "start": 1557.2,
+      "end": 1562.56,
+      "text": "So the cursor router shows up as a model option"
+    },
+    {
+      "start": 1562.56,
+      "end": 1567.2,
+      "text": "in the IDE and agents window in CLI."
+    },
+    {
+      "start": 1567.2,
+      "end": 1573.84,
+      "text": "And the cursor router is essentially a product that chooses the model for you based"
+    },
+    {
+      "start": 1573.84,
+      "end": 1579.96,
+      "text": "on what you are optimizing for. So there are three modes."
+    },
+    {
+      "start": 1579.96,
+      "end": 1585.76,
+      "text": "You can optimize for intelligence, and the router will optimize to more frontier,"
+    },
+    {
+      "start": 1585.76,
+      "end": 1590.16,
+      "text": "kind of more expensive models if the task warrants it."
+    },
+    {
+      "start": 1590.16,
+      "end": 1598.24,
+      "text": "And it'll be a little bit more pricey. You can also optimize for cost, and it'll do its best to find the best model at a efficient token"
+    },
+    {
+      "start": 1598.24,
+      "end": 1601.76,
+      "text": "rate. Or you can optimize for a balance."
+    },
+    {
+      "start": 1604.48,
+      "end": 1608.98,
+      "text": "You can turn off each of these or offer"
+    },
+    {
+      "start": 1608.98,
+      "end": 1613.72,
+      "text": "a subset of these different modes in the admin settings"
+    },
+    {
+      "start": 1613.72,
+      "end": 1620.04,
+      "text": "under the router tab, as well as you can push users"
+    },
+    {
+      "start": 1620.04,
+      "end": 1628.64,
+      "text": "to use the router by having new agents default to the router selection."
+    },
+    {
+      "start": 1628.64,
+      "end": 1636.64,
+      "text": "So that helps if people, your users, tend to maybe only use one model that might be a little bit of a more expensive model."
+    },
+    {
+      "start": 1636.64,
+      "end": 1642.96,
+      "text": "You can gently nudge them to maybe start on a more cost efficient router mode."
+    },
+    {
+      "start": 1647.36,
+      "end": 1653.12,
+      "text": "All right. Next thing we're going to talk about is now that we've selected the model,"
+    },
+    {
+      "start": 1653.12,
+      "end": 1662.16,
+      "text": "how do we actually control the agent and make sure it's acting safely within the constraints"
+    },
+    {
+      "start": 1662.16,
+      "end": 1668.32,
+      "text": "of our systems and not doing anything malicious or dangerous in our environments."
+    },
+    {
+      "start": 1668.32,
+      "end": 1672.48,
+      "text": "So we'll talk about run modes, sandbox, MCP, and hooks."
+    },
+    {
+      "start": 1672.48,
+      "end": 1677.48,
+      "text": "And we'll start with run modes."
+    },
+    {
+      "start": 1677.48,
+      "end": 1690.48,
+      "text": "So a run mode essentially is in charge of dictating which actions your agent needs approval to attempt to run."
+    },
+    {
+      "start": 1690.48,
+      "end": 1695.48,
+      "text": "So we have three different options here for this setting."
+    },
+    {
+      "start": 1695.48,
+      "end": 1701.48,
+      "text": "And I'll call out this setting is available on a team and a group level."
+    },
+    {
+      "start": 1701.48,
+      "end": 1708.48,
+      "text": "The kind of most restrictive option for this is the allow list setting."
+    },
+    {
+      "start": 1708.48,
+      "end": 1715.48,
+      "text": "And essentially what this does is you define a allow list of commands."
+    },
+    {
+      "start": 1715.48,
+      "end": 1722.48,
+      "text": "And these are things that the agent could run like shell commands, MCP commands or fetches."
+    },
+    {
+      "start": 1722.48,
+      "end": 1729.48,
+      "text": "You give the agent a preset list of these and then anything that the agent wants to run that's outside of this list."
+    },
+    {
+      "start": 1729.48,
+      "end": 1734.48,
+      "text": "it's going to ask the user for approval for before it runs it."
+    },
+    {
+      "start": 1735.48,
+      "end": 1738.48,
+      "text": "So this is..."
+    },
+    {
+      "start": 1741.48,
+      "end": 1744.48,
+      "text": "We don't recommend using this. It's a little bit overly restrictive."
+    },
+    {
+      "start": 1744.48,
+      "end": 1755.48,
+      "text": "And it's quite hindering to the developer because it's always asking you to approve certain tool calls"
+    },
+    {
+      "start": 1755.48,
+      "end": 1765.96,
+      "text": "calls and certain shell commands that are usually overwhelmingly harmless."
+    },
+    {
+      "start": 1765.96,
+      "end": 1773.88,
+      "text": "On the other side of the spectrum, we have the run everything setting, and this is the YOLO mode."
+    },
+    {
+      "start": 1773.88,
+      "end": 1778.52,
+      "text": "We also don't recommend this for probably obvious reasons."
+    },
+    {
+      "start": 1778.52,
+      "end": 1787.16,
+      "text": "It's good to have some guardrails. So what we do recommend is this Goldilocks setting here,"
+    },
+    {
+      "start": 1787.16,
+      "end": 1796.16,
+      "text": "the auto review setting. And auto review takes a little bit more of an intelligent approach."
+    },
+    {
+      "start": 1796.16,
+      "end": 1802.48,
+      "text": "It will allow you to run allow listed calls immediately."
+    },
+    {
+      "start": 1802.48,
+      "end": 1809.32,
+      "text": "And then for any other commands that the agent might try to run, it will, when possible,"
+    },
+    {
+      "start": 1809.32,
+      "end": 1813.68,
+      "text": "run them in the sandbox, which we'll talk about in a minute."
+    },
+    {
+      "start": 1813.68,
+      "end": 1818.6,
+      "text": "And then for whatever reason, if it can't run it in the sandbox, if it maybe needs access"
+    },
+    {
+      "start": 1818.6,
+      "end": 1824.04,
+      "text": "outside of the sandbox, then a classifier in LLM"
+    },
+    {
+      "start": 1824.04,
+      "end": 1831.04,
+      "text": "will review the request to run and will either allow it"
+    },
+    {
+      "start": 1831.04,
+      "end": 1836.36,
+      "text": "or deny it or ask the user for permission."
+    },
+    {
+      "start": 1836.36,
+      "end": 1843.08,
+      "text": "So the prompts that run through this are configurable as well."
+    },
+    {
+      "start": 1843.08,
+      "end": 1850.32,
+      "text": "You can give it specific things to look for to kind of guide that classifier behavior."
+    },
+    {
+      "start": 1850.32,
+      "end": 1857.12,
+      "text": "But this is going to be the best mode for user experience as well as for safety."
+    },
+    {
+      "start": 1857.12,
+      "end": 1863.44,
+      "text": "It kind of balances the two, makes the tool usable while keeping it safe."
+    },
+    {
+      "start": 1863.44,
+      "end": 1865.44,
+      "text": "One thing I want to call out also is just"
+    },
+    {
+      "start": 1865.44,
+      "end": 1872.48,
+      "text": "because the auto reviewer approves the tool to be run,"
+    },
+    {
+      "start": 1872.48,
+      "end": 1876.72,
+      "text": "does not mean the sandbox will actually allow you to run it."
+    },
+    {
+      "start": 1876.72,
+      "end": 1878.44,
+      "text": "So we'll talk about the sandbox next."
+    },
+    {
+      "start": 1883.72,
+      "end": 1892.68,
+      "text": "OK, so whereas the run mode decides whether a command requires your approval to run or not,"
+    },
+    {
+      "start": 1892.68,
+      "end": 1898.8,
+      "text": "the sandbox decides what can actually run and what the boundaries or the blast radius"
+    },
+    {
+      "start": 1898.8,
+      "end": 1907.48,
+      "text": "of the agent execution are. So you can enable this again at a team or a group level."
+    },
+    {
+      "start": 1908.68,
+      "end": 1915.76,
+      "text": "And when you enable this, you essentially get a operating system level isolation of the command execution."
+    },
+    {
+      "start": 1918.32,
+      "end": 1923.2,
+      "text": "So this essentially decides what the agent can touch, what it's allowed to run."
+    },
+    {
+      "start": 1923.2,
+      "end": 1930.24,
+      "text": "This extends to the file system. So in the sandbox, the agent can only touch certain files"
+    },
+    {
+      "start": 1930.24,
+      "end": 1934.06,
+      "text": "that are inside of the workspace."
+    },
+    {
+      "start": 1934.06,
+      "end": 1939.68,
+      "text": "You can, as an admin, also define these protected paths using CursorIgnore."
+    },
+    {
+      "start": 1940.6,
+      "end": 1947.0,
+      "text": "And those will always be blocked from agent editing or reading."
+    },
+    {
+      "start": 1948.36,
+      "end": 1953.32,
+      "text": "Also protected under the sandbox our network calls."
+    },
+    {
+      "start": 1953.32,
+      "end": 1955.98,
+      "text": "The network will be blocked by default."
+    },
+    {
+      "start": 1955.98,
+      "end": 1962.38,
+      "text": "You can configure network access to specific domains"
+    },
+    {
+      "start": 1962.38,
+      "end": 1967.54,
+      "text": "in the sandbox.json file in the workspace"
+    },
+    {
+      "start": 1967.54,
+      "end": 1972.78,
+      "text": "or as an admin control in the admin dashboard."
+    },
+    {
+      "start": 1972.78,
+      "end": 1980.78,
+      "text": "You can configure these as an admin for your entire team."
+    },
+    {
+      "start": 1980.78,
+      "end": 1988.78,
+      "text": "You can also configure them personally as a user. If your user configures these, just keep in mind as an admin,"
+    },
+    {
+      "start": 1988.78,
+      "end": 1999.78,
+      "text": "your admin controls will never be able to be superseded or worked around by user controls."
+    },
+    {
+      "start": 1999.78,
+      "end": 2008.62,
+      "text": "So the team policy takes precedent."
+    },
+    {
+      "start": 2008.62,
+      "end": 2015.26,
+      "text": "So here is just a flow chart of the execution lifecycle."
+    },
+    {
+      "start": 2015.26,
+      "end": 2022.0,
+      "text": "This is the auto review working with the sandbox."
+    },
+    {
+      "start": 2022.0,
+      "end": 2028.66,
+      "text": "And we'll just go through kind of a couple of different flows quickly."
+    },
+    {
+      "start": 2028.66,
+      "end": 2035.56,
+      "text": "So for a happy path, something like, I don't know, ls list files, we're going to start here."
+    },
+    {
+      "start": 2035.56,
+      "end": 2044.48,
+      "text": "That is going to be on the allow list because Cursor has preconfigured allowed a very safe set of commands."
+    },
+    {
+      "start": 2044.48,
+      "end": 2048.04,
+      "text": "That's going to be on the allow list. It's going to run outside of the sandbox."
+    },
+    {
+      "start": 2048.04,
+      "end": 2048.84,
+      "text": "It will be allowed."
+    },
+    {
+      "start": 2051.4,
+      "end": 2057.92,
+      "text": "Let's say we try to run a network call to a malicious website."
+    },
+    {
+      "start": 2058.66,
+      "end": 2059.66,
+      "text": "a cURL command."
+    },
+    {
+      "start": 2062.42,
+      "end": 2067.14,
+      "text": "That cURL is not gonna be on the allow list, is a shell command."
+    },
+    {
+      "start": 2067.14,
+      "end": 2071.24,
+      "text": "I can or I cannot run it in the sandbox."
+    },
+    {
+      "start": 2071.24,
+      "end": 2075.74,
+      "text": "My LLM is going to look at it and then either allow it or block it."
+    },
+    {
+      "start": 2076.62,
+      "end": 2085.22,
+      "text": "Even if my LLM allows it, it's going to, well, my LLM would actually block that in this case"
+    },
+    {
+      "start": 2085.22,
+      "end": 2091.54,
+      "text": "because it would see, curl, I'm trying to get to this malicious website."
+    },
+    {
+      "start": 2091.54,
+      "end": 2097.38,
+      "text": "It will, at the very least, ask for my approval. And I'll be blocked from running that."
+    },
+    {
+      "start": 2102.06,
+      "end": 2109.58,
+      "text": "Next thing is MCPs. MCPs are how the agent reaches outside tools."
+    },
+    {
+      "start": 2109.58,
+      "end": 2118.22,
+      "text": "So things like Jira, Datadog, internal APIs, et cetera, whatever your team is connected to."
+    },
+    {
+      "start": 2121.22,
+      "end": 2129.22,
+      "text": "MCPs, you can configure as an admin, whether they're A, allowed at all, you can turn them off entirely."
+    },
+    {
+      "start": 2130.86,
+      "end": 2135.18,
+      "text": "You can also turn them off, or you can turn off specific tools"
+    },
+    {
+      "start": 2135.18,
+      "end": 2139.9,
+      "text": "within specific MCP servers for really fine grained control"
+    },
+    {
+      "start": 2139.9,
+      "end": 2144.9,
+      "text": "over what you want your Teams agent to be able to access."
+    },
+    {
+      "start": 2148.66,
+      "end": 2157.06,
+      "text": "Something to call out, even if you allow certain tools, these MCP tool calls will still follow the same run modes"
+    },
+    {
+      "start": 2157.06,
+      "end": 2161.4,
+      "text": "and sandboxing as anything else."
+    },
+    {
+      "start": 2161.4,
+      "end": 2169.54,
+      "text": "So if something is blocked under your other admin policies, your MCP tools will still not be allowed to do that"
+    },
+    {
+      "start": 2169.54,
+      "end": 2170.54,
+      "text": "in your environment."
+    },
+    {
+      "start": 2176.14,
+      "end": 2183.14,
+      "text": "So as we've gone through those last three things,"
+    },
+    {
+      "start": 2183.14,
+      "end": 2191.5,
+      "text": "the auto run, sandboxing, and the MCP configs, we can see that we're taking kind of like a layered approach"
+    },
+    {
+      "start": 2191.5,
+      "end": 2196.58,
+      "text": "to this agent governance and safety."
+    },
+    {
+      "start": 2196.58,
+      "end": 2205.54,
+      "text": "And we have one kind of last deterministic control as like a hard stop to ensure"
+    },
+    {
+      "start": 2208.82,
+      "end": 2216.74,
+      "text": "that we block really critically dangerous or destructive behavior. And that can be"
+    },
+    {
+      "start": 2216.74,
+      "end": 2223.7,
+      "text": "configured with hooks. So hooks give us deterministic control because they hook into certain"
+    },
+    {
+      "start": 2223.7,
+      "end": 2230.66,
+      "text": "lifecycle events of the agent. So essentially, as the agent is running its agent loop before"
+    },
+    {
+      "start": 2230.66,
+      "end": 2235.7,
+      "text": "it's submitting the prompt, when the LLM response is coming back before it executes tool calls,"
+    },
+    {
+      "start": 2235.7,
+      "end": 2244.18,
+      "text": "those are all stages of the agent lifecycle that we can hook into and run a script before"
+    },
+    {
+      "start": 2245.06,
+      "end": 2252.66,
+      "text": "allowing the agent to execute the next step. So we can, for example, hook into this before shell"
+    },
+    {
+      "start": 2252.66,
+      "end": 2256.38,
+      "text": "execution lifecycle stage."
+    },
+    {
+      "start": 2256.38,
+      "end": 2265.34,
+      "text": "So this is before an agent runs a terminal command. And we can ensure that we're not running a certain command"
+    },
+    {
+      "start": 2265.34,
+      "end": 2270.38,
+      "text": "and optionally block it if we need to."
+    },
+    {
+      "start": 2270.38,
+      "end": 2277.74,
+      "text": "So when the hook fails, we can have this configuration fail closed, which will stop the agent in its tracks,"
+    },
+    {
+      "start": 2277.74,
+      "end": 2286.14,
+      "text": "not let it go any farther. So this is kind of our final level of defense are these hooks."
+    },
+    {
+      "start": 2293.1,
+      "end": 2298.86,
+      "text": "All right, so that was agent, agent actions."
+    },
+    {
+      "start": 2298.86,
+      "end": 2307.14,
+      "text": "Now we're going to talk about kind of as we move up the maturity curve a bit to more asynchronous cloud agents,"
+    },
+    {
+      "start": 2307.14,
+      "end": 2314.1,
+      "text": "how do we get the same level of governance and trust in them,"
+    },
+    {
+      "start": 2314.1,
+      "end": 2316.5,
+      "text": "even as we give them more autonomy."
+    },
+    {
+      "start": 2319.86,
+      "end": 2326.62,
+      "text": "So a brief overview of what cloud agents are, what they do."
+    },
+    {
+      "start": 2326.62,
+      "end": 2332.94,
+      "text": "Cloud agents are essentially the same agents that run locally,"
+    },
+    {
+      "start": 2332.94,
+      "end": 2336.86,
+      "text": "the same harness, same power, same intelligence."
+    },
+    {
+      "start": 2336.86,
+      "end": 2339.06,
+      "text": "But instead of running on your local machine,"
+    },
+    {
+      "start": 2339.06,
+      "end": 2346.14,
+      "text": "they run in a cloud environment, in a dedicated virtual machine."
+    },
+    {
+      "start": 2346.14,
+      "end": 2351.5,
+      "text": "So when you spin up a cloud agent, what happens is we spin up this VM."
+    },
+    {
+      "start": 2351.5,
+      "end": 2357.7,
+      "text": "We check out your code. And then an agent operates in that isolated VM"
+    },
+    {
+      "start": 2357.7,
+      "end": 2363.3,
+      "text": "until the work is done, at which point it tears down the VM, deletes your code checkout."
+    },
+    {
+      "start": 2363.3,
+      "end": 2376.3,
+      "text": "These cloud agents are, as I mentioned, a little bit more autonomous in that they are able to run for longer unattended,"
+    },
+    {
+      "start": 2376.3,
+      "end": 2385.3,
+      "text": "which allows you to kick off jobs maybe at the end of the day before you go home, shut your laptop, and then go and check it in the morning."
+    },
+    {
+      "start": 2385.3,
+      "end": 2396.3,
+      "text": "So that long running unattended behavior allows us to keep our agents running 24-7 and get the most use out of them that we can."
+    },
+    {
+      "start": 2396.3,
+      "end": 2408.3,
+      "text": "And as I alluded to before, with this increased autonomy, we have to make sure that these agents are also under our governance,"
+    },
+    {
+      "start": 2408.3,
+      "end": 2412.3,
+      "text": "even though we're giving them a little bit more rope."
+    },
+    {
+      "start": 2412.3,
+      "end": 2416.66,
+      "text": "So how do we do that?"
+    },
+    {
+      "start": 2416.66,
+      "end": 2421.1,
+      "text": "First is going to be repo access."
+    },
+    {
+      "start": 2421.1,
+      "end": 2428.9,
+      "text": "So as an admin, you can control which repositories the cloud agents on your team will have access to."
+    },
+    {
+      "start": 2428.9,
+      "end": 2437.3,
+      "text": "Again, because that repository is cloned at agent startup in the cloud off of the user's local machine."
+    },
+    {
+      "start": 2437.3,
+      "end": 2445.74,
+      "text": "Admins can have repo level control, say we don't want these repos that are maybe a little bit more sensitive"
+    },
+    {
+      "start": 2445.74,
+      "end": 2449.62,
+      "text": "or contain certain data."
+    },
+    {
+      "start": 2449.62,
+      "end": 2453.36,
+      "text": "You can stop cloud agents from being invoked on those."
+    },
+    {
+      "start": 2456.9,
+      "end": 2464.9,
+      "text": "The retention policy. So by configure how long your agent conversations"
+    },
+    {
+      "start": 2464.9,
+      "end": 2471.34,
+      "text": "Our agent conversations in Cloud agents are retained."
+    },
+    {
+      "start": 2471.34,
+      "end": 2473.38,
+      "text": "Cloud agents are great because they"
+    },
+    {
+      "start": 2473.38,
+      "end": 2482.02,
+      "text": "have kind of a seamless workflow of you can take a Cloud agent"
+    },
+    {
+      "start": 2482.02,
+      "end": 2489.24,
+      "text": "and pull it down to your local and test it out. You can also ask follow-up questions to a Cloud agent."
+    },
+    {
+      "start": 2489.24,
+      "end": 2493.98,
+      "text": "And all of that requires storing the conversation for a little bit of time."
+    },
+    {
+      "start": 2493.98,
+      "end": 2498.18,
+      "text": "Eventually, all of that information is torn down."
+    },
+    {
+      "start": 2498.18,
+      "end": 2506.54,
+      "text": "And the VM snapshots are torn down after a certain period of an activity."
+    },
+    {
+      "start": 2506.54,
+      "end": 2511.58,
+      "text": "But as an admin, you can configure how long that retention period is."
+    },
+    {
+      "start": 2511.58,
+      "end": 2516.86,
+      "text": "And you can always delete agents if you want everything cleaned up immediately on demand."
+    },
+    {
+      "start": 2520.3,
+      "end": 2523.1,
+      "text": "This might be the biggest one, the network egress controls."
+    },
+    {
+      "start": 2523.98,
+      "end": 2530.86,
+      "text": "This is going to be similar to your sandbox allowed destinations,"
+    },
+    {
+      "start": 2530.86,
+      "end": 2538.62,
+      "text": "and you can copy that configuration over. If you click this, use sandbox allow list for your Cloud agents."
+    },
+    {
+      "start": 2538.62,
+      "end": 2545.3,
+      "text": "But this is essentially going to be what your Cloud agent can reach from that isolated VM."
+    },
+    {
+      "start": 2549.58,
+      "end": 2553.26,
+      "text": "Then lastly, private networking."
+    },
+    {
+      "start": 2553.26,
+      "end": 2558.26,
+      "text": "If you have something like a resource that's behind a VPC,"
+    },
+    {
+      "start": 2560.26,
+      "end": 2567.04,
+      "text": "or you have a private code repository, you can set up private networking"
+    },
+    {
+      "start": 2567.04,
+      "end": 2575.08,
+      "text": "through Cloudflare tunnel or PrivateLink to be able to access those resources in a safe, secure way."
+    },
+    {
+      "start": 2575.08,
+      "end": 2581.44,
+      "text": "And that is, you can set up once for your team and then it's kind of a one and done setup."
+    },
+    {
+      "start": 2581.44,
+      "end": 2583.68,
+      "text": "Nobody on your team has to worry about that."
+    },
+    {
+      "start": 2589.92,
+      "end": 2597.12,
+      "text": "So these cloud agents that I've been talking about have been cursor hosted."
+    },
+    {
+      "start": 2597.12,
+      "end": 2604.52,
+      "text": "We also do offer a self-hosted path if that is necessary for you."
+    },
+    {
+      "start": 2604.52,
+      "end": 2610.92,
+      "text": "If you have a data residency requirement or special hardware or machine requirements"
+    },
+    {
+      "start": 2610.92,
+      "end": 2615.64,
+      "text": "that our cursor hosted VMs can't fulfill."
+    },
+    {
+      "start": 2615.64,
+      "end": 2623.4,
+      "text": "You can choose to stand this up yourself. There's obviously some additional overhead associated"
+    },
+    {
+      "start": 2623.4,
+      "end": 2627.04,
+      "text": "with that as well as cost to run those containers."
+    },
+    {
+      "start": 2627.04,
+      "end": 2631.4,
+      "text": "So we don't recommend it if you can avoid it, but it is an option."
+    },
+    {
+      "start": 2637.04,
+      "end": 2640.68,
+      "text": "I'm gonna skip automations actually, just in the interest of time."
+    },
+    {
+      "start": 2640.92,
+      "end": 2643.84,
+      "text": "because I want to make sure that we get to GrokBot."
+    },
+    {
+      "start": 2648.0,
+      "end": 2654.56,
+      "text": "So GrokBot is our new knowledge work product."
+    },
+    {
+      "start": 2654.56,
+      "end": 2659.24,
+      "text": "GrokBot is an application that runs a special general"
+    },
+    {
+      "start": 2659.24,
+      "end": 2663.84,
+      "text": "knowledge work harness, separate from the cursor product."
+    },
+    {
+      "start": 2663.84,
+      "end": 2671.08,
+      "text": "And what it allows you to do is stand up these teams of bots that you can hand actual work to."
+    },
+    {
+      "start": 2672.3,
+      "end": 2676.92,
+      "text": "These bots can run your entire workflows end to end."
+    },
+    {
+      "start": 2676.92,
+      "end": 2683.28,
+      "text": "They can self-delegate, self-prioritize, they can talk to each other,"
+    },
+    {
+      "start": 2683.28,
+      "end": 2688.12,
+      "text": "and each of them has access to a cursor-hosted computer"
+    },
+    {
+      "start": 2689.92,
+      "end": 2695.32,
+      "text": "that they all share. And this allows them to reach certain tools"
+    },
+    {
+      "start": 2695.32,
+      "end": 2702.16,
+      "text": "that are inaccessible by API or MCP."
+    },
+    {
+      "start": 2702.16,
+      "end": 2708.16,
+      "text": "And this is going to make them just a lot more capable than some other general knowledge work products."
+    },
+    {
+      "start": 2711.84,
+      "end": 2716.88,
+      "text": "I'll explain a little bit about the architecture of these bots."
+    },
+    {
+      "start": 2716.88,
+      "end": 2723.8,
+      "text": "And hopefully, that will give you kind of a sense of how they work under the hood and how all of the admin controls that we've"
+    },
+    {
+      "start": 2723.8,
+      "end": 2731.04,
+      "text": "been talking about thus far will be very easily applicable to this product as well."
+    },
+    {
+      "start": 2731.04,
+      "end": 2737.88,
+      "text": "And just tying back to that AI maturity curve, this Grockbot product is definitely"
+    },
+    {
+      "start": 2737.88,
+      "end": 2745.48,
+      "text": "kind of pushing us up. These are agents that can take over your entire workflows."
+    },
+    {
+      "start": 2745.48,
+      "end": 2752.52,
+      "text": "And so we need to be able to give them a looser rain, but also in a safe, secure way."
+    },
+    {
+      "start": 2756.24,
+      "end": 2761.64,
+      "text": "So the different layers of the GrokBot product,"
+    },
+    {
+      "start": 2761.64,
+      "end": 2767.44,
+      "text": "it starts where you interact with it in a desktop or mobile app."
+    },
+    {
+      "start": 2767.44,
+      "end": 2772.84,
+      "text": "This is where you chat with GrokBot, make approvals."
+    },
+    {
+      "start": 2772.84,
+      "end": 2778.4,
+      "text": "And the bots can, optionally, but not required."
+    },
+    {
+      "start": 2778.4,
+      "end": 2783.4,
+      "text": "they can access your local machine when permitted."
+    },
+    {
+      "start": 2784.44,
+      "end": 2789.44,
+      "text": "But by nature, by default, these bots are cloud-based."
+    },
+    {
+      "start": 2789.8,
+      "end": 2796.88,
+      "text": "So when you have a conversation with a bot, you can kick off a prompt and shut your computer and they'll keep working under the hood."
+    },
+    {
+      "start": 2797.68,
+      "end": 2805.28,
+      "text": "And this is because they use the computer that is hosted in Cursors Cloud."
+    },
+    {
+      "start": 2805.28,
+      "end": 2811.66,
+      "text": "So all of your bots share one computer. They have isolated memories and access"
+    },
+    {
+      "start": 2811.66,
+      "end": 2817.5,
+      "text": "to isolated file systems that they maintain themselves."
+    },
+    {
+      "start": 2817.5,
+      "end": 2823.5,
+      "text": "But they can share things like credentials and logins on that one VM."
+    },
+    {
+      "start": 2827.14,
+      "end": 2831.54,
+      "text": "Then you have the bot, which is the agent harness."
+    },
+    {
+      "start": 2831.54,
+      "end": 2839.26,
+      "text": "And this bot is going to be doing things like executing shell commands using the browser on that VM,"
+    },
+    {
+      "start": 2839.9,
+      "end": 2846.86,
+      "text": "clicking around. And the bot doesn't have any access by default"
+    },
+    {
+      "start": 2846.86,
+      "end": 2853.18,
+      "text": "to any of your tools on the browser. Every time it needs to log into something for the first time,"
+    },
+    {
+      "start": 2853.18,
+      "end": 2859.18,
+      "text": "it will either hand you back the computer and you can take control over it, enter in your credentials"
+    },
+    {
+      "start": 2859.18,
+      "end": 2862.24,
+      "text": "and then give it back to the bot to keep going."
+    },
+    {
+      "start": 2862.24,
+      "end": 2868.74,
+      "text": "Or you can you can enter a secure token that the LLM never sees."
+    },
+    {
+      "start": 2872.24,
+      "end": 2878.74,
+      "text": "After that, you can extend your bot's reach and abilities by connecting plugins."
+    },
+    {
+      "start": 2878.74,
+      "end": 2883.24,
+      "text": "And these are the same plugins that you would use in Cursor."
+    },
+    {
+      "start": 2883.24,
+      "end": 2887.74,
+      "text": "So they're subject to the same admin controls that those would be."
+    },
+    {
+      "start": 2887.74,
+      "end": 2898.64,
+      "text": "So MCP policies, plugins from the marketplace, all of those can be used by Grokbot."
+    },
+    {
+      "start": 2898.64,
+      "end": 2902.58,
+      "text": "And then optionally, Grokbot can also launch Cloud agents."
+    },
+    {
+      "start": 2902.58,
+      "end": 2910.02,
+      "text": "It can delegate coding tasks to Cloud agents, kick them off straight from Grokbot."
+    },
+    {
+      "start": 2910.02,
+      "end": 2916.66,
+      "text": "This is an optional configuration that you can set up as an admin if you would like to."
+    },
+    {
+      "start": 2916.66,
+      "end": 2924.34,
+      "text": "So tons of cool engineering use cases with the use of Cloud agents straight from Grokbot, which is very exciting."
+    },
+    {
+      "start": 2927.1,
+      "end": 2933.18,
+      "text": "Just to talk about some of the admin controls here that I alluded to as we were going through that."
+    },
+    {
+      "start": 2933.18,
+      "end": 2941.98,
+      "text": "Network controls, so you can control the egress from Grokbots built-in VM."
+    },
+    {
+      "start": 2941.98,
+      "end": 2949.9,
+      "text": "Connectors and MCPs talked about. Team rules you can give to members of your team"
+    },
+    {
+      "start": 2949.9,
+      "end": 2954.9,
+      "text": "using Grokbot that will apply to every chat,"
+    },
+    {
+      "start": 2955.34,
+      "end": 2959.66,
+      "text": "every team member and members can't turn them off."
+    },
+    {
+      "start": 2959.66,
+      "end": 2968.3,
+      "text": "And this might be something like, never send an email from a user's email, only save it in draft."
+    },
+    {
+      "start": 2968.3,
+      "end": 2975.7,
+      "text": "So they'd be kind of like natural language rules. And then auto review can also be enforced."
+    },
+    {
+      "start": 2975.7,
+      "end": 2980.7,
+      "text": "So by default, bots will always ask for approval"
+    },
+    {
+      "start": 2980.7,
+      "end": 2986.7,
+      "text": "when they want to run a command that could be potentially risky."
+    },
+    {
+      "start": 2990.7,
+      "end": 2997.7,
+      "text": "So with GrokBot, hopefully you can see from some of those controls that should look familiar."
+    },
+    {
+      "start": 2997.7,
+      "end": 3011.7,
+      "text": "as we provide the tools to build out this knowledge work factory that might start looking kind of similar to your software factory on that AI maturity curve."
+    },
+    {
+      "start": 3011.7,
+      "end": 3026.7,
+      "text": "We have the same governance mindset. So all of the same concepts also apply to GrokBot and you can be confident when you use it that it's going to be just as secure as the systems that you trust your code with."
+    },
+    {
+      "start": 3027.7,
+      "end": 3036.52,
+      "text": "Lastly, we'll speed run observability here."
+    },
+    {
+      "start": 3036.52,
+      "end": 3044.14,
+      "text": "Some options that we have for observability, we provide a audit log for admin and security events."
+    },
+    {
+      "start": 3044.14,
+      "end": 3051.82,
+      "text": "So things like API key creation, Cloud Agent Secrets, setting changes, all available in"
+    },
+    {
+      "start": 3051.82,
+      "end": 3055.9,
+      "text": "the audit log on the dashboard."
+    },
+    {
+      "start": 3055.9,
+      "end": 3061.5,
+      "text": "logging and really granular logging, kind of as granular as you can get, can be accomplished"
+    },
+    {
+      "start": 3061.5,
+      "end": 3070.62,
+      "text": "through hooks. We have a great example on the docs under compliance logging. And you can hook"
+    },
+    {
+      "start": 3070.62,
+      "end": 3077.5,
+      "text": "these up directly to your systems to flush your logs to by pointing them at a collector."
+    },
+    {
+      "start": 3077.5,
+      "end": 3085.5,
+      "text": "We also have a relatively new open telemetry integration."
+    },
+    {
+      "start": 3085.5,
+      "end": 3093.5,
+      "text": "If you want to port metrics and usage information through that."
+    },
+    {
+      "start": 3093.5,
+      "end": 3101.5,
+      "text": "And then, almost all of this, lots of things available through the admin API."
+    },
+    {
+      "start": 3101.5,
+      "end": 3109.66,
+      "text": "API. So audit information as well as usage information spend. All of that is available"
+    },
+    {
+      "start": 3109.66,
+      "end": 3121.5,
+      "text": "programmatically for admins. And then we also offer analytics to at the team and org level."
+    },
+    {
+      "start": 3121.5,
+      "end": 3128.26,
+      "text": "So conversation insights, what types of work your team is doing, their intent with it,"
+    },
+    {
+      "start": 3128.26,
+      "end": 3131.82,
+      "text": "all of that broken down by category here."
+    },
+    {
+      "start": 3135.46,
+      "end": 3143.82,
+      "text": "And then a bit more granular so that you can see across different models, what are we using the tool for over time?"
+    },
+    {
+      "start": 3143.82,
+      "end": 3152.38,
+      "text": "How is that progressing to get insights on where your team is getting benefit, where there might be opportunity to change some levers, maybe"
+    },
+    {
+      "start": 3152.38,
+      "end": 3157.54,
+      "text": "on model selection or spend allowance?"
+    },
+    {
+      "start": 3157.54,
+      "end": 3160.3,
+      "text": "all of that available in the Admin dashboard."
+    },
+    {
+      "start": 3163.88,
+      "end": 3169.4,
+      "text": "I will wrap up just about a few minutes early, two minutes for questions,"
+    },
+    {
+      "start": 3169.4,
+      "end": 3173.6,
+      "text": "but just for some quick next steps,"
+    },
+    {
+      "start": 3173.6,
+      "end": 3178.6,
+      "text": "if you are interested in a pilot or a POC,"
+    },
+    {
+      "start": 3179.16,
+      "end": 3186.24,
+      "text": "definitely reach out to your Grok account team for more info on Grokbot or Cursor."
+    },
+    {
+      "start": 3186.24,
+      "end": 3191.24,
+      "text": "We would love to work with you on setting these things up."
+    },
+    {
+      "start": 3195.2,
+      "end": 3196.84,
+      "text": "I will stop my share here."
+    },
+    {
+      "start": 3199.2,
+      "end": 3205.64,
+      "text": "We have just about two minutes left. We have time for maybe one question, maybe two questions."
+    },
+    {
+      "start": 3207.04,
+      "end": 3211.12,
+      "text": "Julia, is there anything that you did get a chance to answer?"
+    },
+    {
+      "start": 3211.12,
+      "end": 3217.16,
+      "text": "There's just one, you went really fast on the automation piece."
+    },
+    {
+      "start": 3217.16,
+      "end": 3221.88,
+      "text": "Maybe we can talk a little bit about this one for the next two minutes."
+    },
+    {
+      "start": 3221.88,
+      "end": 3230.88,
+      "text": "Yeah. So, what I skipped on automations is automations are essentially cloud agents that can be"
+    },
+    {
+      "start": 3230.88,
+      "end": 3234.6,
+      "text": "run on a schedule or on an event trigger."
+    },
+    {
+      "start": 3234.6,
+      "end": 3237.56,
+      "text": "You can run automations as a user."
+    },
+    {
+      "start": 3237.56,
+      "end": 3246.32,
+      "text": "So that means that the underlying agent is pulling from your user's token pool."
+    },
+    {
+      "start": 3246.32,
+      "end": 3250.0,
+      "text": "But you can also run automations under a service account if you're an admin."
+    },
+    {
+      "start": 3250.0,
+      "end": 3254.6,
+      "text": "So you can set that up for automations that maybe span across your whole team."
+    },
+    {
+      "start": 3254.6,
+      "end": 3262.68,
+      "text": "Things like automated incident triage or code review."
+    },
+    {
+      "start": 3262.68,
+      "end": 3268.76,
+      "text": "can all pull from a service account so that it's not drawing down from one user's spend."
+    },
+    {
+      "start": 3272.04,
+      "end": 3276.44,
+      "text": "Do we have any other question in the chat? We have one more minute."
+    },
+    {
+      "start": 3280.52,
+      "end": 3286.44,
+      "text": "Anyone wants to add a quick question here? Otherwise, that was a good question at the"
+    },
+    {
+      "start": 3286.44,
+      "end": 3294.04,
+      "text": "beginning that I think would be interesting for the team. Can you give us an example of an"
+    },
+    {
+      "start": 3294.04,
+      "end": 3302.76,
+      "text": "account that needs to use organizations for, let's say, 3,000, 5,000 developers? How would they need"
+    },
+    {
+      "start": 3302.76,
+      "end": 3311.56,
+      "text": "to organize their organization per team? Yeah, I mean, it really depends on what the setup is"
+    },
+    {
+      "start": 3311.56,
+      "end": 3317.36,
+      "text": "kind of internally. I think it's meant to kind of like meet you where you are with"
+    },
+    {
+      "start": 3317.36,
+      "end": 3327.76,
+      "text": "your organization setup and kind of allow you to like work within your systems and paradigms."
+    },
+    {
+      "start": 3327.76,
+      "end": 3336.44,
+      "text": "So yeah, it's kind of dependent on what you need. Yeah, it's not a great answer."
+    },
+    {
+      "start": 3336.44,
+      "end": 3342.44,
+      "text": "You can always reach out to our support or to your ADMs if you have an ADM."
+    },
+    {
+      "start": 3342.44,
+      "end": 3349.44,
+      "text": "To go in details, we're more than happy to help you set up the organization that is really linked to your use case."
+    },
+    {
+      "start": 3349.44,
+      "end": 3356.44,
+      "text": "I know that we're at the end of our time here. If you have any other question, let us know."
+    },
+    {
+      "start": 3356.44,
+      "end": 3360.44,
+      "text": "We try to answer all of the questions in the Q&A."
+    },
+    {
+      "start": 3360.44,
+      "end": 3365.76,
+      "text": "And yeah, I hope everyone will have a great day and that this session was pretty useful."
+    },
+    {
+      "start": 3365.76,
+      "end": 3373.76,
+      "text": "Thank you Julia for presenting. There is a lot of information as Julia mentioned on our website and this session has been recorded"
+    },
+    {
+      "start": 3373.76,
+      "end": 3377.84,
+      "text": "and will be available on our workshop website. Thank you for all the hearts."
+    },
+    {
+      "start": 3377.84,
+      "end": 3382.32,
+      "text": "We love the hearts. Have a good day."
+    },
+    {
+      "start": 3382.32,
+      "end": 3383.32,
+      "text": "Thank you."
+    }
+  ]
+}

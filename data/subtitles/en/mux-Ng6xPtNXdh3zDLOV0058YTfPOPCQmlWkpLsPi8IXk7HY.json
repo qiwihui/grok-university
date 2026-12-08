@@ -1,0 +1,202 @@
+{
+  "id": "mux-Ng6xPtNXdh3zDLOV0058YTfPOPCQmlWkpLsPi8IXk7HY",
+  "provider": "mux",
+  "videoId": "Ng6xPtNXdh3zDLOV0058YTfPOPCQmlWkpLsPi8IXk7HY",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.54,
+      "text": "Coding agents are very intelligent without needing any customization."
+    },
+    {
+      "start": 3.54,
+      "end": 8.72,
+      "text": "They have a great understanding of software engineering and generally make the correct decisions."
+    },
+    {
+      "start": 8.72,
+      "end": 13.8,
+      "text": "However, they don't know how your team likes to write software or the broader context of your business."
+    },
+    {
+      "start": 13.8,
+      "end": 20.77,
+      "text": "And that's where customization comes in. You can modify agents to help them be more effective and produce higher quality output."
+    },
+    {
+      "start": 20.77,
+      "end": 25.9,
+      "text": "Cursor provides two layers of customization that map to how you'd onboard a new team."
+    },
+    {
+      "start": 25.9,
+      "end": 30.57,
+      "text": "You have rules for things they should always know and skills for specialized knowledge."
+    },
+    {
+      "start": 30.57,
+      "end": 32.78,
+      "text": "They can pull in whenever relevant."
+    },
+    {
+      "start": 41.29,
+      "end": 45.59,
+      "text": "Rules are markdown files that the agent sees at the start of every conversation."
+    },
+    {
+      "start": 45.59,
+      "end": 51.09,
+      "text": "You can think of them like always included instructions that shape how the agent works with your code."
+    },
+    {
+      "start": 51.09,
+      "end": 57.72,
+      "text": "A great rules file is short, it's specific, and it points to examples in your codebase that you want the agent to reference."
+    },
+    {
+      "start": 57.72,
+      "end": 63.06,
+      "text": "So I find rules work best for maybe the build or test commands the agent needs to know"
+    },
+    {
+      "start": 63.06,
+      "end": 69.15,
+      "text": "code conventions I want the agent to follow, or just pointers to the canonical patterns and our codebase."
+    },
+    {
+      "start": 69.15,
+      "end": 72.57,
+      "text": "When I find these, I put them in a rules file, and I check this in the git"
+    },
+    {
+      "start": 72.57,
+      "end": 75.87,
+      "text": "so that my entire team can benefit from the shared knowledge."
+    },
+    {
+      "start": 75.87,
+      "end": 80.08,
+      "text": "Now, you might be tempted to write rules for everything, but you should really resist this."
+    },
+    {
+      "start": 80.08,
+      "end": 86.04,
+      "text": "Too many rules will consume just an unnecessary amount of context, and it might honestly confuse the agent."
+    },
+    {
+      "start": 86.04,
+      "end": 89.76,
+      "text": "So I recommend keeping your rules very minimal and high quality."
+    },
+    {
+      "start": 89.76,
+      "end": 95.43,
+      "text": "This is a shared artifact that you and your team are constantly updating, and they're included in every conversation."
+    },
+    {
+      "start": 95.43,
+      "end": 99.93,
+      "text": "So if you only need something occasionally, you should put it in a skill instead."
+    },
+    {
+      "start": 99.93,
+      "end": 104.1,
+      "text": "Skills extend when your agents can do with specialized knowledge and workflows."
+    },
+    {
+      "start": 104.1,
+      "end": 108.48,
+      "text": "Unlike rules which are included all the time, skills are loaded dynamically,"
+    },
+    {
+      "start": 108.48,
+      "end": 112.61,
+      "text": "so the agent decides when to use them in their most basic form."
+    },
+    {
+      "start": 112.61,
+      "end": 119.33,
+      "text": "Skills are just a markdown file, but they can also include custom assets or even scripts that an agent can run."
+    },
+    {
+      "start": 119.33,
+      "end": 125.58,
+      "text": "You can also run skills like workflows. So I have a slash PR skill which tells the agent"
+    },
+    {
+      "start": 125.58,
+      "end": 131.34,
+      "text": "to make a commit push to a branch and open a pull request. For me, which is very, very helpful."
+    },
+    {
+      "start": 131.34,
+      "end": 138.1,
+      "text": "Now, our community has created a lot of very helpful rules and skills and other capabilities to extend Cursor."
+    },
+    {
+      "start": 138.1,
+      "end": 143.02,
+      "text": "And we've created a plugin system that allows you to easily install all of this functionality."
+    },
+    {
+      "start": 143.02,
+      "end": 148.36,
+      "text": "So everything we've talked about so far rules, skills, MCP servers, subagents,"
+    },
+    {
+      "start": 148.36,
+      "end": 155.07,
+      "text": "these things can be nicely packaged together and shared with your team or the broader Curser community through our marketplace."
+    },
+    {
+      "start": 155.07,
+      "end": 159.37,
+      "text": "So you can go inside of our app or on the web and find new plugins to install."
+    },
+    {
+      "start": 159.37,
+      "end": 165.75,
+      "text": "My last tip for customizing agents is that you can ask them to use basically any CLI tool that's installed in your terminal."
+    },
+    {
+      "start": 165.75,
+      "end": 171.63,
+      "text": "So maybe the GitHub CLI or AWS, Kubernetes, Docker, all of these things agents"
+    },
+    {
+      "start": 171.63,
+      "end": 175.68,
+      "text": "are pretty good at using, and you can just ask for them to use them directly."
+    },
+    {
+      "start": 175.68,
+      "end": 178.68,
+      "text": "I find this very helpful, especially when I'm debugging things."
+    },
+    {
+      "start": 178.68,
+      "end": 182.06,
+      "text": "Instead of having to go out to GitHub, I can just say, hey, go check why the CI"
+    },
+    {
+      "start": 182.06,
+      "end": 186.27,
+      "text": "failed on this PR and it uses the GitHub CLI and pulls back the information."
+    },
+    {
+      "start": 186.27,
+      "end": 188.73,
+      "text": "So I find that really, really helpful. Okay."
+    },
+    {
+      "start": 188.73,
+      "end": 193.99,
+      "text": "You've customized your agents with rules and skills or maybe plugins that you installed."
+    },
+    {
+      "start": 193.99,
+      "end": 198.24,
+      "text": "And in this final chapter, we'll tie everything together that we've learned throughout the course."
+    }
+  ]
+}

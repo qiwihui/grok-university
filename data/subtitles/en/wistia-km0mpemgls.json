@@ -1,0 +1,1314 @@
+{
+  "id": "wistia-km0mpemgls",
+  "provider": "wistia",
+  "videoId": "km0mpemgls",
+  "durationSeconds": 1620.0,
+  "model": "/Users/qiwihui/.cache/mlx-whisper-small-en-q4",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 6.28,
+      "text": "Some really good content to share with you today, how you can get the most out of your AI agents."
+    },
+    {
+      "start": 6.28,
+      "end": 13.74,
+      "text": "So we're gonna kick it off. And then, one of the things that you're gonna find with AI agents is they're non-deterministic."
+    },
+    {
+      "start": 13.74,
+      "end": 20.4,
+      "text": "So, you put the same prompt in, you get slightly different results out, maybe not exactly what you're hoping for."
+    },
+    {
+      "start": 20.4,
+      "end": 28.4,
+      "text": "And then you go through this iterative process of refining it so that it kind of matches what you're expecting from the onset."
+    },
+    {
+      "start": 28.4,
+      "end": 34.52,
+      "text": "So being able to make these customizations to your rules, your skills, your hooks and your MCP servers,"
+    },
+    {
+      "start": 34.52,
+      "end": 39.84,
+      "text": "it can really just guarantee you that you're going to get kind of exactly what you expect."
+    },
+    {
+      "start": 39.84,
+      "end": 43.7,
+      "text": "And you can apply that kind of systematically across your organization."
+    },
+    {
+      "start": 43.7,
+      "end": 48.28,
+      "text": "And this is really going to help to make sure that, everybody's code is up to the same standard"
+    },
+    {
+      "start": 48.28,
+      "end": 52.48,
+      "text": "and that you can actually one-shot a lot quicker to the end product."
+    },
+    {
+      "start": 54.32,
+      "end": 62.74,
+      "text": "So yeah, on the agenda today, we're going to cover rules. So you can think of those as like the things that you want your agent to abide by."
+    },
+    {
+      "start": 62.74,
+      "end": 68.58,
+      "text": "Skills are things that the agent can pull in and use to complete tasks."
+    },
+    {
+      "start": 68.58,
+      "end": 76.54,
+      "text": "Hooks are gonna be useful if you want to apply, you know, lifecycle hooks to file edits, to MCP servers."
+    },
+    {
+      "start": 76.54,
+      "end": 81.82,
+      "text": "So anything that you want to attach to as it's happening, you can do that as well."
+    },
+    {
+      "start": 81.82,
+      "end": 89.56,
+      "text": "And then MCP servers, we'll go into that a bit as well. and how those can really level up your agent and enable your agent to have access"
+    },
+    {
+      "start": 89.56,
+      "end": 93.94,
+      "text": "to the sorts of things that a typical employee will have access to."
+    },
+    {
+      "start": 93.94,
+      "end": 99.82,
+      "text": "Then we're gonna do a live build, have a little to-do app that I'm gonna walk through and show you the rules, the hooks,"
+    },
+    {
+      "start": 99.82,
+      "end": 104.82,
+      "text": "the skills that have added to that and show you how it can actually produce the end product."
+    },
+    {
+      "start": 104.82,
+      "end": 107.82,
+      "text": "And then we'll have a Q&A for the last 20 minutes or so."
+    },
+    {
+      "start": 109.76,
+      "end": 116.14,
+      "text": "Awesome, so this is the to-do app we're gonna build. And I ran through this previously to screenshot."
+    },
+    {
+      "start": 116.14,
+      "end": 122.7,
+      "text": "Hopefully we'll get something similar the next time based on all the different rules and skills that we've added."
+    },
+    {
+      "start": 122.7,
+      "end": 126.22,
+      "text": "And it's gonna be based on a Sveltekit."
+    },
+    {
+      "start": 126.22,
+      "end": 134.18,
+      "text": "So, as my preference as a user, I wanna use Sveltekit as my default UI framework and backend framework."
+    },
+    {
+      "start": 134.18,
+      "end": 139.3,
+      "text": "You might have a different preference, but this allows every prompt that I send, every app that I build,"
+    },
+    {
+      "start": 139.3,
+      "end": 141.9,
+      "text": "but I don't have to repeat myself when I do that."
+    },
+    {
+      "start": 144.06,
+      "end": 152.66,
+      "text": "Awesome, so the first thing I wanted to talk about is actually the different levels of where these skills and rules can actually apply."
+    },
+    {
+      "start": 152.66,
+      "end": 156.5,
+      "text": "So you've got team level, these are typically set by your admin."
+    },
+    {
+      "start": 156.5,
+      "end": 163.3,
+      "text": "These might cover things like security, best practices, and do not do certain things, right?"
+    },
+    {
+      "start": 163.3,
+      "end": 168.9,
+      "text": "So you might have a rule that says, hey, never kube CTL into a production pod, right?"
+    },
+    {
+      "start": 168.9,
+      "end": 172.5,
+      "text": "And the type of thing that you just want to make sure that everybody abides by."
+    },
+    {
+      "start": 173.22,
+      "end": 178.02,
+      "text": "Then you have project level. So you can think of these rules living inside your repository."
+    },
+    {
+      "start": 178.38,
+      "end": 185.74,
+      "text": "And these are going to be in the doc cursor folder, and you're able to use this to enforce a repository level rules."
+    },
+    {
+      "start": 186.22,
+      "end": 189.9,
+      "text": "And then user rules, these are your own kind of user preference rules."
+    },
+    {
+      "start": 189.9,
+      "end": 194.42,
+      "text": "So if you have specific things that are, you know, unique to you, how you like to"
+    },
+    {
+      "start": 194.42,
+      "end": 201.62,
+      "text": "work with it, maybe the tone of the actual agent, and keep things terse, to the point,"
+    },
+    {
+      "start": 201.62,
+      "end": 206.74,
+      "text": "and how you want the code to be written. You can even enforce things like how many lines"
+    },
+    {
+      "start": 206.74,
+      "end": 212.66,
+      "text": "per file you might want to have, or different stylistic choices."
+    },
+    {
+      "start": 212.66,
+      "end": 219.66,
+      "text": "Awesome. So yeah, jumping into rules. This is going to be something that the agent always"
+    },
+    {
+      "start": 219.66,
+      "end": 223.86,
+      "text": "has in context whenever it starts a new prompt."
+    },
+    {
+      "start": 223.86,
+      "end": 228.26,
+      "text": "So it's going to have all your conventions on every prompt in context."
+    },
+    {
+      "start": 228.26,
+      "end": 235.02,
+      "text": "You want to keep these rules as concise and short as possible since there is an overhead of adding them there."
+    },
+    {
+      "start": 235.02,
+      "end": 243.14,
+      "text": "So these typically want to be the kind of mandatory things that you want to make sure is followed on all prompts."
+    },
+    {
+      "start": 243.14,
+      "end": 250.84,
+      "text": "A good rule that I have is don't delete my code base. don't run any orm-rfs on the code base."
+    },
+    {
+      "start": 250.84,
+      "end": 258.08,
+      "text": "Talk to me before you actually go off and do those. Agents have gotten pretty good at not deleting your code base nowadays."
+    },
+    {
+      "start": 259.7,
+      "end": 265.88,
+      "text": "Yeah, so start with the basics, right? Try to make sure that the model"
+    },
+    {
+      "start": 265.88,
+      "end": 272.72,
+      "text": "is actually using those rules correctly, right? So if you add a rule and it's still not following it, that means you need to go back"
+    },
+    {
+      "start": 272.72,
+      "end": 277.6,
+      "text": "and actually iterate on the rule. And the agent is very good at writing its own rules."
+    },
+    {
+      "start": 277.6,
+      "end": 285.16,
+      "text": "So if you ever want to tell your agent, hey, write me a rule so that this doesn't happen again, make it short and concise."
+    },
+    {
+      "start": 285.16,
+      "end": 289.88,
+      "text": "And that can often have a better result than if you try to hand roll it yourself."
+    },
+    {
+      "start": 292.64,
+      "end": 297.28,
+      "text": "So in the skills, I have a few skills in the repository."
+    },
+    {
+      "start": 297.28,
+      "end": 304.54,
+      "text": "And I think Baptiste shared that in the chat as well. And so there's an open source repo with all the rules, skills, and hooks in there."
+    },
+    {
+      "start": 304.54,
+      "end": 313.54,
+      "text": "And in there you'll see some front-end rules, right? So these rules are gonna be, or sorry, skills are gonna be pulled in on demand"
+    },
+    {
+      "start": 313.54,
+      "end": 319.32,
+      "text": "as the agent thinks that it should use them, right? So if you're asking it to do something on the front-end,"
+    },
+    {
+      "start": 319.32,
+      "end": 325.62,
+      "text": "it'll pull in the front-end rules. If you're asking it something on the back-end about the API, I might pull in those API rules as well."
+    },
+    {
+      "start": 325.62,
+      "end": 331.06,
+      "text": "And so you can think of these as building blocks to get you from kind of zero"
+    },
+    {
+      "start": 331.06,
+      "end": 334.86,
+      "text": "to exactly where you want to be as fast as possible."
+    },
+    {
+      "start": 334.86,
+      "end": 342.02,
+      "text": "And these are portable across all the different CRISTR IDE, Rockville CLI, Cloud Code and codec."
+    },
+    {
+      "start": 342.02,
+      "end": 347.08,
+      "text": "So you can pull those in from different coding agents as well."
+    },
+    {
+      "start": 347.08,
+      "end": 351.14,
+      "text": "And then you can create a new skill using the Create Skill."
+    },
+    {
+      "start": 354.78,
+      "end": 359.54,
+      "text": "Awesome. So what is the difference between rules and skills?"
+    },
+    {
+      "start": 359.54,
+      "end": 363.98,
+      "text": "You can think of skills as being pulled in on demand, only when relevant, right?"
+    },
+    {
+      "start": 363.98,
+      "end": 372.74,
+      "text": "So they're not polluting your context at all times. You can have a large number of skills and they won't all be in context at any given time."
+    },
+    {
+      "start": 372.74,
+      "end": 379.22,
+      "text": "But you do wanna avoid kind of adding too many skills, right? So if you have a skill that maybe is very rarely used"
+    },
+    {
+      "start": 379.22,
+      "end": 385.04,
+      "text": "and you add that to your repository, you may inadvertently pull in that skill when it's not needed."
+    },
+    {
+      "start": 385.04,
+      "end": 391.28,
+      "text": "So, you know, don't be too liberal with your skills And then keep your, you're real short and lean, right?"
+    },
+    {
+      "start": 391.28,
+      "end": 397.04,
+      "text": "Keep your skills nice and verbose. It's great skills, typically explain to the AI agent,"
+    },
+    {
+      "start": 397.04,
+      "end": 403.26,
+      "text": "everything that it needs to know to complete the task, right? And so you want to make sure that it has, you know,"
+    },
+    {
+      "start": 403.26,
+      "end": 410.58,
+      "text": "working examples of the things that you want it to do. So if it's a coding skill and you want to add, say, the Grok API to your application,"
+    },
+    {
+      "start": 410.58,
+      "end": 414.7,
+      "text": "you might want to give it a link to the, the Grok API documentation."
+    },
+    {
+      "start": 414.7,
+      "end": 422.5,
+      "text": "And those are all markdown files. so you can easily add them to your skill without having to reproduce a lot of the code inside your skill."
+    },
+    {
+      "start": 422.5,
+      "end": 428.34,
+      "text": "And rules are always on. And skills the agent decides."
+    },
+    {
+      "start": 428.34,
+      "end": 436.86,
+      "text": "Awesome. So hooks are an interesting area that I think not a lot of developers have adopted yet."
+    },
+    {
+      "start": 436.86,
+      "end": 440.9,
+      "text": "But they're very powerful. So these allow you to run things on lifecycle hooks."
+    },
+    {
+      "start": 440.9,
+      "end": 448.3,
+      "text": "So every time a file is edited, you might want to run a prettier on that file so that you're not running loads of prettiers"
+    },
+    {
+      "start": 448.3,
+      "end": 455.66,
+      "text": "at the end of your PR and your CI breaks. So you can hook those into all the different lifecycle events."
+    },
+    {
+      "start": 455.66,
+      "end": 460.78,
+      "text": "And these are documented on the cursor website. And you can also enforce security standards."
+    },
+    {
+      "start": 460.78,
+      "end": 469.58,
+      "text": "So these might be things like blocking secrets, forcing formatting, running NPM audit on all of your packages."
+    },
+    {
+      "start": 469.58,
+      "end": 475.7,
+      "text": "These are going to protect you and shift left the burden of these review cycles."
+    },
+    {
+      "start": 475.7,
+      "end": 481.46,
+      "text": "So that when you do open your pull request, you're not getting flagged by a bug box saying, hey, you have an issue here."
+    },
+    {
+      "start": 481.46,
+      "end": 487.94,
+      "text": "You need to pass a CI there. So this will just get you from zero to the finishing line in a much quicker way."
+    },
+    {
+      "start": 490.66,
+      "end": 495.46,
+      "text": "Yeah, and then the last thing here is MCP servers. These are really going to level up your agent."
+    },
+    {
+      "start": 495.46,
+      "end": 503.34,
+      "text": "And having access to Gitl allows you to review your PR comments directly in the cursor ID"
+    },
+    {
+      "start": 503.34,
+      "end": 511.82,
+      "text": "or in our agent interface. So being able to action PR comments, maybe from a bug bot review,"
+    },
+    {
+      "start": 511.82,
+      "end": 519.94,
+      "text": "and being able to automatically apply those fixes, and it really shortens the lifecycle of the development time."
+    },
+    {
+      "start": 519.94,
+      "end": 525.74,
+      "text": "You can also connect it to your ticketing systems. One of the biggest benefits I've actually found"
+    },
+    {
+      "start": 525.74,
+      "end": 532.5,
+      "text": "from MCP servers is connecting them to observability, things like Grafana and Sentry,"
+    },
+    {
+      "start": 532.5,
+      "end": 538.94,
+      "text": "and being able to diagnose issues when they come in. So if you get a request ID from a customer,"
+    },
+    {
+      "start": 538.94,
+      "end": 544.68,
+      "text": "understand, hey, you know, I noticed an issue here, if your agent has access to all of those logs"
+    },
+    {
+      "start": 544.68,
+      "end": 550.02,
+      "text": "and all of the things that it needs to debug the issue, and it's actually gonna be very fast and very effective"
+    },
+    {
+      "start": 550.02,
+      "end": 556.62,
+      "text": "of actually root causing that issue. And because it has access to the code base, you can actually find where the bug is."
+    },
+    {
+      "start": 556.62,
+      "end": 564.32,
+      "text": "So, you know, giving your agent access to everything that you as a developer needs to do your job is really gonna level up the agent."
+    },
+    {
+      "start": 564.32,
+      "end": 568.9,
+      "text": "And it becomes almost like a, you know, a secondary part of you, right?"
+    },
+    {
+      "start": 568.9,
+      "end": 574.78,
+      "text": "So it's your go-to way to get things done. And there's lots of other MCP servers out there."
+    },
+    {
+      "start": 574.78,
+      "end": 578.98,
+      "text": "You know, there's probably seven, 8,000 MCP servers that you could add."
+    },
+    {
+      "start": 578.98,
+      "end": 587.2,
+      "text": "But I really recommend thinking about, you know, what do you use today that helps you do your job and give that access to the agent."
+    },
+    {
+      "start": 589.52,
+      "end": 593.52,
+      "text": "You can see some of the MCP servers here that are available."
+    },
+    {
+      "start": 594.4,
+      "end": 598.38,
+      "text": "Some of them are very easy to connect, right?"
+    },
+    {
+      "start": 598.38,
+      "end": 604.82,
+      "text": "So if you wanna connect Slack, for instance, you can just do OAuth and you're able to automatically hook that in."
+    },
+    {
+      "start": 604.82,
+      "end": 608.54,
+      "text": "So you might wanna ask a Slack URL to an agent and say,"
+    },
+    {
+      "start": 608.54,
+      "end": 614.54,
+      "text": "hey, can you fix this bug that was reported in Slack? If you have a cursor bot in Slack or Teams,"
+    },
+    {
+      "start": 614.54,
+      "end": 621.9,
+      "text": "and you can act the cursor bot and ask it to do the fix. So as you start to shift left all of the"
+    },
+    {
+      "start": 622.54,
+      "end": 628.3,
+      "text": "connectivity and intelligence, it really just frees you up to focus on the main topics."
+    },
+    {
+      "start": 631.74,
+      "end": 637.02,
+      "text": "All right. So yeah, four main things to keep in mind and kind of big takeaways is rules are going"
+    },
+    {
+      "start": 637.02,
+      "end": 644.14,
+      "text": "going to be things that the agent always knows. Skills are going to help it do things that maybe it hasn't done before."
+    },
+    {
+      "start": 644.14,
+      "end": 649.18,
+      "text": "MCP is going to give it access to all the data that it needs. And the hooks are going to be things that are always"
+    },
+    {
+      "start": 649.18,
+      "end": 651.1,
+      "text": "run and protect you and your agent."
+    },
+    {
+      "start": 653.5,
+      "end": 657.98,
+      "text": "Awesome. So I'm going to jump into a demo. Before I do that, Alec, any questions?"
+    },
+    {
+      "start": 660.86,
+      "end": 665.46,
+      "text": "No, no primary themes just yet. I think you're going to keep going. Awesome."
+    },
+    {
+      "start": 665.46,
+      "end": 669.22,
+      "text": "Yeah, so this is the repository that we have here."
+    },
+    {
+      "start": 669.22,
+      "end": 673.94,
+      "text": "This has all the rules, hooks, and skills preloaded."
+    },
+    {
+      "start": 673.94,
+      "end": 679.14,
+      "text": "I've also connected some of my MCP servers through the cursor admin."
+    },
+    {
+      "start": 679.14,
+      "end": 684.06,
+      "text": "So I have this connected to GitHub as well. So there's team level shared settings,"
+    },
+    {
+      "start": 684.06,
+      "end": 688.38,
+      "text": "and then there's project level settings in the repo as well."
+    },
+    {
+      "start": 688.38,
+      "end": 694.18,
+      "text": "You can see here a few of the different things that are hooked up. So I've got a couple of rules around Svelkit."
+    },
+    {
+      "start": 694.18,
+      "end": 701.94,
+      "text": "I want to make sure that I'm using the latest version. Sometimes AI models, they have things in their pre-training data"
+    },
+    {
+      "start": 701.94,
+      "end": 705.98,
+      "text": "that are slightly out of date, and it might default to a slightly older version."
+    },
+    {
+      "start": 705.98,
+      "end": 709.54,
+      "text": "So it's always good to pull the latest version."
+    },
+    {
+      "start": 709.54,
+      "end": 713.74,
+      "text": "And then how I want my testing to be done, I've got some UI security."
+    },
+    {
+      "start": 713.74,
+      "end": 718.66,
+      "text": "This is going to protect my front end from any cross-site scripting, things like that."
+    },
+    {
+      "start": 718.66,
+      "end": 725.54,
+      "text": "And then I've got my UI design. So I have a preference for compact minimalistic UI."
+    },
+    {
+      "start": 725.54,
+      "end": 733.3,
+      "text": "So rather than having a UI that's kind of very verbose and lots of kind of vibe coded-esque feeling to it,"
+    },
+    {
+      "start": 733.3,
+      "end": 739.38,
+      "text": "I want it to be super purposeful. I also want to avoid using emojis, for instance,"
+    },
+    {
+      "start": 739.38,
+      "end": 744.42,
+      "text": "and default to using font icons, which is pretty commenting that you see."
+    },
+    {
+      "start": 744.42,
+      "end": 748.86,
+      "text": "Then we have API security as well. And then the manual pure checklists."
+    },
+    {
+      "start": 748.86,
+      "end": 756.68,
+      "text": "You can use that just by adding the manual peer checklist and the bot will actually go off and review everything that you've done."
+    },
+    {
+      "start": 756.68,
+      "end": 760.68,
+      "text": "I always like to be the first one to review a PR before I submit it."
+    },
+    {
+      "start": 761.8,
+      "end": 769.76,
+      "text": "And then on the skills side, we have a add cursor skill. So this is gonna add a new skill to, or sorry, add cursor rule skill."
+    },
+    {
+      "start": 769.76,
+      "end": 773.72,
+      "text": "So it's gonna add a new rule to my repository."
+    },
+    {
+      "start": 773.72,
+      "end": 777.4,
+      "text": "We've got some front-end skills. And you can see those over here."
+    },
+    {
+      "start": 777.4,
+      "end": 781.16,
+      "text": "quite a few of them so I didn't list them all out. And this is just going to help me with like,"
+    },
+    {
+      "start": 781.16,
+      "end": 786.76,
+      "text": "you know, component guidelines, layout, testing, state management. And one of the really cool"
+    },
+    {
+      "start": 786.76,
+      "end": 795.0,
+      "text": "things actually about testing is there's a built-in browser within the cursor ID that allows you to"
+    },
+    {
+      "start": 795.64,
+      "end": 801.16,
+      "text": "actually test your application completely hands-free. And this is a game changer really when"
+    },
+    {
+      "start": 801.16,
+      "end": 805.8,
+      "text": "you're developing because a lot of the time the human in the loop is the one that goes off on tests."
+    },
+    {
+      "start": 805.8,
+      "end": 811.16,
+      "text": "And with this, this allows you to actually do that end-to-end validation right in the ID."
+    },
+    {
+      "start": 812.28,
+      "end": 818.76,
+      "text": "And then we've got some hooks. And these are kind of toy hooks that I added. So, you know,"
+    },
+    {
+      "start": 819.8,
+      "end": 825.24,
+      "text": "log MCP. And you probably typically don't want to log all your MCP calls, but I just added this here"
+    },
+    {
+      "start": 825.24,
+      "end": 830.92,
+      "text": "to show you that you can hook into those sorts of things. And you can block secrets. So each of"
+    },
+    {
+      "start": 830.92,
+      "end": 837.48,
+      "text": "these is going to be hooked up inside the hook.json and that's going to run an sh file. So each of"
+    },
+    {
+      "start": 837.48,
+      "end": 843.72,
+      "text": "these sh files in the hooks is going to call a Python file and those Python files will actually"
+    },
+    {
+      "start": 843.72,
+      "end": 849.08,
+      "text": "implement the logic. So pretty powerful. You can imagine all sorts of cool things you could do with"
+    },
+    {
+      "start": 849.08,
+      "end": 858.76,
+      "text": "hooks. And then, yeah, so jumping into the code base. Yeah, if you wanted to follow along the"
+    },
+    {
+      "start": 858.76,
+      "end": 863.16,
+      "text": "the log, you could do that. What we're actually going to do today is we're going to give it a"
+    },
+    {
+      "start": 863.16,
+      "end": 870.12,
+      "text": "prompt. I have a quick prompt here. It's going to build a to-do app in the app folder. I have"
+    },
+    {
+      "start": 870.12,
+      "end": 878.76,
+      "text": "an empty app folder here. I'm going to give that to the agent. This is going to, sorry, I meant to"
+    },
+    {
+      "start": 878.76,
+      "end": 886.2,
+      "text": "plan first. Let me redo that as planned. There we go. The plan mode is super useful. This is going"
+    },
+    {
+      "start": 886.2,
+      "end": 893.4,
+      "text": "to help you in all of the context and answer any clarification questions. I also have some of my"
+    },
+    {
+      "start": 893.4,
+      "end": 904.68,
+      "text": "own personal personal rules. So, within the rules. So, within here, I have some rules that I've"
+    },
+    {
+      "start": 904.68,
+      "end": 910.2,
+      "text": "actually set. And I've been using these rules just as a personal preference for quite a long time."
+    },
+    {
+      "start": 910.2,
+      "end": 916.44,
+      "text": "And the idea is that I always want to track an implementation plan and a questions MD."
+    },
+    {
+      "start": 916.44,
+      "end": 921.0,
+      "text": "And that's based on the spec. So as I go through this plan mode, it's going to create those"
+    },
+    {
+      "start": 921.0,
+      "end": 927.16,
+      "text": "artifacts as a user preference rather than a repo level preference. And then have a few"
+    },
+    {
+      "start": 927.16,
+      "end": 932.44,
+      "text": "extra things, right? I want to see the progress as the agent completes some marked off. And then I"
+    },
+    {
+      "start": 932.44,
+      "end": 938.76,
+      "text": "also want, if it ever runs into an issue, I want it to track what it's already tried. And I've"
+    },
+    {
+      "start": 938.76,
+      "end": 943.8,
+      "text": "built this up over years because I found that when an agent gets stuck in a loop,"
+    },
+    {
+      "start": 943.8,
+      "end": 948.2,
+      "text": "it's always good for it to keep track of what it's tried before. Otherwise, I might flip between"
+    },
+    {
+      "start": 948.2,
+      "end": 954.6,
+      "text": "fixing a bug, introducing a bug, fixing it, introducing it. And then a few other little"
+    },
+    {
+      "start": 954.6,
+      "end": 962.76,
+      "text": "bits there. And then this one's probably my favorite is never delete my code. It's a small"
+    },
+    {
+      "start": 962.76,
+      "end": 967.0,
+      "text": "little line, but it definitely saves you from ever deleting your code base."
+    },
+    {
+      "start": 967.0,
+      "end": 971.04,
+      "text": "All right, so let's kick this off."
+    },
+    {
+      "start": 971.04,
+      "end": 978.04,
+      "text": "So this is going to start running through it. And it should probably take about five minutes for this to complete everything."
+    },
+    {
+      "start": 978.04,
+      "end": 982.98,
+      "text": "And you'll be able to follow along. And we also have the agent dashboard."
+    },
+    {
+      "start": 982.98,
+      "end": 989.4,
+      "text": "So you can actually follow along through here as well. So you've got kind of two ways to access that."
+    },
+    {
+      "start": 989.4,
+      "end": 994.06,
+      "text": "If your preferences, you know, high level multi-agent system, definitely recommend this."
+    },
+    {
+      "start": 994.06,
+      "end": 1001.08,
+      "text": "If you're kind of more deep into the code and you want to review things as it's going, this might be more to your liking."
+    },
+    {
+      "start": 1001.08,
+      "end": 1004.76,
+      "text": "Okay, so it's looking here at all the different options."
+    },
+    {
+      "start": 1004.76,
+      "end": 1011.64,
+      "text": "I'm going to do an in-memory store. And let's make a richer standard one and click continue."
+    },
+    {
+      "start": 1011.64,
+      "end": 1019.6,
+      "text": "And that was it. Those are the only two things I had to tell the agent to give it some direction as to what to build."
+    },
+    {
+      "start": 1019.6,
+      "end": 1027.6,
+      "text": "Yeah. And while that's running, I'm going to open up my terminal so that I can run the server"
+    },
+    {
+      "start": 1027.6,
+      "end": 1035.82,
+      "text": "as well. So one of the rules that I have to be set on this is I want to control server starting"
+    },
+    {
+      "start": 1035.82,
+      "end": 1039.72,
+      "text": "and restarting. And the reason for that is just port conflicts."
+    },
+    {
+      "start": 1039.72,
+      "end": 1046.48,
+      "text": "And I like to be able to manage like a single instance so that I'm never running into that port conflict issue."
+    },
+    {
+      "start": 1046.48,
+      "end": 1049.92,
+      "text": "Okay. So it's created a plan. Let's view the plan."
+    },
+    {
+      "start": 1049.92,
+      "end": 1057.08,
+      "text": "So it's going to build a to-do app, and it's going to put in the planning docs."
+    },
+    {
+      "start": 1057.08,
+      "end": 1061.32,
+      "text": "So these are the things that are my personal user preference."
+    },
+    {
+      "start": 1061.32,
+      "end": 1069.04,
+      "text": "It's got a little bit of an architecture diagram. It's got a data model, some REST APIs, some UI things."
+    },
+    {
+      "start": 1069.04,
+      "end": 1074.12,
+      "text": "And you can see here, it wants to keep files under 300 lines."
+    },
+    {
+      "start": 1074.12,
+      "end": 1078.88,
+      "text": "And that, again, is a user preference on my part, where I just want to keep files small."
+    },
+    {
+      "start": 1078.88,
+      "end": 1084.48,
+      "text": "So whenever a file gets too large, it kind of triggers the agent to think about refactoring it."
+    },
+    {
+      "start": 1084.48,
+      "end": 1089.14,
+      "text": "And then it's gonna do a verification step. And you can see here, we've got five to dos."
+    },
+    {
+      "start": 1089.14,
+      "end": 1091.76,
+      "text": "So we're just gonna go ahead and say build on that."
+    },
+    {
+      "start": 1096.48,
+      "end": 1101.98,
+      "text": "So Alec, while that's working, any questions in the chat? Yeah, David, maybe just a good rule of thumb"
+    },
+    {
+      "start": 1101.98,
+      "end": 1106.3,
+      "text": "to make sure skills in the agents are transferable across different coding agents."
+    },
+    {
+      "start": 1106.3,
+      "end": 1109.36,
+      "text": "Like, you know, if I have a couple of skills and hooks that I have set up in Cloud Code,"
+    },
+    {
+      "start": 1109.36,
+      "end": 1117.74,
+      "text": "how can I easily make sure that those work within Cursor? Yeah, so if you pull those across into the .cursor folder,"
+    },
+    {
+      "start": 1117.74,
+      "end": 1125.8,
+      "text": "and those are gonna work out of the box, I believe it should automatically pick them up as well from other folder structures as well."
+    },
+    {
+      "start": 1128.28,
+      "end": 1129.12,
+      "text": "Awesome."
+    },
+    {
+      "start": 1133.26,
+      "end": 1139.6,
+      "text": "Yeah, and I'll just open the logs here while this is running. So we have a hook log, And you can see here before cell execution"
+    },
+    {
+      "start": 1139.6,
+      "end": 1146.44,
+      "text": "is blocking secrets. We've got for tool use, right? So it's doing all of the things that we asked it to do."
+    },
+    {
+      "start": 1146.44,
+      "end": 1150.68,
+      "text": "And you can see it coming in here before it's reading a file and so on."
+    },
+    {
+      "start": 1150.68,
+      "end": 1158.86,
+      "text": "And this is probably true for both for most people, but I just wanted to show you how these lifecycle book events trigger."
+    },
+    {
+      "start": 1158.86,
+      "end": 1163.64,
+      "text": "I don't think it's used MCP yet. Oh, it looks like it did actually."
+    },
+    {
+      "start": 1163.64,
+      "end": 1166.88,
+      "text": "This is from a past usage. So let me go down."
+    },
+    {
+      "start": 1169.6,
+      "end": 1174.16,
+      "text": "Yeah, I think these are all the ones I probably should have cleared that one out."
+    },
+    {
+      "start": 1174.16,
+      "end": 1180.56,
+      "text": "I'll just save it. And if it uses it, it'll show up there. And yeah, so it's working its way through."
+    },
+    {
+      "start": 1180.56,
+      "end": 1184.32,
+      "text": "It's actually built quite a good bit of code already."
+    },
+    {
+      "start": 1184.32,
+      "end": 1192.88,
+      "text": "And we can follow along in the implementation plan. So if I switch to the preview mode, you can see here it's marked off the first milestone"
+    },
+    {
+      "start": 1192.88,
+      "end": 1201.0,
+      "text": "that is completed. And I really just like this as a personal preference so that I know where the agent is at any given time."
+    },
+    {
+      "start": 1201.0,
+      "end": 1208.0,
+      "text": "It also had some questions. And typically, these are going to be more verbose the bigger the project."
+    },
+    {
+      "start": 1208.0,
+      "end": 1220.0,
+      "text": "So, you know, if you're giving it a very brief spec, so the spec might be like, you know, I don't know, build a black hole universe simulation and three JS."
+    },
+    {
+      "start": 1220.0,
+      "end": 1224.0,
+      "text": "It's going to come back with a lot of questions. And then you can answer those questions kind"
+    },
+    {
+      "start": 1224.0,
+      "end": 1231.68,
+      "text": "of async as you see fit. And then the actual spec itself is what we agreed to in the plan."
+    },
+    {
+      "start": 1236.16,
+      "end": 1242.0,
+      "text": "Yeah, so you can see it's writing a lot of to-do filters, do items, some nice short files, nothing,"
+    },
+    {
+      "start": 1242.56,
+      "end": 1249.6,
+      "text": "not a single massive big file for everything. And this is going to help with maintainability"
+    },
+    {
+      "start": 1249.6,
+      "end": 1256.16,
+      "text": "later as well. With this approach, I've been able to kick off maybe six-hour"
+    },
+    {
+      "start": 1256.16,
+      "end": 1261.28,
+      "text": "bills where the agent has everything it needs to actually continue from start to finish."
+    },
+    {
+      "start": 1261.28,
+      "end": 1265.6,
+      "text": "And this is obviously a much smaller project, so it should only last about five minutes."
+    },
+    {
+      "start": 1265.6,
+      "end": 1273.44,
+      "text": "And you can get an idea of the types of upfront planning is going to return a lot"
+    },
+    {
+      "start": 1274.4,
+      "end": 1278.48,
+      "text": "once you kick it off, because it's not going to stop and ask you for questions along the way."
+    },
+    {
+      "start": 1279.6,
+      "end": 1288.8,
+      "text": "Another thing that you can do as well is you can run these in Cloud agents."
+    },
+    {
+      "start": 1288.8,
+      "end": 1296.64,
+      "text": "So if you wanted, you could actually spawn this in a Cloud agent, close your laptop, or even just work on something else."
+    },
+    {
+      "start": 1296.64,
+      "end": 1301.68,
+      "text": "Being able to use Cloud agents really removes you having to keep your laptop open."
+    },
+    {
+      "start": 1301.68,
+      "end": 1305.92,
+      "text": "We've all seen the scenarios where people are just walking around with their laptop"
+    },
+    {
+      "start": 1305.92,
+      "end": 1311.6,
+      "text": "like half cracked all day. So that's really great to be able to use. Okay."
+    },
+    {
+      "start": 1311.6,
+      "end": 1315.14,
+      "text": "It looks like we've made some good progress and we're down to the browser"
+    },
+    {
+      "start": 1315.14,
+      "end": 1319.66,
+      "text": "test. Okay. So it's followed my rule and says, I'm gonna, I'm going to start a"
+    },
+    {
+      "start": 1319.66,
+      "end": 1330.42,
+      "text": "forest. Um, okay. It started. Yeah. We should be able to actually see a test in"
+    },
+    {
+      "start": 1330.42,
+      "end": 1333.78,
+      "text": "real time here. Um, once it gets the browser up and running."
+    },
+    {
+      "start": 1333.78,
+      "end": 1337.7,
+      "text": "And Jamie, as it's doing that, do you want to talk a little bit about how you manage"
+    },
+    {
+      "start": 1337.7,
+      "end": 1340.66,
+      "text": "the context window when you're working through something like this?"
+    },
+    {
+      "start": 1340.66,
+      "end": 1348.5,
+      "text": "Yeah, so you can see the context window down here. So the system prompt, really small tool"
+    },
+    {
+      "start": 1348.5,
+      "end": 1354.86,
+      "text": "definitions, rules, and you want to keep these rules actually quite terse, quite short. The"
+    },
+    {
+      "start": 1354.86,
+      "end": 1360.96,
+      "text": "shorter the rule, the better. And you tend to want to err on the side of to do something"
+    },
+    {
+      "start": 1360.96,
+      "end": 1366.48,
+      "text": "rather than do not do something. So if you really want your agent to do something a certain way,"
+    },
+    {
+      "start": 1366.48,
+      "end": 1372.48,
+      "text": "tell it the way to do it, not the way not to do it. And then you can see skills here, about 4K,"
+    },
+    {
+      "start": 1372.48,
+      "end": 1377.2,
+      "text": "and the conversation itself is only about 63K. So we're actually, we're looking pretty good here on"
+    },
+    {
+      "start": 1377.2,
+      "end": 1384.24,
+      "text": "the 256K context window. And you can see in the background here, the to-do app is updating. So"
+    },
+    {
+      "start": 1384.24,
+      "end": 1390.08,
+      "text": "it's going through all the different settings, it's creating to-do items. And it's able to,"
+    },
+    {
+      "start": 1390.08,
+      "end": 1393.2,
+      "text": "you know, basically do the full end-to-end test to make sure everything's working."
+    },
+    {
+      "start": 1396.24,
+      "end": 1406.56,
+      "text": "And let's go across to our previous screen shot, see how it looks. Okay, so pretty similar. Yeah,"
+    },
+    {
+      "start": 1406.56,
+      "end": 1413.12,
+      "text": "it's almost identical. It pretty much followed everything that I asked it to do and was able to"
+    },
+    {
+      "start": 1413.12,
+      "end": 1421.48,
+      "text": "produce, you know, something with a similar style. So if you had brand guidelines that you want to follow and you could add those in as well."
+    },
+    {
+      "start": 1421.48,
+      "end": 1426.02,
+      "text": "And then at any moment, if you want to take control, you can just click that button too."
+    },
+    {
+      "start": 1426.02,
+      "end": 1429.92,
+      "text": "So it looks like everything has passed so far."
+    },
+    {
+      "start": 1429.92,
+      "end": 1437.72,
+      "text": "It's testing mobile now. So that was something I asked it to do. So within the browser IDE, it's able to change the viewport"
+    },
+    {
+      "start": 1437.72,
+      "end": 1440.84,
+      "text": "to see how the app reacts when it's in mobile mode."
+    },
+    {
+      "start": 1440.84,
+      "end": 1450.84,
+      "text": "Yeah, and this is really being a game changer, being able to test your application like"
+    },
+    {
+      "start": 1450.84,
+      "end": 1456.04,
+      "text": "this without having to constantly go back and forth and tell the agent, hey, actually"
+    },
+    {
+      "start": 1456.04,
+      "end": 1463.52,
+      "text": "this button's off, the alignment's wrong. The agent's actually going to be able to see and update the UI as it goes."
+    },
+    {
+      "start": 1469.48,
+      "end": 1471.48,
+      "text": "Let's see how much code it's written."
+    },
+    {
+      "start": 1475.48,
+      "end": 1483.12,
+      "text": "That's quite a bit. So yeah, pretty impressive amount of progress in a short time."
+    },
+    {
+      "start": 1483.12,
+      "end": 1487.24,
+      "text": "You know, I'm pretty happy with that. And, you know, let's give it a test."
+    },
+    {
+      "start": 1487.24,
+      "end": 1495.08,
+      "text": "Set the date for say yesterday, high priority and flip over to all."
+    },
+    {
+      "start": 1495.08,
+      "end": 1499.12,
+      "text": "Okay, we can see it's overdue and we can mark it off."
+    },
+    {
+      "start": 1499.12,
+      "end": 1503.58,
+      "text": "We'll put it back with our test."
+    },
+    {
+      "start": 1503.58,
+      "end": 1510.92,
+      "text": "And let's put it for tomorrow, low priority. Yeah, so pretty much fully functioning, about five minutes."
+    },
+    {
+      "start": 1510.92,
+      "end": 1517.6,
+      "text": "It looks like we burned 85,000 tokens and plus the additional overhead."
+    },
+    {
+      "start": 1517.6,
+      "end": 1526.48,
+      "text": "So about 100,000 tokens and at the price of rock 4.6, you know, I think that's gonna be like, you know, a dollar or something like that."
+    },
+    {
+      "start": 1527.48,
+      "end": 1532.24,
+      "text": "So yeah, pretty cool to see, you know, it follow everything I did."
+    },
+    {
+      "start": 1532.24,
+      "end": 1540.32,
+      "text": "If I didn't have those rules in there and the skills, we probably would have ended up with a completely different application"
+    },
+    {
+      "start": 1540.32,
+      "end": 1546.2,
+      "text": "that would have looked nothing like this. And then if we ran it again, we would end up with a new completely different application"
+    },
+    {
+      "start": 1546.2,
+      "end": 1550.36,
+      "text": "that didn't look like this. And it may not have even used a SvelteKit, right?"
+    },
+    {
+      "start": 1550.36,
+      "end": 1558.72,
+      "text": "So if you're not telling it what to use, it will go off and make its own decisions on exactly what language and framework to use itself."
+    },
+    {
+      "start": 1558.72,
+      "end": 1566.68,
+      "text": "So super powerful. And I think this is really unlocking kind of, you know, personal productivity."
+    },
+    {
+      "start": 1566.68,
+      "end": 1572.64,
+      "text": "But then as you start to expand that to your cloud agents, knowing your cloud agents go off and they do work,"
+    },
+    {
+      "start": 1572.64,
+      "end": 1578.96,
+      "text": "you might have 10 agents working in parallel on different features, you know that they're already following"
+    },
+    {
+      "start": 1578.96,
+      "end": 1584.58,
+      "text": "your best practices and your standards. And then you can scale that up kind of to the software factory level"
+    },
+    {
+      "start": 1584.58,
+      "end": 1592.56,
+      "text": "where you have thousands of agents, responding to incoming tickets or Slack messages, emails,"
+    },
+    {
+      "start": 1592.8,
+      "end": 1599.96,
+      "text": "whatever it is. And really just freeze up your time to focus on the more complex things that you might be working on."
+    },
+    {
+      "start": 1602.64,
+      "end": 1609.64,
+      "text": "Awesome. So with that in mind, should we jump over to any questions?"
+    },
+    {
+      "start": 1609.64,
+      "end": 1616.64,
+      "text": "Yeah, let's do it. I think coming back to context window, Damian, how do you think about when to hand off to a fresh session,"
+    },
+    {
+      "start": 1616.64,
+      "end": 1619.64,
+      "text": "especially as the context window begins to grow and you notice that."
+    }
+  ]
+}

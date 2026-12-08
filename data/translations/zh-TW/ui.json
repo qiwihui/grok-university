@@ -74,5 +74,10 @@
   "totalVideosLabel": "部影片",
   "audienceLabel": "適合對象",
   "aboutCourseLabel": "課程說明",
-  "quizGatedNote": "測驗需前往 learn.grok.com 完成"
+  "quizGatedNote": "測驗需前往 learn.grok.com 完成",
+  "audioListenTitle": "收聽語音版",
+  "syncedTranscriptHeading": "同步字幕逐字稿",
+  "autoScroll": "跟隨播放捲動",
+  "downloadVtt": "下載 .vtt",
+  "liveCaptionHint": "點擊播放影片即可查看同步字幕"
 }

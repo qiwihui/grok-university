@@ -1,0 +1,212 @@
+{
+  "id": "mux-ylToliwzdm02SrI74zoGntAgKlSuO6fElGjwmQWd2s7c",
+  "provider": "mux",
+  "videoId": "ylToliwzdm02SrI74zoGntAgKlSuO6fElGjwmQWd2s7c",
+  "cues": [
+    {
+      "start": 0.17,
+      "end": 3.63,
+      "text": "Okay, congratulations. You've learned how to work with coding agents."
+    },
+    {
+      "start": 3.63,
+      "end": 7.34,
+      "text": "You now know how you can use agents to understand your codebase"
+    },
+    {
+      "start": 7.34,
+      "end": 13.39,
+      "text": "create features quickly, search and find bugs, review code, and customize agents to your needs."
+    },
+    {
+      "start": 13.39,
+      "end": 16.68,
+      "text": "Now I want to put all the pieces together that we've learned so far."
+    },
+    {
+      "start": 25.15,
+      "end": 31.11,
+      "text": "So let's just imagine for a minute that you've joined a team that runs an ecommerce platform and in your first week,"
+    },
+    {
+      "start": 31.11,
+      "end": 34.91,
+      "text": "you're tasked with adding discount codes to the checkout."
+    },
+    {
+      "start": 34.91,
+      "end": 37.79,
+      "text": "Now this codebase is unfamiliar. You just joined."
+    },
+    {
+      "start": 37.79,
+      "end": 42.54,
+      "text": "So before we write any code, the first thing you need to do is to understand the codebase."
+    },
+    {
+      "start": 42.54,
+      "end": 49.34,
+      "text": "So you might prompt something like I need to add discount codes to our checkout flow before I make any changes."
+    },
+    {
+      "start": 49.34,
+      "end": 53.39,
+      "text": "Can you walk me through how the checkout works now? What services are involved?"
+    },
+    {
+      "start": 53.39,
+      "end": 59.98,
+      "text": "Can you show me the data flow and you might read that output and then ask some follow up questions to fill in the gaps?"
+    },
+    {
+      "start": 59.98,
+      "end": 65.52,
+      "text": "How does the pricing calculation work, and where exactly do we compute that order total."
+    },
+    {
+      "start": 65.52,
+      "end": 71.86,
+      "text": "And if you look at the output you notice that this combines grep and semantic search that we talked about earlier in the course."
+    },
+    {
+      "start": 71.86,
+      "end": 76.24,
+      "text": "To go trace the specific parts of the codebase and help you understand how it works."
+    },
+    {
+      "start": 76.24,
+      "end": 80.16,
+      "text": "Now that you understand the codebase, we can create a plan and start developing the feature."
+    },
+    {
+      "start": 80.16,
+      "end": 84.75,
+      "text": "So we're going to shift tab into that plan. And we can look at what is generated."
+    },
+    {
+      "start": 84.75,
+      "end": 91.42,
+      "text": "Now this is where again we review the plan. We remove steps that are maybe too ambitious for this first iteration."
+    },
+    {
+      "start": 91.42,
+      "end": 95.22,
+      "text": "And we kind of focus on the core thing that we're trying to do, which is applying"
+    },
+    {
+      "start": 95.22,
+      "end": 98.35,
+      "text": "this code to calculate the discount and show it in the summary."
+    },
+    {
+      "start": 98.35,
+      "end": 102.89,
+      "text": "And then when we're ready, we can click build and we can create the first version of that feature."
+    },
+    {
+      "start": 102.89,
+      "end": 107.06,
+      "text": "After the plan is finished, we notice there's one test that keeps failing."
+    },
+    {
+      "start": 107.06,
+      "end": 112.69,
+      "text": "When you give a set of discounts, it gives different results depending on the order that they arrive in."
+    },
+    {
+      "start": 112.69,
+      "end": 115.78,
+      "text": "This is a pretty tricky bug, and it's a good opportunity for us"
+    },
+    {
+      "start": 115.78,
+      "end": 120.2,
+      "text": "to switch into Debug Mode and to have the agent investigate the root cause."
+    },
+    {
+      "start": 120.2,
+      "end": 123.96,
+      "text": "This is going to use all of the debugging principles that we talked about back"
+    },
+    {
+      "start": 123.96,
+      "end": 129.0,
+      "text": "in the Finding and Fixing Bugs chapter, to help us get to the root cause and find a fix."
+    },
+    {
+      "start": 129.0,
+      "end": 133.38,
+      "text": "After pushing my code to GitHub and opening a PR, I can use AI code review tools"
+    },
+    {
+      "start": 133.38,
+      "end": 137.51,
+      "text": "to do another round of reviews to make sure there are no more regressions"
+    },
+    {
+      "start": 137.51,
+      "end": 140.76,
+      "text": "before I merge the code in, And now that this code is merged"
+    },
+    {
+      "start": 140.76,
+      "end": 143.77,
+      "text": "and the feature is complete, we learned something that we want to apply"
+    },
+    {
+      "start": 143.77,
+      "end": 151.07,
+      "text": "back to our shared knowledge our whole team can benefit from. So we go back to our rules file and we can add in a specific note"
+    },
+    {
+      "start": 151.07,
+      "end": 155.49,
+      "text": "for something we learned, and we can commit it to get so that in the future, if anyone else"
+    },
+    {
+      "start": 155.49,
+      "end": 159.37,
+      "text": "is trying to work with discount codes and it can benefit from the shared knowledge."
+    },
+    {
+      "start": 159.37,
+      "end": 163.54,
+      "text": "hopefully this example was helpful to cover everything we talked about in the course so far."
+    },
+    {
+      "start": 163.54,
+      "end": 168.21,
+      "text": "But honestly, my best advice is to take what you've learned today and go apply it."
+    },
+    {
+      "start": 168.21,
+      "end": 174.8,
+      "text": "Go build something for real. The tools and the models are improving so rapidly that all of the specifics"
+    },
+    {
+      "start": 174.8,
+      "end": 179.72,
+      "text": "will change over time, but this core skill that you're learning of how to work with a coding agent"
+    },
+    {
+      "start": 179.72,
+      "end": 183.77,
+      "text": "is quickly becoming one of the most important parts of software engineering."
+    },
+    {
+      "start": 183.77,
+      "end": 186.31,
+      "text": "By pushing the limits of what these coding agents can do,"
+    },
+    {
+      "start": 186.31,
+      "end": 190.48,
+      "text": "you're going to get the most out of the latest tools and models as they improve."
+    },
+    {
+      "start": 190.48,
+      "end": 193.53,
+      "text": "So good luck, stay curious, and keep building."
+    }
+  ]
+}

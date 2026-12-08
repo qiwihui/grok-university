@@ -1,0 +1,337 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.750
+Okay, now that you understand the codebase, it's time to build some new features.
+
+2
+00:00:03.750 --> 00:00:10.760
+And the key to doing this effectively with coding agents is to break the work into steps that the agent can verify on its own.
+
+3
+00:00:10.760 --> 00:00:17.060
+So I recommend starting every new feature with a plan, and then setting up the right guardrails so the agent can verify
+
+4
+00:00:17.060 --> 00:00:21.560
+and fix its own mistakes, and coding agents are actually pretty good at helping
+
+5
+00:00:21.560 --> 00:00:25.610
+you think through all of the decisions that you need to make as part of the plan
+
+6
+00:00:25.610 --> 00:00:28.320
+before you actually go and generate all of the code.
+
+7
+00:00:28.320 --> 00:00:32.660
+So in Curser, we have something called Plan Mode that helps you research your codebase,
+
+8
+00:00:32.660 --> 00:00:37.040
+ask and answer these clarifying questions, and then produce this step by step plan.
+
+9
+00:00:37.040 --> 00:00:41.330
+You can edit and modify it before you generate code. So let's actually take a look at this.
+
+10
+00:00:49.840 --> 00:00:53.590
+So I have Cursor open, and I have a great idea for our documentation.
+
+11
+00:00:53.590 --> 00:00:58.810
+I want to add pages for every model that we support so you can see more details on the model.
+
+12
+00:00:58.810 --> 00:01:03.520
+So looking at the agent input I'm going to shift tab to go into Plan Mode.
+
+13
+00:01:03.520 --> 00:01:11.320
+And I'm going to say let's add dedicated pages for each model that we support.
+
+14
+00:01:11.320 --> 00:01:17.620
+And apps/docs. And I'm intentionally going to leave this prompt a little vague.
+
+15
+00:01:17.620 --> 00:01:21.290
+I want to work with the model to figure out the requirements here
+
+16
+00:01:21.290 --> 00:01:25.130
+and to go back and forth on the plan so we can make this very high quality.
+
+17
+00:01:25.130 --> 00:01:29.800
+So the agent starts and you can see that it actually kicked off some of these subagents.
+
+18
+00:01:29.800 --> 00:01:35.800
+We just talked about the explore subagent to go and understand the docs site structure,
+
+19
+00:01:35.800 --> 00:01:39.810
+how the codebase works today and what code we can reuse,
+
+20
+00:01:39.810 --> 00:01:44.350
+and then what things we'll need to add or modify, inside of our codebase.
+
+21
+00:01:44.350 --> 00:01:48.020
+And when we're looking at the log here, we can see some of the tools that we mentioned
+
+22
+00:01:48.020 --> 00:01:54.240
+like grep is being used to find these exact file matches or reading specific files.
+
+23
+00:01:54.240 --> 00:01:58.780
+And the model is thinking about the best way to accomplish the plan that we have now.
+
+24
+00:01:58.780 --> 00:02:03.210
+It can also run shell commands to go find more complex patterns.
+
+25
+00:02:03.210 --> 00:02:08.420
+And it's going to come back to me with some questions to hopefully clarify what we want.
+
+26
+00:02:08.420 --> 00:02:13.050
+So the first question we get is which models should get dedicated pages.
+
+27
+00:02:13.050 --> 00:02:16.840
+So I want to include let's do only the non hidden models.
+
+28
+00:02:16.840 --> 00:02:22.430
+There's a lot of models we support. So we try to keep just a smaller focused set at the start.
+
+29
+00:02:22.430 --> 00:02:27.150
+Now one nice thing about the interface and Cursor is we can create these
+
+30
+00:02:27.150 --> 00:02:33.150
+very interactive markdown plans where we can go in and edit and change things as needed.
+
+31
+00:02:33.150 --> 00:02:36.950
+And then when we're ready, we can actually click to go build the plan.
+
+32
+00:02:36.950 --> 00:02:42.370
+So let's actually read through this plan and go over it together and make sure that it seems about right.
+
+33
+00:02:42.370 --> 00:02:46.420
+So we have this models page that lists all of our models.
+
+34
+00:02:46.420 --> 00:02:50.420
+And the suggestion of the model here is that we're going to use a dynamic route
+
+35
+00:02:50.420 --> 00:02:53.920
+for all of the different pages that we support, which seems right.
+
+36
+00:02:53.920 --> 00:02:57.630
+It's going to look up the model by ID and our configuration.
+
+37
+00:02:57.630 --> 00:03:03.220
+It's going to create this new component that shows the capabilities of the model that seems okay.
+
+38
+00:03:03.220 --> 00:03:09.940
+It's going to wire this up in the navigation on the side. And here are some of the files it might change.
+
+39
+00:03:09.940 --> 00:03:13.480
+And we also have this nice mermaid diagram that we talked about.
+
+40
+00:03:13.480 --> 00:03:18.410
+And understanding your codebase to help visualize how the data flows inside of our application.
+
+41
+00:03:18.410 --> 00:03:21.160
+And if I want inside of here I can make changes directly.
+
+42
+00:03:21.160 --> 00:03:24.620
+But for the sake of brevity here we're going to actually just click build.
+
+43
+00:03:24.620 --> 00:03:30.590
+And we're going to kick this plan off and start building things. Okay, so it we can click in and look at the diff if we wanted.
+
+44
+00:03:30.590 --> 00:03:35.630
+But instead I want to say, let's start this,
+
+45
+00:03:35.630 --> 00:03:40.470
+local dev server to test the changes.
+
+46
+00:03:40.470 --> 00:03:44.430
+And we can just tell the agent now that we have this code written,
+
+47
+00:03:44.430 --> 00:03:48.100
+it can actually go and understand how to start our software, how to start our application.
+
+48
+00:03:48.100 --> 00:03:52.690
+And because we're working on a web application here for this docs app,
+
+49
+00:03:52.690 --> 00:03:57.070
+it can run the dev server in the background, started on that port, and then open
+
+50
+00:03:57.070 --> 00:04:01.570
+the integrated browser inside of Cursor so we can go and verify our changes.
+
+51
+00:04:01.570 --> 00:04:06.620
+So we see the documentation has been opened and it's running on our localhost.
+
+52
+00:04:06.620 --> 00:04:12.920
+So let me make this just a little bit bigger. And inside of the left sidebar right now we have this model's drop down.
+
+53
+00:04:12.920 --> 00:04:17.050
+And we see that we have some new models. So we can navigate to one of these pages.
+
+54
+00:04:17.050 --> 00:04:21.640
+It's going to compile that new page. And we have an error which is great.
+
+55
+00:04:21.640 --> 00:04:25.680
+This is a good example of how we can provide feedback back to the model.
+
+56
+00:04:25.720 --> 00:04:30.640
+So in this case it looks like we have a function error.
+
+57
+00:04:30.640 --> 00:04:36.070
+So this manifest is not a function. So I'm going to click copy on this error.
+
+58
+00:04:36.070 --> 00:04:40.240
+I'm going to paste it and give it back to the model I'm going to hit enter.
+
+59
+00:04:40.240 --> 00:04:43.740
+This is the really nice thing about using typed languages
+
+60
+00:04:43.740 --> 00:04:48.290
+or linters or other things that can give this feedback back to the models,
+
+61
+00:04:48.290 --> 00:04:51.870
+as you can just quickly throw that error back and it knows how to fix things.
+
+62
+00:04:51.870 --> 00:04:56.420
+So now our application is compiling hot reloads so we can see the new version.
+
+63
+00:04:56.420 --> 00:05:01.050
+And it works. The first version of our plan is created and finished as we're reviewing
+
+64
+00:05:01.050 --> 00:05:06.850
+the output of the model, there might be some things that we want to tweak and iterate. So the design here is okay.
+
+65
+00:05:06.850 --> 00:05:10.810
+I think it could be a little bit better. So I'm actually going to take a screenshot of this.
+
+66
+00:05:10.810 --> 00:05:14.560
+And we're just going to paste it in and say actually
+
+67
+00:05:14.560 --> 00:05:19.490
+let's make the pills for the features
+
+68
+00:05:19.490 --> 00:05:24.740
+nicer looking, with better icons.
+
+69
+00:05:24.740 --> 00:05:26.780
+And we're going to see what it does here.
+
+70
+00:05:26.780 --> 00:05:30.910
+The great thing about providing images or other context that you can provide to the models
+
+71
+00:05:30.910 --> 00:05:35.380
+is it just gives a much more rich signal for the model to understand what you're looking at.
+
+72
+00:05:35.380 --> 00:05:42.090
+And inside of Cursor. We also have some nice features in this integrated browser to be able to pick specific elements on the page.
+
+73
+00:05:42.090 --> 00:05:47.810
+or to actually go and open up the DevTools, just like if you were using an external Chrome browser as well.
+
+74
+00:05:47.810 --> 00:05:53.190
+So the model's making some changes here. We're going to see that it's decided
+
+75
+00:05:53.190 --> 00:05:57.400
+to use some fancy colors for our pills, which I think are okay.
+
+76
+00:05:57.400 --> 00:06:03.030
+I like the icons. The icons are definitely much better, but now I might want to say, I'm going to use voice mode.
+
+77
+00:06:03.030 --> 00:06:08.530
+This time I'm going to hit the voice input. Let's keep the colors more on brand with our design system.
+
+78
+00:06:08.530 --> 00:06:12.870
+And we're going to submit that just because we don't really have a lot of purples
+
+79
+00:06:12.870 --> 00:06:17.380
+or greens and other places in our docs, and it's going to go and make these changes.
+
+80
+00:06:17.380 --> 00:06:21.210
+This workflow of starting with a plan, and then going back and forth with the agent
+
+81
+00:06:21.210 --> 00:06:25.380
+to iterate on the design details is how I build most new things.
+
+82
+00:06:25.380 --> 00:06:31.220
+And honestly, I'm pretty happy with how this has turned out so far. We could probably now get this to a shippable state.
+
+83
+00:06:31.220 --> 00:06:38.650
+So we built a new feature. But software has bugs, and some of those bugs are very tricky to find, and understand.
+
+84
+00:06:38.650 --> 00:06:44.740
+And in the next chapter, we're going to learn some systematic approaches we can take to find and fix bugs with agents.

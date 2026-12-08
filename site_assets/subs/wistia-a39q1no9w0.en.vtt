@@ -1,0 +1,2181 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.040
+All right. Well, I do want to be mindful of everyone's time. We've got a lot of content
+
+2
+00:00:07.040 --> 00:00:12.400
+to get through and everyone will receive the recording afterwards. But to kick us
+
+3
+00:00:12.400 --> 00:00:17.680
+off, my name is Zoe Barnsel. Super excited to be here with everyone today. Welcome to
+
+4
+00:00:17.680 --> 00:00:23.520
+Scaling Engineering Workflows with Grok Bot and Cursor. I'm from our Super Intelligence
+
+5
+00:00:23.520 --> 00:00:29.840
+Deployment team here at SpaceXSI. I'm joined today with Ryan. If you want to quickly introduce
+
+6
+00:00:29.840 --> 00:00:36.400
+yourself. Yeah, how's it going everyone? I'm Ryan and I am a senior field engineer here at SpaceX.
+
+7
+00:00:36.400 --> 00:00:43.280
+I'm based here in Chicago and yeah excited to be talking with you all. I'm going to give you all
+
+8
+00:00:43.280 --> 00:00:47.920
+a lot of insight into what we see with our customers, what we've seen deploying it
+
+9
+00:00:47.920 --> 00:00:53.360
+internally. You'll get a whole bunch of the behind the scenes details here today.
+
+10
+00:00:53.360 --> 00:01:01.840
+All right, we've got about 50, 55 minutes left in the session. Ryan will be focused on talking
+
+11
+00:01:01.840 --> 00:01:06.080
+through the topics and leading the discussion. But if you guys have questions, please feel free
+
+12
+00:01:06.080 --> 00:01:11.200
+to drop them in the chat. I'm here to help answer them and to surface any to be answered live. So
+
+13
+00:01:11.200 --> 00:01:19.120
+with that, I'll pass it to Ryan to get started. All right, let's do it. All right. Well, we'll Let's start here.
+
+14
+00:01:19.120 --> 00:01:22.640
+Yeah, save harbor statement, forward looking.
+
+15
+00:01:22.640 --> 00:01:27.640
+I won't do the speed reading thing, but yeah, these reflect our plans, it could change.
+
+16
+00:01:28.640 --> 00:01:33.880
+Yeah, so now to jump in. So like I said, I'm a field engineer. And so I kind of look at this and before this,
+
+17
+00:01:33.880 --> 00:01:37.520
+I've been a founder, I've been a PM, I've been an engineer.
+
+18
+00:01:37.520 --> 00:01:44.000
+So I've been in a lot of different roles. And one of the things that I wanted to kind of go over
+
+19
+00:01:44.000 --> 00:01:51.220
+going through this is because I work with a lot our customers on actually implementing this, adding this into their adding AI in general
+
+20
+00:01:51.220 --> 00:01:55.600
+into their workflows, whether that's coding, whether that's Grokbot, which we'll get into
+
+21
+00:01:55.600 --> 00:01:59.080
+later. But one of the things that I want to point out, that's like the most common thing
+
+22
+00:01:59.080 --> 00:02:07.120
+I see that, you know, from my vantage point is that before AI, everything was much more
+
+23
+00:02:07.120 --> 00:02:13.320
+linear in flow, you would get some sort of request in, right, you would have a requester
+
+24
+00:02:13.320 --> 00:02:19.800
+who requests it, you'd have someone who then triages that request. You would have a PM maybe
+
+25
+00:02:19.800 --> 00:02:27.320
+make a spec or something for actually fixing it. And then you have your designers, maybe they're
+
+26
+00:02:27.320 --> 00:02:33.080
+in Figma, maybe they're backend designers, they're doing things in, you know, doing backend designs,
+
+27
+00:02:33.080 --> 00:02:38.680
+architecture designs, things like that. Then it finally goes to build. And so all of those things
+
+28
+00:02:38.680 --> 00:02:44.600
+had to happen before build because historically, building took much longer, it took much more
+
+29
+00:02:44.600 --> 00:02:51.640
+effort. And then it goes through review, QA, ship, etc. And so I think where a lot of people
+
+30
+00:02:51.640 --> 00:03:00.600
+are today is there's still that same flow. But now you have sort of AI kind of worked into various
+
+31
+00:03:00.600 --> 00:03:05.960
+of these in different ways. Sometimes all of that is connected with one tool or a suite of tools,
+
+32
+00:03:05.960 --> 00:03:10.920
+which we're going to talk about today. Sometimes it's a little bit more disparate or you have MCPs
+
+33
+00:03:10.920 --> 00:03:17.240
+that allow you to kind of bridge things together. But I think even a lot of companies that have
+
+34
+00:03:17.240 --> 00:03:23.720
+some or all of these leveraging AI to speed things up have it leveraged but still in this kind of
+
+35
+00:03:23.720 --> 00:03:29.320
+like pipeline linear fashion. And so one of the things that I was going to talk about today
+
+36
+00:03:29.320 --> 00:03:37.320
+was how this has kind of changed in some ways from this relay where someone reports
+
+37
+00:03:37.320 --> 00:03:43.300
+and like maybe it takes two weeks, right? Someone reports, someone triages, someone does the mocks and the reviews,
+
+38
+00:03:43.300 --> 00:03:50.360
+someone builds, someone reviews and QAs. And again, even with AI, that can be kind of slow.
+
+39
+00:03:50.360 --> 00:03:57.800
+What we do now here, and I think, you know, to the point of this talk is that
+
+40
+00:03:57.800 --> 00:04:04.440
+you can definitely grow this speed things up. If you kind of rethink the way that you have to
+
+41
+00:04:04.440 --> 00:04:10.280
+organize things, so where it's not necessarily as linear, but you have a lot of different people
+
+42
+00:04:10.280 --> 00:04:17.720
+working together and between the people, the bots, and everything else, and you're able to kind of
+
+43
+00:04:17.720 --> 00:04:25.640
+see what it looks like when a team works together. So I wanted to show an example. I chose this one
+
+44
+00:04:25.640 --> 00:04:29.520
+and just because there's nothing too...
+
+45
+00:04:30.860 --> 00:04:37.560
+Yeah, it's a pretty straightforward one. So here we had some basically wanting to...
+
+46
+00:04:37.560 --> 00:04:41.260
+There was a bug that I found, wanted to fix this bug and I reported it, right?
+
+47
+00:04:41.260 --> 00:04:50.000
+The first thing is that we have a bot that jumps into this thread and before anybody even touches it, they're able to go through,
+
+48
+00:04:50.000 --> 00:04:58.800
+they're able to review what's actually in my request and say whether or not they agree that it's an issue that needs to be fixed or not.
+
+49
+00:04:58.800 --> 00:05:07.520
+Then from there, the cool thing here is that we have a designer, we have a senior engineer, and so we have multiple people
+
+50
+00:05:07.520 --> 00:05:12.640
+kind of jumping in this thread. And this is like a pretty simple one. Basically, there's supposed to be like a little icon here
+
+51
+00:05:12.640 --> 00:05:16.520
+that shows that this is a team bot, as there is now.
+
+52
+00:05:16.520 --> 00:05:21.260
+But yeah, I reported this, the designer's able to say something.
+
+53
+00:05:21.260 --> 00:05:27.920
+And then the thing that happens here is our engineer hires the Team Bot Spot.
+
+54
+00:05:27.920 --> 00:05:36.760
+It's gonna be a really annoying name for me to say, but basically for our Teams Bot feature, he has created a Team Bot that is focused
+
+55
+00:05:36.760 --> 00:05:43.080
+on reproducing issues. It'll tell you actually, Slack triage, linear bugs, things like that.
+
+56
+00:05:43.080 --> 00:05:46.880
+And so basically, this bot takes a crack at it.
+
+57
+00:05:46.880 --> 00:05:54.240
+This bot goes ahead and shows a screenshot of the issue that it's talking about and the fix that it's talking about,
+
+58
+00:05:54.240 --> 00:05:58.560
+he's able to just ask the designer, how does this look?
+
+59
+00:05:58.560 --> 00:06:05.060
+This is something that's also cool in this flow. This designer then comes in and is like, ah, you actually missed an edge case
+
+60
+00:06:05.060 --> 00:06:11.320
+when there's a really long name, write a lined appended icon, what does that look like?
+
+61
+00:06:11.320 --> 00:06:19.880
+And so the bot says it's a good question. You see here another piece that real time, he's able to kind of steer the bot
+
+62
+00:06:19.880 --> 00:06:24.000
+or tell it not to do something for the future. And then finally we get to the end.
+
+63
+00:06:24.000 --> 00:06:29.740
+We see this edge case as well. When you hit command and this pulls up, it still looks good.
+
+64
+00:06:29.740 --> 00:06:33.680
+And so now, you know, he can say, you did good, Grokbot, this got merged.
+
+65
+00:06:33.680 --> 00:06:40.740
+And I was able to say thank you. And this whole flow, I think historically could have taken, you know, a day, two days,
+
+66
+00:06:40.740 --> 00:06:48.120
+maybe you accidentally merge it the first time without that extra accounting for the command key or something like that.
+
+67
+00:06:48.120 --> 00:06:55.360
+So maybe this turns into two PRs, two reviews, et cetera. but this took from 841 a.m. to getting merged by,
+
+68
+00:06:55.360 --> 00:07:02.580
+you know, basically an hour and a half later. And so that's kind of the benefit of being able to have
+
+69
+00:07:02.580 --> 00:07:10.480
+a human, two bots, you know, another human all working together in a flow that's like not this linear flow anymore.
+
+70
+00:07:10.480 --> 00:07:16.760
+You can kind of just go ahead and build the prototype and sort of like work backwards from there, which speeds things up a lot.
+
+71
+00:07:18.400 --> 00:07:22.160
+All right, I see a lot of emotions in the chat. I guess, yeah, let me pause there for a question.
+
+72
+00:07:22.160 --> 00:07:25.840
+Any, or for a second, any questions, Zoe?
+
+73
+00:07:28.100 --> 00:07:32.600
+So one question that actually just came up was, do we even use ticketing tools anymore?
+
+74
+00:07:32.600 --> 00:07:37.960
+Or are we just doing everything in Slack? So, yeah, great question.
+
+75
+00:07:37.960 --> 00:07:45.660
+So interesting enough there, we do actually, let's see if I scroll up here,
+
+76
+00:07:45.660 --> 00:07:50.920
+we do actually put this into linear, But this is, yeah, that's a great question.
+
+77
+00:07:50.920 --> 00:07:59.040
+This is another point that I think what that solved before, a lot of times people are using this more for like documentation, I think now.
+
+78
+00:07:59.040 --> 00:08:05.240
+Now, you know, it's obviously still really important. Let's say two other people had recorded this issue as well.
+
+79
+00:08:05.240 --> 00:08:11.340
+One of the things that this bot will do is not only triage an issue, but also deduplicate.
+
+80
+00:08:11.340 --> 00:08:17.280
+So you don't end up in a situation where if 20 people report this, we have 20 issues and now someone has to go in and clean them up.
+
+81
+00:08:17.280 --> 00:08:22.040
+Like it would add it to this issue. And so we still document everything.
+
+82
+00:08:22.040 --> 00:08:26.720
+You can still jump into linear and do things from linear as well using cursor.
+
+83
+00:08:26.720 --> 00:08:28.640
+But yeah, great question.
+
+84
+00:08:32.080 --> 00:08:38.600
+Cool, well, yeah, I'll keep going there. Yeah, so I guess that's kind of a good segue there from,
+
+85
+00:08:40.040 --> 00:08:46.400
+well, I guess, yeah, before I get into that, we get so many of these a day. So that one took like an hour and a half of full cycle time.
+
+86
+00:08:46.400 --> 00:08:55.200
+But even as you saw there, we were able to basically, John has basically, I guess there's two Johns here,
+
+87
+00:08:55.200 --> 00:09:01.040
+Engineering John has basically designed this bot in a way where you can just ask it this.
+
+88
+00:09:01.040 --> 00:09:05.880
+It has a whole bunch of skills and rules and things behind the scenes. And so what we're gonna do over the rest of today
+
+89
+00:09:05.880 --> 00:09:10.640
+is we'll actually recreate both of these bots in GrokBot.
+
+90
+00:09:10.640 --> 00:09:18.540
+So you can kind of see, I think these are really good ones to start with, with whatever your org and your engineering practice looks like.
+
+91
+00:09:18.540 --> 00:09:22.060
+But then I'll also kind of unpack what's happening behind the scenes.
+
+92
+00:09:22.060 --> 00:09:26.620
+Because obviously, this bot is able to run the repo.
+
+93
+00:09:26.620 --> 00:09:30.540
+It knows without a whole lot of instruction here.
+
+94
+00:09:30.540 --> 00:09:38.140
+For example, it showed both a light mode and a dark mode version of this fix.
+
+95
+00:09:38.140 --> 00:09:45.020
+And so I'm sure at some point, it only maybe did one. And then you add to the skills, hey, you forgot dark mode next time,
+
+96
+00:09:45.020 --> 00:09:51.500
+make sure you show me both or something like that. And so anyways, we get so many of these a day.
+
+97
+00:09:51.500 --> 00:09:57.640
+I did just like a quick sample, 74 from internal feedback, over 100 on X.
+
+98
+00:09:57.640 --> 00:10:02.920
+We do listen to all of that. So feel free to continue posting there.
+
+99
+00:10:02.920 --> 00:10:09.340
+And then many from customers as well. And so also had my Grokbot pull these numbers.
+
+100
+00:10:09.340 --> 00:10:18.320
+But yeah, the general gist of this is that If we're getting 214 of these a day, imagine that it was taking a full day
+
+101
+00:10:18.320 --> 00:10:21.920
+to get through this cycle as opposed to an hour.
+
+102
+00:10:21.920 --> 00:10:29.160
+Now that's like 200 full days of cycle time as opposed to 200 hours and it becomes unmanageable.
+
+103
+00:10:29.160 --> 00:10:35.720
+And so this is how we're able to, I know someone at the beginning said, it looks way better at the beginning or end of this month,
+
+104
+00:10:35.720 --> 00:10:39.940
+even than it did a month ago. And that's how we're able to do it.
+
+105
+00:10:39.940 --> 00:10:45.760
+I'm sure you all have seen this post. If you haven't, definitely go check it out from Lauren,
+
+106
+00:10:45.760 --> 00:10:50.760
+talking about how she ships 2,000, sorry, good PRs.
+
+107
+00:10:50.880 --> 00:10:56.440
+I think it even got higher than that after she posted this. But yeah, that's how that becomes possible
+
+108
+00:10:56.440 --> 00:11:03.040
+because now, you know, once you create one of these bots that's able to function like this and you put the right guardrails around it,
+
+109
+00:11:03.040 --> 00:11:06.920
+you're able to multiply yourself out many, many times.
+
+110
+00:11:06.920 --> 00:11:11.780
+And so you can have multiple threads of these bots working on things.
+
+111
+00:11:11.780 --> 00:11:20.600
+And like the big idea here is that when you're scaling an engineering org, you just need to be able to say, one, the judgment piece.
+
+112
+00:11:20.600 --> 00:11:25.200
+So it'd be something like, how do we reproduce bugs? What does done look like?
+
+113
+00:11:25.200 --> 00:11:31.760
+Those types of things. So those things that we've all been doing as engineers and non-engineers before,
+
+114
+00:11:31.760 --> 00:11:39.520
+you now just have a way to package that into a sort of specialist that has a skill of how to do the job, feature context,
+
+115
+00:11:39.520 --> 00:11:47.320
+some memory, and then some guardrails. And then you can basically multi-thread that across many different channels to be able to do
+
+116
+00:11:47.320 --> 00:11:55.380
+a lot of things at once. So yeah, so this kind of jump,
+
+117
+00:11:55.380 --> 00:12:01.660
+I mentioned that, seeing this with customers, you've probably seen this curve if you've gone to any of our other sort of talks here.
+
+118
+00:12:01.660 --> 00:12:08.440
+But this just, I think, kind of conceptually shows the progression of how much more productive you can be.
+
+119
+00:12:08.440 --> 00:12:19.060
+And hopefully that example I just showed shows an example of that of where even if you have AI in your IDE and you're kind of pushing some agents along,
+
+120
+00:12:19.360 --> 00:12:26.120
+the fact that before, you know, John could have been sleeping before anyone says anything, the fact that this agent is awake,
+
+121
+00:12:26.120 --> 00:12:34.960
+ready to jump in, ready to take the first pass at this, is what allows you to go from, you know, this kind of like 2X in productivity gain
+
+122
+00:12:34.960 --> 00:12:39.520
+to 5X to 10X and so on and so forth.
+
+123
+00:12:39.520 --> 00:12:46.220
+It's because you can basically kind of automate these more complex jobs with that packaging.
+
+124
+00:12:46.220 --> 00:12:52.680
+And then you sort of go from a human driving every unit of work to a bot sort of owning this loop.
+
+125
+00:12:52.680 --> 00:12:58.300
+And you can kind of go from not only just automating a complex job, which is what, in that case,
+
+126
+00:12:58.300 --> 00:13:04.820
+the team bot spot was able to do here, automated job, but now it's almost like staffing a function,
+
+127
+00:13:04.820 --> 00:13:12.660
+staffing an engineer who is capable of reproducing the issue, sending you a message on Slack,
+
+128
+00:13:12.660 --> 00:13:16.580
+asking for follow-ups if it has any follow-ups, things like that.
+
+129
+00:13:16.580 --> 00:13:23.260
+And so that's how you really get into these, and we've seen way more than this as well in terms of that.
+
+130
+00:13:23.260 --> 00:13:28.900
+And the last thing I'll show before I get into the actual demo and start showing some stuff in the product
+
+131
+00:13:28.900 --> 00:13:33.580
+is this sort of concept of the maturity curve.
+
+132
+00:13:33.580 --> 00:13:41.340
+And I'll actually, I'll pause for questions after this as well. So as you basically, you can't just one day ship something
+
+133
+00:13:41.740 --> 00:13:47.440
+that you trust thousands of agents to go off and like do a bunch of really sophisticated tasks on their own.
+
+134
+00:13:47.440 --> 00:13:52.500
+There is a process of kind of building trust. I stole this from Lauren.
+
+135
+00:13:52.500 --> 00:13:58.380
+I like her quote, you should be more ambitious. Cause yeah, a lot of people are running, you know, five agents, 10 agents.
+
+136
+00:13:58.380 --> 00:14:01.900
+I saw there was someone who posted in here, they got a hundred running.
+
+137
+00:14:01.900 --> 00:14:08.660
+And I'm sure they're probably using some of these techniques, but yeah, the way that it kind of,
+
+138
+00:14:08.660 --> 00:14:15.300
+and this is sort of how it like naturally evolves in a lot of cases is that you sort of start off being more exploratory.
+
+139
+00:14:15.300 --> 00:14:22.340
+And so this is where Grokba really changed the way that you can give some guidance to a bot,
+
+140
+00:14:22.340 --> 00:14:30.340
+but also give a bot a little bit of autonomy. And I'll show what that means in the sense of like having its own computer and its own browser
+
+141
+00:14:30.340 --> 00:14:36.380
+and things, its own connections, things like that. But that's kind of for maybe your first one to five agents.
+
+142
+00:14:36.380 --> 00:14:44.160
+Then what we're seeing now pretty recently we released our team bots, which allows you to basically move into this phase
+
+143
+00:14:44.160 --> 00:14:51.460
+of being able to share. And so now maybe of those 10 bots that you've created, you have one that you really like that you think,
+
+144
+00:14:51.460 --> 00:14:57.480
+hey, yeah, this is something that the rest of the team can use. In this case, for example, John being a designer
+
+145
+00:14:57.480 --> 00:15:05.940
+could absolutely in the future call on this team bot spot and be able to do exactly this thread potentially
+
+146
+00:15:05.940 --> 00:15:12.820
+without even needing a engineer in the loop depending on how well it was engineered and what our practices are internally.
+
+147
+00:15:12.820 --> 00:15:16.460
+And so that gets you from like the 10 to 20 range.
+
+148
+00:15:16.460 --> 00:15:25.260
+And then there's one more thing that I wanna show that even though this is very Grokbot-focused talk here to some extent, the whole platform
+
+149
+00:15:25.260 --> 00:15:31.180
+is all layered on top of each other. So Grokbots have access to cloud agents
+
+150
+00:15:31.180 --> 00:15:35.820
+and then our cloud agents have access to other abilities.
+
+151
+00:15:35.820 --> 00:15:41.640
+And so we do have something called the BDK, which is the bot development kit.
+
+152
+00:15:41.640 --> 00:15:47.540
+I'll put some docs in, or maybe Zoe, if you could put some docs into the chat here.
+
+153
+00:15:47.540 --> 00:15:53.820
+And so we have the bot development kit, which essentially allows you to take what you've done with these bots.
+
+154
+00:15:53.820 --> 00:16:01.500
+And if you do get to a stage where you wanna like, essentially turn that into code, we have a method for you to be able to
+
+155
+00:16:01.500 --> 00:16:07.960
+sort of like replicate the flow of a more exploratory Grokbot, and you can bring it into code,
+
+156
+00:16:07.960 --> 00:16:14.900
+you can get evals out of the box, things like that. And yeah, and that can be extremely helpful as well.
+
+157
+00:16:14.900 --> 00:16:23.500
+Okay, so let me pause there for any questions before we jump into the demo here.
+
+158
+00:16:23.500 --> 00:16:28.500
+One interesting question came in is, especially now that we're talking about Croc bots and
+
+159
+00:16:28.500 --> 00:16:33.440
+they have this longer lived context, what are you finding is the most effective for
+
+160
+00:16:33.440 --> 00:16:41.020
+actually getting the bots to perform in terms of the inputs, the different tools that they're using, skills, etc.
+
+161
+00:16:41.020 --> 00:16:47.820
+Yeah, I mean, I think the fun part about this is, especially as someone who's a, you
+
+162
+00:16:47.820 --> 00:16:52.980
+know, an engineer as well, there's a lot of engineering work still to this day. I think
+
+163
+00:16:52.980 --> 00:17:00.540
+that the benefit of Grokbot is that like you can kind of just talk to it in plain English.
+
+164
+00:17:00.540 --> 00:17:05.260
+And even though you're not, you know, creating a skills file that you're like committing
+
+165
+00:17:05.260 --> 00:17:10.540
+to GitHub and things like that, because it has that memory, you can basically just talk
+
+166
+00:17:10.540 --> 00:17:16.460
+to it plain English, add those guardrails around it, you'll actually see when I go through the
+
+167
+00:17:16.460 --> 00:17:24.780
+example here in a little bit, let me see if I can find a quick example of this. I want to say,
+
+168
+00:17:24.780 --> 00:17:30.620
+was it in here? Yeah. So yeah, so here, for example, I'm going to show you how I created the demo that
+
+169
+00:17:30.620 --> 00:17:36.620
+I'm about to show you. And yeah, and so here, there are a couple of times where it made some
+
+170
+00:17:36.620 --> 00:17:41.900
+mistakes. And I just like simply say, you know, add a skill to do this, add a skill to do that. And
+
+171
+00:17:41.900 --> 00:17:46.620
+so every time you kind of steer it back in the right place, the benefit of memory is that it
+
+172
+00:17:46.620 --> 00:17:52.060
+also remembers, you know, the skills and when it needs to use them even better than when you just
+
+173
+00:17:52.060 --> 00:17:56.780
+have for code, for example, you have your description, and they can decide to use the skills based off
+
+174
+00:17:56.780 --> 00:18:01.980
+of that. I think this it's actually much better at knowing when to use skills and how to use them.
+
+175
+00:18:01.980 --> 00:18:12.580
+Cool. Any other ones we should answer? Well, let me go through the UI and there'll probably
+
+176
+00:18:12.580 --> 00:18:20.340
+be some questions around this as well. Okay. So here is Grokbot. I assume many of you and
+
+177
+00:18:20.340 --> 00:18:23.820
+also judging from the chat have seen this before, but just in case this is your first
+
+178
+00:18:23.820 --> 00:18:29.140
+time, I'll try to do like a quick high level overview of what we're looking at here. And
+
+179
+00:18:29.140 --> 00:18:34.080
+And so basically you'll have your primary bot.
+
+180
+00:18:34.080 --> 00:18:39.680
+This is something we introduced, I guess everything somewhat recently, but the ability
+
+181
+00:18:39.680 --> 00:18:44.360
+and this bot has the ability to be really proactive.
+
+182
+00:18:44.360 --> 00:18:49.800
+And yeah, and so it will, it's kind of like an orchestrator, a chief of staff.
+
+183
+00:18:49.800 --> 00:18:54.840
+Also for those who have gone to the other sort of talks of this series, I am a very
+
+184
+00:18:54.840 --> 00:19:01.400
+boring namer, except for Jarvis, who is my orchestrating bot. I tend to just name the bots
+
+185
+00:19:01.400 --> 00:19:07.160
+whatever they actually do. Some people choose to give them really fun names and you can give them
+
+186
+00:19:07.160 --> 00:19:13.720
+cool icons and generate stuff here. So you can have fun with it as well. I'm just a little
+
+187
+00:19:13.720 --> 00:19:19.720
+boring with it. But so we have our team here. And so actually, I did do a little bit of setup here
+
+188
+00:19:19.720 --> 00:19:23.720
+just so that you can kind of see what it looks like. Most of what I want to show is actually going
+
+189
+00:19:23.720 --> 00:19:28.880
+are going to be along the lines of how we interact with these in Slack and being able to explain
+
+190
+00:19:28.880 --> 00:19:34.580
+the difference between those different kind of bots that I mentioned earlier. But the first thing that your primary bot is going to ask you
+
+191
+00:19:34.580 --> 00:19:41.080
+is just, hey, I'm your personal assistant. I can help you work. What would you like to call me?
+
+192
+00:19:41.080 --> 00:19:47.360
+And then it will basically just talk to you. I was like, I want to connect to GitHub first, connected here.
+
+193
+00:19:47.360 --> 00:19:54.160
+And that was all I did with this bot. Now something I want to point out here is that these bots are like what you're looking at here
+
+194
+00:19:54.160 --> 00:20:01.720
+are not individual like single conversations like you may be used to in other like coding tools.
+
+195
+00:20:01.720 --> 00:20:06.620
+These are actual sort of entities, they're long lived.
+
+196
+00:20:06.620 --> 00:20:11.880
+You think of them as doing a particular job. They can merge multiple PRs.
+
+197
+00:20:11.880 --> 00:20:18.840
+They can, you know, you think of them almost like you would a coworker and they have their own details,
+
+198
+00:20:18.840 --> 00:20:23.740
+their ability to set routines. So here, for example, if I can,
+
+199
+00:20:23.740 --> 00:20:28.380
+I could say every Monday at 8 a.m.
+
+200
+00:20:28.380 --> 00:20:32.980
+I want you to give me a summary of last week's,
+
+201
+00:20:35.140 --> 00:20:38.660
+stuff and what I have to do this week.
+
+202
+00:20:38.660 --> 00:20:42.700
+So again, this is what someone was asking. You just talk to it in plain English.
+
+203
+00:20:42.700 --> 00:20:46.940
+And so every morning it can go and do this.
+
+204
+00:20:46.940 --> 00:20:51.500
+As a quick side note, I know I had mentioned this before some people joined into the room.
+
+205
+00:20:51.500 --> 00:20:55.320
+Like I have a bunch of my, this is just a demo account.
+
+206
+00:20:55.320 --> 00:21:00.880
+Maybe if we have time at the end, I'll show my actual one, but I actually have a mobile app that I have a team of bots
+
+207
+00:21:00.880 --> 00:21:07.920
+that have been running this mobile app totally autonomously for the past, I think probably like two months,
+
+208
+00:21:07.920 --> 00:21:15.460
+I would say at this point. And every morning I put them in a group chat and have them do a standup where they tell me
+
+209
+00:21:15.460 --> 00:21:21.520
+what they worked on, what new ads they came up with, they published the ads to Instagram, all sorts of stuff.
+
+210
+00:21:21.520 --> 00:21:29.120
+But yeah, their ability to be, you know, exist that way, talk to each other as well.
+
+211
+00:21:29.120 --> 00:21:34.200
+So in this case, for example, I have my different bots talking to each other and then they have their details,
+
+212
+00:21:34.200 --> 00:21:38.700
+they have a library of pages and files and things that they've come up with.
+
+213
+00:21:38.700 --> 00:21:43.760
+And then most importantly, I think, was it in this one?
+
+214
+00:21:43.760 --> 00:21:50.000
+The computer's asleep, let me wake it up. They have a computer. And so this is just a browser that's in the cloud
+
+215
+00:21:50.000 --> 00:21:55.580
+that I could take control of, or they can take control of, so that they can do anything.
+
+216
+00:21:55.580 --> 00:21:59.800
+So I could teach this bot how to play Wordle, for example, if I wanted to.
+
+217
+00:22:00.840 --> 00:22:07.000
+Or I could teach it how to surf Grafana dashboards, which is what we are gonna do for this demo.
+
+218
+00:22:07.000 --> 00:22:14.140
+So before I get into that, I just wanna see, Are there any questions about the UI?
+
+219
+00:22:15.720 --> 00:22:19.640
+Yeah, UI or anything that I showed here? Nothing on the UI.
+
+220
+00:22:19.640 --> 00:22:37.140
+I'd say go for it with
+
+221
+00:22:37.140 --> 00:22:42.680
+been showing or I've been showing so far are here. Basically what I did was I took
+
+222
+00:22:42.680 --> 00:22:48.880
+this bot and the presentation bot. I connected it to Figma. So I went to connect apps. And
+
+223
+00:22:48.880 --> 00:22:53.880
+so this is where you can either connect to some of the skills that some of your teammates
+
+224
+00:22:53.880 --> 00:23:01.800
+have created. I could connect to Jira. I could connect to Grafana. I could connect to Notion,
+
+225
+00:23:01.800 --> 00:23:09.180
+Slack, Teams, Outlook, whatever your tools are, you can connect these bots to those tools
+
+226
+00:23:09.180 --> 00:23:13.900
+so that if I do ask it to give me a summary every day, it's able to go and do that.
+
+227
+00:23:13.900 --> 00:23:20.680
+And so now for this demo, what I wanted to show was, here's another thing actually, by the way,
+
+228
+00:23:20.680 --> 00:23:28.380
+a nice feature that will happen automatically for some requests, but you can also ask it more specifically.
+
+229
+00:23:28.380 --> 00:23:33.780
+I wanted it to show a diagram of what the Grafana repos look like.
+
+230
+00:23:33.780 --> 00:23:40.140
+And if you're not familiar with Grafana, it's like an open source charting library. The reason I chose this one is one, I used to work there.
+
+231
+00:23:40.140 --> 00:23:46.820
+A lot of good friends there. And because I think this is a good example of one of the most common use cases that I
+
+232
+00:23:46.820 --> 00:23:54.860
+see early on for both Grokbot and also for the BDK bots, which like I said, we'll get
+
+233
+00:23:54.860 --> 00:24:01.540
+into a little later. Grafana has many repos. They have metrics, they have logs, they have traces,
+
+234
+00:24:01.540 --> 00:24:06.540
+and each one of those UIs is in its own separate repos.
+
+235
+00:24:06.540 --> 00:24:12.540
+And then each one of the databases behind those UIs is in yet another repo.
+
+236
+00:24:12.540 --> 00:24:21.460
+And so this, let's say you're running all of these, and you're running all these open source, an issue could land in any of these,
+
+237
+00:24:21.460 --> 00:24:28.840
+or for their case, if they have an alert that comes in, they may need to route that alert to the right team
+
+238
+00:24:28.840 --> 00:24:34.300
+or route APR to the right team. And so even a lot of people who have sort of moved up
+
+239
+00:24:34.300 --> 00:24:43.260
+that trust curve of wanting to trust AI more, they're like, okay, well, I trust my AI within the context of its individual repo.
+
+240
+00:24:43.260 --> 00:24:49.340
+But when you're going to like scale this to an entire org, it's like, we have 800 repos.
+
+241
+00:24:49.340 --> 00:24:56.220
+How does my AI know, you know, I give it a request in Slack or Teams, how does it know where to route that, whatever.
+
+242
+00:24:56.220 --> 00:25:00.720
+And so this is one of the really common ones that we run into.
+
+243
+00:25:00.720 --> 00:25:09.680
+And so what I did here was I created a new bot, just came up here, create a new bot, called it RoutingBot because it does routing of things.
+
+244
+00:25:09.680 --> 00:25:17.760
+And so first thing I did was I actually asked it to talk to the presentation bot, get a full list of repos that are part of this demo
+
+245
+00:25:17.760 --> 00:25:23.920
+and your job. And so yeah, so here if I wanted to give this the job
+
+246
+00:25:23.920 --> 00:25:28.900
+of routing a ticket, you know, here it's actually going off. It's talking to the presentation bot.
+
+247
+00:25:28.900 --> 00:25:32.860
+It's figuring out what repos are the search space.
+
+248
+00:25:32.860 --> 00:25:39.660
+And we'll actually come back to this one a little bit later, but you can kind of see here that it's already determining
+
+249
+00:25:39.660 --> 00:25:48.020
+what all of those repos are. And in kind of a meta sense here, it knows that because I gave it this presentation
+
+250
+00:25:48.020 --> 00:25:52.980
+and these slides and details about this repo are in this presentation.
+
+251
+00:25:52.980 --> 00:26:01.020
+Now for the other bot, we'll come back to the routing one later because I think that's something that can be
+
+252
+00:26:01.020 --> 00:26:05.620
+a little bit more deterministic. And so I'll show how you do something more deterministic with that one.
+
+253
+00:26:05.620 --> 00:26:12.140
+For this one, this is something that is a little bit more like fluffy or unclear.
+
+254
+00:26:12.140 --> 00:26:17.140
+And this is the Repro, not repo, but Repro bot.
+
+255
+00:26:17.620 --> 00:26:25.680
+And so what I did here was I created a bot and I wanted this bot to just be good at reproducing an issue.
+
+256
+00:26:25.680 --> 00:26:30.840
+And so, created the bot, it asked me what you want me to do. I went ahead and published this as a team bot.
+
+257
+00:26:30.840 --> 00:26:39.740
+We'll come back to that later. But first, I just wanted to see out of the box, given no details whatsoever, can you reproduce this issue?
+
+258
+00:26:39.740 --> 00:26:44.760
+And so here it goes, it looks up the issue. I said, let's connect to GitHub.
+
+259
+00:26:44.760 --> 00:26:51.240
+Apparently there was, I was already connected to GitHub, but it was unavailable for some reason.
+
+260
+00:26:51.240 --> 00:26:59.560
+And so interestingly, because this has its own computer, it was able to go out to that computer and say,
+
+261
+00:27:00.440 --> 00:27:05.440
+you know, hey, I wanna go reproduce, or first of all, I wanna go find this issue and then I wanna reproduce it.
+
+262
+00:27:05.440 --> 00:27:11.080
+And so here, funny enough, Grafana hosts a sort of just like play version of their website.
+
+263
+00:27:11.080 --> 00:27:16.080
+And so it tried to reproduce the issue on their play version of the website.
+
+264
+00:27:16.080 --> 00:27:22.720
+So I had to steer it. I was like, no, do everything locally and add a skill that in the future you should do everything locally.
+
+265
+00:27:22.720 --> 00:27:27.640
+And so this goes to answer someone's question earlier about how do you start to be guardrails on it.
+
+266
+00:27:27.640 --> 00:27:34.080
+There's no way that it could have known to start locally, but now in the future, everything I do,
+
+267
+00:27:34.080 --> 00:27:37.640
+it's not gonna try to go to this public website, it's gonna run it locally.
+
+268
+00:27:37.640 --> 00:27:46.200
+So then it starts doing that. And so now here's another concept that I don't have time to get like too deep into,
+
+269
+00:27:46.200 --> 00:27:53.820
+but it then started to run it locally. And because it has its own computer, it actually tried to download all the packages,
+
+270
+00:27:53.820 --> 00:28:01.460
+use my GitHub credentials that I connected earlier to actually build this locally.
+
+271
+00:28:01.460 --> 00:28:07.500
+But something that we do have is this concept of a cloud agent environment.
+
+272
+00:28:07.500 --> 00:28:13.640
+And so this is, obviously still exists today, but this is through Cursor itself.
+
+273
+00:28:13.640 --> 00:28:21.280
+And so basically what that is, is we create a four year repo so that every time you wanna like spin up a task
+
+274
+00:28:21.280 --> 00:28:28.780
+so that you don't have to spin it up from scratch, downloading dependencies and environment variables,
+
+275
+00:28:29.000 --> 00:28:35.160
+secrets, MCP connections, all those things. So you don't have to do them in real time.
+
+276
+00:28:35.160 --> 00:28:41.580
+We basically create these cloud agent environments. So this already had a cloud agent environment that it existed in.
+
+277
+00:28:41.580 --> 00:28:50.220
+So I added another skill to tell it to use that. And then, you know, fast forward through, and it was able to work its way through,
+
+278
+00:28:50.220 --> 00:28:57.420
+finally reproducing the issue. And this is an actual issue from the Grafano repo.
+
+279
+00:28:57.420 --> 00:29:03.300
+They fixed it super fast, but this was an actual issue that I showed.
+
+280
+00:29:03.300 --> 00:29:08.820
+Let me see if I can find it. While I do that.
+
+281
+00:29:08.820 --> 00:29:16.220
+Yeah, here we go. So this is an actual issue.
+
+282
+00:29:16.220 --> 00:29:22.700
+Like I said, it's an open source repo. You can go look at it. But yeah, the issue itself was that these little ellipses
+
+283
+00:29:22.700 --> 00:29:30.700
+make it hard to actually read the names. And yeah, and so basically this was able to then go in,
+
+284
+00:29:30.700 --> 00:29:35.380
+reproduce that issue inside of Grokbot. And so here you have it.
+
+285
+00:29:35.380 --> 00:29:42.340
+And you can see it has the three dots And yeah, and so this starts off on that
+
+286
+00:29:42.620 --> 00:29:46.740
+like explore part of the curve that I was showing earlier.
+
+287
+00:29:47.960 --> 00:29:52.500
+So here where you're kind of just exploring. And so if you want it to reproduce something for you
+
+288
+00:29:52.500 --> 00:30:00.100
+locally for one of your repos, that's totally fine. But now if you want to expand this to all of your repos,
+
+289
+00:30:00.100 --> 00:30:07.960
+what I did to do that was for my single bot, I hit the share button up here, hit share with your team.
+
+290
+00:30:07.960 --> 00:30:15.900
+And now this kind of upgrades this bot now that I've put a couple guardrails on it from a personal bot to a bot that anybody at my team
+
+291
+00:30:15.900 --> 00:30:24.040
+who goes into here can see a bunch of bots and I can actually see a bunch of other bots
+
+292
+00:30:24.040 --> 00:30:27.920
+that my team has created as well if my other teammates have created bots.
+
+293
+00:30:27.920 --> 00:30:35.340
+And now everybody has access to this ability to reproduce issues inside of these eight repos.
+
+294
+00:30:37.900 --> 00:30:42.500
+All right, let me pause there for questions before we get into the codify section.
+
+295
+00:30:45.980 --> 00:30:53.620
+This question I saw a little bit earlier, but someone was asking, how do we decide when we wanna build a bot via GrokBot
+
+296
+00:30:53.620 --> 00:30:57.780
+or use something like BDK? Great question.
+
+297
+00:30:57.780 --> 00:31:03.780
+So yeah, actually, honestly, that's a great transition into our next session.
+
+298
+00:31:03.780 --> 00:31:12.660
+So basically with this, I was able to, when you're using this kind of like, when you're in this more exploratory phase,
+
+299
+00:31:12.660 --> 00:31:17.300
+so in this case, it was kind of straightforward to reproduce that issue.
+
+300
+00:31:17.300 --> 00:31:25.960
+I'm actually working on an issue in our main rock-bot repo right now, where basically fixing something where,
+
+301
+00:31:25.960 --> 00:31:33.140
+if you have like a really complicated VPN setup, making it more hardy that Grokbot is able to work,
+
+302
+00:31:33.140 --> 00:31:38.100
+like the app itself is able to work on more complicated VPN setups.
+
+303
+00:31:38.100 --> 00:31:43.780
+And to do that, reproducing this issue that I just showed you is pretty straightforward.
+
+304
+00:31:43.780 --> 00:31:49.780
+Just run the repo and show it. To reproduce that, it needs to use that virtual machine that it has.
+
+305
+00:31:50.620 --> 00:31:58.220
+Again, it has its own computer here. it needs to find some kind of way to replicate all kinds of really complicated,
+
+306
+00:31:58.220 --> 00:32:04.140
+sophisticated VPN network setups in order to properly test, right?
+
+307
+00:32:04.140 --> 00:32:13.020
+And so in that case, giving the bot a little bit of leeway to spin up, and again, these are sandboxed
+
+308
+00:32:13.020 --> 00:32:19.140
+into their own virtual environments, and you can add all sorts of controls for the blast radius there.
+
+309
+00:32:19.140 --> 00:32:25.260
+But yeah, we have all the controls in place that it's totally fine, And so then it's able to figure out, you know,
+
+310
+00:32:25.260 --> 00:32:29.300
+what packages it may need to download to mimic a certain kind of VPN or
+
+311
+00:32:29.300 --> 00:32:32.820
+something like that. And so in that case, it makes sense to use Grokbot.
+
+312
+00:32:33.580 --> 00:32:40.300
+And then obviously when you, when you share it, it's kind of the same thing. It's just, everybody has access to whatever that is.
+
+313
+00:32:40.860 --> 00:32:45.700
+When you kind of want to go a little bit further and
+
+314
+00:32:45.700 --> 00:32:52.780
+use the BDK is when you want these different pieces. So the, So again, just to zoom out for a second,
+
+315
+00:32:52.780 --> 00:33:00.520
+the BDK actually in this example that I was showing before, this is actually two kinds of bots.
+
+316
+00:33:00.520 --> 00:33:08.180
+Sandy is more of a, is the triage agent, which is why I saved the routing for later,
+
+317
+00:33:08.180 --> 00:33:13.620
+because that is a good BDK task, whereas this team bot spot is created by Grokbot.
+
+318
+00:33:13.620 --> 00:33:19.220
+And again, it's because this one, there's like new things emerging all the time that with this feature.
+
+319
+00:33:19.220 --> 00:33:25.700
+And so this bot has a little bit more flexibility. This bot is very, very rigid in what it does
+
+320
+00:33:25.700 --> 00:33:31.580
+because we have this bot answer every single one of the things that come in.
+
+321
+00:33:31.580 --> 00:33:35.640
+You'll see that bot is the first line of defense to actually answer what happens.
+
+322
+00:33:35.640 --> 00:33:41.740
+So in that case, we need a little bit of determinism. We need it to be somewhat verifiable.
+
+323
+00:33:41.740 --> 00:33:48.940
+So being able to use some sort of eval. So if you're running this at massive scale, we can start to figure out like,
+
+324
+00:33:48.940 --> 00:33:53.680
+is there what is the best model to run this on or things like that.
+
+325
+00:33:53.680 --> 00:33:58.920
+And so, like I said, I'll get into what the BDK looks, the code version of this looks like.
+
+326
+00:33:59.760 --> 00:34:04.720
+So yeah, if you want predictable costs, if you need them to be long-lived, they both share this,
+
+327
+00:34:04.720 --> 00:34:08.840
+but then you can develop the BDK locally in code.
+
+328
+00:34:08.840 --> 00:34:17.760
+And so for example, for something that requires routing, right, you can with the BDK,
+
+329
+00:34:17.760 --> 00:34:26.560
+you can set up a set of evals that decide when I want to route a thing, is it always going to route to the proper place?
+
+330
+00:34:26.560 --> 00:34:35.000
+And so I'm gonna show both of these side by side here. So this is another, just like a dummy Slack repo.
+
+331
+00:34:35.180 --> 00:34:40.960
+And so here, that team bot that I created earlier, sorry, jumping around here.
+
+332
+00:34:40.960 --> 00:34:49.240
+So that team bot I created earlier, I can go here and I can just tell this team bot to go message in a Slack channel,
+
+333
+00:34:49.240 --> 00:34:57.680
+and because this team bot has been added to Slack, it's able to come in here and say, I reproduce this issue, it comments here,
+
+334
+00:34:57.680 --> 00:35:06.200
+and so you can see the reproduction in Slack. Now, the BDK version of this, so basically I clone this exact same thing,
+
+335
+00:35:06.200 --> 00:35:11.860
+but I did the BDK version over here, and so you can still see that this is reproduced,
+
+336
+00:35:11.860 --> 00:35:16.860
+but this version, this bot itself lives in code.
+
+337
+00:35:16.860 --> 00:35:22.860
+And what that code looks like is you can almost think of it like Ruby on Rails,
+
+338
+00:35:24.060 --> 00:35:31.580
+except this is like your bots on Rails. And so here you come with this out of the box,
+
+339
+00:35:31.580 --> 00:35:36.300
+is like all these different kind of primitives. This concept of tools, skills,
+
+340
+00:35:36.300 --> 00:35:43.180
+MCP connections, host connections, sub-agents, channels, hooks. And so here you can basically
+
+341
+00:35:43.180 --> 00:35:49.420
+scope all of these different things to this particular bot and have e-vals that come out
+
+342
+00:35:49.420 --> 00:35:56.060
+of the box for it. And so basically this will allow you to make sure that whatever skills that
+
+343
+00:35:56.060 --> 00:36:04.780
+you add to this bot are directly scoped here. Hopefully that answers your question. I know
+
+344
+00:36:04.780 --> 00:36:10.140
+that's kind of a long-winded answer. But yeah, but basically when you need pure kind of determinism
+
+345
+00:36:10.140 --> 00:36:17.500
+or if you want to do some sort of evals and things like that, that's where you would leverage the BDK over a Grokbot.
+
+346
+00:36:17.500 --> 00:36:18.620
+Because even for this,
+
+347
+00:36:21.260 --> 00:36:26.540
+if I, yeah, even for this, it's able, there's two things happening here.
+
+348
+00:36:26.540 --> 00:36:34.860
+So a request came in that says, service names cut off all services, is Pyroscope dropping part of the name.
+
+349
+00:36:34.860 --> 00:36:40.700
+And so the first bot is able to come in here, classify this as a bug or not.
+
+350
+00:36:40.700 --> 00:36:48.940
+And then you can see here that it's actually telling you what percentage it gave on this routing decision.
+
+351
+00:36:48.940 --> 00:36:53.700
+And so here it's like, I think there's a 73% chance that this belongs in this repo.
+
+352
+00:36:53.700 --> 00:36:58.060
+Here's a 27% sorry, 27% chance it belongs in this repo.
+
+353
+00:36:58.060 --> 00:37:03.900
+And then 0, 0, 0, 0, 0. And so this is a good example of the kind of thing that
+
+354
+00:37:03.900 --> 00:37:11.420
+even though I have my like reproduction bot over here, this one is gonna be much better
+
+355
+00:37:11.420 --> 00:37:20.060
+if I wanna be able to like debug in a more, let's say like an incident scenario or something, why it routed something a certain way.
+
+356
+00:37:20.060 --> 00:37:27.900
+And if I wanna fix this for the future, now I can go into, this is actually that repo in code.
+
+357
+00:37:28.040 --> 00:37:36.660
+I could actually like go into the instructions here, for example, or this bot itself, and I can actually write some code
+
+358
+00:37:36.660 --> 00:37:41.740
+that helps steer it more properly, deploy a new version of this bot,
+
+359
+00:37:41.740 --> 00:37:50.460
+and all of this ends up inside of a dashboard where you get logs and metrics and traces
+
+360
+00:37:50.460 --> 00:37:55.420
+and observability around these agents and why they made the decisions that they made.
+
+361
+00:37:55.420 --> 00:38:00.420
+And so in this case, for example, if I go to evals
+
+362
+00:38:01.500 --> 00:38:06.500
+and I go to, let's see, routing evals,
+
+363
+00:38:08.500 --> 00:38:13.620
+let's see, router cases. So yeah, so in this case, for example, I could go through and this is actually what I did.
+
+364
+00:38:13.620 --> 00:38:16.840
+I had Rockbot go through all of those,
+
+365
+00:38:19.060 --> 00:38:27.580
+yeah, all those different repos and basically take a issue name from one of those repositories.
+
+366
+00:38:27.580 --> 00:38:35.860
+And then it knows what repository that came from. And then I created an eval suite that makes sure that with the given system prompt,
+
+367
+00:38:35.860 --> 00:38:39.660
+that this bot is able to correctly route.
+
+368
+00:38:39.660 --> 00:38:46.240
+And you could make it 10, you can make it 100, you can make it 1000 of the issues that were in that repo.
+
+369
+00:38:46.240 --> 00:38:52.320
+And you can then use that to do this. And also what you'll notice here is that these are actually
+
+370
+00:38:52.320 --> 00:38:57.800
+two BDK bots that are again in the same thread, talking to each other.
+
+371
+00:38:57.800 --> 00:39:01.720
+One is focused on routing, one is focused on reproducing.
+
+372
+00:39:01.720 --> 00:39:09.140
+And so this is how you can then kind of start to chain these agents together in a way where you have one,
+
+373
+00:39:10.620 --> 00:39:14.160
+yeah, you have one that's focused on routing and then you have one that's focused on reproducing.
+
+374
+00:39:14.160 --> 00:39:20.880
+And then maybe you even get even more specific like in this example, where you have one that's specific
+
+375
+00:39:20.880 --> 00:39:25.880
+for reproducing issues for a very specific repository.
+
+376
+00:39:26.320 --> 00:39:30.960
+Depending on what your organization is like, you may have different needs for like an iOS app,
+
+377
+00:39:30.960 --> 00:39:37.420
+for example, rather than a backend application. And so you can start to really scope these down
+
+378
+00:39:37.420 --> 00:39:40.420
+and optimize them at different levels.
+
+379
+00:39:44.320 --> 00:39:48.040
+All right, let me pause there. BDK, any questions here?
+
+380
+00:39:50.880 --> 00:39:56.820
+I see where is the dashboard.
+
+381
+00:39:56.820 --> 00:40:05.380
+Let me see. Because this is a demo instance, I just want to make sure I'm not going to show.
+
+382
+00:40:05.380 --> 00:40:13.800
+Let's see dashboard. Deployed agents. Yes.
+
+383
+00:40:13.800 --> 00:40:20.360
+This shouldn't have. Yeah, this should be good. So yeah, so basically, you can run these locally.
+
+384
+00:40:20.360 --> 00:40:27.080
+So yeah, this is also what it looks like inside my terminal. So for example, for this repository,
+
+385
+00:40:27.080 --> 00:40:34.180
+I can say npm run eval, it's gonna run a whole host of evals, and it's gonna look basically like a test suite
+
+386
+00:40:34.180 --> 00:40:38.300
+where it figures out where did these all get routed to.
+
+387
+00:40:38.300 --> 00:40:45.960
+And so in this case, you can actually see 48 out of 50 passed. And so it looks like maybe there's a couple that I may need to fix here,
+
+388
+00:40:45.960 --> 00:40:49.240
+but that's an example of what it looks like. And so when you're done, you would just,
+
+389
+00:40:49.240 --> 00:40:53.240
+I forget the exact command, but it's going to be like bdk deploy.
+
+390
+00:40:53.240 --> 00:40:58.240
+And then you would say like whatever the bot name is.
+
+391
+00:40:58.240 --> 00:41:04.240
+And once you deploy it, it's going to show up here inside of your cursor window.
+
+392
+00:41:04.240 --> 00:41:07.240
+It's going to show up under deployed agents.
+
+393
+00:41:07.240 --> 00:41:13.240
+And so then, let's see, if you click into this, you'll be able to see how many sessions did it have?
+
+394
+00:41:13.240 --> 00:41:19.160
+What MCP connectors did it have? whatever logs it had, who deployed this last.
+
+395
+00:41:19.160 --> 00:41:22.680
+So here's the current deployment by Anina.
+
+396
+00:41:22.680 --> 00:41:28.500
+Let's say some other person made a change to this code and redeployed, or you have it as part of your CICD pipeline,
+
+397
+00:41:28.500 --> 00:41:36.800
+you'd be able to see all of that here. And so then after you see it, you can actually even see one of these sessions.
+
+398
+00:41:37.920 --> 00:41:42.040
+I don't know if any of these are actually like real data happening.
+
+399
+00:41:42.040 --> 00:41:47.520
+But if it is, you'll be able to even see, for example, oh yeah, maybe we get lucky here.
+
+400
+00:41:47.520 --> 00:41:53.240
+Yeah, so then you'll see something like this, which is a trace of this particular agent run.
+
+401
+00:41:53.240 --> 00:41:59.440
+The user started it, it was thinking here, the assistant helped, it had these tool calls, et cetera.
+
+402
+00:41:59.440 --> 00:42:06.280
+And you can even see the chat that this agent, so underneath this BDK at the root of it
+
+403
+00:42:06.280 --> 00:42:13.800
+is our cloud agents and our, I mean, it's technically the cursor SDK, but yeah, but basically like our cloud agents
+
+404
+00:42:13.800 --> 00:42:19.880
+and there are sort of the inference and all that eventually gets buried under these various layers
+
+405
+00:42:19.880 --> 00:42:26.940
+of abstraction to the point where you can come in here and you can say, right now this is just a watch only,
+
+406
+00:42:26.940 --> 00:42:32.320
+but you can, if you're running this locally, for example, you could talk with this agent and be like,
+
+407
+00:42:32.320 --> 00:42:38.580
+how would you improve yourself in the future or something like that? And you can see the raw data here as well.
+
+408
+00:42:40.000 --> 00:42:41.400
+Great question.
+
+409
+00:42:43.800 --> 00:42:47.680
+Anything else on that?
+
+410
+00:42:50.560 --> 00:42:55.040
+Yeah, here is actually just, yeah, taking it back to here.
+
+411
+00:42:55.040 --> 00:43:00.120
+I think this is actually a really good people who I've shown this to.
+
+412
+00:43:00.120 --> 00:43:08.360
+I think this really helps kind of depict why it's like, it's pretty nuanced, the value that the BDK has,
+
+413
+00:43:08.360 --> 00:43:17.040
+because like you can do all of this with raw APIs, For example, like you can use just like the grok API or Claude or whoever,
+
+414
+00:43:17.280 --> 00:43:21.320
+and you could theoretically chain all of these things together.
+
+415
+00:43:21.680 --> 00:43:26.680
+Um, but it becomes a lot more plumbing that you have to put together on your side.
+
+416
+00:43:26.680 --> 00:43:32.720
+So in this case, for example, if you wanted to set up this kind of pipeline that is going to enrich a Jira
+
+417
+00:43:32.720 --> 00:43:40.760
+ticket, and then it's going to figure out who the owners are, then it's going to open a PR and then it's going to post that CI to Jira.
+
+418
+00:43:40.760 --> 00:43:45.320
+Even if you were just using the plane like cursor automations,
+
+419
+00:43:45.320 --> 00:43:53.320
+you would have to set an output of one to be the input to the other, and then the output of the other to be the input to the next one.
+
+420
+00:43:53.320 --> 00:44:01.400
+If you wanted a human to be involved in the loop, you kind of just have to implicitly put that in.
+
+421
+00:44:01.400 --> 00:44:08.120
+Whereas with the BDK, you can explicitly say just like, you know, bot, you're alive as an entity.
+
+422
+00:44:08.120 --> 00:44:12.840
+just wait here for a day, a week, however long it takes for someone to confirm,
+
+423
+00:44:12.840 --> 00:44:18.440
+and then you can proceed forward with the next steps. But yeah, you would have to do all of these,
+
+424
+00:44:18.440 --> 00:44:23.880
+you would have to manage all of your secrets, you would have to manage all the credentials,
+
+425
+00:44:23.880 --> 00:44:30.760
+all those kinds of things. And with BDK, you can just deploy this straight to Slack and just
+
+426
+00:44:30.760 --> 00:44:37.400
+just basically, I think it's even another command of like, you know, BDK, like Slack add,
+
+427
+00:44:37.400 --> 00:44:41.480
+and it just adds this bot to your Slack instance or Teams instance or whatever.
+
+428
+00:44:41.480 --> 00:44:50.000
+And so this is the ability to like really define a full workflow and that's where if we go back to this,
+
+429
+00:44:50.000 --> 00:44:56.460
+it's kind of like, you know, if you chain them all together, you can kind of get to that like 5x stage,
+
+430
+00:44:56.460 --> 00:45:03.780
+but once you are leveraging the BDK, leveraging Grokbots, having the different BDK agents
+
+431
+00:45:03.780 --> 00:45:11.340
+talking to each other and working together, that's where you start to get into this kind of like staff of function phase
+
+432
+00:45:11.340 --> 00:45:16.560
+where you're able to do multiple things concurrently.
+
+433
+00:45:21.860 --> 00:45:25.660
+All right, let me pause there. I know we're starting to get close on time here.
+
+434
+00:45:25.660 --> 00:45:28.360
+Almost wrapping up, but yeah, any questions?
+
+435
+00:45:29.780 --> 00:45:42.060
+Let's see. There was a couple of questions earlier, asking a bit about persistent memory
+
+436
+00:45:42.060 --> 00:45:45.020
+in Grokbot and how we're thinking about that as well.
+
+437
+00:45:45.020 --> 00:45:56.740
+Yeah, so the details are very, yeah, I don't know how deep it's worth to get into today,
+
+438
+00:45:56.740 --> 00:46:02.180
+But basically, we've done a lot of things behind the scenes to make it so that these
+
+439
+00:46:02.180 --> 00:46:08.900
+bots have some sort of memory management system that they're able to use.
+
+440
+00:46:08.900 --> 00:46:15.820
+I personally have not run into any issues. And like I said, I use these bots plenty.
+
+441
+00:46:15.820 --> 00:46:23.140
+And I haven't run into any issues there of being able to have context and dealing with
+
+442
+00:46:23.140 --> 00:46:25.140
+context management and things like that.
+
+443
+00:46:27.220 --> 00:46:32.880
+Yeah, I think that's one of the benefits of using a tool like RockBot is that it's sort of already built in so
+
+444
+00:46:32.880 --> 00:46:38.400
+we don't spend much time thinking about it because the bot is maintaining its own memories and skills to
+
+445
+00:46:38.980 --> 00:46:44.440
+Recall what we've previously worked on and how to do the tasks efficiently and effectively. Mm-hmm
+
+446
+00:46:44.440 --> 00:46:54.080
+Cool. All right. Well, let me, I'm going to kind of get in close to the end here, but
+
+447
+00:46:54.080 --> 00:47:00.320
+yeah, just to kind of like recap there. So typically the way that are, that you sort
+
+448
+00:47:00.320 --> 00:47:07.520
+of move along this curve is at the very least starting off with being a little bit exploratory,
+
+449
+00:47:07.520 --> 00:47:13.560
+trying out Grokbot, trying it locally, getting it to do the thing that you want it to do.
+
+450
+00:47:13.560 --> 00:47:18.460
+And then once it's doing something valuable for you that you assume is something that
+
+451
+00:47:18.460 --> 00:47:25.260
+the rest of your team can use, you sort of like expand this out into a team bot.
+
+452
+00:47:25.260 --> 00:47:29.380
+And then from there, it's sort of like up to you if that's plenty, which we have plenty
+
+453
+00:47:29.380 --> 00:47:34.060
+who sort of stay in that like team bot phase and we can we've put enough guardrails on
+
+454
+00:47:34.060 --> 00:47:38.640
+them that they can operate even hundreds and thousands of those team bots.
+
+455
+00:47:38.640 --> 00:47:47.340
+you also have the option for particular kinds of tasks of making those a little bit more deterministic, turning those into code,
+
+456
+00:47:47.340 --> 00:47:53.740
+and being able to add verification and versioning and things like that.
+
+457
+00:47:56.040 --> 00:48:01.560
+Cool, so last thing I wanted to show, and then we'll leave it for a couple more questions,
+
+458
+00:48:01.560 --> 00:48:08.360
+is these are some of the wins that we've heard from various areas.
+
+459
+00:48:08.360 --> 00:48:14.680
+I showed kind of how you can take a big report, figure out how you can route it to the right place,
+
+460
+00:48:14.680 --> 00:48:22.960
+leverage team bots, cloud agents to be able to actually put that agent in to work, rebuilding things,
+
+461
+00:48:22.960 --> 00:48:29.480
+rerouting things, showing you what it looks like. And then if you want to being able to use the BDK
+
+462
+00:48:29.480 --> 00:48:35.600
+for other tasks that are more deterministic in evals, we've seen this across many different industries.
+
+463
+00:48:35.600 --> 00:48:44.160
+And so even engineering can look many different ways from a recruiter to travel tech to telecom.
+
+464
+00:48:44.200 --> 00:48:49.800
+And we've seen a lot of really, really, I also had my Grokbot kind of sift through a bunch
+
+465
+00:48:49.800 --> 00:48:57.000
+of our notes and anonymize some of these and show some of the cool wins that we've had
+
+466
+00:48:57.000 --> 00:49:04.640
+in being able to take a lot of these kind of handoffs that I was talking about at the beginning that used to be sort of that linear flow
+
+467
+00:49:04.640 --> 00:49:13.340
+and leveraging the power of these team bots and a combination of their ability to spawn up these cloud agents and write code
+
+468
+00:49:13.340 --> 00:49:17.660
+to be able to do much more kind of sophisticated things.
+
+469
+00:49:18.560 --> 00:49:26.540
+And so here are some other sort of cool stats as people being able to streamline their process, save a bunch of time, save a bunch of money,
+
+470
+00:49:26.540 --> 00:49:29.640
+and mostly just kind of make life much easier.
+
+471
+00:49:29.640 --> 00:49:41.000
+So, yeah, I would say try this out. Monday, Friday, I guess tomorrow's Friday. But Friday
+
+472
+00:49:41.000 --> 00:49:46.280
+or Monday, try out just kind of exploring Grokbot, seeing what you can do and seeing if there's
+
+473
+00:49:46.280 --> 00:49:52.840
+anything that you do regularly that the whole team may need. And try to turn that into a Grokbot,
+
+474
+00:49:52.840 --> 00:49:58.520
+see if you can get your teammates to use it, work on it, help you iterate on it. And I think usually
+
+475
+00:49:58.520 --> 00:50:03.180
+once we see people kind of get into this phase, whether that's a bot that then delegates
+
+476
+00:50:03.180 --> 00:50:08.520
+to writing some code, or if it's a bot that's not, what we typically see is that's where
+
+477
+00:50:08.520 --> 00:50:13.060
+you really start to capture a lot of that value that I mentioned earlier, and being
+
+478
+00:50:13.060 --> 00:50:18.640
+able to like streamline systems make people's lives much easier. And it's always fun when
+
+479
+00:50:18.640 --> 00:50:23.840
+you when you build a really good team bot, and you get to see everybody using it. Yeah,
+
+480
+00:50:23.840 --> 00:50:31.000
+it's just a really nice kind of cycle there. And then yeah, if you want to codify it, then you can turn it into a BDK agent.
+
+481
+00:50:31.000 --> 00:50:35.240
+But that is all I have for you today.
+
+482
+00:50:35.240 --> 00:50:41.240
+We can leave the rest of the time for questions. Awesome. Thanks so much, Ryan.
+
+483
+00:50:42.080 --> 00:50:47.120
+Another theme of questions that was coming through with sort of any tips or guidance you have
+
+484
+00:50:47.120 --> 00:50:50.840
+around thinking about guardrails or security for Grokbot.
+
+485
+00:50:51.760 --> 00:50:57.680
+You know, that's top of mind for a lot of enterprise customers as well. Yes, great question.
+
+486
+00:50:57.680 --> 00:51:05.140
+Let me pull up what that looks like. So yeah, there are, this is one of the things that we are also just like as a org.
+
+487
+00:51:05.140 --> 00:51:11.140
+One of the things that we're definitely focused on is continuing to improve this.
+
+488
+00:51:11.140 --> 00:51:17.500
+But if you actually open on your settings here, you'll see a little Grokbot tab.
+
+489
+00:51:17.500 --> 00:51:21.740
+And with that, there's all kinds of settings that you can do.
+
+490
+00:51:21.740 --> 00:51:27.060
+The ability to execute things on the local computer, the ability to share templates.
+
+491
+00:51:27.060 --> 00:51:31.940
+There are a ton of egress routing and egress controls.
+
+492
+00:51:31.940 --> 00:51:36.500
+There are a ton of controls that you can put on these.
+
+493
+00:51:36.500 --> 00:51:43.540
+Maybe you start with an allow list and then you slowly expand that or start with an allow list of which MCPs
+
+494
+00:51:43.540 --> 00:51:47.880
+you want them to be able to use things like that. But there are a lot that you can control here.
+
+495
+00:51:49.020 --> 00:51:55.100
+Yeah, we can send some docs in the chat, but basically I would just recommend
+
+496
+00:51:55.100 --> 00:52:01.180
+of going through here or having a grokbot help you go through here and figure out what sort of
+
+497
+00:52:01.180 --> 00:52:10.700
+matches the security posture of whatever your org looks like. Nice. And then this is a nice
+
+498
+00:52:10.700 --> 00:52:19.100
+one. What would be an easy first entry point for using the BDK? Yeah, those links in the chat. I
+
+499
+00:52:19.100 --> 00:52:24.100
+I think my very first thing with the BDK was to basically,
+
+500
+00:52:27.160 --> 00:52:34.060
+yeah, my very first thing was just to create like a PR review agent. I hesitate to say it because we also do have Bugbot as well.
+
+501
+00:52:34.060 --> 00:52:41.260
+That is, I would say generally better than most PR agents, or PR review agents, I should say.
+
+502
+00:52:41.260 --> 00:52:46.720
+But yeah, I think that's a really good one, mostly because it's like a really defined task
+
+503
+00:52:46.720 --> 00:52:53.520
+and you're able to, yeah, it's a really defined task and it's pretty straightforward to kind of see
+
+504
+00:52:53.520 --> 00:52:58.520
+how all of those concepts map to, sorry, slash bdk.
+
+505
+00:53:01.880 --> 00:53:06.960
+Oops, slash docs slash bdk, let's try that one.
+
+506
+00:53:06.960 --> 00:53:11.780
+You can kind of see how the concepts map to this various pieces.
+
+507
+00:53:11.780 --> 00:53:19.680
+Again, I think this gets much more advanced. I would recommend, you know, starting with TeamBots and seeing how far team bots can get you.
+
+508
+00:53:19.680 --> 00:53:23.400
+I would say maybe 90% of our bots are team bots.
+
+509
+00:53:23.400 --> 00:53:31.960
+And then we occasionally do BDK bots, but obviously we're trialing our own dog food a lot.
+
+510
+00:53:35.000 --> 00:53:42.420
+Absolutely. As well as, I believe I shared the dogs for BDK already, but there should be some guides and templates online as well.
+
+511
+00:53:42.420 --> 00:53:46.180
+So that will walk you through how to do everything.
+
+512
+00:53:47.300 --> 00:53:53.540
+And then I know we're coming close to the end of time. So maybe we'll end with a fun question I saw come in.
+
+513
+00:53:53.540 --> 00:53:58.820
+What is maybe the most creative use case you've seen with Grokbot, Ryan?
+
+514
+00:53:58.820 --> 00:54:04.700
+I think someone was asking, what is a use case where you think of using like hundreds of bots?
+
+515
+00:54:04.700 --> 00:54:08.140
+Yeah, most creative use of Grokbot.
+
+516
+00:54:10.260 --> 00:54:16.460
+I'll have to think about this one too. Yeah, I don't know. I mean, I think that there's I don't know the most creative ones I've seen.
+
+517
+00:54:16.460 --> 00:54:20.860
+I've seen some that can because they have their own machine, you can even like,
+
+518
+00:54:20.860 --> 00:54:27.580
+technically install grok bot on grok bots machine. It's like inception. I don't know what they
+
+519
+00:54:27.580 --> 00:54:31.580
+actually, you know, needed that for. But I thought that was a pretty interesting one.
+
+520
+00:54:32.540 --> 00:54:40.780
+I did tease it a little bit earlier. So I will show really quickly my bots in there. Let's see.
+
+521
+00:54:41.660 --> 00:54:49.220
+in their morning standup. And so yeah, this is like, like I said, this is a mobile game that I've created called Rankom.
+
+522
+00:54:49.220 --> 00:54:54.860
+Every morning I have them do this at 356 before, so it's before I get up.
+
+523
+00:54:54.860 --> 00:55:01.420
+And you can actually see here, you know, they're spending money, they're spending up ads on Instagram.
+
+524
+00:55:01.420 --> 00:55:08.420
+They're running, there's an analytics agent, a bug fixer agent, a tester, a retention engineer.
+
+525
+00:55:08.420 --> 00:55:13.960
+And all of these work together to basically be able to create this game.
+
+526
+00:55:13.960 --> 00:55:18.920
+And I think I'm up to like, I don't know, some like 10,000 downloads.
+
+527
+00:55:18.920 --> 00:55:24.320
+And so there's a good example in here of it creating ads for Instagram.
+
+528
+00:55:25.360 --> 00:55:30.440
+And so, yeah, this is like it, I didn't do any of this. It figured out how to use remotion.
+
+529
+00:55:30.440 --> 00:55:38.780
+It figured out, obviously asked me to upload my, you know, information to Facebook and stuff, but it's able to do all of this on the own
+
+530
+00:55:38.780 --> 00:55:43.740
+because I set up this loop of like, hey, listen, here's how much my cost per install is.
+
+531
+00:55:43.740 --> 00:55:49.900
+I want you to figure out how to get that down to less. And they just, you give them the goal, you give them the feedback loop
+
+532
+00:55:49.900 --> 00:55:57.980
+and they kind of figure it out. Awesome. You heard it here first folks, and see how Ryan's bots are doing.
+
+533
+00:55:57.980 --> 00:56:05.300
+Yeah. Any issues you report to the app store, I have a bot that automatically,
+
+534
+00:56:05.300 --> 00:56:09.100
+you know, spends up a PR form too. Nice.
+
+535
+00:56:09.100 --> 00:56:16.100
+What about you? Any creative ones you've seen in our last minute here? Yeah, I mean, not as creative as your system.
+
+536
+00:56:16.100 --> 00:56:20.100
+I think one of the things I'm thinking a lot about is the feedback loops.
+
+537
+00:56:20.100 --> 00:56:26.100
+So I have bots that do everything from help me review the work I'm doing,
+
+538
+00:56:26.100 --> 00:56:34.100
+even things like reviewing some of the calls I'm in and then giving me feedback so I can improve in the future.
+
+539
+00:56:34.100 --> 00:56:39.500
+So I'm thinking a lot about like how to use GrokBot to help me be better at what I do every day.
+
+540
+00:56:40.460 --> 00:56:44.500
+Nice. But a lot simpler than a full app development team.
+
+541
+00:56:44.500 --> 00:56:49.740
+For now, for now. Yeah, but yeah, awesome.
+
+542
+00:56:49.740 --> 00:56:56.540
+Well, thank you for listening and in participating a lot of good questions in the chat.
+
+543
+00:56:57.820 --> 00:57:04.640
+Yeah, let us know, reach out to us, comment on X, whatever it is and we're happy to help you through
+
+544
+00:57:05.640 --> 00:57:09.260
+your Grokbot journey. Absolutely.
+
+545
+00:57:09.260 --> 00:57:11.720
+Thanks everyone. All right, bye.

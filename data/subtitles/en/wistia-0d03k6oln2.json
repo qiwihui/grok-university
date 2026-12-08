@@ -1,0 +1,349 @@
+{
+  "id": "wistia-0d03k6oln2",
+  "provider": "wistia",
+  "videoId": "0d03k6oln2",
+  "durationSeconds": 401.5,
+  "model": "/Users/qiwihui/.cache/mlx-whisper-small-en-q4",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 6.84,
+      "text": "Okay, now you understand how AI models work. Let's talk about something I see many developers get tripped up on"
+    },
+    {
+      "start": 6.84,
+      "end": 10.18,
+      "text": "when they first start using AI tools. And that's hallucination."
+    },
+    {
+      "start": 23.38,
+      "end": 28.86,
+      "text": "information that seems like it could be okay, but it's actually just incorrect."
+    },
+    {
+      "start": 28.86,
+      "end": 34.12,
+      "text": "And this can be hard to spot. So we're gonna show some examples. I'm gonna show you what hallucination looks like"
+    },
+    {
+      "start": 34.12,
+      "end": 40.96,
+      "text": "so that you can be prepared as you're working with AI tools. Now, why do these models hallucinate in the first place?"
+    },
+    {
+      "start": 40.96,
+      "end": 47.7,
+      "text": "If you remember, we talked about how an AI model really just predicts the next token or word in a sequence"
+    },
+    {
+      "start": 47.7,
+      "end": 51.2,
+      "text": "based on everything that they've learned and they've been trained on."
+    },
+    {
+      "start": 51.2,
+      "end": 56.94,
+      "text": "Well, sometimes those patterns that they've learned will lead them down the wrong path."
+    },
+    {
+      "start": 56.94,
+      "end": 64.02,
+      "text": "It's like if you're typing in your phone and you've got this very powerful text autocomplete, and you say the weather today is blank,"
+    },
+    {
+      "start": 64.02,
+      "end": 69.68,
+      "text": "you're gonna see your phone suggest the next word in that sequence. Maybe it's sunny, maybe it's cloudy."
+    },
+    {
+      "start": 69.68,
+      "end": 75.6,
+      "text": "It's been trained on this from common patterns. AI models are gonna do the same thing with coding,"
+    },
+    {
+      "start": 75.6,
+      "end": 79.64,
+      "text": "but you're getting maybe an entire block of code or an entire concept."
+    },
+    {
+      "start": 79.64,
+      "end": 84.94,
+      "text": "if the AMP model doesn't know about something, it doesn't just say, actually, I don't know."
+    },
+    {
+      "start": 84.94,
+      "end": 91.02,
+      "text": "Instead, what usually happens is it generates something based on the patterns it's seen in the past."
+    },
+    {
+      "start": 91.02,
+      "end": 98.8,
+      "text": "So for coding, let's look at an example. This might mean inventing something that's like a plausible API, that just doesn't really exist."
+    },
+    {
+      "start": 98.8,
+      "end": 105.88,
+      "text": "This is the code from the last chapter. Maybe I'll say, let's migrate this code to tailwindv6."
+    },
+    {
+      "start": 105.88,
+      "end": 110.98,
+      "text": "and V6. Now I don't know what time you're watching this video,"
+    },
+    {
+      "start": 110.98,
+      "end": 114.9,
+      "text": "but as of today, Tailwind V4 is the latest version."
+    },
+    {
+      "start": 114.9,
+      "end": 120.62,
+      "text": "So Tailwind V6 is the futuristic version that Adam has cooked up in a basement somewhere."
+    },
+    {
+      "start": 120.62,
+      "end": 125.2,
+      "text": "And I'm sure it's great. I'm sure it's amazing. But the models don't know about it."
+    },
+    {
+      "start": 125.2,
+      "end": 129.26,
+      "text": "It also doesn't exist, even if it goes and looks and searches the internet."
+    },
+    {
+      "start": 129.26,
+      "end": 133.28,
+      "text": "So it's telling me right now, perfect."
+    },
+    {
+      "start": 133.28,
+      "end": 137.72,
+      "text": "You have Tailwind V4 set up. let's move to Tailwind V6. I'm just gonna help you out here."
+    },
+    {
+      "start": 137.72,
+      "end": 142.12,
+      "text": "Well, they have all these new fancy features. It sounds so convincing."
+    },
+    {
+      "start": 142.12,
+      "end": 146.52,
+      "text": "Let me update this component to take advantage of these Tailwind V6 features."
+    },
+    {
+      "start": 146.52,
+      "end": 152.4,
+      "text": "Now, maybe this is what the Tailwind team should build. Whatever the model thinks is a good idea for V6."
+    },
+    {
+      "start": 152.4,
+      "end": 158.76,
+      "text": "But this is just wrong. None of this exists. And it's important for you to know this as the manager,"
+    },
+    {
+      "start": 158.76,
+      "end": 164.36,
+      "text": "as the conductor, as the person steering the AI model. We really have to be intentional about the things we ask"
+    },
+    {
+      "start": 164.36,
+      "end": 168.34,
+      "text": "and develop a sense of when the model is hallucinating something."
+    },
+    {
+      "start": 168.34,
+      "end": 174.5,
+      "text": "Now, in this example, I led the model astray. But you'll still find cases where the model will invent"
+    },
+    {
+      "start": 174.5,
+      "end": 180.9,
+      "text": "plausible-sounding API methods that don't actually exist, or might accidentally mix up the syntax"
+    },
+    {
+      "start": 180.9,
+      "end": 185.06,
+      "text": "between different tools, or even make a config option that isn't even real."
+    },
+    {
+      "start": 185.06,
+      "end": 192.18,
+      "text": "These are all things that you're going to learn to develop a sense of spawning out and fixing as you're reviewing the output of the model."
+    },
+    {
+      "start": 192.18,
+      "end": 197.54,
+      "text": "Now, why does this happen? The AM model providers are taking just a ton of text"
+    },
+    {
+      "start": 197.54,
+      "end": 201.42,
+      "text": "and proprietary data on the internet to train these models."
+    },
+    {
+      "start": 201.42,
+      "end": 208.32,
+      "text": "And it's up to some date called the knowledge cutoff. You can think about this like the latest known knowledge that the models have."
+    },
+    {
+      "start": 208.32,
+      "end": 214.16,
+      "text": "If I ask for something that is past that date, you might be more likely to get hallucinations."
+    },
+    {
+      "start": 214.16,
+      "end": 222.28,
+      "text": "Hail1v4 came out in 2025. If a model's knowledge cutoff date was in 2024, it's more likely that you're gonna get a hallucination"
+    },
+    {
+      "start": 222.28,
+      "end": 228.36,
+      "text": "when it tries to just make up some probable next suggestion for what it would do with Tailwind before."
+    },
+    {
+      "start": 228.36,
+      "end": 232.24,
+      "text": "As you work with AI models more, you're gonna learn how to spot these hallucinations."
+    },
+    {
+      "start": 232.24,
+      "end": 238.9,
+      "text": "So it's worth being skeptical of the results you get back from the model, and then doing some work to verify the suggestions"
+    },
+    {
+      "start": 238.9,
+      "end": 245.96,
+      "text": "it makes independently. One way is to make sure you're using an editor or an IDE that gives you feedback in your environment."
+    },
+    {
+      "start": 245.96,
+      "end": 253.62,
+      "text": "So language servers, which we talked about, things like TypeScript and linters and tests, These are all things that if the model"
+    },
+    {
+      "start": 253.62,
+      "end": 259.3,
+      "text": "generates incorrect code, ideally your editor lights up with colors and it says, actually this is wrong."
+    },
+    {
+      "start": 259.3,
+      "end": 264.82,
+      "text": "And you can give that as feedback back to the model. Now, if we go back to cursor on our example earlier"
+    },
+    {
+      "start": 264.82,
+      "end": 271.94,
+      "text": "where the model hallucinated tailwind V6, you might push back on the model and say, no, this is wrong."
+    },
+    {
+      "start": 271.94,
+      "end": 276.04,
+      "text": "Tailwind V6 doesn't exist."
+    },
+    {
+      "start": 276.04,
+      "end": 281.0,
+      "text": "And what you might find is the model says something like, you're absolutely right."
+    },
+    {
+      "start": 281.0,
+      "end": 285.08,
+      "text": "I apologize for the confusion. Tailwind V6 doesn't actually exist."
+    },
+    {
+      "start": 285.08,
+      "end": 288.86,
+      "text": "The latest stable version is Tailwind V3."
+    },
+    {
+      "start": 288.86,
+      "end": 295.44,
+      "text": "This is a good example of two things. One, the model being confidently wrong, and then you having the ability to push back on it."
+    },
+    {
+      "start": 295.44,
+      "end": 299.24,
+      "text": "And two, it thinks that the latest version is V3."
+    },
+    {
+      "start": 299.24,
+      "end": 307.54,
+      "text": "This is the knowledge cutoff date in action. So Tailwind CSS V4 was made stable, I believe in January of 2025."
+    },
+    {
+      "start": 307.54,
+      "end": 314.0,
+      "text": "And the knowledge cutoff date here was I believe March of 2025 for this model of Cloud Force on it."
+    },
+    {
+      "start": 314.0,
+      "end": 319.72,
+      "text": "So in its training data, a lot of the information, tailwind CSS before was still an alpha or beta."
+    },
+    {
+      "start": 319.72,
+      "end": 326.76,
+      "text": "So it's just a good example of where you need to verify the output of the model and don't automatically trust that it's correct."
+    },
+    {
+      "start": 326.76,
+      "end": 333.12,
+      "text": "Hallucinations definitely happen. Now, even with all of this, hallucinations and the limitations of AI models,"
+    },
+    {
+      "start": 333.12,
+      "end": 340.66,
+      "text": "they're still incredibly useful. The key to working effectively with these models is to have this mindset of verifying"
+    },
+    {
+      "start": 340.66,
+      "end": 344.64,
+      "text": "and validating the outputs. These suggestions are just a starting point."
+    },
+    {
+      "start": 344.64,
+      "end": 348.7,
+      "text": "They're not the final answer. Now you might think, hmm, that seems like a lot of work."
+    },
+    {
+      "start": 348.7,
+      "end": 353.94,
+      "text": "I could just go kind of look it up myself. But when you learn to use these tools correctly,"
+    },
+    {
+      "start": 353.94,
+      "end": 360.44,
+      "text": "it can help you save time from having to go dig through docs or go dig through random Google pages online"
+    },
+    {
+      "start": 360.44,
+      "end": 366.6,
+      "text": "and help you focus on what you can do really effectively, which is build software."
+    },
+    {
+      "start": 366.6,
+      "end": 371.26,
+      "text": "Now, throughout this course, we're gonna suggest some approaches that you can take to improve the quality of the code"
+    },
+    {
+      "start": 371.26,
+      "end": 376.96,
+      "text": "that gets generated from the models and just learn more tips on how to work effectively with AI models."
+    },
+    {
+      "start": 376.96,
+      "end": 381.98,
+      "text": "But before we can do that, we have to talk about how this interaction with the models works."
+    },
+    {
+      "start": 381.98,
+      "end": 386.78,
+      "text": "We need to understand more about how they think and how they're priced."
+    },
+    {
+      "start": 386.78,
+      "end": 391.22,
+      "text": "And to do that, we need to talk about tokens. So let's dig into that in our next lesson."
+    }
+  ]
+}

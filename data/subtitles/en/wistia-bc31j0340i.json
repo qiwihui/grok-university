@@ -1,0 +1,1439 @@
+{
+  "id": "wistia-bc31j0340i",
+  "provider": "wistia",
+  "videoId": "bc31j0340i",
+  "durationSeconds": 1774.9,
+  "model": "/Users/qiwihui/.cache/mlx-whisper-small-en-q4",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 5.6,
+      "text": "Okay, we're going to kick off."
+    },
+    {
+      "start": 5.6,
+      "end": 13.28,
+      "text": "So my name is Rohan. I work on our Grok Bot Go-to-Market team, essentially kind of helping companies figure"
+    },
+    {
+      "start": 13.28,
+      "end": 19.68,
+      "text": "out how to bring in Grok Bot to their companies, drive adoption, lots of fun stuff there."
+    },
+    {
+      "start": 19.68,
+      "end": 28.4,
+      "text": "My name is John. I'm a product manager at SpaceX and I work on Grok Bot for Enterprise."
+    },
+    {
+      "start": 28.4,
+      "end": 32.8,
+      "text": "I talk a lot with admins and security teams at the large companies."
+    },
+    {
+      "start": 32.8,
+      "end": 39.96,
+      "text": "And yeah, looking forward to sharing more about what we've built in collaboration with our customers today."
+    },
+    {
+      "start": 39.96,
+      "end": 43.6,
+      "text": "Cool. So just some quick housekeeping."
+    },
+    {
+      "start": 43.6,
+      "end": 49.08,
+      "text": "We are recording this. You can ask questions through the Q&A function."
+    },
+    {
+      "start": 49.08,
+      "end": 53.44,
+      "text": "John's going to predominantly be driving. I will be facilitating questions."
+    },
+    {
+      "start": 53.44,
+      "end": 57.52,
+      "text": "So please ask them. We'll hopefully have time at the end for Q&A."
+    },
+    {
+      "start": 57.52,
+      "end": 61.24,
+      "text": "and want this to be interactive in that way. So please, please jump in."
+    },
+    {
+      "start": 61.24,
+      "end": 66.2,
+      "text": "We'll share the recording and more afterward."
+    },
+    {
+      "start": 66.2,
+      "end": 73.36,
+      "text": "Cool. So this event here, this is mainly for admins of Grokbots."
+    },
+    {
+      "start": 73.36,
+      "end": 81.32,
+      "text": "And we're going to walk through what you need to think about as an admin as you roll out Grokbots to your organization."
+    },
+    {
+      "start": 81.32,
+      "end": 89.74,
+      "text": "And the topics we'll cover today are how you can set guardrails for what actions your bots are able to do, how you can make sure"
+    },
+    {
+      "start": 89.74,
+      "end": 97.54,
+      "text": "that your data stays secure, how we recommend you rolling Grogbot out to your team, including"
+    },
+    {
+      "start": 97.54,
+      "end": 105.76,
+      "text": "how you can create shared bots that can work across your team, and then lastly, how you can understand usage,"
+    },
+    {
+      "start": 105.76,
+      "end": 110.32,
+      "text": "how your team is using Grogbot, and also what the cost drivers are."
+    },
+    {
+      "start": 110.32,
+      "end": 116.2,
+      "text": "Cool. But first, Rohan will give a quick introduction to what Grokbot is."
+    },
+    {
+      "start": 116.2,
+      "end": 122.36,
+      "text": "Yeah. Next slide. Yeah. So I just want to ground us a little bit in the way we're thinking about Grokbot."
+    },
+    {
+      "start": 122.36,
+      "end": 127.52,
+      "text": "So back in 2022, multiple chat bots were launched."
+    },
+    {
+      "start": 127.52,
+      "end": 133.2,
+      "text": "Well, chat GPT was launched soon after Claude was launched. This was really this idea of question answer back and forth."
+    },
+    {
+      "start": 133.2,
+      "end": 140.4,
+      "text": "Move over to agents. This is where a majority of products start today. You can kind of be chatting, but like kick off a task."
+    },
+    {
+      "start": 140.4,
+      "end": 147.48,
+      "text": "It can maybe send an email, read your notion docs, send a Slack message, a bit more of this kind of agentic behavior."
+    },
+    {
+      "start": 147.48,
+      "end": 153.28,
+      "text": "Very, very common in engineering use cases and lots of others are starting to catch up."
+    },
+    {
+      "start": 153.28,
+      "end": 159.8,
+      "text": "Where we see Grotbot is really a massive step change. And so this idea of instead of you assigning a task"
+    },
+    {
+      "start": 159.8,
+      "end": 168.28,
+      "text": "and then it does it, it's really this idea of AI teammates where it can run your work, your team's work end to end and loop you in as needed."
+    },
+    {
+      "start": 168.28,
+      "end": 175.8,
+      "text": "And so this is a big paradigm shift that I want to ground us in, not just another version of chatbot or even agentic behavior,"
+    },
+    {
+      "start": 175.8,
+      "end": 181.96,
+      "text": "but really thinking about Rockbot as an AI teammate that can complete work end to end."
+    },
+    {
+      "start": 181.96,
+      "end": 188.96,
+      "text": "So I wanted to take us through a couple quick examples of this. So also thinking about non-engineering use cases,"
+    },
+    {
+      "start": 188.96,
+      "end": 193.24,
+      "text": "especially, one big one is sales inbounding. That happens a lot."
+    },
+    {
+      "start": 193.24,
+      "end": 198.12,
+      "text": "So SDRs oftentimes will research the company, check for an owner."
+    },
+    {
+      "start": 198.12,
+      "end": 203.86,
+      "text": "We'll get the left column here, qualified against an ICP. They'll write a reply, maybe with the chatbot, book the meeting,"
+    },
+    {
+      "start": 203.86,
+      "end": 208.6,
+      "text": "route it to an account executive, and then AE will piece together content before the call."
+    },
+    {
+      "start": 209.28,
+      "end": 214.64,
+      "text": "And with Graphbot, what you're able to do is create a single bot, let's call it lead bot, that does all of this work."
+    },
+    {
+      "start": 214.64,
+      "end": 222.02,
+      "text": "So it picks up each lead, researches it, it scores it against your ICP. It drafts a personal reply, and then it posts a brief and it sends it"
+    },
+    {
+      "start": 222.02,
+      "end": 227.42,
+      "text": "proactively to the AE. So it's doing all of this kind of, you know, in an always on mode."
+    },
+    {
+      "start": 227.42,
+      "end": 233.58,
+      "text": "and it's really kind of doing this end-to-end work and pulling in the AE as needed."
+    },
+    {
+      "start": 233.58,
+      "end": 241.42,
+      "text": "And so, you know, what this means is that today you might have an SDR that's using tools with days per lead and with Grotbot,"
+    },
+    {
+      "start": 241.42,
+      "end": 246.22,
+      "text": "it's an AI teammate that schedules leads in minutes and then the AE can just approve."
+    },
+    {
+      "start": 246.22,
+      "end": 251.46,
+      "text": "And if we take this out, this is sort of like a very focused task, but if we jump to the next slide,"
+    },
+    {
+      "start": 252.82,
+      "end": 257.2,
+      "text": "what we've done internally is actually really, really abstracted this high level."
+    },
+    {
+      "start": 257.2,
+      "end": 260.84,
+      "text": "So we created our own internal bot called SupportBot."
+    },
+    {
+      "start": 260.84,
+      "end": 267.56,
+      "text": "What this does is it pulls in from plain, linear, data doc, all our different kind of sources."
+    },
+    {
+      "start": 267.56,
+      "end": 273.68,
+      "text": "And it does many, many different jobs. So it investigates, it watches the queue, it actually looks at X signals,"
+    },
+    {
+      "start": 273.68,
+      "end": 279.76,
+      "text": "it'll also do some quality review, and it'll take the first stab at actually solving the issue."
+    },
+    {
+      "start": 279.76,
+      "end": 286.04,
+      "text": "And it'll escalate to human as needed, it'll pull people in, but it's really doing a lot of this end-to-end work."
+    },
+    {
+      "start": 286.04,
+      "end": 290.6,
+      "text": "And what we saw internally is that we were actually able to scale our team 175%"
+    },
+    {
+      "start": 290.6,
+      "end": 295.2,
+      "text": "without hiring by doing these three jobs, two million salary savings."
+    },
+    {
+      "start": 295.2,
+      "end": 300.68,
+      "text": "And the biggest kind of thing here is that there was really no engineering required. It was all sort of creating bots within the platform."
+    },
+    {
+      "start": 301.2,
+      "end": 309.64,
+      "text": "So really want to ground us in thinking about these N10 workflows. If we go to the next slide, not just N10 workflows, but N10 workflows in a"
+    },
+    {
+      "start": 309.64,
+      "end": 315.88,
+      "text": "multiplayer capacity. So the vision with Grockbot is, you know, before on the left here, this is now we're jumping to marketing."
+    },
+    {
+      "start": 316.2,
+      "end": 320.52,
+      "text": "Um, you had a PM write the brief then passing it to a marketer who drafts"
+    },
+    {
+      "start": 320.52,
+      "end": 324.72,
+      "text": "the plan, content manager, designer, lots and lots of handoffs and lots of"
+    },
+    {
+      "start": 324.72,
+      "end": 328.44,
+      "text": "different, you know, um, people to, to work alongside with on the right."
+    },
+    {
+      "start": 328.6,
+      "end": 334.68,
+      "text": "What you can see here is, um, a Slack thread. And so you have Maya who's a marketing manager kicks off a thread saying iOS"
+    },
+    {
+      "start": 334.76,
+      "end": 342.08,
+      "text": "app is pushed to Thursday, uh, launch pre-owned as a PM calls launch bot says, can you run the center end launch bot drafts three artifacts."
+    },
+    {
+      "start": 342.08,
+      "end": 348.66,
+      "text": "Jordan, who's the designer, says, make it enterprise ready. And then Launchbot does that, can kind of keep going back and forth."
+    },
+    {
+      "start": 348.66,
+      "end": 354.44,
+      "text": "Maya approves, Jordan approves, Launchbot schedules. And Launchbot proactively comes back two days later,"
+    },
+    {
+      "start": 354.44,
+      "end": 358.24,
+      "text": "saying, oh, hey, there's 42,000 impressions."
+    },
+    {
+      "start": 358.24,
+      "end": 364.36,
+      "text": "And so this is really the vision that we have of Grokbot, of multiplayer folks collaborating with each other."
+    },
+    {
+      "start": 364.36,
+      "end": 368.24,
+      "text": "We have this view in both Slack and soon, Microsoft teams."
+    },
+    {
+      "start": 368.24,
+      "end": 374.4,
+      "text": "Really, really the vision that you want to be thinking about. And just want to showcase, since we're not"
+    },
+    {
+      "start": 374.4,
+      "end": 378.2,
+      "text": "doing a full demo here, this is the interface of Grokbot."
+    },
+    {
+      "start": 378.2,
+      "end": 381.84,
+      "text": "On the right, you can create bots for different jobs, message bots like teammates."
+    },
+    {
+      "start": 381.84,
+      "end": 387.4,
+      "text": "And the key here is that bots keep context and memory. And then I think the two things I really want to call out"
+    },
+    {
+      "start": 387.4,
+      "end": 392.64,
+      "text": "are this top right functionality, which is the ability to share bots with your teams."
+    },
+    {
+      "start": 392.64,
+      "end": 400.4,
+      "text": "So you can create these idea of bots that are shared across your team, shared context, shared memory, and everyone can message them."
+    },
+    {
+      "start": 400.4,
+      "end": 405.84,
+      "text": "and you as a leader or an admin can actually set them up. And then also setting up automations and routines."
+    },
+    {
+      "start": 405.84,
+      "end": 410.94,
+      "text": "And to what I called out about these N10 workflows, this is really critical of being able to think"
+    },
+    {
+      "start": 410.94,
+      "end": 416.0,
+      "text": "about these N10 workflows and set up automations and routines."
+    },
+    {
+      "start": 416.0,
+      "end": 420.4,
+      "text": "Cool. I'll pass it back to John to take us through some admin controls here. Yeah, cool."
+    },
+    {
+      "start": 420.4,
+      "end": 428.64,
+      "text": "Just before we dive into the admin and security controls, I wanted to give a quick overview of the architecture of Grogbot."
+    },
+    {
+      "start": 428.64,
+      "end": 436.34,
+      "text": "So there's three main parts there. You have the client, which is either a desktop or a mobile app."
+    },
+    {
+      "start": 436.34,
+      "end": 441.6,
+      "text": "That's it on the left side here. This is a thin client. So Grokbot runs completely in the cloud."
+    },
+    {
+      "start": 441.6,
+      "end": 446.44,
+      "text": "There is nothing happening locally on the computer or phone there."
+    },
+    {
+      "start": 446.44,
+      "end": 450.84,
+      "text": "As an admin here, you can define team policies."
+    },
+    {
+      "start": 450.84,
+      "end": 457.04,
+      "text": "That I'll walk through a bit more later. And if we look at what's happening on the cloud here,"
+    },
+    {
+      "start": 457.04,
+      "end": 461.6,
+      "text": "each user gets their own VM that the bots can use."
+    },
+    {
+      "start": 461.6,
+      "end": 466.28,
+      "text": "So that's a Linux computer that can browse the web. It can run applications."
+    },
+    {
+      "start": 466.28,
+      "end": 470.08,
+      "text": "And you can do work as you would on a regular computer."
+    },
+    {
+      "start": 470.08,
+      "end": 478.28,
+      "text": "This VM here is hosted in the US. And you can define different network policies here to be able to control what destinations are"
+    },
+    {
+      "start": 478.28,
+      "end": 483.92,
+      "text": "reachable from the VM. So this would typically be that the bots can use the computer"
+    },
+    {
+      "start": 483.92,
+      "end": 488.92,
+      "text": "to both reach websites, but also SaaS apps on the web."
+    },
+    {
+      "start": 490.96,
+      "end": 496.8,
+      "text": "And then you have the agent harness here, the main agent loop."
+    },
+    {
+      "start": 497.76,
+      "end": 502.7,
+      "text": "This calls model providers. Here we provide zero data retention."
+    },
+    {
+      "start": 503.8,
+      "end": 508.8,
+      "text": "And this agent harness also can connect to MCP servers."
+    },
+    {
+      "start": 508.88,
+      "end": 515.4,
+      "text": "So this would typically be the tools that you're already using like Slack, Gmail, GitHub, and so on."
+    },
+    {
+      "start": 515.4,
+      "end": 519.68,
+      "text": "The tool calls here, you can define which tool calls are allowed."
+    },
+    {
+      "start": 519.68,
+      "end": 524.2,
+      "text": "And we also have the concept of auto review that runs on every bot action."
+    },
+    {
+      "start": 524.2,
+      "end": 528.36,
+      "text": "I'll come back more later on how you define these rules as well."
+    },
+    {
+      "start": 528.36,
+      "end": 532.88,
+      "text": "But I think the key thing to understand here is that Grokbot is cloud only."
+    },
+    {
+      "start": 532.88,
+      "end": 540.64,
+      "text": "And you have a VM or a computer that the bots are able to use in addition to the MCP service here."
+    },
+    {
+      "start": 543.28,
+      "end": 551.2,
+      "text": "Cool. The first thing I want to talk about is how you can set the guardrails for what the bots are able to do."
+    },
+    {
+      "start": 551.2,
+      "end": 557.28,
+      "text": "This will typically be the first thing you do as you start setting up a gork bot for your organization."
+    },
+    {
+      "start": 557.28,
+      "end": 566.0,
+      "text": "And the main three things here is to decide what plugins and MCPs the bots should be able to use, whether the bot should"
+    },
+    {
+      "start": 566.0,
+      "end": 573.2,
+      "text": "be able to do work on the user's local computer and what network destinations are reachable."
+    },
+    {
+      "start": 573.2,
+      "end": 581.28,
+      "text": "For plugins and MCPs, if you're already using Cursor, you probably have defined some plugins and custom MCP"
+    },
+    {
+      "start": 581.28,
+      "end": 588.32,
+      "text": "servers for your team. These are available in Grokbot as well, so you don't need to do any more setup here."
+    },
+    {
+      "start": 588.32,
+      "end": 594.08,
+      "text": "You do also have the option here to go into each MCP server and define which tools are allowed."
+    },
+    {
+      "start": 594.08,
+      "end": 600.84,
+      "text": "So for example, you can disable destructive tools in the Google Drive MCP."
+    },
+    {
+      "start": 600.84,
+      "end": 607.96,
+      "text": "For local execution here, it can be useful for the bots to be able to access local files."
+    },
+    {
+      "start": 607.96,
+      "end": 613.92,
+      "text": "But you can disable it if you don't want users to do that."
+    },
+    {
+      "start": 613.92,
+      "end": 618.6,
+      "text": "And lastly here, the Grokbot computer has a browser and it has a terminal."
+    },
+    {
+      "start": 618.6,
+      "end": 625.96,
+      "text": "So if you want to limit the destinations of this computer, you can set a network allow list, which"
+    },
+    {
+      "start": 625.96,
+      "end": 634.36,
+      "text": "means that all network calls from the computer and MCP tool calls will follow this network allow list."
+    },
+    {
+      "start": 637.76,
+      "end": 646.0,
+      "text": "The second set of features that we have for controlling bot actions is rules and hooks."
+    },
+    {
+      "start": 646.0,
+      "end": 651.72,
+      "text": "One key thing to mention here is that all sensitive actions do require user approval."
+    },
+    {
+      "start": 651.72,
+      "end": 656.84,
+      "text": "And this is automatically evaluated by a review model that we have that we call Auto Review."
+    },
+    {
+      "start": 656.84,
+      "end": 663.52,
+      "text": "So this will always run on all bots, but you have the ability here to add more rules"
+    },
+    {
+      "start": 663.52,
+      "end": 669.84,
+      "text": "and configuration if you wish to do that. So the first category here is what we call team rules."
+    },
+    {
+      "start": 669.84,
+      "end": 676.8,
+      "text": "So these are team wide rules that apply to all the bots within your organization."
+    },
+    {
+      "start": 676.8,
+      "end": 681.4,
+      "text": "These are injected into the bots system prompt, so they will always be present in the context."
+    },
+    {
+      "start": 681.4,
+      "end": 686.92,
+      "text": "And an example here of a team rule could be that never send an email without a user"
+    },
+    {
+      "start": 686.92,
+      "end": 691.88,
+      "text": "approval to an external company, for example."
+    },
+    {
+      "start": 691.88,
+      "end": 699.68,
+      "text": "The second set of rules here is the auto review rules. So as an admin here, you can enforce auto review on all bot actions."
+    },
+    {
+      "start": 699.68,
+      "end": 705.56,
+      "text": "So this is both responses, MCP tool calls, and also things that the bot is doing on the computer."
+    },
+    {
+      "start": 705.56,
+      "end": 710.56,
+      "text": "And you have the option here to choose between some actions that should be allowed automatically."
+    },
+    {
+      "start": 710.56,
+      "end": 718.2,
+      "text": "so kind of like loosening the policy here, or you can enforce that the bot will always ask the user"
+    },
+    {
+      "start": 718.2,
+      "end": 719.8,
+      "text": "before they do a certain action."
+    },
+    {
+      "start": 721.92,
+      "end": 727.0,
+      "text": "Yeah, and then lastly, we recently launched something we call inference hooks."
+    },
+    {
+      "start": 727.0,
+      "end": 732.0,
+      "text": "So this lets you connect Grog bot to your own endpoint."
+    },
+    {
+      "start": 734.32,
+      "end": 739.92,
+      "text": "So this would typically be a security software like Palo Alto Networks or Zscaler."
+    },
+    {
+      "start": 739.92,
+      "end": 745.84,
+      "text": "And here, every user prompt is being sent to your destination,"
+    },
+    {
+      "start": 745.84,
+      "end": 753.6,
+      "text": "which either returns that it's allowed or denied before anything is sent to the model provider."
+    },
+    {
+      "start": 753.6,
+      "end": 760.24,
+      "text": "So this means that you can both apply deterministic controls, like regex matching, for example, as well as"
+    },
+    {
+      "start": 760.24,
+      "end": 767.8,
+      "text": "having inference run on your endpoint to determine if an action is allowed or not."
+    },
+    {
+      "start": 767.8,
+      "end": 773.4,
+      "text": "This is currently in early access, but we're happy to enable this if you reach out to your account manager."
+    },
+    {
+      "start": 776.56,
+      "end": 784.2,
+      "text": "Cool. The second thing here is how you can make sure to keep your data secure."
+    },
+    {
+      "start": 784.2,
+      "end": 792.52,
+      "text": "So the bot computer here is a Linux VM, and we give you the ability to configure it with your own tools."
+    },
+    {
+      "start": 792.52,
+      "end": 798.84,
+      "text": "So this can be, for example, your company VPN or EDR software like CrowdStrike."
+    },
+    {
+      "start": 798.84,
+      "end": 805.18,
+      "text": "So you have the concept here of team setup scripts that will always run when the VM boots up."
+    },
+    {
+      "start": 806.1,
+      "end": 814.56,
+      "text": "Typical use cases here is that you install VPN or ADR, and you can also define secrets here that should be used to configure these tools."
+    },
+    {
+      "start": 814.56,
+      "end": 816.96,
+      "text": "These will never be made available to the bots."
+    },
+    {
+      "start": 818.86,
+      "end": 825.24,
+      "text": "And for the bot computers here, you do have the ability to both force update or recreate"
+    },
+    {
+      "start": 825.24,
+      "end": 831.48,
+      "text": "or wipe these VMs, and you can do that in bulk. So for example, if you install a setup script here,"
+    },
+    {
+      "start": 831.48,
+      "end": 836.0,
+      "text": "you can force restart all the VMs in your organization."
+    },
+    {
+      "start": 836.0,
+      "end": 841.88,
+      "text": "And as mentioned here, you also have full control over what destinations the computer can reach through network controls."
+    },
+    {
+      "start": 845.72,
+      "end": 851.84,
+      "text": "On the security side, we also provide monitoring of bot activity here."
+    },
+    {
+      "start": 851.84,
+      "end": 855.6,
+      "text": "You have audit logs that contain all the human actions done in the product."
+    },
+    {
+      "start": 855.6,
+      "end": 861.88,
+      "text": "But we also have the ability to set up auto exports, which will include all the bot actions,"
+    },
+    {
+      "start": 861.88,
+      "end": 869.32,
+      "text": "including prompts and responses and MCP tool calls. And these would be exported to your open telemetry collector."
+    },
+    {
+      "start": 869.32,
+      "end": 874.44,
+      "text": "As mentioned here, you can also easily manage the VMs in your organization."
+    },
+    {
+      "start": 874.44,
+      "end": 881.52,
+      "text": "And you can also set up retention policies for the VMs, for example, to automatically delete the VMs"
+    },
+    {
+      "start": 881.52,
+      "end": 889.72,
+      "text": "after 30 days of inactivity. And lastly, we provide an admin API here that lets you programmatically apply these actions."
+    },
+    {
+      "start": 889.72,
+      "end": 897.9,
+      "text": "So this opens up opportunity to, for example, have your auto export looking for certain actions, which"
+    },
+    {
+      "start": 897.9,
+      "end": 902.8,
+      "text": "then can trigger a cleanup action on the VM side."
+    },
+    {
+      "start": 905.88,
+      "end": 912.52,
+      "text": "Cool. Then how do you roll out the Grokbot to your team?"
+    },
+    {
+      "start": 912.52,
+      "end": 920.48,
+      "text": "So for TeamSpan customers, Grogbot is enabled by default, while on the enterprise side,"
+    },
+    {
+      "start": 920.48,
+      "end": 927.32,
+      "text": "you as an admin need to enable it manually. We have onboarded a lot of customers over the past months now"
+    },
+    {
+      "start": 927.32,
+      "end": 933.64,
+      "text": "and what we're seeing works well is that you typically want to start with a smaller group"
+    },
+    {
+      "start": 933.64,
+      "end": 938.48,
+      "text": "as you set up the guardrails and the security policies."
+    },
+    {
+      "start": 938.48,
+      "end": 947.06,
+      "text": "And here we offer the ability to give access only to certain member groups before you roll it out to the whole company."
+    },
+    {
+      "start": 947.06,
+      "end": 953.98,
+      "text": "Here, you can either use scheme groups that already exist, or you can create a pilot group where you add a smaller"
+    },
+    {
+      "start": 953.98,
+      "end": 960.86,
+      "text": "amount of people. On the access side, all users with a cursor"
+    },
+    {
+      "start": 960.86,
+      "end": 964.94,
+      "text": "seat automatically has access to Grokbot as well."
+    },
+    {
+      "start": 964.94,
+      "end": 972.06,
+      "text": "But if you want to invite a larger part of your org, you would need to provision seats for these people."
+    },
+    {
+      "start": 973.96,
+      "end": 981.5,
+      "text": "And after you've done that, you can invite the full team. So here you can both share a invite link that you can share on Slack, for example,"
+    },
+    {
+      "start": 981.5,
+      "end": 986.94,
+      "text": "that works for all users, or you can send invite links by email to new users."
+    },
+    {
+      "start": 990.94,
+      "end": 999.9,
+      "text": "Last thing I want to touch on when it comes to introducing RockBot to your org is how you can use Teambots to make it simpler"
+    },
+    {
+      "start": 999.9,
+      "end": 1004.78,
+      "text": "to scale automations and bots in your org."
+    },
+    {
+      "start": 1004.78,
+      "end": 1011.58,
+      "text": "And the way we think about this is that instead of having 100 people in your org setting up"
+    },
+    {
+      "start": 1011.58,
+      "end": 1018.74,
+      "text": "the same automation with their own bots, what if you can create a shared bot that all of these 100 people can use?"
+    },
+    {
+      "start": 1018.74,
+      "end": 1024.1,
+      "text": "And then you could have one person managing this and making sure that it works great."
+    },
+    {
+      "start": 1024.1,
+      "end": 1028.02,
+      "text": "So what we're seeing here is that typically we"
+    },
+    {
+      "start": 1028.02,
+      "end": 1035.06,
+      "text": "would have a functional leader that we partner with to design these workflows."
+    },
+    {
+      "start": 1035.06,
+      "end": 1043.58,
+      "text": "So Rohan mentioned here in support and also in sales, where we've seen a lot of interesting use cases."
+    },
+    {
+      "start": 1043.58,
+      "end": 1048.02,
+      "text": "And here, the functional leader would build this team bot."
+    },
+    {
+      "start": 1048.02,
+      "end": 1052.7,
+      "text": "So this is a combination of access to tools, scales, and instructions."
+    },
+    {
+      "start": 1052.7,
+      "end": 1059.94,
+      "text": "And after a team bot has built, that has been built, you can share that with the whole org or certain members."
+    },
+    {
+      "start": 1059.94,
+      "end": 1066.22,
+      "text": "And as an admin here, you can also select a team bot and say that this should be the default"
+    },
+    {
+      "start": 1066.22,
+      "end": 1070.96,
+      "text": "for the whole organization or a group of members."
+    },
+    {
+      "start": 1070.96,
+      "end": 1077.88,
+      "text": "So as an example, if you create a deal desk bot that is relevant for salespeople, you can automatically share that with the sales org"
+    },
+    {
+      "start": 1077.88,
+      "end": 1086.58,
+      "text": "and make sure that every new user getting started with with Workbot from the sales team has access to this bot"
+    },
+    {
+      "start": 1086.58,
+      "end": 1090.66,
+      "text": "right when they start using the product."
+    },
+    {
+      "start": 1090.66,
+      "end": 1095.46,
+      "text": "Cool, last thing to touch on here is how you can understand usage and cost."
+    },
+    {
+      "start": 1095.46,
+      "end": 1101.9,
+      "text": "So we provide two sets of capabilities here. The first one on usage is"
+    },
+    {
+      "start": 1101.9,
+      "end": 1108.18,
+      "text": "something we call usage analytics. Here we go through all the tasks that your"
+    },
+    {
+      "start": 1108.18,
+      "end": 1115.7,
+      "text": "team is using Grogbot for, and we categorize them within a set taxonomy."
+    },
+    {
+      "start": 1115.7,
+      "end": 1120.78,
+      "text": "As an example here, you can see here that internally here, sales is actually the most"
+    },
+    {
+      "start": 1120.78,
+      "end": 1128.34,
+      "text": "active user of Grogbot, and engineering and product comes second here."
+    },
+    {
+      "start": 1128.34,
+      "end": 1135.26,
+      "text": "We also have a measure here on the level of automation in the tasks that Grogbot is using,"
+    },
+    {
+      "start": 1135.26,
+      "end": 1139.68,
+      "text": "it goes from not automated, which is more like the chat bot, you ask something, the"
+    },
+    {
+      "start": 1139.68,
+      "end": 1146.18,
+      "text": "Grok response, semi-automated, where the human approves something before the bot does an"
+    },
+    {
+      "start": 1146.18,
+      "end": 1152.14,
+      "text": "action, and lastly, fully automated, which is a workflow that would run 24-7."
+    },
+    {
+      "start": 1152.14,
+      "end": 1157.3,
+      "text": "On spend management, you can also track Grok bot spend by team, group and user, and you"
+    },
+    {
+      "start": 1157.3,
+      "end": 1163.86,
+      "text": "can set spend limits both per team and user, including separate controls for on-demand usage."
+    },
+    {
+      "start": 1163.86,
+      "end": 1171.86,
+      "text": "And one more thing on this is that we're exploring more ways to kind of showcase usage and ROI as well."
+    },
+    {
+      "start": 1171.86,
+      "end": 1175.36,
+      "text": "We're exploring ways to maybe show things like, you know, hours saved or spend."
+    },
+    {
+      "start": 1175.36,
+      "end": 1179.86,
+      "text": "So constantly trying to improve this and make this better as it's really, really critical."
+    },
+    {
+      "start": 1179.86,
+      "end": 1187.86,
+      "text": "For sure. We have a prototype internally now that actually calculates the time saved using a Grokbot and we can match that to your spend."
+    },
+    {
+      "start": 1187.86,
+      "end": 1190.86,
+      "text": "So we're working with some design partners on this currently now."
+    },
+    {
+      "start": 1190.86,
+      "end": 1198.46,
+      "text": "Yep. Cool. Awesome. Yeah, let's jump into Q&A. So there are a couple that have come up"
+    },
+    {
+      "start": 1199.02,
+      "end": 1204.62,
+      "text": "quite a bit. So the first is, would it be great to cover memory for Team Bot, just to kind of"
+    },
+    {
+      "start": 1204.62,
+      "end": 1212.7,
+      "text": "help set expectations there. And there was another one that was similar. Very similar question. Yeah,"
+    },
+    {
+      "start": 1212.7,
+      "end": 1218.46,
+      "text": "does a bot context window chat session compact upon compact just bloated, just like generally"
+    },
+    {
+      "start": 1218.46,
+      "end": 1225.66,
+      "text": "talking about memory and token burn there? Yeah, so generally, since there is a limited context"
+    },
+    {
+      "start": 1225.66,
+      "end": 1232.54,
+      "text": "window in models now, we do have a context compaction. And what we do here is that we turn"
+    },
+    {
+      "start": 1234.62,
+      "end": 1243.66,
+      "text": "user context as well as actions has performed into a memory. So you can imagine that the memory is a"
+    },
+    {
+      "start": 1243.66,
+      "end": 1247.34,
+      "text": "set of events and facts and things that the bot has learned about you."
+    },
+    {
+      "start": 1248.06,
+      "end": 1254.14,
+      "text": "And this will grow over time. But as a user, you don't really need to think about how to manage"
+    },
+    {
+      "start": 1254.14,
+      "end": 1260.3,
+      "text": "context with Workbot, which is one of the really nice things about using the product."
+    },
+    {
+      "start": 1261.34,
+      "end": 1269.34,
+      "text": "I have bots that I've used every day since early July. I have not had any problems with these bots"
+    },
+    {
+      "start": 1269.34,
+      "end": 1273.74,
+      "text": "remembering facts or doing something different than what I've told them earlier."
+    },
+    {
+      "start": 1275.58,
+      "end": 1279.66,
+      "text": "And there was one question about Teambots as well with memory."
+    },
+    {
+      "start": 1279.66,
+      "end": 1288.06,
+      "text": "Yes. Yeah. That'd be great. Yeah. So with Teambots, there's two sets of memory here. So it's the shared memory"
+    },
+    {
+      "start": 1288.94,
+      "end": 1296.54,
+      "text": "and it's the per user memory. So a Teambot can be used both in the context of Slack, for example,"
+    },
+    {
+      "start": 1296.54,
+      "end": 1302.14,
+      "text": "you add this bot to a Slack channel and multiple users can talk with it. This would then go into"
+    },
+    {
+      "start": 1302.14,
+      "end": 1309.02,
+      "text": "the shared memory. And you also have the option to directly DM your team bot or you can also talk"
+    },
+    {
+      "start": 1309.02,
+      "end": 1314.14,
+      "text": "to the team bot via the gork bot app. This will also go into your personal memory. So there's"
+    },
+    {
+      "start": 1314.14,
+      "end": 1317.9,
+      "text": "a clear separation here between members. There's a lot of questions more generally"
+    },
+    {
+      "start": 1317.9,
+      "end": 1323.82,
+      "text": "about team and shared bots. And just for context, we're making a bunch of changes here. So by next"
+    },
+    {
+      "start": 1323.82,
+      "end": 1329.42,
+      "text": "week we're going to have some more updates. Maybe for now if you can talk a little bit about just"
+    },
+    {
+      "start": 1329.42,
+      "end": 1336.06,
+      "text": "like how does like permissioning work with Teambots? Can folks like add different people to it and"
+    },
+    {
+      "start": 1336.06,
+      "end": 1341.98,
+      "text": "specifically service accounts as well came up? Yeah, so you can configure Teambots with"
+    },
+    {
+      "start": 1341.98,
+      "end": 1350.2,
+      "text": "service accounts but by default a Teambot will use the personal connectors of the user that is is interacting with the Teambot."
+    },
+    {
+      "start": 1350.2,
+      "end": 1355.74,
+      "text": "So that means that you don't lose control over what a user"
+    },
+    {
+      "start": 1355.74,
+      "end": 1359.66,
+      "text": "can make the Teambot do."
+    },
+    {
+      "start": 1359.66,
+      "end": 1365.26,
+      "text": "When it comes to sharing and access of the Teambots, you have full control over which users"
+    },
+    {
+      "start": 1365.26,
+      "end": 1369.04,
+      "text": "are able to talk with the Teambot."
+    },
+    {
+      "start": 1369.04,
+      "end": 1377.52,
+      "text": "And you can also add managers to the Teambot in order to have multiple people, for example,"
+    },
+    {
+      "start": 1377.52,
+      "end": 1384.26,
+      "text": "setting up skills or changing instructions or setting up more tools that the team bot should use."
+    },
+    {
+      "start": 1384.26,
+      "end": 1384.76,
+      "text": "Cool."
+    },
+    {
+      "start": 1387.5,
+      "end": 1392.74,
+      "text": "I already answered this one, but I'll just mention it again. Lots of questions about Microsoft Teams support."
+    },
+    {
+      "start": 1392.74,
+      "end": 1396.34,
+      "text": "It's coming. We're working on it. We're beta testing it internally right now."
+    },
+    {
+      "start": 1396.34,
+      "end": 1403.74,
+      "text": "Can't give a specific timeline, but it's coming out. I'll just say next couple weeks is probably the time I can give."
+    },
+    {
+      "start": 1403.74,
+      "end": 1408.74,
+      "text": "Let's see."
+    },
+    {
+      "start": 1408.74,
+      "end": 1413.74,
+      "text": "Lots of questions. Just trying to sift through some."
+    },
+    {
+      "start": 1413.74,
+      "end": 1420.74,
+      "text": "Yeah, maybe you can talk about personal accounts and team accounts a little bit more."
+    },
+    {
+      "start": 1420.74,
+      "end": 1423.74,
+      "text": "Yeah. With Jared, team of bots."
+    },
+    {
+      "start": 1423.74,
+      "end": 1432.74,
+      "text": "Yeah, so in the sidebar of Gorkbot, you can have both your personal bots, but also the team bots."
+    },
+    {
+      "start": 1432.74,
+      "end": 1438.42,
+      "text": "team bots. So in many ways, the only difference between a team bot and a personal bot is that"
+    },
+    {
+      "start": 1438.42,
+      "end": 1446.42,
+      "text": "the team bot is shared with multiple people. Cool. And then, sorry, just going through these."
+    },
+    {
+      "start": 1448.26,
+      "end": 1452.98,
+      "text": "Yeah. So can individual spend insights attribute which my graph bots are associated with the usage"
+    },
+    {
+      "start": 1452.98,
+      "end": 1461.94,
+      "text": "lines? Not currently now, but it's something that we're working on right now. So we should have more on this coming later."
+    },
+    {
+      "start": 1461.94,
+      "end": 1468.3,
+      "text": "Cool. What will happen when limit for spending is reached?"
+    },
+    {
+      "start": 1468.3,
+      "end": 1476.46,
+      "text": "I can answer this one. You basically, you will either have a slow pool for Grogbot or you may not be able to use it."
+    },
+    {
+      "start": 1476.46,
+      "end": 1480.82,
+      "text": "So you basically would have to go, if you're an admin, you can just up your up the credits."
+    },
+    {
+      "start": 1480.82,
+      "end": 1484.94,
+      "text": "If you're not an admin, you basically would go to your admin and would need to increase it."
+    },
+    {
+      "start": 1484.94,
+      "end": 1489.3,
+      "text": "This is typically monthly spend limit. So the other thing to do would be to wait till the end"
+    },
+    {
+      "start": 1489.3,
+      "end": 1493.86,
+      "text": "of the month, I typically would just go to your admin to increase it."
+    },
+    {
+      "start": 1493.86,
+      "end": 1498.96,
+      "text": "Yeah. It really depends if the admin has enabled on-demand spend or not."
+    },
+    {
+      "start": 1498.96,
+      "end": 1505.74,
+      "text": "And the admin can also control monthly spend limits. So yeah, it depends a bit on what the setup in your organization is."
+    },
+    {
+      "start": 1505.74,
+      "end": 1512.2,
+      "text": "Cool. I know we don't have an answer for this, but I'm going to bring it up just because I know there's a lot of questions around it."
+    },
+    {
+      "start": 1512.2,
+      "end": 1518.3,
+      "text": "A lot of folks are asking about self-hosted private workers, just running it on their own infrastructure."
+    },
+    {
+      "start": 1518.3,
+      "end": 1524.26,
+      "text": "I know we're thinking about it. I don't have a timeline here, but maybe you can share more about our thinking and philosophy here."
+    },
+    {
+      "start": 1524.26,
+      "end": 1532.54,
+      "text": "Yeah. Our thinking here is that Grogbot should be possible to deploy at any company, including the most security-conscious companies."
+    },
+    {
+      "start": 1532.54,
+      "end": 1539.7,
+      "text": "So we're actively working and talking with customers right now to figure out the right shape of deployment options"
+    },
+    {
+      "start": 1539.7,
+      "end": 1545.3,
+      "text": "that we provide for Grogbot. Cool."
+    },
+    {
+      "start": 1545.3,
+      "end": 1550.94,
+      "text": "Let's see. What is the relationship between Grokbot and Cursor?"
+    },
+    {
+      "start": 1553.82,
+      "end": 1561.54,
+      "text": "So Grokbot and Cursor are both products of the same company, SpaceX SI."
+    },
+    {
+      "start": 1561.54,
+      "end": 1567.94,
+      "text": "There are some really cool integrations also between Grokbot and Cursor. So if you're using cloud agents with Cursor,"
+    },
+    {
+      "start": 1567.94,
+      "end": 1573.78,
+      "text": "you can just ask your bot to spin up a cloud agent. So a very cool engineering use case there"
+    },
+    {
+      "start": 1573.78,
+      "end": 1577.3,
+      "text": "is to actually use Grokbot to manage your coding agents."
+    },
+    {
+      "start": 1577.3,
+      "end": 1582.94,
+      "text": "And, uh, uh, and the Grogbots can also give you links to the PRs as well as"
+    },
+    {
+      "start": 1583.12,
+      "end": 1587.62,
+      "text": "preview images of videos of the work that the cloud regions are doing. Yeah."
+    },
+    {
+      "start": 1587.62,
+      "end": 1592.92,
+      "text": "And, um, I think like, again, we've totally seen great use cases in Grogbot for engineering."
+    },
+    {
+      "start": 1592.92,
+      "end": 1599.36,
+      "text": "I think Grogbot is especially good for, for non-engineers. So I want to make that point clear, like the, the top kind of use cases we've"
+    },
+    {
+      "start": 1599.36,
+      "end": 1605.64,
+      "text": "seen are around sales, marketing, operations, finance, um, HR IT recruiting."
+    },
+    {
+      "start": 1605.64,
+      "end": 1611.08,
+      "text": "like these are really kind of the bread and butter of GrogBot. We really see this massive step change up"
+    },
+    {
+      "start": 1611.08,
+      "end": 1616.08,
+      "text": "from engineering to, sorry, from non-engineering in GrogBot."
+    },
+    {
+      "start": 1616.8,
+      "end": 1623.52,
+      "text": "A lot, you have tools like Cursor and other companies that have launched these really, really great agentic coding tools."
+    },
+    {
+      "start": 1623.52,
+      "end": 1628.52,
+      "text": "And so the jump from that to a GrogBot may not be as big. It's still very valuable for folks"
+    },
+    {
+      "start": 1628.52,
+      "end": 1634.88,
+      "text": "if they want to kick off Cursor Cloud Agents, for example, but really, really encourage folks to be thinking about,"
+    },
+    {
+      "start": 1634.88,
+      "end": 1639.44,
+      "text": "you know, these other domains, especially given that, you know, the tools that exist"
+    },
+    {
+      "start": 1639.44,
+      "end": 1647.44,
+      "text": "today are have existed in the past are not the same, you know, level of like agentic and kind of a teammate behavior."
+    },
+    {
+      "start": 1647.44,
+      "end": 1655.68,
+      "text": "Cool. I know we're coming up on time. Let's see. There's a bunch of questions. So I'm"
+    },
+    {
+      "start": 1655.68,
+      "end": 1660.96,
+      "text": "just kind of sifting through these. Give us one second."
+    },
+    {
+      "start": 1667.5,
+      "end": 1673.26,
+      "text": "Yeah, so the question here is it possible to have team rules based on departments within the company?"
+    },
+    {
+      "start": 1674.04,
+      "end": 1681.16,
+      "text": "So all of the controls that I talked about can also be configured on a group level. So that means that you can have a"
+    },
+    {
+      "start": 1681.16,
+      "end": 1686.14,
+      "text": "scheme group that includes members from a specific department."
+    },
+    {
+      "start": 1686.14,
+      "end": 1692.38,
+      "text": "And you can set different rules for that group compared to what you set to your team overall."
+    },
+    {
+      "start": 1692.38,
+      "end": 1694.94,
+      "text": "Cool. Let me answer this one."
+    },
+    {
+      "start": 1699.5,
+      "end": 1700.0,
+      "text": "Let's see."
+    },
+    {
+      "start": 1703.42,
+      "end": 1703.92,
+      "text": "That one."
+    },
+    {
+      "start": 1708.02,
+      "end": 1709.3,
+      "text": "Sorry. Just looking through."
+    },
+    {
+      "start": 1711.16,
+      "end": 1722.74,
+      "text": "Cool. Is there a library with the latest tutorials, videos, questions? Yes. So if"
+    },
+    {
+      "start": 1722.74,
+      "end": 1730.36,
+      "text": "you go to Grokbot, you can look up kind of our guides online that have a lot more information."
+    },
+    {
+      "start": 1730.36,
+      "end": 1735.8,
+      "text": "You can also look up use cases. If you go to x.ai.spot, that's where you'll have kind"
+    },
+    {
+      "start": 1735.8,
+      "end": 1739.08,
+      "text": "of all this information. Highly recommend using those. We're going to keep launching"
+    },
+    {
+      "start": 1739.08,
+      "end": 1745.16,
+      "text": "more tutorials and guides, template bots as well to help you get started."
+    },
+    {
+      "start": 1746.6,
+      "end": 1753.0,
+      "text": "So that's going to be there. I think that's a good note to end on. We're constantly shipping."
+    },
+    {
+      "start": 1753.0,
+      "end": 1758.84,
+      "text": "We're shipping very fast. So highly recommend just continue to come to these workshops, but also"
+    },
+    {
+      "start": 1759.48,
+      "end": 1766.52,
+      "text": "just keep your eye out for new launches. And we're really excited for you all to to both try out Crockbot if you haven't"
+    },
+    {
+      "start": 1766.52,
+      "end": 1770.18,
+      "text": "and to bring it to enterprise. Cool. Thank you."
+    },
+    {
+      "start": 1770.18,
+      "end": 1771.84,
+      "text": "Thank you for joining. Thanks so much."
+    }
+  ]
+}

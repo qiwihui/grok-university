@@ -85,7 +85,16 @@ def render_topbar(
 </header>"""
 
 
-def render_shell(lang: str, title: str, desc: str, ui: dict, topbar_html: str, body_html: str, canonical_path: str) -> str:
+def render_shell(
+    lang: str,
+    title: str,
+    desc: str,
+    ui: dict,
+    topbar_html: str,
+    body_html: str,
+    canonical_path: str,
+    extra_scripts: str = "",
+) -> str:
     hreflangs = "\n  ".join(
         f'<link rel="alternate" hreflang="{e(code)}" href="{BASE_SITE_URL}/{e(code)}{e(canonical_path)}" />'
         for code, _ in LANGS
@@ -115,30 +124,141 @@ def render_shell(lang: str, title: str, desc: str, ui: dict, topbar_html: str, b
   <footer class="site-footer">
     <p>{e(ui["footerAttribution"])} · <a href="https://learn.grok.com/catalog" target="_blank" rel="noopener noreferrer">learn.grok.com/catalog</a></p>
   </footer>
+  {extra_scripts}
   <script src="/assets/app.js"></script>
 </body>
 </html>
 """
 
 
-def render_video_blocks(videos: list[dict], en_videos: list[dict], ui: dict, skip_mux_iframe: bool = False) -> tuple[str, str]:
+def has_synced_sub(sub_key: str) -> bool:
+    subs_dir = ASSETS_SRC / "subs"
+    return (subs_dir / f"{sub_key}.json").is_file() and (subs_dir / f"{sub_key}.zh-CN.vtt").is_file()
+
+
+def render_audio_card(audio_entry: dict | None, ui: dict) -> str:
+    if not audio_entry:
+        return ""
+    dur_min = max(1, round(float(audio_entry.get("durationSeconds") or 0) / 60))
+    rates = ["0.8", "1", "1.25", "1.5", "2"]
+    rate_btns = "".join(
+        f'<button type="button" class="speed-pill{" active" if r == "1" else ""}" data-rate="{r}">{r}x</button>'
+        for r in rates
+    )
+    return f"""<section class="audio-listen-card">
+  <div class="audio-listen-head">
+    <div class="audio-listen-title">
+      <span>🎧 {e(ui["audioListenTitle"])}</span>
+      <span class="badge">{dur_min} {e(ui["durationMinutes"])}</span>
+    </div>
+    <div class="audio-speed-group">{rate_btns}</div>
+  </div>
+  <audio controls preload="metadata" src="{e(audio_entry["path"])}"></audio>
+</section>"""
+
+
+def render_synced_mux_player(mux_id: str, ui: dict) -> str:
+    sub_key = f"mux-{mux_id}"
+    return f"""<div class="synced-player" data-provider="mux" data-video-id="{e(mux_id)}" data-sub-key="{e(sub_key)}" data-hls-src="https://stream.mux.com/{e(mux_id)}.m3u8">
+  <div class="video-frame">
+    <video class="synced-video" controls playsinline crossorigin="anonymous" preload="metadata">
+      <track kind="subtitles" srclang="zh-CN" label="简体中文" src="/assets/subs/{e(sub_key)}.zh-CN.vtt" default />
+      <track kind="subtitles" srclang="en" label="English" src="/assets/subs/{e(sub_key)}.en.vtt" />
+    </video>
+  </div>
+  <div class="synced-caption-bar" aria-live="polite">
+    <div class="synced-caption-zh">{e(ui["liveCaptionHint"])}</div>
+    <div class="synced-caption-en"></div>
+  </div>
+</div>"""
+
+
+def render_synced_transcript_box(sub_key: str, ui: dict) -> str:
+    return f"""<section class="transcript-box" data-sync-for="{e(sub_key)}">
+  <div class="transcript-header">
+    <h3>{e(ui["syncedTranscriptHeading"])} <span data-cue-count></span></h3>
+    <div class="transcript-controls">
+      <button type="button" class="btn-ghost" data-toggle-en data-show-label="{e(ui["showEnglishTranscript"])}" data-hide-label="{e(ui["hideEnglishTranscript"])}">{e(ui["showEnglishTranscript"])}</button>
+      <button type="button" class="pill active" data-toggle-autoscroll>{e(ui["autoScroll"])}</button>
+      <a class="btn-ghost" href="/assets/subs/{e(sub_key)}.zh-CN.vtt" download>{e(ui["downloadVtt"])}</a>
+    </div>
+  </div>
+  <div class="transcript-list"></div>
+</section>"""
+
+
+def upgrade_zh_mux_embeds(body_html: str, ui: dict) -> str:
+    def _repl(match: re.Match) -> str:
+        mux_id = match.group(1)
+        if has_synced_sub(f"mux-{mux_id}"):
+            return render_synced_mux_player(mux_id, ui)
+        return match.group(0)
+
+    # Replace <figure ...><iframe src="https://player.mux.com/<id>..." ...></iframe></figure>
+    updated = re.sub(
+        r'<figure[^>]*>\s*<iframe[^>]+src="https://player\.mux\.com/([A-Za-z0-9_-]+)[^"]*"[^>]*></iframe>\s*</figure>',
+        _repl,
+        body_html,
+        flags=re.I | re.S,
+    )
+    # Fallback for standalone <iframe> without wrapping <figure>
+    updated = re.sub(
+        r'<iframe[^>]+src="https://player\.mux\.com/([A-Za-z0-9_-]+)[^"]*"[^>]*></iframe>',
+        _repl,
+        updated,
+        flags=re.I | re.S,
+    )
+    return updated
+
+
+def render_video_blocks(
+    videos: list[dict],
+    en_videos: list[dict],
+    ui: dict,
+    lang: str = "en",
+    skip_mux_iframe: bool = False,
+) -> tuple[str, str]:
     """Return (embed_html, transcript_html)."""
     embeds: list[str] = []
     transcripts: list[str] = []
 
     for idx, v in enumerate(videos):
         provider = v.get("provider")
+        vid = v.get("id") or ""
         embed_url = v.get("embedUrl") or ""
+        sub_key = f"{provider}-{vid}" if provider in ("mux", "wistia") and vid else ""
+        use_synced = lang == "zh-CN" and bool(sub_key) and has_synced_sub(sub_key)
+
         if provider == "wistia" and embed_url:
             dur_min = round((v.get("durationSeconds") or 0) / 60)
             dur_badge = f'<p class="article-meta"><span class="badge">{dur_min} {e(ui["durationMinutes"])}</span></p>' if dur_min > 0 else ""
-            embeds.append(
-                f'{dur_badge}<div class="video-frame"><iframe src="{e(embed_url)}" title="{e(v.get("title") or "Video")}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
-            )
+            if use_synced:
+                embeds.append(
+                    f"""{dur_badge}<div class="synced-player" data-provider="wistia" data-video-id="{e(vid)}" data-sub-key="{e(sub_key)}">
+  <div class="video-frame">
+    <iframe id="wistia_{e(vid)}" class="wistia_embed" name="wistia_embed" src="{e(embed_url)}" title="{e(v.get("title") or "Video")}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <div class="synced-caption-bar" aria-live="polite">
+    <div class="synced-caption-zh">{e(ui["liveCaptionHint"])}</div>
+    <div class="synced-caption-en"></div>
+  </div>
+</div>"""
+                )
+            else:
+                embeds.append(
+                    f'{dur_badge}<div class="video-frame"><iframe src="{e(embed_url)}" title="{e(v.get("title") or "Video")}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
+                )
         elif provider == "mux" and embed_url and not skip_mux_iframe:
-            embeds.append(
-                f'<div class="video-frame"><iframe src="{e(embed_url)}" title="Video" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
-            )
+            if use_synced:
+                embeds.append(render_synced_mux_player(vid, ui))
+            else:
+                embeds.append(
+                    f'<div class="video-frame"><iframe src="{e(embed_url)}" title="Video" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
+                )
+
+        if use_synced:
+            transcripts.append(render_synced_transcript_box(sub_key, ui))
+            continue
 
         t_rows = v.get("transcript") or []
         if t_rows:
@@ -188,8 +308,14 @@ def main() -> None:
     dist_assets.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ASSETS_SRC / "style.css", dist_assets / "style.css")
     shutil.copy2(ASSETS_SRC / "app.js", dist_assets / "app.js")
-    if (ASSETS_SRC / "img").exists():
-        shutil.copytree(ASSETS_SRC / "img", dist_assets / "img")
+    if (ASSETS_SRC / "hls.min.js").is_file():
+        shutil.copy2(ASSETS_SRC / "hls.min.js", dist_assets / "hls.min.js")
+    for folder in ("img", "audio", "subs"):
+        if (ASSETS_SRC / folder).exists():
+            shutil.copytree(ASSETS_SRC / folder, dist_assets / folder)
+
+    zh_audio_manifest_p = ROOT / "data" / "audio" / "zh-CN" / "manifest.json"
+    zh_audio_items = load_json(zh_audio_manifest_p).get("items", {}) if zh_audio_manifest_p.is_file() else {}
 
     # Root files for GitHub Pages
     (DIST / "CNAME").write_text(f"{DOMAIN}\n", encoding="utf-8")
@@ -550,8 +676,18 @@ def main() -> None:
                 ltitle = meta.get("title") or lesson_title_map.get(lslug, l["title"])
                 videos = meta.get("videos") or []
                 en_videos = en_meta.get("videos") or []
-                has_mux_in_body = "player.mux.com" in body_html
-                embed_html, transcript_html = render_video_blocks(videos, en_videos, ui, skip_mux_iframe=has_mux_in_body)
+                if lang == "zh-CN":
+                    body_html = upgrade_zh_mux_embeds(body_html, ui)
+                has_mux_in_body = "player.mux.com" in body_html or 'data-provider="mux"' in body_html
+                embed_html, transcript_html = render_video_blocks(
+                    videos, en_videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
+                )
+                audio_html = render_audio_card(zh_audio_items.get(f"{slug}/{lslug}"), ui) if lang == "zh-CN" else ""
+                extra_scripts = ""
+                if 'data-provider="mux"' in body_html or 'data-provider="mux"' in embed_html:
+                    extra_scripts += '<script src="/assets/hls.min.js"></script>\n  '
+                if 'data-provider="wistia"' in embed_html:
+                    extra_scripts += '<script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>\n  '
 
                 area_lbl = ui["areas"].get(it["productArea"], it["productArea"])
                 type_lbl = ui["types"].get(it["contentType"], it["contentType"])
@@ -568,6 +704,7 @@ def main() -> None:
       </div>
       <h1>{e(ltitle)}</h1>
     </div>
+    {audio_html}
     <div class="lesson-content">
       {embed_html}
       {body_html}
@@ -597,6 +734,7 @@ def main() -> None:
                         render_topbar(lang, ui, f"/{slug}/", breadcrumb=course_title, show_menu_btn=True),
                         article_body,
                         f"/{slug}/",
+                        extra_scripts=extra_scripts,
                     ),
                     encoding="utf-8",
                 )
@@ -614,6 +752,7 @@ def main() -> None:
                         render_topbar(lang, ui, f"/{slug}/{lslug}/", breadcrumb=course_title, show_menu_btn=True),
                         article_body,
                         f"/{slug}/{lslug}/",
+                        extra_scripts=extra_scripts,
                     ),
                     encoding="utf-8",
                 )
@@ -756,10 +895,18 @@ def main() -> None:
                 videos = meta.get("videos") or []
                 en_videos = en_meta.get("videos") or []
 
-                has_mux_in_body = "player.mux.com" in body_html
+                if lang == "zh-CN":
+                    body_html = upgrade_zh_mux_embeds(body_html, ui)
+                has_mux_in_body = "player.mux.com" in body_html or 'data-provider="mux"' in body_html
                 embed_html, transcript_html = render_video_blocks(
-                    videos, en_videos, ui, skip_mux_iframe=has_mux_in_body
+                    videos, en_videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
                 )
+                audio_html = render_audio_card(zh_audio_items.get(f"{slug}/{lslug}"), ui) if lang == "zh-CN" else ""
+                extra_scripts = ""
+                if 'data-provider="mux"' in body_html or 'data-provider="mux"' in embed_html:
+                    extra_scripts += '<script src="/assets/hls.min.js"></script>\n  '
+                if 'data-provider="wistia"' in embed_html:
+                    extra_scripts += '<script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>\n  '
 
                 prev_link = (
                     f'<a class="btn-ghost" href="/{e(lang)}/{e(slug)}/{e(open_lessons[idx - 1]["slug"])}/">← {e(ui["prevLesson"])}</a>'
@@ -784,6 +931,7 @@ def main() -> None:
       </div>
       <h1>{e(ltitle)}</h1>
     </div>
+    {audio_html}
     <div class="lesson-content">
       {embed_html}
       {body_html}
@@ -812,6 +960,7 @@ def main() -> None:
                     render_topbar(lang, ui, lesson_rest, breadcrumb=course_title, show_menu_btn=True),
                     lesson_body,
                     lesson_rest,
+                    extra_scripts=extra_scripts,
                 )
 
                 lesson_dir = course_dir / lslug

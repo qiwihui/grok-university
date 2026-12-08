@@ -1,0 +1,272 @@
+{
+  "id": "mux-Qd4HOPoW018byI6froV6iiMH900mm00D802ywLjMueEZWQM",
+  "provider": "mux",
+  "videoId": "Qd4HOPoW018byI6froV6iiMH900mm00D802ywLjMueEZWQM",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.59,
+      "text": "One of the most important jobs of a software engineer is to build a mental map of a codebase,"
+    },
+    {
+      "start": 4.59,
+      "end": 10.38,
+      "text": "and to deeply understand how the system works. And as a project grows, it gets harder and harder"
+    },
+    {
+      "start": 10.38,
+      "end": 14.35,
+      "text": "to find the right code and to reason about these complex systems."
+    },
+    {
+      "start": 14.35,
+      "end": 22.06,
+      "text": "In the past, Going through this code meant learning regex patterns or having to learn new tools to search the codebase effectively."
+    },
+    {
+      "start": 22.06,
+      "end": 25.94,
+      "text": "But now with coding agents, you can describe what you're looking for in natural language,"
+    },
+    {
+      "start": 25.94,
+      "end": 30.66,
+      "text": "and then let the agents use tools to help find the right information for you."
+    },
+    {
+      "start": 30.66,
+      "end": 34.62,
+      "text": "Cursor gives these agents very specific tools to search effectively,"
+    },
+    {
+      "start": 34.62,
+      "end": 40.12,
+      "text": "and understanding how these tools work will help you ask better questions and get more accurate results."
+    },
+    {
+      "start": 48.59,
+      "end": 53.72,
+      "text": "The most precise way to find a piece of code is to look for an exact match, whether that is"
+    },
+    {
+      "start": 53.72,
+      "end": 57.43,
+      "text": "the name of a function or a variable, or just some other part of the code."
+    },
+    {
+      "start": 57.43,
+      "end": 61.94,
+      "text": "Agents can use tools like grep, which help you find these exact string matches,"
+    },
+    {
+      "start": 61.94,
+      "end": 65.06,
+      "text": "and they're able to create the complicated regex patterns for you."
+    },
+    {
+      "start": 65.06,
+      "end": 69.03,
+      "text": "Now there's been improvements over grep like ripgrep, which makes this recursive."
+    },
+    {
+      "start": 69.03,
+      "end": 75.58,
+      "text": "And both of these are great, but we've taken this even further in Cursor using something called Instant Grep, which can speed up"
+    },
+    {
+      "start": 75.58,
+      "end": 79.75,
+      "text": "these agent searches even further on especially large codebases."
+    },
+    {
+      "start": 79.75,
+      "end": 84.88,
+      "text": "Now you don't need to learn or configure anything to use these tools. The Cursor agent will use them automatically."
+    },
+    {
+      "start": 84.88,
+      "end": 90.88,
+      "text": "You can just chat with the agent in natural language, and the agent will use these tools to search your codebase under the hood."
+    },
+    {
+      "start": 90.88,
+      "end": 94.05,
+      "text": "Now, when you don't know exactly what you're looking for, semantic search"
+    },
+    {
+      "start": 94.05,
+      "end": 98.43,
+      "text": "can help you find parts of your codebase by the meaning you provide in your text."
+    },
+    {
+      "start": 98.43,
+      "end": 104.69,
+      "text": "So if you ask the agent, where do we handle authentication? Semantic search helps you find files like middleware"
+    },
+    {
+      "start": 104.69,
+      "end": 108.23,
+      "text": "Even though the word authentication isn't a literal string match"
+    },
+    {
+      "start": 108.23,
+      "end": 112.9,
+      "text": "inside of that file. This is possible because Cursor transforms your codebase"
+    },
+    {
+      "start": 112.9,
+      "end": 119.54,
+      "text": "into these searchable vectors using an embedding model, which is a very fancy way of saying that Cursor has this understanding"
+    },
+    {
+      "start": 119.54,
+      "end": 125.38,
+      "text": "of your entire codebase and all the symbols, and then maps that back to the natural language that you use."
+    },
+    {
+      "start": 125.38,
+      "end": 128.42,
+      "text": "And based on some research we've done, this significantly improves"
+    },
+    {
+      "start": 128.42,
+      "end": 132.67,
+      "text": "the quality of the responses you get when you combine the literal matches like grep"
+    },
+    {
+      "start": 132.67,
+      "end": 137.22,
+      "text": "and then the semantic search inside of our codebase. And especially if you're working"
+    },
+    {
+      "start": 137.22,
+      "end": 142.64,
+      "text": "with very large codebases, this can have a dramatic effect. Now again you don't need to configure anything to use this"
+    },
+    {
+      "start": 142.64,
+      "end": 147.35,
+      "text": "Cursor will automatically index your codebase in the background. When you start up the application."
+    },
+    {
+      "start": 147.35,
+      "end": 151.78,
+      "text": "The agent can also spawn subagents to complete tasks more efficiently."
+    },
+    {
+      "start": 151.78,
+      "end": 156.24,
+      "text": "And there's actually a built in explore subagent that helps you search through your codebase."
+    },
+    {
+      "start": 156.24,
+      "end": 160.74,
+      "text": "This subagent runs in its own context window, which is separate from the parent agent."
+    },
+    {
+      "start": 160.74,
+      "end": 165.62,
+      "text": "So it can be both faster and more efficient without bloating the main conversation."
+    },
+    {
+      "start": 165.62,
+      "end": 171.17,
+      "text": "And like we talked about in the first part of the course, understanding your context really, really matters."
+    },
+    {
+      "start": 171.17,
+      "end": 176.22,
+      "text": "So you want to keep an eye on this. And if you're searching through a very large codebase with many files,"
+    },
+    {
+      "start": 176.22,
+      "end": 179.22,
+      "text": "it's going to generate a lot of context usage and a lot of tokens."
+    },
+    {
+      "start": 179.22,
+      "end": 183.22,
+      "text": "So I highly recommend using subagents to improve your context management."
+    },
+    {
+      "start": 183.22,
+      "end": 187.6,
+      "text": "They'll only return their findings and they'll keep that main conversation very focused."
+    },
+    {
+      "start": 187.6,
+      "end": 192.61,
+      "text": "for larger unfamiliar codebases, you can also ask the agent to generate architecture diagrams for you."
+    },
+    {
+      "start": 192.61,
+      "end": 197.99,
+      "text": "And one popular tool is called a mermaid diagram that helps you visualize your entire codebase."
+    },
+    {
+      "start": 197.99,
+      "end": 205.08,
+      "text": "These diagrams are super helpful for onboarding documentation or reviewing how data flows through your system."
+    },
+    {
+      "start": 205.08,
+      "end": 209.79,
+      "text": "A common mistake I see all the time is when developers ask the agents to change code,"
+    },
+    {
+      "start": 209.79,
+      "end": 213.96,
+      "text": "but they don't really understand exactly how that code works yet. And the agent might go"
+    },
+    {
+      "start": 213.96,
+      "end": 217.97,
+      "text": "and create these new utility functions or this new pattern in the codebase, when"
+    },
+    {
+      "start": 217.97,
+      "end": 221.76,
+      "text": "actually there was already existing code it could have taken advantage of."
+    },
+    {
+      "start": 221.76,
+      "end": 226.48,
+      "text": "your intent really matters here. The coding agent will take your request very literally."
+    },
+    {
+      "start": 226.48,
+      "end": 229.81,
+      "text": "If you don't provide that intent, they'll just use their best judgment."
+    },
+    {
+      "start": 229.81,
+      "end": 234.82,
+      "text": "And sometimes that might work, but it's really important to follow the existing patterns in your codebase."
+    },
+    {
+      "start": 234.82,
+      "end": 240.74,
+      "text": "Otherwise you can create a lot of tech debt. So I highly recommend using coding agents to develop a better understanding"
+    },
+    {
+      "start": 240.74,
+      "end": 246.04,
+      "text": "of your codebase. Before we get to the next section. Okay, now that you can find code and have a better understanding"
+    },
+    {
+      "start": 246.04,
+      "end": 250.17,
+      "text": "of your codebase, it's time for the next chapter. We're going to learn how you take your ideas"
+    },
+    {
+      "start": 250.17,
+      "end": 255.3,
+      "text": "and you actually develop new features. How you start with plans, how you validate that they work,"
+    },
+    {
+      "start": 255.3,
+      "end": 258.34,
+      "text": "and how you turn your ideas into real working software."
+    }
+  ]
+}

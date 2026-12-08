@@ -1,0 +1,337 @@
+{
+  "id": "mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU",
+  "provider": "mux",
+  "videoId": "00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 5.42,
+      "text": "- What is the meaning of life? Deep question. Let's see if the AI comes back"
+    },
+    {
+      "start": 5.42,
+      "end": 10.84,
+      "text": "with an answer, it's planning, its next move. It's, you know, thinking really deeply what is the meaning of life?"
+    },
+    {
+      "start": 12.01,
+      "end": 16.27,
+      "text": "We can see some of the reasoning or the model's thinking as it's coming back."
+    },
+    {
+      "start": 16.27,
+      "end": 18.68,
+      "text": "It's trying to think deeply about what I just asked."
+    },
+    {
+      "start": 28.49,
+      "end": 35.41,
+      "text": "Let's talk about how AI models work. You can think about them like super intelligent, general purpose, API endpoints,"
+    },
+    {
+      "start": 35.41,
+      "end": 41.08,
+      "text": "just like you would integrate with Stripe to handle payments or maybe Twilio to send text messages."
+    },
+    {
+      "start": 41.08,
+      "end": 46.21,
+      "text": "AI models allow you to solve basically any task through an API call."
+    },
+    {
+      "start": 46.21,
+      "end": 51.13,
+      "text": "The biggest difference though, you are not guaranteed to get the same results every time."
+    },
+    {
+      "start": 51.13,
+      "end": 56.81,
+      "text": "With traditional software, there's been a developer who's handwritten all of the code for every single path."
+    },
+    {
+      "start": 56.81,
+      "end": 61.6,
+      "text": "So if you give a program some input, you run it again, you're going to get the same output."
+    },
+    {
+      "start": 61.6,
+      "end": 66.44,
+      "text": "But AI models are just not this way. They're probabilistic instead of deterministic."
+    },
+    {
+      "start": 66.44,
+      "end": 72.2,
+      "text": "This means that there are many different paths that the model might take, even given the exact same input."
+    },
+    {
+      "start": 72.2,
+      "end": 76.24,
+      "text": "For example, let's go over to Cursor and I'll ask, what is the meaning"
+    },
+    {
+      "start": 76.24,
+      "end": 80.7,
+      "text": "of life respond in one word."
+    },
+    {
+      "start": 80.7,
+      "end": 86.59,
+      "text": "Let's see what it says. What does the AI model think? Purpose. Okay, I could agree with that."
+    },
+    {
+      "start": 86.59,
+      "end": 93.05,
+      "text": "Let's, let's do another chat. Let's say, what is the meaning of life? One word."
+    },
+    {
+      "start": 93.18,
+      "end": 97.18,
+      "text": "Same input. Basically enter purpose again."
+    },
+    {
+      "start": 97.18,
+      "end": 102.6,
+      "text": "Okay, so I might start to build a mental model that if I ask the same question every single time,"
+    },
+    {
+      "start": 102.6,
+      "end": 106.52,
+      "text": "I'm always gonna get the same result, right? Not necessarily."
+    },
+    {
+      "start": 106.52,
+      "end": 112.03,
+      "text": "Let's make another new chat and let's actually explicitly pick the model that we want to use."
+    },
+    {
+      "start": 112.03,
+      "end": 118.33,
+      "text": "So I'm gonna use pro tip here. I'm gonna use command slash, and it opens our model picker."
+    },
+    {
+      "start": 118.33,
+      "end": 124.0,
+      "text": "And rather than using auto, I'm gonna pick a very specific model here. Let's do a non reasoning model,"
+    },
+    {
+      "start": 124.0,
+      "end": 127.96,
+      "text": "which we'll talk more about later. I'm gonna use Claude 4 Sl- onnet here."
+    },
+    {
+      "start": 127.96,
+      "end": 133.68,
+      "text": "I'm gonna say the same question. What is the meaning of life? One word,"
+    },
+    {
+      "start": 138.97,
+      "end": 143.52,
+      "text": "experience. Interesting. So it's not purpose, is it purpose or experience?"
+    },
+    {
+      "start": 143.52,
+      "end": 150.65,
+      "text": "I'm trying to figure it out. The point of showing this is that these models are really good at predicting the next"
+    },
+    {
+      "start": 150.65,
+      "end": 156.91,
+      "text": "word in a series. They're not deterministic. We cannot guarantee that we're gonna get the same result every single time."
+    },
+    {
+      "start": 156.91,
+      "end": 162.2,
+      "text": "Even running the exact same prompt for the exact same model might give a different answer."
+    },
+    {
+      "start": 162.2,
+      "end": 167.62,
+      "text": "So as you saw, I changed models and you might've thought, how do you know when to use which model?"
+    },
+    {
+      "start": 167.62,
+      "end": 174.92,
+      "text": "Different models vary in their intelligence, their speed, their cost, and even their area of expertise."
+    },
+    {
+      "start": 174.92,
+      "end": 180.26,
+      "text": "While some models are fast and cheap, they might not be able to solve these deeper technical problems,"
+    },
+    {
+      "start": 180.26,
+      "end": 187.65,
+      "text": "which require a bit more thinking. Other models are slower and maybe more expensive, but they can really think"
+    },
+    {
+      "start": 187.65,
+      "end": 192.11,
+      "text": "and work on problems for significantly longer, especially on more complicated tasks."
+    },
+    {
+      "start": 192.11,
+      "end": 196.7,
+      "text": "So for example, back in cursor, again, command slash open up this model picker."
+    },
+    {
+      "start": 196.7,
+      "end": 203.41,
+      "text": "I'm gonna pick GPT five. And you see this brain icon. This brain icon means that it's a reasoning model, a model"
+    },
+    {
+      "start": 203.41,
+      "end": 207.54,
+      "text": "that can think for longer that's gonna allow it to do more complicated."
+    },
+    {
+      "start": 207.54,
+      "end": 212.05,
+      "text": "Maybe finding bugs in the background or planning out a very complicated feature"
+    },
+    {
+      "start": 212.05,
+      "end": 217.22,
+      "text": "that a faster cheaper model might be not the right fit for now, the ultimate goal is a model"
+    },
+    {
+      "start": 217.22,
+      "end": 222.43,
+      "text": "that is both incredibly smart, extremely fast, and very affordable."
+    },
+    {
+      "start": 222.43,
+      "end": 228.65,
+      "text": "And honestly, there are some amazing models today, and they're only getting better, especially for building software."
+    },
+    {
+      "start": 228.65,
+      "end": 233.9,
+      "text": "The current models are very, very capable of handling a variety of coding tasks."
+    },
+    {
+      "start": 233.9,
+      "end": 240.24,
+      "text": "We have new models being released every month, and the state of the art and AI is just continuously being redefined."
+    },
+    {
+      "start": 240.24,
+      "end": 244.49,
+      "text": "It's a great time to be a developer. This means that you're gonna see even smarter models"
+    },
+    {
+      "start": 244.49,
+      "end": 250.04,
+      "text": "that are more capable of solving coding problems and just more tasks for building software."
+    },
+    {
+      "start": 250.04,
+      "end": 256.13,
+      "text": "As the capability continues to improve. You can also interact with models in different ways or modalities."
+    },
+    {
+      "start": 256.13,
+      "end": 262.39,
+      "text": "For example, I have this image of a mockup, and maybe I wanna paste this into our input and cursor,"
+    },
+    {
+      "start": 262.39,
+      "end": 269.06,
+      "text": "and I can hover over it and see this here, and I can say, let's build this mockup."
+    },
+    {
+      "start": 269.06,
+      "end": 273.15,
+      "text": "Another fun thing here is I don't even have to type perfectly. I can have typos"
+    },
+    {
+      "start": 273.15,
+      "end": 277.86,
+      "text": "and the model generally understands what I'm saying. So I can hit enter, and we're gonna let this model kind"
+    },
+    {
+      "start": 277.86,
+      "end": 285.2,
+      "text": "of cook in the background as we're working, we have text inputs, we have image inputs, we have audio inputs."
+    },
+    {
+      "start": 285.2,
+      "end": 291.5,
+      "text": "I could even talk into the model using some speech to text tools, and also video too."
+    },
+    {
+      "start": 291.5,
+      "end": 298.42,
+      "text": "The quality of models just continues to improve rapidly, and the functionality of the models improves at the same time."
+    },
+    {
+      "start": 298.42,
+      "end": 302.88,
+      "text": "So video generation models, honestly, were not very good just a few years ago,"
+    },
+    {
+      "start": 302.88,
+      "end": 306.47,
+      "text": "but now as you can see, they're actually quite realistic."
+    },
+    {
+      "start": 306.47,
+      "end": 313.86,
+      "text": "That's a lot of progress in a couple years for building software, different modalities might look like pasting in mockups"
+    },
+    {
+      "start": 313.86,
+      "end": 317.9,
+      "text": "here, or maybe working with the AI together to define a plan."
+    },
+    {
+      "start": 317.9,
+      "end": 321.57,
+      "text": "Maybe you wanna vocally just talk through the plan and kind of go back and forth,"
+    },
+    {
+      "start": 321.57,
+      "end": 328.41,
+      "text": "but I've found attaching images to be really helpful for more of the front end and design type of things."
+    },
+    {
+      "start": 328.41,
+      "end": 334.88,
+      "text": "Or even if your design or your UI is just a little off, maybe the spacing of the colors just aren't perfect."
+    },
+    {
+      "start": 334.88,
+      "end": 339.17,
+      "text": "It's a nice way to get feedback back to the AI model for what you're trying to build."
+    },
+    {
+      "start": 339.17,
+      "end": 343.34,
+      "text": "Now, if we go back into Cursor, we can see that agent run where we paste it in the mockup."
+    },
+    {
+      "start": 343.34,
+      "end": 349.51,
+      "text": "We see that it's thinking, it's writing some code that we can review. It's actually fixing some of the linter errors for us."
+    },
+    {
+      "start": 349.51,
+      "end": 354.23,
+      "text": "Now, don't be overwhelmed if this seems like a lot. We're gonna cover agents in a future chapter,"
+    },
+    {
+      "start": 354.23,
+      "end": 360.07,
+      "text": "and we're gonna go way more in depth on these, but the nice thing here is you can see that you can paste in images"
+    },
+    {
+      "start": 360.07,
+      "end": 366.78,
+      "text": "and the model can generate code based on that mockup. Now, before we get into how to use these models effectively,"
+    },
+    {
+      "start": 366.78,
+      "end": 371.79,
+      "text": "I really want you to understand their limitations. So let's dig into that more in our next lesson."
+    }
+  ]
+}

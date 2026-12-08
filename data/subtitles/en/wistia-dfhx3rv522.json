@@ -1,0 +1,2539 @@
+{
+  "id": "wistia-dfhx3rv522",
+  "provider": "wistia",
+  "videoId": "dfhx3rv522",
+  "durationSeconds": 3182.0,
+  "model": "/Users/qiwihui/.cache/mlx-whisper-small-en-q4",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 14.0,
+      "text": "Awesome. Well, I think we have a lot of people on the line, so I can go ahead and get started with introductions. So thanks for joining. My name is Krista. I'm a part of the Go to Market team here at SpaceXSI."
+    },
+    {
+      "start": 14.0,
+      "end": 21.0,
+      "text": "And I also wanted to introduce Vincent, who will be moderating today. But Vincent, do you want to introduce yourself?"
+    },
+    {
+      "start": 21.0,
+      "end": 28.0,
+      "text": "Sure. Hi, everybody. Thanks for joining. Saw a lot of different locations that people were joining from. So that's super exciting."
+    },
+    {
+      "start": 28.0,
+      "end": 33.0,
+      "text": "I'm on our growth team at SpaceX AI and have been loving using Grokbot."
+    },
+    {
+      "start": 33.0,
+      "end": 39.2,
+      "text": "And so really excited to also have Krista show you all a little bit more of how she's been using Grokbot as well."
+    },
+    {
+      "start": 40.8,
+      "end": 45.4,
+      "text": "Perfect. So quick backstory, I initially started dogfitting Grokbot internally."
+    },
+    {
+      "start": 45.9,
+      "end": 48.9,
+      "text": "The first day we released it for internal use."
+    },
+    {
+      "start": 48.9,
+      "end": 57.3,
+      "text": "And since then, I've enjoyed sharing a lot of fun things and how I've been using it day to day for Go to Market at SpaceX AI along with my teammates."
+    },
+    {
+      "start": 57.3,
+      "end": 61.54,
+      "text": "and seeing a lot of you share some cool use cases on X."
+    },
+    {
+      "start": 61.54,
+      "end": 66.38,
+      "text": "So I'm excited to share what's useful for our team."
+    },
+    {
+      "start": 66.38,
+      "end": 70.04,
+      "text": "But first I kind of wanted to talk about, you know, what Grokbot is."
+    },
+    {
+      "start": 70.04,
+      "end": 76.3,
+      "text": "So Grokbot is a little bit different than other AI tools you might have used, at least AI tools I've used previously."
+    },
+    {
+      "start": 76.3,
+      "end": 83.1,
+      "text": "So all your bots have a persona and they're not siloed to one off tasks."
+    },
+    {
+      "start": 83.1,
+      "end": 90.48,
+      "text": "So I like to treat them as specialized teammates, similar to how you might reach for a senior engineer"
+    },
+    {
+      "start": 90.48,
+      "end": 99.22,
+      "text": "for technical questions or pull on a designer to help you create a polished deck, maybe even a BDR to help with prospecting and so on."
+    },
+    {
+      "start": 99.22,
+      "end": 104.22,
+      "text": "So each bot feels like it has a persona or a job."
+    },
+    {
+      "start": 105.0,
+      "end": 110.68,
+      "text": "Secondly, I think most of the tools I've had available previously for general knowledge work"
+    },
+    {
+      "start": 110.68,
+      "end": 114.2,
+      "text": "or go to market roles are mostly synchronous work."
+    },
+    {
+      "start": 114.2,
+      "end": 121.14,
+      "text": "so you're prompting at your computer. I think engineering has had access to cloud agents"
+    },
+    {
+      "start": 121.14,
+      "end": 129.88,
+      "text": "that we use with Cursor or asynchronous agents for a while, but it didn't really feel accessible to people like me or people like you."
+    },
+    {
+      "start": 129.88,
+      "end": 136.48,
+      "text": "And for my role and what I do every day, I never had that like Cursor moment where I felt like AI was making me 10X"
+    },
+    {
+      "start": 136.48,
+      "end": 140.08,
+      "text": "or 100X more productive like it has for engineers."
+    },
+    {
+      "start": 140.08,
+      "end": 143.6,
+      "text": "So, but that's really changed with Graphbot."
+    },
+    {
+      "start": 143.6,
+      "end": 151.96,
+      "text": "So I'm now able to get work done overnight or while on calls with customers or even when I'm not at my computer, walking my dog."
+    },
+    {
+      "start": 151.96,
+      "end": 159.28,
+      "text": "And it feels like I can hand off real work to a colleague I trust and really improve my mental workload as well."
+    },
+    {
+      "start": 160.42,
+      "end": 168.7,
+      "text": "So I wanted to introduce Grothbot. Grothbot can work overnight with your laptop shut as I mentioned, or even on your phone."
+    },
+    {
+      "start": 168.7,
+      "end": 173.94,
+      "text": "It remembers your writing style, your preferences and it gets smarter each day that you use it."
+    },
+    {
+      "start": 173.94,
+      "end": 180.02,
+      "text": "It also has access to all the tools you use and has access to its own computer to get work done."
+    },
+    {
+      "start": 182.06,
+      "end": 186.94,
+      "text": "My recommendation is to ask bot to use what you live in daily."
+    },
+    {
+      "start": 186.94,
+      "end": 190.94,
+      "text": "A lot of people have asked me what I've replaced with Grokbot."
+    },
+    {
+      "start": 190.94,
+      "end": 195.98,
+      "text": "I'm still actually using a lot of these tools, but I'm just not touching the UI anymore."
+    },
+    {
+      "start": 195.98,
+      "end": 199.62,
+      "text": "Grokbot is actually using these tools for me."
+    },
+    {
+      "start": 199.62,
+      "end": 207.06,
+      "text": "So we have a plugin marketplace that's available, but even if there isn't a plugin, you can also log in via the bot's computer"
+    },
+    {
+      "start": 207.06,
+      "end": 213.62,
+      "text": "and just ask it to log in. It'll hand over the computer to you and you can log in as normal"
+    },
+    {
+      "start": 213.62,
+      "end": 217.4,
+      "text": "and Grokbot can leverage those tools for you."
+    },
+    {
+      "start": 218.7,
+      "end": 225.06,
+      "text": "One of my first steps is before you start working with Grokbot, have it scan your inbox for your writing style."
+    },
+    {
+      "start": 225.06,
+      "end": 230.06,
+      "text": "I think I gave it access to X, Slack, and Gmail."
+    },
+    {
+      "start": 231.38,
+      "end": 235.34,
+      "text": "Or you can also just give it a piece of writing that you're really proud of."
+    },
+    {
+      "start": 235.34,
+      "end": 241.1,
+      "text": "So I'm gonna share a demo and talk about my bots, but just kind of wanted to give a quick overview."
+    },
+    {
+      "start": 241.1,
+      "end": 249.62,
+      "text": "So first I have a chief of staff. I have it set routines to go through my inbox, prep me for my calls for the day."
+    },
+    {
+      "start": 249.62,
+      "end": 256.26,
+      "text": "Something I like to do when I'm commuting to work is I just have the Grokbot app on my phone"
+    },
+    {
+      "start": 256.26,
+      "end": 261.26,
+      "text": "and I just have it prepped me for my day while I'm on the way to the office."
+    },
+    {
+      "start": 261.26,
+      "end": 268.88,
+      "text": "Your chief of staff can also orchestrate other bots. So if I need to call in a specialist, it'll call that bot for me"
+    },
+    {
+      "start": 268.88,
+      "end": 276.86,
+      "text": "to be able to get that work done. Next, really relevant for Go to Market and Enterprise Sales."
+    },
+    {
+      "start": 276.86,
+      "end": 281.74,
+      "text": "We have my prospecting bot. So this does deep prospect research."
+    },
+    {
+      "start": 281.74,
+      "end": 287.86,
+      "text": "It listens to webinars, podcasts, and creates prospecting message off of that."
+    },
+    {
+      "start": 287.86,
+      "end": 291.8,
+      "text": "And drops it just straight in my Gmail drafts."
+    },
+    {
+      "start": 291.8,
+      "end": 296.42,
+      "text": "I also have a slide spot. It has context from Figma of our brand guidelines."
+    },
+    {
+      "start": 296.42,
+      "end": 301.38,
+      "text": "I really like Figma because it's really easy for agents to use Figma."
+    },
+    {
+      "start": 301.38,
+      "end": 308.22,
+      "text": "And it will automatically update customer slides based on granola or gong discovery notes."
+    },
+    {
+      "start": 308.22,
+      "end": 311.38,
+      "text": "My forecast agent, this is one of my least favorite tasks"
+    },
+    {
+      "start": 311.38,
+      "end": 318.42,
+      "text": "do manually, it updates my Salesforce next steps based on emails, Slack, granola and Gong activity."
+    },
+    {
+      "start": 318.42,
+      "end": 323.14,
+      "text": "And this is probably our product managers and engineers, the favorite use case of mine,"
+    },
+    {
+      "start": 323.14,
+      "end": 329.62,
+      "text": "because I'm no longer needing to ping an engineer when I have a technical question or add them to a call."
+    },
+    {
+      "start": 329.62,
+      "end": 334.22,
+      "text": "I have an engineer agent that's connected or bot that's connected to the code base where"
+    },
+    {
+      "start": 334.22,
+      "end": 338.42,
+      "text": "I can ask questions about the code base and get customer facing answers."
+    },
+    {
+      "start": 338.42,
+      "end": 345.82,
+      "text": "So I don't need to follow up after the call, or I don't need to call in an engineer."
+    },
+    {
+      "start": 345.82,
+      "end": 352.18,
+      "text": "I also have a customer X-ray agent for each of my customers. So it'll track external Slack questions, meeting notes,"
+    },
+    {
+      "start": 352.18,
+      "end": 356.02,
+      "text": "set up routines to watch webinars or podcasts about the customer."
+    },
+    {
+      "start": 356.02,
+      "end": 363.54,
+      "text": "So I'm always in the loop of what's happening online. It'll track feature requests and linear tickets, flag if there is any new releases that"
+    },
+    {
+      "start": 363.54,
+      "end": 367.78,
+      "text": "would benefit the customer in more."
+    },
+    {
+      "start": 367.78,
+      "end": 373.62,
+      "text": "Lastly, I just have an ad hoc data analysis tool that allows me to easily put together data across my book."
+    },
+    {
+      "start": 373.62,
+      "end": 381.06,
+      "text": "But this is my current set of agents. I think this changes a lot, but just kind of wanted to show you what I've started with."
+    },
+    {
+      "start": 381.06,
+      "end": 386.94,
+      "text": "And then I'm going to go ahead and share my screen to get into the demo."
+    },
+    {
+      "start": 391.64,
+      "end": 397.5,
+      "text": "Perfect. So first I'm gonna walk through my chief of staff."
+    },
+    {
+      "start": 397.5,
+      "end": 403.34,
+      "text": "So as you can see here, I have a 7.30 AM weekday scan of my demo inbox."
+    },
+    {
+      "start": 403.34,
+      "end": 410.26,
+      "text": "It'll flag anything that needs a reply. It can also draft a reply straight in my Gmail drafts."
+    },
+    {
+      "start": 410.26,
+      "end": 414.58,
+      "text": "I can ask for it to scan twice a day."
+    },
+    {
+      "start": 414.58,
+      "end": 417.98,
+      "text": "Can you set that routine twice a day?"
+    },
+    {
+      "start": 417.98,
+      "end": 428.62,
+      "text": "and also prep me for my meetings the morning of."
+    },
+    {
+      "start": 428.62,
+      "end": 436.5,
+      "text": "So it's easy to set routines. I would say that I typically like to start working with Grokbot."
+    },
+    {
+      "start": 436.5,
+      "end": 441.34,
+      "text": "And once things are competitive, I ask Grokbot to set a routine."
+    },
+    {
+      "start": 441.34,
+      "end": 446.3,
+      "text": "Something you can also ask Grokbot is, what could I automate more?"
+    },
+    {
+      "start": 446.3,
+      "end": 454.22,
+      "text": "and oftentimes I was doing tasks that were really repetitive, where Grothbot could just make that into Routine."
+    },
+    {
+      "start": 454.22,
+      "end": 459.3,
+      "text": "So that will update the Routine, done weekdays at 7.30 AM."
+    },
+    {
+      "start": 459.3,
+      "end": 465.86,
+      "text": "I'll get the inbox plus that day's call prep. And then 4.30 PM, I'll get the inbox."
+    },
+    {
+      "start": 465.86,
+      "end": 473.74,
+      "text": "And you can set up how detailed you want those meeting preps to be."
+    },
+    {
+      "start": 473.74,
+      "end": 478.46,
+      "text": "Next, I'm going to go through my prospecting bot."
+    },
+    {
+      "start": 478.46,
+      "end": 484.58,
+      "text": "So I basically have this run a skill."
+    },
+    {
+      "start": 484.58,
+      "end": 490.22,
+      "text": "I give it five accounts and five prospects. And then it'll go off and do research."
+    },
+    {
+      "start": 490.22,
+      "end": 498.78,
+      "text": "Look at intent data. You can pull any external tools that you have or internal tools that you have for intent data."
+    },
+    {
+      "start": 498.78,
+      "end": 504.3,
+      "text": "At Cursor, we look at usage a lot. So it'll see if anyone's been using Cursor that I should reach out to."
+    },
+    {
+      "start": 504.3,
+      "end": 510.56,
+      "text": "And again, I can have it look for personal hooks, which I think that's been helping me the most get meetings"
+    },
+    {
+      "start": 510.56,
+      "end": 518.86,
+      "text": "is it'll actually look at their LinkedIn, it'll look at their X account, it'll look at any podcast webinars, and it will watch those for me"
+    },
+    {
+      "start": 518.86,
+      "end": 525.46,
+      "text": "and come up with relevant hooks for them. I can kind of share an example."
+    },
+    {
+      "start": 527.42,
+      "end": 531.66,
+      "text": "I think I have Lenny's podcast here."
+    },
+    {
+      "start": 531.66,
+      "end": 536.66,
+      "text": "So I can pull up maybe a recent YouTube video he did."
+    },
+    {
+      "start": 538.46,
+      "end": 544.78,
+      "text": "I can give this to the agent and be like, can you watch this video and summarize it?"
+    },
+    {
+      "start": 551.58,
+      "end": 556.06,
+      "text": "Pause that here. And then I'll actually go and watch this, give me any relevant points."
+    },
+    {
+      "start": 556.06,
+      "end": 560.94,
+      "text": "This is also great for learning. I love listening to podcasts in the morning,"
+    },
+    {
+      "start": 560.94,
+      "end": 565.3,
+      "text": "but I feel like I always forget to listen to the rest."
+    },
+    {
+      "start": 565.3,
+      "end": 573.86,
+      "text": "Also with Lenny, you get a free growth bot subscription if you're subscribed to his newsletter, which is exciting,"
+    },
+    {
+      "start": 573.86,
+      "end": 582.5,
+      "text": "but it'll grab the video and send a short summary. So if you have a relevant customer that you've been reaching out to,"
+    },
+    {
+      "start": 582.5,
+      "end": 586.86,
+      "text": "you can just drop in the video podcast and create messaging from this hook."
+    },
+    {
+      "start": 586.86,
+      "end": 591.26,
+      "text": "You can do this at scale too. So oftentimes I'll run this overnight."
+    },
+    {
+      "start": 591.26,
+      "end": 596.7,
+      "text": "I'll go to bed. We have PG Fridays here at SaySexAI."
+    },
+    {
+      "start": 596.7,
+      "end": 600.9,
+      "text": "So I'll drop all the customers or prospects that I want to research."
+    },
+    {
+      "start": 600.9,
+      "end": 607.1,
+      "text": "And it'll do all this research for me. I'll wake up in the morning and it will come back"
+    },
+    {
+      "start": 607.1,
+      "end": 611.3,
+      "text": "and have a messaging that I can reach out to."
+    },
+    {
+      "start": 612.62,
+      "end": 617.74,
+      "text": "So that is my PG agent. Been experimenting with this one a lot,"
+    },
+    {
+      "start": 617.74,
+      "end": 621.66,
+      "text": "but I really like the Eikenscan X as well."
+    },
+    {
+      "start": 621.66,
+      "end": 627.82,
+      "text": "So highly recommend. Next, I'm going to go over my slides agent."
+    },
+    {
+      "start": 627.82,
+      "end": 634.1,
+      "text": "I think this got a lot of interest. So I use granola in Gong for my call notes."
+    },
+    {
+      "start": 634.1,
+      "end": 642.06,
+      "text": "So even when I'm on a call live, if I stop the granola, I can run this skill where it will,"
+    },
+    {
+      "start": 642.06,
+      "end": 646.22,
+      "text": "based on the discovery notes, it will update the slide for me."
+    },
+    {
+      "start": 646.22,
+      "end": 652.82,
+      "text": "So I just had one with North Star Widgets. So it's actually going to go through the discovery notes"
+    },
+    {
+      "start": 652.82,
+      "end": 660.06,
+      "text": "and it will create a customized slide for me based on some of the topics I discuss live."
+    },
+    {
+      "start": 660.06,
+      "end": 666.12,
+      "text": "So this is great if you're doing discovery on a call, you're wrapping up, you want a slide with next steps"
+    },
+    {
+      "start": 666.12,
+      "end": 675.02,
+      "text": "or relevant details and it will have a deck ready for you to share at the end of the call."
+    },
+    {
+      "start": 675.02,
+      "end": 676.36,
+      "text": "So I'll let this work for a bit."
+    },
+    {
+      "start": 679.66,
+      "end": 687.28,
+      "text": "And I have a Figma deck that I work off of. So I usually just give the agent my Figma template."
+    },
+    {
+      "start": 687.28,
+      "end": 693.42,
+      "text": "And it'll update these three cards on the slide."
+    },
+    {
+      "start": 693.42,
+      "end": 696.06,
+      "text": "So it's working. And we'll send an update."
+    },
+    {
+      "start": 705.02,
+      "end": 708.54,
+      "text": "You can come back when that agent is done."
+    },
+    {
+      "start": 708.54,
+      "end": 713.82,
+      "text": "But next, I can show you my engineer."
+    },
+    {
+      "start": 713.82,
+      "end": 717.62,
+      "text": "So basically, I can have this engineer."
+    },
+    {
+      "start": 717.62,
+      "end": 722.1,
+      "text": "You can connect it to your code base. You can also connect it if you have something like clean."
+    },
+    {
+      "start": 722.1,
+      "end": 728.06,
+      "text": "Or even if you want to just drop in your docs and ask questions about your docs during the call, you can do that as well."
+    },
+    {
+      "start": 728.06,
+      "end": 731.94,
+      "text": "So I might type, hey, can you give me"
+    },
+    {
+      "start": 731.94,
+      "end": 739.38,
+      "text": "a customer-facing answer on how to set up Bugbot."
+    },
+    {
+      "start": 746.22,
+      "end": 752.28,
+      "text": "And I like that it remembers my answers over time. So if something isn't in the exact format I want it,"
+    },
+    {
+      "start": 752.28,
+      "end": 757.1,
+      "text": "I can make adjustments, and then it'll gradually learn over time what I want the format to be."
+    },
+    {
+      "start": 757.1,
+      "end": 761.3,
+      "text": "So sometimes it'll even, I think it's used to me working in Slack with a lot of my customers."
+    },
+    {
+      "start": 761.3,
+      "end": 767.58,
+      "text": "sometimes it'll ask me like, oh, do you want a quick Slack answer or do you want that in an email?"
+    },
+    {
+      "start": 767.58,
+      "end": 772.94,
+      "text": "But it'll pull up the docs in this case and write up a customer-facing walkthrough."
+    },
+    {
+      "start": 772.94,
+      "end": 777.54,
+      "text": "But it can even ask questions about the code base too. Well, that's working."
+    },
+    {
+      "start": 777.54,
+      "end": 784.06,
+      "text": "I see the slides are up. It wrote what I heard during the call."
+    },
+    {
+      "start": 784.06,
+      "end": 789.1,
+      "text": "And I can pull this up at the end of the meeting. And I feel like customers are pretty wowed by this."
+    },
+    {
+      "start": 791.3,
+      "end": 798.7,
+      "text": "Let's see if the engineer came back with. Perfect. So it gave me a customer-facing setup answer."
+    },
+    {
+      "start": 798.7,
+      "end": 804.9,
+      "text": "So you could run this very quickly. Thankfully, the models we use are very fast."
+    },
+    {
+      "start": 804.9,
+      "end": 811.42,
+      "text": "And you can answer this question live on a call and walk through one of your customers"
+    },
+    {
+      "start": 811.42,
+      "end": 815.06,
+      "text": "like a technical setup answer."
+    },
+    {
+      "start": 815.06,
+      "end": 821.48,
+      "text": "Perfect. Next, I'm gonna walk through my forecast."
+    },
+    {
+      "start": 822.7,
+      "end": 827.98,
+      "text": "This is something that I am really bad at doing. So I think my manager is very grateful for this."
+    },
+    {
+      "start": 827.98,
+      "end": 833.86,
+      "text": "I have a template I give it that will update the Salesforce Next Steps."
+    },
+    {
+      "start": 833.86,
+      "end": 840.56,
+      "text": "So it can pull from your email, it can pull from Slack, it can pull from Gong or granola,"
+    },
+    {
+      "start": 840.56,
+      "end": 847.38,
+      "text": "or whatever context you're able to give it. And it will update the next steps in the format you give it."
+    },
+    {
+      "start": 847.38,
+      "end": 854.18,
+      "text": "You can have this run on a routine. I like to have it give me the answers first, and then I'll push the Salesforce."
+    },
+    {
+      "start": 854.18,
+      "end": 863.08,
+      "text": "And with Salesforce, I just log into the box. And if you use another CRM, you can also do something similar."
+    },
+    {
+      "start": 863.08,
+      "end": 870.7,
+      "text": "So as you can see, it updated some next steps with my opportunities, has the exact format I want."
+    },
+    {
+      "start": 870.7,
+      "end": 878.3,
+      "text": "And you can also edit these too. Another thing that I do a lot on the go-to-market team,"
+    },
+    {
+      "start": 880.02,
+      "end": 883.7,
+      "text": "I actually was staying at a hotel last night and the ceiling was leaking."
+    },
+    {
+      "start": 883.7,
+      "end": 892.04,
+      "text": "So I had to find a new place to stay. So this is some of the output, but say I have a go-to-market kickoff,"
+    },
+    {
+      "start": 893.64,
+      "end": 896.82,
+      "text": "a go-to-market kickoff."
+    },
+    {
+      "start": 898.62,
+      "end": 907.62,
+      "text": "It's based in Los Angeles, Or maybe I can do a good customer on site."
+    },
+    {
+      "start": 910.24,
+      "end": 915.24,
+      "text": "I need a hotel October 11th, 12th."
+    },
+    {
+      "start": 918.64,
+      "end": 921.98,
+      "text": "And you give me a few options."
+    },
+    {
+      "start": 926.2,
+      "end": 929.8,
+      "text": "And it will automatically book this travel for me."
+    },
+    {
+      "start": 929.8,
+      "end": 937.92,
+      "text": "I like to ask, let's see if this light has Starlink. a verbally a flight with Starlink, please."
+    },
+    {
+      "start": 942.0,
+      "end": 945.92,
+      "text": "So it'll go find me, I could realize I asked for a hotel."
+    },
+    {
+      "start": 945.92,
+      "end": 951.38,
+      "text": "Oh well, it'll find me a hotel, hopefully a flight as well with Starlink."
+    },
+    {
+      "start": 952.98,
+      "end": 960.16,
+      "text": "And I like to chat with it and see like, okay, what's the best option you recommend for my spend policy."
+    },
+    {
+      "start": 960.16,
+      "end": 965.96,
+      "text": "You can also do your expense reports in RAMP here, and probably other expense tools as well,"
+    },
+    {
+      "start": 965.96,
+      "end": 973.04,
+      "text": "which is also something I procrastinate on. Looking at LA hotels and SFO to LAX flights."
+    },
+    {
+      "start": 974.64,
+      "end": 979.44,
+      "text": "No customer yet. Just booking at the time."
+    },
+    {
+      "start": 983.68,
+      "end": 991.8,
+      "text": "Cool. So I'll have that work by, Yeah, it'll pull LA hotels and SFO to LAX flights with Starlink."
+    },
+    {
+      "start": 993.8,
+      "end": 998.4,
+      "text": "I also have a customer expert."
+    },
+    {
+      "start": 998.4,
+      "end": 1005.8,
+      "text": "So this is just a fake usage data I put together, but say Candle Lake Labs, they're a dev tools company."
+    },
+    {
+      "start": 1005.8,
+      "end": 1012.28,
+      "text": "They have around four in 20 engineers. It'll go look at usage stats, how many active users I have,"
+    },
+    {
+      "start": 1012.28,
+      "end": 1016.64,
+      "text": "how many requests they have, CLI users in our case."
+    },
+    {
+      "start": 1016.64,
+      "end": 1020.4,
+      "text": "And then it'll also scan for public stories."
+    },
+    {
+      "start": 1020.4,
+      "end": 1026.6,
+      "text": "Maybe you want to have it read the earnings report and actually listen to the call."
+    },
+    {
+      "start": 1026.6,
+      "end": 1031.44,
+      "text": "It'll look at any questions that are sitting in the Slack channels."
+    },
+    {
+      "start": 1031.44,
+      "end": 1036.92,
+      "text": "And then I can also have it do research on X."
+    },
+    {
+      "start": 1036.92,
+      "end": 1042.24,
+      "text": "So something I like to do a lot too is just teach the computer a skill."
+    },
+    {
+      "start": 1042.24,
+      "end": 1047.6,
+      "text": "So, say I wanted to look at..."
+    },
+    {
+      "start": 1047.6,
+      "end": 1055.76,
+      "text": "I logged in here."
+    },
+    {
+      "start": 1055.76,
+      "end": 1064.2,
+      "text": "Say I'm researching amplitude and I want to teach a skill that will go and read the"
+    },
+    {
+      "start": 1064.2,
+      "end": 1070.56,
+      "text": "CEO's X every week and see some of the things that they're working on."
+    },
+    {
+      "start": 1070.56,
+      "end": 1076.44,
+      "text": "So I can show the agent how I would typically research."
+    },
+    {
+      "start": 1076.44,
+      "end": 1083.24,
+      "text": "And if I stop this here, it'll create a skill."
+    },
+    {
+      "start": 1083.24,
+      "end": 1091.12,
+      "text": "Create a skill to research, insert skates, initiatives at amplitude."
+    },
+    {
+      "start": 1091.12,
+      "end": 1102.64,
+      "text": "So you can learn or you can show the bot or your bots how you would typically do something."
+    },
+    {
+      "start": 1102.64,
+      "end": 1107.1,
+      "text": "So how I kind of approached my first week of working with Groff bot is a lot of times"
+    },
+    {
+      "start": 1107.1,
+      "end": 1112.48,
+      "text": "I would prompt and use like a workflow that I would normally use."
+    },
+    {
+      "start": 1112.48,
+      "end": 1117.76,
+      "text": "And then I would turn that into a skill. And then I would ask Groff bot, how can I make that better?"
+    },
+    {
+      "start": 1117.76,
+      "end": 1123.48,
+      "text": "So when I first started working with my prospecting agent, it actually didn't watch the webinars or the podcast."
+    },
+    {
+      "start": 1123.48,
+      "end": 1131.04,
+      "text": "It would give me a link. And I was kind of annoyed because I was like, okay, well, I'm not gonna go watch this 45 minute podcast"
+    },
+    {
+      "start": 1131.04,
+      "end": 1135.28,
+      "text": "for 50 contacts. So I'm like, can you just watch it for me?"
+    },
+    {
+      "start": 1135.28,
+      "end": 1142.12,
+      "text": "So I think with Grothbot, you have to think bigger and anything that you can do on your own,"
+    },
+    {
+      "start": 1142.12,
+      "end": 1147.24,
+      "text": "Grothbot can do as well. So those are a few I shared."
+    },
+    {
+      "start": 1147.24,
+      "end": 1151.44,
+      "text": "You can kind of pause here and see if there's any questions, Vincent. Yeah."
+    },
+    {
+      "start": 1151.44,
+      "end": 1155.72,
+      "text": "I think one of the questions that I'm seeing a lot in the chat is kind of around like"
+    },
+    {
+      "start": 1155.72,
+      "end": 1160.8,
+      "text": "how you think about organizing your work, the difference between having maybe your chief"
+    },
+    {
+      "start": 1160.8,
+      "end": 1165.32,
+      "text": "of staff one, having this customer expert prospecting."
+    },
+    {
+      "start": 1165.32,
+      "end": 1170.64,
+      "text": "So how do you think about one, the value you get out of a chief of staff engine?"
+    },
+    {
+      "start": 1170.64,
+      "end": 1175.52,
+      "text": "And then the second is how you then divide all of the work between the other ones."
+    },
+    {
+      "start": 1175.52,
+      "end": 1180.92,
+      "text": "Yeah. So I previously used my chief of staff for everything,"
+    },
+    {
+      "start": 1180.92,
+      "end": 1187.16,
+      "text": "but I found that I was wanting to almost separate my brain into different workflows."
+    },
+    {
+      "start": 1187.16,
+      "end": 1191.32,
+      "text": "So a large part of my day is spent on prospecting."
+    },
+    {
+      "start": 1191.32,
+      "end": 1195.8,
+      "text": "So I wanted to organize that kind of stream of thought there."
+    },
+    {
+      "start": 1195.8,
+      "end": 1203.0,
+      "text": "And I felt like I organized it by almost people I would reach out to, like these are teammates I'm working with"
+    },
+    {
+      "start": 1203.0,
+      "end": 1210.78,
+      "text": "and you onboard them like a teammate as well. So if it's their first day on the job, they are going to get better over time."
+    },
+    {
+      "start": 1210.78,
+      "end": 1215.0,
+      "text": "So I organized it. Like, OK, part of my day is spent on prospecting."
+    },
+    {
+      "start": 1215.0,
+      "end": 1220.22,
+      "text": "I'm going to create a specialized agent for this or a specialized bot."
+    },
+    {
+      "start": 1220.22,
+      "end": 1225.26,
+      "text": "And then part of my day is working with customers. So I'm going to create a customer expert that"
+    },
+    {
+      "start": 1225.26,
+      "end": 1232.58,
+      "text": "knows everything about this customer and keeps me on track. And I work with the chief of staff"
+    },
+    {
+      "start": 1232.58,
+      "end": 1241.38,
+      "text": "almost as like a living agent. If I need something really quickly, I'm not sure where to grab it from."
+    },
+    {
+      "start": 1241.38,
+      "end": 1245.96,
+      "text": "I can put these agents in group chats to work on something."
+    },
+    {
+      "start": 1245.96,
+      "end": 1254.3,
+      "text": "One example is when I was working on this webinar, I was like, okay, I need to call in some people that are good at slides."
+    },
+    {
+      "start": 1254.3,
+      "end": 1262.02,
+      "text": "Maybe I wanna call in like a graph bot engineer and like maybe my chief of staff."
+    },
+    {
+      "start": 1262.02,
+      "end": 1267.42,
+      "text": "and you can work in projects. So do like a Graphbot webinar."
+    },
+    {
+      "start": 1268.66,
+      "end": 1276.6,
+      "text": "I'll create this like team of agents and be like, I need to create a webinar on Graphbot"
+    },
+    {
+      "start": 1277.96,
+      "end": 1282.96,
+      "text": "and you help me with some ideas for content."
+    },
+    {
+      "start": 1286.2,
+      "end": 1291.64,
+      "text": "But I could, I think it's honestly too, Graphbot can be so customized."
+    },
+    {
+      "start": 1291.64,
+      "end": 1298.24,
+      "text": "So it depends on your way of working. If you like to have a specialized agent for everything, that's totally fine."
+    },
+    {
+      "start": 1298.24,
+      "end": 1302.26,
+      "text": "If you prefer just working with one agent mostly, that's fine as well."
+    },
+    {
+      "start": 1302.26,
+      "end": 1307.26,
+      "text": "But for me, it cuts down on noise to have individual agents."
+    },
+    {
+      "start": 1307.46,
+      "end": 1313.0,
+      "text": "And that way it helps me organize all the threads moving in my brain."
+    },
+    {
+      "start": 1313.0,
+      "end": 1317.96,
+      "text": "So I can be like, hey, I have these 10 things I need to focus on."
+    },
+    {
+      "start": 1317.96,
+      "end": 1323.24,
+      "text": "Let me organize these in threads. and then the bot will memorize those over time."
+    },
+    {
+      "start": 1323.24,
+      "end": 1328.24,
+      "text": "And I also found that when I was creating my slides agent,"
+    },
+    {
+      "start": 1328.7,
+      "end": 1332.56,
+      "text": "I accidentally started working on slides in like another bot."
+    },
+    {
+      "start": 1332.56,
+      "end": 1336.88,
+      "text": "And for some reason, it didn't call my slides bot at the time."
+    },
+    {
+      "start": 1336.88,
+      "end": 1343.24,
+      "text": "And then I handed it to my slides agent and the slides were way better because the bot just like memorized my preferences."
+    },
+    {
+      "start": 1343.24,
+      "end": 1351.2,
+      "text": "It had the right design system. So over time, when you start working with these experts, I feel like they focus on really specific tasks."
+    },
+    {
+      "start": 1351.2,
+      "end": 1356.96,
+      "text": "Just like my job at SpaceX AI, it's not everything at SpaceX AI."
+    },
+    {
+      "start": 1356.96,
+      "end": 1364.02,
+      "text": "I'm really focused on customers. And I might have an engineer who's focused on creating the product."
+    },
+    {
+      "start": 1364.02,
+      "end": 1368.44,
+      "text": "You don't want that to live in one place. You want to create these specialized bots."
+    },
+    {
+      "start": 1368.44,
+      "end": 1375.72,
+      "text": "So I kind of organize it like my brain or working with specialized colleagues,"
+    },
+    {
+      "start": 1375.72,
+      "end": 1383.08,
+      "text": "but you can also call your other colleagues. So if I needed my slides agent to say,"
+    },
+    {
+      "start": 1384.88,
+      "end": 1390.38,
+      "text": "help me create a deck about bot, but I can also call those."
+    },
+    {
+      "start": 1390.38,
+      "end": 1395.86,
+      "text": "So it's really just preference, but do you have a specific way you work with the bots then?"
+    },
+    {
+      "start": 1395.86,
+      "end": 1404.74,
+      "text": "Yeah, I'm actually personally not a big fan of the chief of staff agent, but what I bought, but what I do is actually what Chris has said is"
+    },
+    {
+      "start": 1404.74,
+      "end": 1409.86,
+      "text": "specialized bots that do different sorts of tasks. So for instance, one that is really good"
+    },
+    {
+      "start": 1409.86,
+      "end": 1415.22,
+      "text": "at learning my style of how I like to write things in Notion, another one that is just really good"
+    },
+    {
+      "start": 1415.22,
+      "end": 1420.26,
+      "text": "at understanding how I like to interpret information in Slack. And then much like Krista,"
+    },
+    {
+      "start": 1420.26,
+      "end": 1425.3,
+      "text": "I have different project channels. Maybe if anybody here uses like Teams or Slack,"
+    },
+    {
+      "start": 1425.3,
+      "end": 1431.38,
+      "text": "you kind of group topics or group certain long workflows in like a group chat with the relevant"
+    },
+    {
+      "start": 1431.38,
+      "end": 1436.16,
+      "text": "people who are working on the project and then being able to have them work and divide"
+    },
+    {
+      "start": 1436.16,
+      "end": 1440.3,
+      "text": "and conquer based on the tasks that I want them to do there. So that's personally how I like to use it."
+    },
+    {
+      "start": 1440.3,
+      "end": 1446.98,
+      "text": "It just helps me segment and really quickly understand what's going on versus the stream information coming from the Chief of Staff agent."
+    },
+    {
+      "start": 1446.98,
+      "end": 1450.92,
+      "text": "I was afraid to mention this too, but you can create sections."
+    },
+    {
+      "start": 1450.92,
+      "end": 1455.44,
+      "text": "So for this one, I created my go to market team. I also have a section for learning."
+    },
+    {
+      "start": 1455.44,
+      "end": 1463.36,
+      "text": "We release new products all the time at SpaceX. So it helps me just like stay on top of new products that are launching and helps me"
+    },
+    {
+      "start": 1463.36,
+      "end": 1467.36,
+      "text": "learn more about them. So I have this for like a good market team."
+    },
+    {
+      "start": 1467.36,
+      "end": 1471.16,
+      "text": "I have learning. I have my customers separated."
+    },
+    {
+      "start": 1471.16,
+      "end": 1474.84,
+      "text": "And then you can pin your most used agents to the top."
+    },
+    {
+      "start": 1474.84,
+      "end": 1481.16,
+      "text": "So I do agree. I have been using the chief of staff a little bit less, but I still like using it for kind of one off tasks."
+    },
+    {
+      "start": 1481.16,
+      "end": 1486.52,
+      "text": "And then it'll decide what bot it needs to call."
+    },
+    {
+      "start": 1486.52,
+      "end": 1488.52,
+      "text": "Any other questions?"
+    },
+    {
+      "start": 1495.52,
+      "end": 1500.52,
+      "text": "I think we're good to go ahead maybe if you have a few other use cases to show everyone. I'll keep collecting questions."
+    },
+    {
+      "start": 1500.52,
+      "end": 1506.52,
+      "text": "Yes, happy to share some other use cases."
+    },
+    {
+      "start": 1506.52,
+      "end": 1511.4,
+      "text": "Let's see, I did get the travel and expense back."
+    },
+    {
+      "start": 1511.4,
+      "end": 1514.76,
+      "text": "But I can show how I typically invoke my PG skill."
+    },
+    {
+      "start": 1516.6,
+      "end": 1524.6,
+      "text": "Second here. So you can also, I think I mentioned this before, but besides routines, you can also just have skills."
+    },
+    {
+      "start": 1524.6,
+      "end": 1528.04,
+      "text": "So if you want something that's more, you know,"
+    },
+    {
+      "start": 1528.04,
+      "end": 1534.04,
+      "text": "deterministic that you want to run quickly, I can choose this."
+    },
+    {
+      "start": 1534.04,
+      "end": 1542.56,
+      "text": "This is what I was talking about earlier, where it will choose five accounts and five prospects."
+    },
+    {
+      "start": 1542.56,
+      "end": 1546.96,
+      "text": "And then it will go and create this Google Sheet full of intent data."
+    },
+    {
+      "start": 1546.96,
+      "end": 1552.64,
+      "text": "It will, you know, scrub their LinkedIn profiles or X-profiles."
+    },
+    {
+      "start": 1552.64,
+      "end": 1557.0,
+      "text": "And it will create this Google Sheet here."
+    },
+    {
+      "start": 1557.0,
+      "end": 1564.0,
+      "text": "See, can you pull up the Google Sheet in the box?"
+    },
+    {
+      "start": 1564.0,
+      "end": 1569.0,
+      "text": "I hope it's still watching the video, but that's okay."
+    },
+    {
+      "start": 1569.0,
+      "end": 1574.4,
+      "text": "There it is. Perfect. It will pull up this Google Sheet in the box."
+    },
+    {
+      "start": 1574.4,
+      "end": 1579.4,
+      "text": "I mentioned earlier, I don't really use other tools anymore."
+    },
+    {
+      "start": 1579.4,
+      "end": 1584.32,
+      "text": "I still use them through Grothbot, but I just like to have Grothbot kind of orchestrate"
+    },
+    {
+      "start": 1584.32,
+      "end": 1591.24,
+      "text": "that work and work in Google Sheets for me, which is good because my least favorite thing is creating spreadsheets."
+    },
+    {
+      "start": 1591.24,
+      "end": 1594.84,
+      "text": "But you can give it whatever things you would like to look for."
+    },
+    {
+      "start": 1594.84,
+      "end": 1602.92,
+      "text": "If you want to give it, tell it to look at LinkedIn or X, why you should reach out, compelling events or angles,"
+    },
+    {
+      "start": 1602.92,
+      "end": 1605.4,
+      "text": "you can do so here."
+    },
+    {
+      "start": 1605.4,
+      "end": 1612.36,
+      "text": "And then I have the skill, go ahead and create a customer"
+    },
+    {
+      "start": 1612.36,
+      "end": 1618.12,
+      "text": "or prospect messaging. And then I can basically approve these."
+    },
+    {
+      "start": 1618.12,
+      "end": 1625.24,
+      "text": "And then once I'm done approving them, it'll go ahead and drop right in my Gmail drafts."
+    },
+    {
+      "start": 1625.24,
+      "end": 1631.0,
+      "text": "So people work differently, I think, with agents. Some people are comfortable just having the agent"
+    },
+    {
+      "start": 1631.0,
+      "end": 1635.36,
+      "text": "full access to their Gmail and send everything."
+    },
+    {
+      "start": 1635.36,
+      "end": 1640.88,
+      "text": "I like to get a few examples here, and I can tweak the writing style or anything."
+    },
+    {
+      "start": 1640.88,
+      "end": 1649.24,
+      "text": "And then I'll have them put them in my Gmail drafts review before I send out."
+    },
+    {
+      "start": 1649.24,
+      "end": 1652.42,
+      "text": "Looks like it finished here. Perfect."
+    },
+    {
+      "start": 1657.84,
+      "end": 1664.44,
+      "text": "And then for my customer expert, it read Spencer's x feed for amplitude."
+    },
+    {
+      "start": 1664.44,
+      "end": 1668.4,
+      "text": "And then it saved a exec initiatives folder for me."
+    },
+    {
+      "start": 1668.4,
+      "end": 1672.44,
+      "text": "So it showed his recent post, his bio. This is really great."
+    },
+    {
+      "start": 1672.44,
+      "end": 1678.02,
+      "text": "We have exec alignments here at SpaceX a lot. So I might introduce one of my leaders to a customer."
+    },
+    {
+      "start": 1678.02,
+      "end": 1685.86,
+      "text": "So if I want to give it a template or have it do online research, it'll help me create this exact brief before one of my leaders"
+    },
+    {
+      "start": 1685.86,
+      "end": 1692.02,
+      "text": "meets with a customer. It looks like this also pulled another deck."
+    },
+    {
+      "start": 1692.02,
+      "end": 1698.3,
+      "text": "But yeah, any specific use cases that people were curious about?"
+    },
+    {
+      "start": 1698.3,
+      "end": 1705.26,
+      "text": "Does anyone else have any fun, unique use cases that they've used Scrothbot for in prospecting or go to market."
+    },
+    {
+      "start": 1705.26,
+      "end": 1712.94,
+      "text": "Christian, maybe a question that seems to be persistent across a lot of people is people are asking about, how do you set up maybe a new one?"
+    },
+    {
+      "start": 1712.94,
+      "end": 1720.56,
+      "text": "Like how do you set up a new bot? How do you determine what to tell it, how to give it the most context to complete the task?"
+    },
+    {
+      "start": 1720.56,
+      "end": 1729.46,
+      "text": "So maybe setting up something new. Yeah, sometimes when you name a bot, it'll also like, I don't know, maybe I want to name it,"
+    },
+    {
+      "start": 1729.46,
+      "end": 1739.02,
+      "text": "Let's see, like if I named it like meeting prep or let me like give it like amplitude"
+    },
+    {
+      "start": 1739.02,
+      "end": 1747.26,
+      "text": "like a customer. When you rename it, it will go ahead and ask what you want it to be focused on."
+    },
+    {
+      "start": 1747.26,
+      "end": 1750.18,
+      "text": "So like I had showed you know some research earlier."
+    },
+    {
+      "start": 1750.18,
+      "end": 1758.46,
+      "text": "So like your role is researching or actually maybe I'll do like startup research."
+    },
+    {
+      "start": 1758.46,
+      "end": 1775.36,
+      "text": "Your role is researching startups on X. Can you find the top companies that seem to be"
+    },
+    {
+      "start": 1775.36,
+      "end": 1784.02,
+      "text": "gaining traction and also pull in any funding info?"
+    },
+    {
+      "start": 1784.02,
+      "end": 1790.46,
+      "text": "So this is kind of up to you. So for this one, if you had maybe like an internal tool that you wanted research on,"
+    },
+    {
+      "start": 1790.46,
+      "end": 1797.4,
+      "text": "you could give it access to Salesforce. So probably for this one, I would log in and give it access to like my book of business."
+    },
+    {
+      "start": 1797.4,
+      "end": 1803.28,
+      "text": "So, I mean, I think just how I organized the agent is like, what would you need to use for that information?"
+    },
+    {
+      "start": 1804.66,
+      "end": 1809.68,
+      "text": "And then like, what is the agent capable of finding online? But it's pretty self-sufficient."
+    },
+    {
+      "start": 1809.68,
+      "end": 1815.46,
+      "text": "And I think for most cases, you can also just like ask Graphbot what it needs access to."
+    },
+    {
+      "start": 1815.46,
+      "end": 1822.14,
+      "text": "Something kind of funny is in one of our other products, we found that what bots complain about the most"
+    },
+    {
+      "start": 1822.14,
+      "end": 1825.68,
+      "text": "is when they need access to something and they don't have it."
+    },
+    {
+      "start": 1825.68,
+      "end": 1830.46,
+      "text": "So we created this Slack channel that was basically agents complaining"
+    },
+    {
+      "start": 1830.46,
+      "end": 1836.66,
+      "text": "and they would really want access to, I don't know, in this case it'd be like Salesforce"
+    },
+    {
+      "start": 1836.66,
+      "end": 1840.42,
+      "text": "or maybe my Gmail and Box or something."
+    },
+    {
+      "start": 1840.42,
+      "end": 1845.16,
+      "text": "So we created the Slack channel for it to complain And the majority of the complaints were like,"
+    },
+    {
+      "start": 1845.16,
+      "end": 1851.7,
+      "text": "hey, you went and told me to go off and do all this research, but I don't have access to these tools."
+    },
+    {
+      "start": 1851.7,
+      "end": 1858.3,
+      "text": "So maybe this is a very off topic, but essentially, you should give your bots"
+    },
+    {
+      "start": 1858.3,
+      "end": 1862.3,
+      "text": "the information they need to do a good job."
+    },
+    {
+      "start": 1862.3,
+      "end": 1870.42,
+      "text": "Just like a teammate, you wouldn't hire somebody on the go-to-market team, but not give them access to Salesforce and Gmail"
+    },
+    {
+      "start": 1870.42,
+      "end": 1877.18,
+      "text": "and all of the tools that they need to do. So, yeah, just give the bot access to whatever you have."
+    },
+    {
+      "start": 1879.26,
+      "end": 1887.66,
+      "text": "I need a person for credits, I guess, or I can log in. But go ahead."
+    },
+    {
+      "start": 1888.62,
+      "end": 1892.94,
+      "text": "I was going to say, given you talked a lot about access and connectors, and how do you plug into"
+    },
+    {
+      "start": 1892.94,
+      "end": 1900.5,
+      "text": "maybe different data sources that people are already using, given this is kind of like a a GTM focused kind of session."
+    },
+    {
+      "start": 1900.5,
+      "end": 1904.42,
+      "text": "A lot of folks are also asking, how did you set up your prospecting agent?"
+    },
+    {
+      "start": 1904.42,
+      "end": 1910.78,
+      "text": "How do you think about what things to give information to like, maybe since we had this in the beginning,"
+    },
+    {
+      "start": 1910.78,
+      "end": 1915.78,
+      "text": "walking through a little bit of the setup of what that might look like and what are the necessary things to connect?"
+    },
+    {
+      "start": 1915.78,
+      "end": 1923.62,
+      "text": "Yeah, for my prospecting agent, the things I gave it access to were Salesforce, my Gmail."
+    },
+    {
+      "start": 1923.62,
+      "end": 1928.62,
+      "text": "I did give it access to our database."
+    },
+    {
+      "start": 1928.94,
+      "end": 1935.86,
+      "text": "So we have a database just with usage data so it can pull, we have active users, but they're not using,"
+    },
+    {
+      "start": 1937.12,
+      "end": 1943.5,
+      "text": "or they're not on a plan or anything. So I think it depends on what product you're selling."
+    },
+    {
+      "start": 1943.5,
+      "end": 1951.36,
+      "text": "Something kind of interesting is we do have intent tools here at SpaceX, but I found that the bot was better at finding intent."
+    },
+    {
+      "start": 1951.36,
+      "end": 1957.8,
+      "text": "We have a tool that will go and look at job postings, and then it'll pull if there's any AI initiatives"
+    },
+    {
+      "start": 1957.8,
+      "end": 1965.4,
+      "text": "with an engineering, if they mentioned Cursor or GrogBuild or other AI tools in the job listing."
+    },
+    {
+      "start": 1965.4,
+      "end": 1971.76,
+      "text": "And I found that GrogBot was better at pulling that intent data than my internal tools."
+    },
+    {
+      "start": 1971.76,
+      "end": 1979.28,
+      "text": "But I mean, some of it before, We have Salesforce."
+    },
+    {
+      "start": 1979.28,
+      "end": 1984.28,
+      "text": "I think some of our BDR team, they use a prospecting tool to sequence."
+    },
+    {
+      "start": 1984.28,
+      "end": 1989.28,
+      "text": "So you can even give Grothbot access to your email sequencing tool."
+    },
+    {
+      "start": 1989.28,
+      "end": 1995.28,
+      "text": "And it'll set up those emails for you. For me, I prefer just the Gmail drafts."
+    },
+    {
+      "start": 1995.28,
+      "end": 2000.28,
+      "text": "You can kind of see here what I have set up. But these are kind of the main ones, Gmail, Google Calendar, Google Drive,"
+    },
+    {
+      "start": 2000.28,
+      "end": 2004.48,
+      "text": "drive granola notion slack."
+    },
+    {
+      "start": 2004.48,
+      "end": 2007.0,
+      "text": "If you want to create a plan too,"
+    },
+    {
+      "start": 2007.0,
+      "end": 2015.14,
+      "text": "maybe you have a very long process you usually go through,"
+    },
+    {
+      "start": 2015.14,
+      "end": 2023.86,
+      "text": "or maybe you even have an account plan that you already own. You could share that with your agent if it's living on Notion or Google Sheets."
+    },
+    {
+      "start": 2023.86,
+      "end": 2028.76,
+      "text": "If you have something that you already do, you can give that to your bot."
+    },
+    {
+      "start": 2028.76,
+      "end": 2032.48,
+      "text": "Something I do is we have Slack channels at SpaceX."
+    },
+    {
+      "start": 2032.48,
+      "end": 2039.0,
+      "text": "So we like to like, mine share like what are good messaging, like what's working right now."
+    },
+    {
+      "start": 2039.0,
+      "end": 2044.16,
+      "text": "And I'll just take screenshots of my colleagues' messaging and I'll give it to my graph bot."
+    },
+    {
+      "start": 2044.16,
+      "end": 2048.84,
+      "text": "And I'm like, okay, go implement this messaging in your sequence."
+    },
+    {
+      "start": 2048.84,
+      "end": 2056.72,
+      "text": "So it's really quick. I feel like before I would like get an idea from a colleague and then I would like write the email myself"
+    },
+    {
+      "start": 2056.72,
+      "end": 2061.9,
+      "text": "and then I go off and do the research to personalize it. But now I can just give a screenshot,"
+    },
+    {
+      "start": 2061.9,
+      "end": 2068.6,
+      "text": "or give the bot a screenshot of something my colleague tried and then it'll personalize it for that account"
+    },
+    {
+      "start": 2068.6,
+      "end": 2076.08,
+      "text": "based on the online research done, based on all the webinars and podcasts and X feeds is listened to."
+    },
+    {
+      "start": 2076.08,
+      "end": 2082.36,
+      "text": "But I think it did take me a bit of time. I think I started like really basic and I was like, okay, go off and do some online research"
+    },
+    {
+      "start": 2082.36,
+      "end": 2086.56,
+      "text": "and you have to like kind of coach it."
+    },
+    {
+      "start": 2086.56,
+      "end": 2093.32,
+      "text": "I'm like, oh, okay, that was like pretty basic information. Like, can you actually like find some webinars, find some podcasts?"
+    },
+    {
+      "start": 2093.32,
+      "end": 2096.82,
+      "text": "I think I even created a skill."
+    },
+    {
+      "start": 2097.96,
+      "end": 2104.72,
+      "text": "So it's called a weekly account content rundown. So I use this for customer accounts, but in my PG skill,"
+    },
+    {
+      "start": 2104.72,
+      "end": 2112.48,
+      "text": "which I can share with everyone after this, of course, it will basically tell the bot to like,"
+    },
+    {
+      "start": 2112.48,
+      "end": 2115.48,
+      "text": "make sure you go and find those like personal pieces"
+    },
+    {
+      "start": 2115.48,
+      "end": 2124.12,
+      "text": "content, don't just like find one article from you know 2015 and treat that as the"
+    },
+    {
+      "start": 2124.12,
+      "end": 2131.56,
+      "text": "you know best place to look. Actually find like personal hooks. So I think just every day I try"
+    },
+    {
+      "start": 2131.56,
+      "end": 2138.6,
+      "text": "to make my like skills and my workflow like 20% better and just think of things that I would want"
+    },
+    {
+      "start": 2138.6,
+      "end": 2144.76,
+      "text": "my bot to do. And a lot of this research it's it's interesting to like give this to your bot because"
+    },
+    {
+      "start": 2144.76,
+      "end": 2148.6,
+      "text": "I'm like, I would never had had time to do a lot of these things."
+    },
+    {
+      "start": 2148.6,
+      "end": 2156.84,
+      "text": "But now that I'm passing a lot of the more basic work off to my agent, I can think of these more out of the box things to get my agent."
+    },
+    {
+      "start": 2158.04,
+      "end": 2162.52,
+      "text": "Speaking of out of the boxings, Krista, I think one of the cool things maybe you could highlight is"
+    },
+    {
+      "start": 2163.72,
+      "end": 2167.72,
+      "text": "one of the special things I think of is the ability to kind of string together the entirety"
+    },
+    {
+      "start": 2167.72,
+      "end": 2171.96,
+      "text": "of workflow, you know, you have the prospecting, but then you also have the researching and stuff."
+    },
+    {
+      "start": 2171.96,
+      "end": 2174.84,
+      "text": "and so when you string it all together, I think it's where the things are magical."
+    },
+    {
+      "start": 2175.4,
+      "end": 2180.36,
+      "text": "Either an example here and or for the folks who maybe have seen Chris's Facebook for in our"
+    },
+    {
+      "start": 2180.36,
+      "end": 2187.48,
+      "text": "famous launch video. Chris, maybe you can highlight also how you used CropBot to go and translate some"
+    },
+    {
+      "start": 2187.48,
+      "end": 2196.68,
+      "text": "slides and how you got that context. Yeah. So we have a very lean team here at SpaceX AI. So"
+    },
+    {
+      "start": 2196.68,
+      "end": 2202.36,
+      "text": "A lot of times I'm meeting with customers in Japan very late at night."
+    },
+    {
+      "start": 2202.36,
+      "end": 2207.4,
+      "text": "So sometimes I will even just have a deck and I hop on the call and I realize I need"
+    },
+    {
+      "start": 2207.4,
+      "end": 2212.44,
+      "text": "to translate it to Japanese or another language."
+    },
+    {
+      "start": 2212.44,
+      "end": 2225.16,
+      "text": "So I can just ask my agent, can you translate the North Star deck to Japanese?"
+    },
+    {
+      "start": 2225.16,
+      "end": 2233.3,
+      "text": "I also have this like multitask skill. I got the idea from Lauren, otherwise known as Potato,"
+    },
+    {
+      "start": 2233.3,
+      "end": 2239.52,
+      "text": "if you all follow her on X. She has a multitask skill which paralyzes engineering tasks."
+    },
+    {
+      "start": 2239.52,
+      "end": 2248.2,
+      "text": "So a lot of these things I got ideas from our engineers and I'm like, well, I would love something similar but for general knowledge work."
+    },
+    {
+      "start": 2248.2,
+      "end": 2255.52,
+      "text": "But when I invoke the multitask skill, It'll work on every slide in parallel."
+    },
+    {
+      "start": 2255.52,
+      "end": 2262.08,
+      "text": "So some things I found that agents will sometimes work on sequential tasks, like it'll go slide by slide"
+    },
+    {
+      "start": 2262.08,
+      "end": 2268.6,
+      "text": "and translate the DAC, but I wanted all the slides done at once, because I'm really impatient."
+    },
+    {
+      "start": 2269.54,
+      "end": 2273.46,
+      "text": "So it'll go and translate each slide to Japanese."
+    },
+    {
+      "start": 2274.54,
+      "end": 2282.66,
+      "text": "So you can do a lot of things on the go. And yet previously I just wanted, had been able to do the work to do this."
+    },
+    {
+      "start": 2282.66,
+      "end": 2289.78,
+      "text": "So we'll kind of see he's working on it. And you mentioned on the go,"
+    },
+    {
+      "start": 2289.78,
+      "end": 2295.44,
+      "text": "curious if you're a Grokbot user on your phone. I am, yeah, I can pull it up."
+    },
+    {
+      "start": 2296.62,
+      "end": 2304.82,
+      "text": "This is really convenient because sometimes I like to work on my decks the day before."
+    },
+    {
+      "start": 2304.82,
+      "end": 2313.82,
+      "text": "So you can kind of see like it's working here. I don't know if you can see it on the camera, But it's really nice because I think previously,"
+    },
+    {
+      "start": 2313.82,
+      "end": 2321.78,
+      "text": "whenever I would get home from work and maybe it's end of quarter and you get an email from a customer or prospect"
+    },
+    {
+      "start": 2321.78,
+      "end": 2329.12,
+      "text": "and I'm walking my dog, I'd have to run home, answer the email, find all the information they need."
+    },
+    {
+      "start": 2329.12,
+      "end": 2336.78,
+      "text": "But now I can just ask bot to maybe find the document that they need in Notion,"
+    },
+    {
+      "start": 2336.78,
+      "end": 2343.1,
+      "text": "link some of the docs that they needed or maybe like my manager needs some context from Salesforce."
+    },
+    {
+      "start": 2343.1,
+      "end": 2351.04,
+      "text": "So I can have bot go and use all of those tools and bring me the answer and then email the customer."
+    },
+    {
+      "start": 2351.04,
+      "end": 2358.38,
+      "text": "Or even like the stack, if I was in the office, I found out I had a call, you know, in 10 minutes, I didn't have time to do this."
+    },
+    {
+      "start": 2358.38,
+      "end": 2363.38,
+      "text": "In my car, I could just ask bot to do this."
+    },
+    {
+      "start": 2363.44,
+      "end": 2368.18,
+      "text": "I also use voice a lot too. So people probably think I'm crazy,"
+    },
+    {
+      "start": 2368.18,
+      "end": 2376.78,
+      "text": "but if I'm walking around and I want to work on something, I can talk to my bots using my phone"
+    },
+    {
+      "start": 2376.78,
+      "end": 2384.86,
+      "text": "and it will go do work while I'm on the go. Something I forgot to mention too is, it's really nice for one-on-ones."
+    },
+    {
+      "start": 2384.86,
+      "end": 2391.64,
+      "text": "So my manager and I have one-on-ones each week. And sometimes I forget what we discussed in the one-on-ones"
+    },
+    {
+      "start": 2391.64,
+      "end": 2395.78,
+      "text": "or what to implement or what to work on or anything I needed to do."
+    },
+    {
+      "start": 2395.78,
+      "end": 2401.7,
+      "text": "So if I granola the one-on-ones, I can schedule it so after the call,"
+    },
+    {
+      "start": 2401.7,
+      "end": 2405.46,
+      "text": "it'll start working on some of the tasks that we discussed."
+    },
+    {
+      "start": 2405.46,
+      "end": 2412.86,
+      "text": "Or even if you're in like a big team meeting, if you want to granola your meeting or record it, whatever tools you have,"
+    },
+    {
+      "start": 2412.86,
+      "end": 2420.92,
+      "text": "then you can ask by to schedule a task, to look at the recording and start working on some of the items that you discussed."
+    },
+    {
+      "start": 2420.92,
+      "end": 2430.28,
+      "text": "See here."
+    },
+    {
+      "start": 2430.28,
+      "end": 2437.86,
+      "text": "Maybe outside of just prospecting and also doing customer notes, are there any fun personal use cases that you've been using bot for?"
+    },
+    {
+      "start": 2437.86,
+      "end": 2439.58,
+      "text": "I do."
+    },
+    {
+      "start": 2439.58,
+      "end": 2451.58,
+      "text": "I haven't set up this bot yet, but essentially we have this Slack thread or Slack channel"
+    },
+    {
+      "start": 2454.14,
+      "end": 2459.34,
+      "text": "and it's basically like book recommendations. We have like a pretty large library here at SpaceX,"
+    },
+    {
+      "start": 2459.34,
+      "end": 2466.14,
+      "text": "so I was chatting with Dan, one of my colleagues, and he was giving me a bunch of book recommendations."
+    },
+    {
+      "start": 2466.14,
+      "end": 2470.46,
+      "text": "and I knew I wanted to go and order those later."
+    },
+    {
+      "start": 2470.46,
+      "end": 2476.5,
+      "text": "So I asked a bot to pull the thread and add the book to my Amazon cart."
+    },
+    {
+      "start": 2476.5,
+      "end": 2482.46,
+      "text": "So I would just log into Amazon and then it would go and put those in my cart for me."
+    },
+    {
+      "start": 2482.46,
+      "end": 2488.78,
+      "text": "Also, just really good at movie tickets. I think we heard a lot of movie tickets,"
+    },
+    {
+      "start": 2488.78,
+      "end": 2492.64,
+      "text": "successes online, restaurant or reservations."
+    },
+    {
+      "start": 2492.64,
+      "end": 2500.48,
+      "text": "I think someone like ordered, like, like, was like shopping online and had it go through"
+    },
+    {
+      "start": 2500.48,
+      "end": 2504.4,
+      "text": "your email inbox, and then find discount codes."
+    },
+    {
+      "start": 2504.4,
+      "end": 2512.84,
+      "text": "I also had it organize my Gmail inbox. I am a offender of like thousands of emails that are unread."
+    },
+    {
+      "start": 2512.84,
+      "end": 2517.56,
+      "text": "And I would love to be one of those like zero inbox type people, but I never could."
+    },
+    {
+      "start": 2517.56,
+      "end": 2523.56,
+      "text": "But with buy, it'll go and read all those emails. It will delete any that aren't necessary."
+    },
+    {
+      "start": 2523.56,
+      "end": 2527.64,
+      "text": "And then anything it wants to flag, it will pull up for me."
+    },
+    {
+      "start": 2527.64,
+      "end": 2534.36,
+      "text": "So now you can be one of those overachieving, zero inbox type people when you have bought to it for me."
+    },
+    {
+      "start": 2539.56,
+      "end": 2543.76,
+      "text": "But curious if there's any fun use cases in the chat."
+    },
+    {
+      "start": 2543.76,
+      "end": 2550.44,
+      "text": "I see a lot of people in the chat still looking"
+    },
+    {
+      "start": 2550.44,
+      "end": 2558.0,
+      "text": "through questions here. Oh, I use graph bot to find skins clinics in Seoul and negotiate prices."
+    },
+    {
+      "start": 2564.92,
+      "end": 2565.8,
+      "text": "Going through here."
+    },
+    {
+      "start": 2569.2,
+      "end": 2574.32,
+      "text": "And then yes, on data enrichment, you can also give bot access to your data enrichment tools."
+    },
+    {
+      "start": 2574.32,
+      "end": 2580.52,
+      "text": "So if you have, I think we have a couple here at SpaceX, but you can give it access."
+    },
+    {
+      "start": 2580.52,
+      "end": 2586.76,
+      "text": "It can also go and create Salesforce contacts for you. So if it's doing research online"
+    },
+    {
+      "start": 2586.76,
+      "end": 2595.48,
+      "text": "and you want to add maybe these contacts that they found online, you can just have bot"
+    },
+    {
+      "start": 2595.48,
+      "end": 2599.12,
+      "text": "go and create these in Salesforce or just create that as a step to your skill."
+    },
+    {
+      "start": 2600.36,
+      "end": 2607.6,
+      "text": "So after this, or after this runs, I could before my emails just be like,"
+    },
+    {
+      "start": 2607.6,
+      "end": 2617.08,
+      "text": "hey, before you drop the emails, could you make sure these"
+    },
+    {
+      "start": 2617.08,
+      "end": 2624.58,
+      "text": "contacts are in Salesforce? I'm not going to push that because"
+    },
+    {
+      "start": 2624.58,
+      "end": 2633.18,
+      "text": "these are fake contacts. But um, but it would push all of these candle like analytics and silver by media, all these contacts up"
+    },
+    {
+      "start": 2633.18,
+      "end": 2634.24,
+      "text": "to my salesforce."
+    },
+    {
+      "start": 2637.6,
+      "end": 2641.64,
+      "text": "I think there's also been a lot of questions or concerns, Krista, around like token spend."
+    },
+    {
+      "start": 2641.64,
+      "end": 2649.56,
+      "text": "How do you think about like maybe how you set up a routine? Maybe every six hours versus 15 minutes, what are the trade-offs?"
+    },
+    {
+      "start": 2649.56,
+      "end": 2658.16,
+      "text": "How do you think about that? Yeah, I think a lot of people are big fans of routines, but I was never somebody that has a ton of automations."
+    },
+    {
+      "start": 2658.16,
+      "end": 2662.32,
+      "text": "I felt like the more times I had an automation run, they were just noisier."
+    },
+    {
+      "start": 2662.32,
+      "end": 2668.98,
+      "text": "And then I just didn't check the bots at all because there's just so much information to feed through."
+    },
+    {
+      "start": 2668.98,
+      "end": 2674.98,
+      "text": "I think the only routines I have set up are the Chief of Staff ones."
+    },
+    {
+      "start": 2674.98,
+      "end": 2682.92,
+      "text": "So it will go through my inbox the start of the day, and then I'll have it run one at night."
+    },
+    {
+      "start": 2682.92,
+      "end": 2687.92,
+      "text": "And then I will have like a few for a meeting prep,"
+    },
+    {
+      "start": 2688.14,
+      "end": 2692.9,
+      "text": "but I try to keep it as like critical as necessary."
+    },
+    {
+      "start": 2692.9,
+      "end": 2696.5,
+      "text": "I think the one that I really like is the media."
+    },
+    {
+      "start": 2699.7,
+      "end": 2707.96,
+      "text": "It's like weekly account content rundown because that will just keep me up to speed on all of my accounts."
+    },
+    {
+      "start": 2707.96,
+      "end": 2713.82,
+      "text": "So one thing you can do is you can ask Rockbot to take a look at your token spend"
+    },
+    {
+      "start": 2713.82,
+      "end": 2720.66,
+      "text": "and see how you can maybe reduce the amount of times that you run a routine, for example."
+    },
+    {
+      "start": 2720.66,
+      "end": 2725.62,
+      "text": "Because sometimes if you're checking every 15 minutes and it's like running hundreds of times a day."
+    },
+    {
+      "start": 2725.62,
+      "end": 2730.46,
+      "text": "And realistically, like I can only consume so much."
+    },
+    {
+      "start": 2730.46,
+      "end": 2737.02,
+      "text": "So maybe I'm kind of the bottleneck on this, but I just like to keep it as necessary."
+    },
+    {
+      "start": 2737.02,
+      "end": 2743.34,
+      "text": "I've even like moved, I think I had my Gmail inbox like scanned every like 15 or 30 minutes."
+    },
+    {
+      "start": 2743.34,
+      "end": 2750.06,
+      "text": "I scaled that down to twice a day. So I definitely think the more that you kind of"
+    },
+    {
+      "start": 2750.06,
+      "end": 2756.74,
+      "text": "work with Grokbot, you kind of find your preferences. but I found like too many routines, like a little bit too noisy for me."
+    },
+    {
+      "start": 2756.74,
+      "end": 2761.6,
+      "text": "And obviously it just increases a token spend. Definitely."
+    },
+    {
+      "start": 2761.6,
+      "end": 2768.16,
+      "text": "And one thing I will plus one too is the specific bot that will scan through kind of all of your other bots work"
+    },
+    {
+      "start": 2768.16,
+      "end": 2776.36,
+      "text": "and suggest different cut downs or ways to reduce on certain spend, whether that's by frequency or less tool calls, et cetera."
+    },
+    {
+      "start": 2776.36,
+      "end": 2781.68,
+      "text": "So I definitely recommend sending up something like that and have it maybe run, you know, daily in the morning just once"
+    },
+    {
+      "start": 2781.68,
+      "end": 2788.28,
+      "text": "or kind of like a weekly routine for folks out there. Also, if you want to find more token spend, I think Bennett mentioned this,"
+    },
+    {
+      "start": 2788.28,
+      "end": 2793.56,
+      "text": "but you can actually have Groffbot scan your inbox and cancel like unused subscriptions."
+    },
+    {
+      "start": 2793.56,
+      "end": 2797.8,
+      "text": "I definitely found a lot that I didn't realize I was paying for."
+    },
+    {
+      "start": 2797.8,
+      "end": 2805.24,
+      "text": "So if you need some more tokens to spend and you want to run a few routines, I've heard a lot of people asking Groffbot"
+    },
+    {
+      "start": 2805.24,
+      "end": 2812.6,
+      "text": "to find ways for them to save money. I also have a lot of friends, you know, who work in budgeting and things like that."
+    },
+    {
+      "start": 2812.6,
+      "end": 2820.0,
+      "text": "So they will have a graph bot that are managed their spend. So you can create an agent that will kind of notify you"
+    },
+    {
+      "start": 2820.0,
+      "end": 2825.32,
+      "text": "what bots are running the most spend or what routines where you could cut down."
+    },
+    {
+      "start": 2825.32,
+      "end": 2828.88,
+      "text": "And then you could have a bot try to find you some savings elsewhere too."
+    },
+    {
+      "start": 2834.96,
+      "end": 2836.2,
+      "text": "See some questions in the chat."
+    },
+    {
+      "start": 2839.2,
+      "end": 2844.4,
+      "text": "Maybe a good question here is, what are some of the most powerful things you've seen Groffbot"
+    },
+    {
+      "start": 2844.4,
+      "end": 2848.08,
+      "text": "do for people, other people, maybe who we work with at SpaceX?"
+    },
+    {
+      "start": 2848.08,
+      "end": 2854.68,
+      "text": "Yeah, I mean, I think that something is interesting is, you know, obviously we use Groffbot for"
+    },
+    {
+      "start": 2854.68,
+      "end": 2860.84,
+      "text": "work a lot, but I have, you know, a lot of family friends that are using Groffbot to"
+    },
+    {
+      "start": 2860.84,
+      "end": 2867.24,
+      "text": "manage their personal life. So maybe their mom, and she like created a Groffbot essentially"
+    },
+    {
+      "start": 2867.24,
+      "end": 2874.48,
+      "text": "for managing her children's schedule, make sure they're making time for family,"
+    },
+    {
+      "start": 2875.76,
+      "end": 2880.36,
+      "text": "scheduling soccer practices, making sure there's somebody picking them up."
+    },
+    {
+      "start": 2881.36,
+      "end": 2889.52,
+      "text": "I have people that it manages their entire home, even see it managing robot vacuums with Matic."
+    },
+    {
+      "start": 2889.52,
+      "end": 2894.52,
+      "text": "So I think it's cool that it's not just for"
+    },
+    {
+      "start": 2894.52,
+      "end": 2901.16,
+      "text": "what you do at work, but it can also just help you manage your personal life."
+    },
+    {
+      "start": 2901.16,
+      "end": 2906.56,
+      "text": "A lot of small businesses run on Grokbot, which is great."
+    },
+    {
+      "start": 2906.56,
+      "end": 2914.14,
+      "text": "I think even somebody at SpaceX has a family business that his dad runs Grokbot for his family business."
+    },
+    {
+      "start": 2914.14,
+      "end": 2918.64,
+      "text": "So it's been cool to see the amount of reach Grokbot has had."
+    },
+    {
+      "start": 2918.64,
+      "end": 2925.76,
+      "text": "And I feel like we've been not gatekeeping, but a lot of things were so powerful in tools"
+    },
+    {
+      "start": 2925.76,
+      "end": 2935.86,
+      "text": "like Cursor and Grokbuild, but it just wasn't accessible for day-to-day people and even"
+    },
+    {
+      "start": 2935.86,
+      "end": 2936.86,
+      "text": "my role."
+    },
+    {
+      "start": 2936.86,
+      "end": 2945.06,
+      "text": "So I think that it's unlocked a lot of really powerful use cases and is able to reduce"
+    },
+    {
+      "start": 2945.06,
+      "end": 2951.62,
+      "text": "mental load of maybe your personal life or making time with family, scheduling events."
+    },
+    {
+      "start": 2953.86,
+      "end": 2959.78,
+      "text": "I use it to help me manage my thing. Definitely. Yeah, I think something as I've"
+    },
+    {
+      "start": 2959.78,
+      "end": 2964.1,
+      "text": "been explaining Crock-Pot's capabilities to friends, families, other of our colleagues,"
+    },
+    {
+      "start": 2964.1,
+      "end": 2969.54,
+      "text": "maybe who haven't tried it yet, is just any curiosity, anything you really have been"
+    },
+    {
+      "start": 2969.54,
+      "end": 2976.86,
+      "text": "and thinking about trying to get rid of or automate and or see if you were trying to tackle as a weekend project."
+    },
+    {
+      "start": 2976.86,
+      "end": 2981.94,
+      "text": "I think just honestly asking Crockpot to give it a try and see how far you get."
+    },
+    {
+      "start": 2981.94,
+      "end": 2985.22,
+      "text": "It's honestly quite powerful and you might be surprised."
+    },
+    {
+      "start": 2985.22,
+      "end": 2990.06,
+      "text": "And then from maybe my own like wow moment, I actually really love the teacher task feature."
+    },
+    {
+      "start": 2990.06,
+      "end": 2995.66,
+      "text": "I think I'm somebody who is a bit lazier on the prompting and so having the agent or the"
+    },
+    {
+      "start": 2995.66,
+      "end": 3000.22,
+      "text": "bot being able to understand what I'm doing, how I do it in my specific style that I like to,"
+    },
+    {
+      "start": 3001.18,
+      "end": 3005.82,
+      "text": "and what maybe resources when I'm researching to kind of pay attention to more than others."
+    },
+    {
+      "start": 3006.46,
+      "end": 3011.26,
+      "text": "To me that has like almost been just as useful. And I almost think of it as, you know, showing"
+    },
+    {
+      "start": 3011.26,
+      "end": 3015.74,
+      "text": "bot if it was a new colleague showing up on day one to work with us, almost like having them pull"
+    },
+    {
+      "start": 3015.74,
+      "end": 3020.78,
+      "text": "up a chair, just basically watch me and watch how I work. I feel like that's the best way to think"
+    },
+    {
+      "start": 3020.78,
+      "end": 3026.3,
+      "text": "about how to use also something like teacher task and kind of get that wow moment also faster."
+    },
+    {
+      "start": 3026.3,
+      "end": 3032.86,
+      "text": "Yeah, I'm definitely a visual learner too. So when I was onboarding at cursor now SpaceX,"
+    },
+    {
+      "start": 3033.9,
+      "end": 3037.82,
+      "text": "I'm the type of person that would need to be shown a task a couple times before I felt"
+    },
+    {
+      "start": 3037.82,
+      "end": 3044.14,
+      "text": "comfortable doing it on my own. So it's also been cool to see how we onboard new colleagues with"
+    },
+    {
+      "start": 3044.14,
+      "end": 3052.54,
+      "text": "Grothbot, something we say internally is if you have a question, you can ask Grothbot, and it'll find the answer for you."
+    },
+    {
+      "start": 3052.54,
+      "end": 3057.54,
+      "text": "But I also found a lot of cool use cases that people have been shouting out."
+    },
+    {
+      "start": 3057.54,
+      "end": 3064.78,
+      "text": "Someone has it give them six dinner ideas of the recipes, and it sends it to his and his wife's email."
+    },
+    {
+      "start": 3064.78,
+      "end": 3070.82,
+      "text": "And that goes to the grocery store near us with delivery and chooses the cheapest cart based on what they chose."
+    },
+    {
+      "start": 3070.82,
+      "end": 3073.06,
+      "text": "There's a homeschool grading assistant."
+    },
+    {
+      "start": 3076.66,
+      "end": 3083.46,
+      "text": "Let's see. And then somebody created a full year curriculum for starting and running a small business for me"
+    },
+    {
+      "start": 3083.46,
+      "end": 3091.94,
+      "text": "to grow through my teens. Amazing. Yeah, so lots of really cool use cases. As Vincent said,"
+    },
+    {
+      "start": 3091.94,
+      "end": 3097.06,
+      "text": "I think the first, just to kind of round this out, the first time you use GrokBot,"
+    },
+    {
+      "start": 3097.06,
+      "end": 3103.3,
+      "text": "I would onboard it like a colleague. As I mentioned, the biggest thing that bots or"
+    },
+    {
+      "start": 3103.3,
+      "end": 3108.66,
+      "text": "agents complain about is it doesn't have the tools that they need and it hasn't been taught"
+    },
+    {
+      "start": 3108.66,
+      "end": 3115.86,
+      "text": "how you want to do something. So sometimes rather than prompting and thinking the bot will just know"
+    },
+    {
+      "start": 3115.86,
+      "end": 3122.58,
+      "text": "how you prefer to get something done, you can take over the computer and teach it the skill"
+    },
+    {
+      "start": 3122.58,
+      "end": 3129.22,
+      "text": "like a colleague and unlike myself it'll remember how to do it the first time, which is great. And"
+    },
+    {
+      "start": 3129.22,
+      "end": 3136.74,
+      "text": "it gets better over time. So I also have these skills that I use. So I would give the bots"
+    },
+    {
+      "start": 3136.74,
+      "end": 3143.54,
+      "text": "feedback. Some people are pretty like, they have like full out like they have their chief of staff"
+    },
+    {
+      "start": 3143.54,
+      "end": 3148.02,
+      "text": "and they tell the chief of staff to be like the manager of the other agents and give the other"
+    },
+    {
+      "start": 3148.02,
+      "end": 3154.1,
+      "text": "agents feedback. But I just kind of give the bot feedback whenever I don't like the writing style."
+    },
+    {
+      "start": 3154.1,
+      "end": 3160.66,
+      "text": "I try to update that as a preference and tell the bot, be like, hey, no mdashes please ever"
+    },
+    {
+      "start": 3161.94,
+      "end": 3167.78,
+      "text": "or no smoking gun, things like that, but it'll remember your preferences over time. So"
+    },
+    {
+      "start": 3168.74,
+      "end": 3175.38,
+      "text": "if you use Grothbot this week, Grothbot is going to be the worst that it will ever be. One,"
+    },
+    {
+      "start": 3175.38,
+      "end": 3182.0,
+      "text": "because you were, you know, you're onboarding and it's learning and it's getting better and and is remembering your preferences."
+    }
+  ]
+}

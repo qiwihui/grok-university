@@ -1,0 +1,417 @@
+{
+  "id": "mux-H9pe4ol02Gwai6JMWA849qbPQuguzO902ak003HPpJWesI",
+  "provider": "mux",
+  "videoId": "H9pe4ol02Gwai6JMWA849qbPQuguzO902ak003HPpJWesI",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 6.55,
+      "text": "Coding agents can write a lot of code, which means they can also produce tech debt or introduce an accidental bug."
+    },
+    {
+      "start": 6.55,
+      "end": 12.97,
+      "text": "Your standards for what gets merged should be the same, whether it was written by an agent or written by hand."
+    },
+    {
+      "start": 12.97,
+      "end": 17.56,
+      "text": "This AI generated code can look correct, but just be slightly wrong."
+    },
+    {
+      "start": 17.56,
+      "end": 24.61,
+      "text": "It might follow all your existing patterns, compile past test, yet still have an issue somewhere in your codebase."
+    },
+    {
+      "start": 24.61,
+      "end": 30.16,
+      "text": "This is why code review is so, so important. You need to put the right process in place to keep a high quality"
+    },
+    {
+      "start": 30.16,
+      "end": 36.41,
+      "text": "codebase and catch issues before they reach production. It's your job as an engineer to invest in making code"
+    },
+    {
+      "start": 36.41,
+      "end": 42.83,
+      "text": "review successful."
+    },
+    {
+      "start": 42.83,
+      "end": 47.8,
+      "text": "[Intro] Before we ask anyone else"
+    },
+    {
+      "start": 47.8,
+      "end": 53.97,
+      "text": "to look at our code, we should do a thorough self review ourselves. So inside Cursor building off our last chapter."
+    },
+    {
+      "start": 53.97,
+      "end": 60.98,
+      "text": "I went ahead and clicked Find Issues to ask the agent to go through the code that we just generated, and it did find an issue."
+    },
+    {
+      "start": 60.98,
+      "end": 68.57,
+      "text": "Actually, it said that for the list of models in our sidebar, we're using plain strings instead of the translated messages."
+    },
+    {
+      "start": 68.57,
+      "end": 72.95,
+      "text": "So if we're reviewing these docs in another language, it would show the English versions."
+    },
+    {
+      "start": 72.95,
+      "end": 76.08,
+      "text": "So I think this is actually a bug. I agree with this."
+    },
+    {
+      "start": 76.08,
+      "end": 81.54,
+      "text": "I'm going to click fix with agent, and it will actually tag in the specific line of the change."
+    },
+    {
+      "start": 81.54,
+      "end": 86.46,
+      "text": "And we can ask the agent to go and fix this issue. I'm doing all of these checks and balances locally."
+    },
+    {
+      "start": 86.46,
+      "end": 92.93,
+      "text": "Before I ask anyone on my team to go and take a look at the PR. If you've been writing a lot of code with the agent, it can be hard"
+    },
+    {
+      "start": 92.93,
+      "end": 99.1,
+      "text": "to review and understand a big chunk of code. So one tip that I recommend is to ask the agent."
+    },
+    {
+      "start": 99.1,
+      "end": 106.36,
+      "text": "I will just go into voice mode here, take my working changes and break these down into smaller, more semantic commits"
+    },
+    {
+      "start": 106.36,
+      "end": 109.36,
+      "text": "and then push this change and create a new PR for me."
+    },
+    {
+      "start": 111.36,
+      "end": 118.45,
+      "text": "I find that when you break it down into more semantic commits, it's much easier for a human reviewer to step through the commits"
+    },
+    {
+      "start": 118.45,
+      "end": 124.58,
+      "text": "and understand things if they have more questions and the agent actually does a pretty decent job of separating out"
+    },
+    {
+      "start": 124.58,
+      "end": 128.96,
+      "text": "more of the boilerplate parts and the commits that are actually more relevant to review."
+    },
+    {
+      "start": 128.96,
+      "end": 132.13,
+      "text": "So we're going to push this up to a PR on GitHub, and we're going"
+    },
+    {
+      "start": 132.13,
+      "end": 135.97,
+      "text": "to start the process of sending over to our team to review these changes."
+    },
+    {
+      "start": 135.97,
+      "end": 141.81,
+      "text": "All right, so we have the PR open on GitHub. And before I send to anyone else on my team, I like to do two things."
+    },
+    {
+      "start": 141.81,
+      "end": 148.11,
+      "text": "First one is I review the code myself on the PR, which is just a good best practice in general."
+    },
+    {
+      "start": 148.11,
+      "end": 152.86,
+      "text": "But secondly, I use I code review tools to do yet another pass"
+    },
+    {
+      "start": 152.86,
+      "end": 156.7,
+      "text": "and make sure that I haven't introduced any regressions or logic errors."
+    },
+    {
+      "start": 156.7,
+      "end": 161.03,
+      "text": "And Cursor is able to review my PR and comment if it finds any errors."
+    },
+    {
+      "start": 161.03,
+      "end": 166.37,
+      "text": "Using a product we have called Bugbot. There's a number of tools that can do this, and they're very, very helpful"
+    },
+    {
+      "start": 166.37,
+      "end": 170.21,
+      "text": "for another line of defense against introducing regressions."
+    },
+    {
+      "start": 170.21,
+      "end": 176.59,
+      "text": "Okay, so it looks like Bugbot did find two issues with our pull request. The first one is a logic bug that it classifies"
+    },
+    {
+      "start": 176.59,
+      "end": 184.02,
+      "text": "as medium severity, where this info icon was clipped. And then the second one is this duplicated function across two files."
+    },
+    {
+      "start": 184.02,
+      "end": 188.94,
+      "text": "And for this one, this is the type of thing that would definitely be caught in code review, where a human would notice this."
+    },
+    {
+      "start": 188.94,
+      "end": 195.15,
+      "text": "And it's great that we can fix this ahead of time. Before we ask anyone on our team to take a look at this pull request."
+    },
+    {
+      "start": 195.15,
+      "end": 198.53,
+      "text": "Now, Cursor can also automatically fix these issues."
+    },
+    {
+      "start": 198.53,
+      "end": 203.49,
+      "text": "So with just one line you can comment and push the changes directly on the PR."
+    },
+    {
+      "start": 203.49,
+      "end": 207.21,
+      "text": "And if you want, you can even click and see the specific diff of the preview here."
+    },
+    {
+      "start": 207.21,
+      "end": 211.84,
+      "text": "So this is super helpful. I use it all the time to make sure my code is very high quality."
+    },
+    {
+      "start": 211.84,
+      "end": 214.25,
+      "text": "Before I ask anyone on my team to take a look."
+    },
+    {
+      "start": 214.25,
+      "end": 219.05,
+      "text": "Another way that we can prevent regressions is asking the agents to help us write test."
+    },
+    {
+      "start": 219.05,
+      "end": 223.47,
+      "text": "In the past, building this very thorough test coverage took quite a bit of work,"
+    },
+    {
+      "start": 223.47,
+      "end": 227.52,
+      "text": "and most teams would only add tests after something broke, or they had this"
+    },
+    {
+      "start": 227.52,
+      "end": 232.52,
+      "text": "heavy process in place for ensuring that a certain percentage of test coverage was met."
+    },
+    {
+      "start": 232.52,
+      "end": 236.19,
+      "text": "But I found that agents make writing tests much more approachable."
+    },
+    {
+      "start": 236.19,
+      "end": 242.2,
+      "text": "When you can ask the agent not only to write the test for a new feature, but also verify that they're correct."
+    },
+    {
+      "start": 242.2,
+      "end": 247.62,
+      "text": "And when you get these very high quality tests, it gives you a lot more confidence to let the"
+    },
+    {
+      "start": 247.62,
+      "end": 252.42,
+      "text": "agent work more autonomously and make changes without introducing regressions in the future."
+    },
+    {
+      "start": 252.42,
+      "end": 255.55,
+      "text": "So back inside Cursor, I'm actually going to ask the agents"
+    },
+    {
+      "start": 255.55,
+      "end": 259.88,
+      "text": "to let's write some new tests for the new functionality that we've added."
+    },
+    {
+      "start": 259.88,
+      "end": 265.26,
+      "text": "For the new individual model pages, you can use our existing testing infrastructure,"
+    },
+    {
+      "start": 265.26,
+      "end": 269.44,
+      "text": "and in this case, I already have some tests set up in our application. But agents are also great."
+    },
+    {
+      "start": 269.44,
+      "end": 274.02,
+      "text": "If you don't yet have tests set up, you can ask it to set up unit test or playwright"
+    },
+    {
+      "start": 274.02,
+      "end": 277.94,
+      "text": "integration tests or whatever your test framework of choice is and can help"
+    },
+    {
+      "start": 277.94,
+      "end": 284.78,
+      "text": "you get started building this high quality, robust system So I asked the agent in Cursor to write some new test."
+    },
+    {
+      "start": 284.78,
+      "end": 288.7,
+      "text": "It's going and checking and seeing how we have tests set up in our application."
+    },
+    {
+      "start": 288.7,
+      "end": 293.29,
+      "text": "And then it's deciding to write a few unit tests to prevent regressions in the future."
+    },
+    {
+      "start": 293.29,
+      "end": 296.46,
+      "text": "Now, going forward, on every single PR that I run,"
+    },
+    {
+      "start": 296.46,
+      "end": 300.88,
+      "text": "this can be part of our CI process to make sure that we don't have any regressions here"
+    },
+    {
+      "start": 300.88,
+      "end": 304.64,
+      "text": "Another way that I ensure my code is very high quality is I use agents"
+    },
+    {
+      "start": 304.64,
+      "end": 308.77,
+      "text": "to test and fuzz many different variations of our application."
+    },
+    {
+      "start": 308.77,
+      "end": 312.69,
+      "text": "So in this example, I asked the agent to go test through"
+    },
+    {
+      "start": 312.69,
+      "end": 316.98,
+      "text": "and make sure everything is working in the docs the search, copying pages, sharing"
+    },
+    {
+      "start": 316.98,
+      "end": 321.4,
+      "text": "feedback and navigating between pages, switching themes, basically everything."
+    },
+    {
+      "start": 321.4,
+      "end": 326.78,
+      "text": "And it worked for almost an hour, 45 minutes and it comes back with these"
+    },
+    {
+      "start": 326.78,
+      "end": 331.96,
+      "text": "really high quality artifacts, videos and photos to ensure that everything works as expected."
+    },
+    {
+      "start": 331.96,
+      "end": 334.33,
+      "text": "So when I'm building new features and I'm doing code review,"
+    },
+    {
+      "start": 334.33,
+      "end": 338.17,
+      "text": "I often will kick off a few agents to go and really test everything for me."
+    },
+    {
+      "start": 338.17,
+      "end": 342.18,
+      "text": "as you start working more with coding agents, you can only move as fast as the slowest part"
+    },
+    {
+      "start": 342.18,
+      "end": 346.85,
+      "text": "of your system, and that's often waiting for a test suite to finish or running."
+    },
+    {
+      "start": 346.85,
+      "end": 351.39,
+      "text": "Type or lint checks across your entire codebase or other steps in your CI pipeline."
+    },
+    {
+      "start": 351.39,
+      "end": 356.94,
+      "text": "If you make improvements here, they pay off across every session you or your teammates have with the agent,"
+    },
+    {
+      "start": 356.94,
+      "end": 364.57,
+      "text": "so you can ask to improve things like speeding up your test suite or trimming your dependency tree, optimizing your CI pipeline,"
+    },
+    {
+      "start": 364.57,
+      "end": 368.16,
+      "text": "making your type checks faster, or just reducing your build times."
+    },
+    {
+      "start": 368.16,
+      "end": 372.41,
+      "text": "These are the kind of things that might have gotten deprioritized in the past."
+    },
+    {
+      "start": 372.41,
+      "end": 379.67,
+      "text": "But when agents are going to run these commands dozens or hundreds of times a day, the savings here really, really compound."
+    },
+    {
+      "start": 379.67,
+      "end": 382.67,
+      "text": "And the best part is that agents can just do this work for you."
+    },
+    {
+      "start": 382.67,
+      "end": 388.76,
+      "text": "You can ask an agent to profile your test or audit your dependencies and strip away things that's unused."
+    },
+    {
+      "start": 388.76,
+      "end": 394.69,
+      "text": "And because these are all very well scoped, verifiable task agents can do very well here."
+    },
+    {
+      "start": 394.69,
+      "end": 397.48,
+      "text": "So I highly recommend doing this to speed up your entire team."
+    },
+    {
+      "start": 397.48,
+      "end": 403.69,
+      "text": "You now understand how to ship new features, debug when things go wrong in review code to ensure that it's high quality."
+    },
+    {
+      "start": 403.69,
+      "end": 409.32,
+      "text": "The last piece is making your workflow faster by customizing agents to work with your codebase."
+    }
+  ]
+}

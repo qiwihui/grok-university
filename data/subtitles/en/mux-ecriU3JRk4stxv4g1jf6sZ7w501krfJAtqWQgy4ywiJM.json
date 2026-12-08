@@ -1,0 +1,282 @@
+{
+  "id": "mux-ecriU3JRk4stxv4g1jf6sZ7w501krfJAtqWQgy4ywiJM",
+  "provider": "mux",
+  "videoId": "ecriU3JRk4stxv4g1jf6sZ7w501krfJAtqWQgy4ywiJM",
+  "cues": [
+    {
+      "start": 0.25,
+      "end": 6.13,
+      "text": "So we understand how models work, we understand tokens, let's explore how we can improve the quality"
+    },
+    {
+      "start": 6.13,
+      "end": 10.97,
+      "text": "of the code that gets generated. Now you might think to improve the model output, we need"
+    },
+    {
+      "start": 10.97,
+      "end": 16.35,
+      "text": "to write better prompts, and that will certainly help, but it's kind of missing the bigger point."
+    },
+    {
+      "start": 25.27,
+      "end": 30.57,
+      "text": "Working with these models is all about managing the context that you provided."
+    },
+    {
+      "start": 30.57,
+      "end": 36.24,
+      "text": "You can kind of think about it like cooking. So let's say we're in the kitchen and we're making this amazing soup."
+    },
+    {
+      "start": 36.24,
+      "end": 42.58,
+      "text": "You have all these inputs into the cooking process, all of these ingredients, and you're following some recipe step"
+    },
+    {
+      "start": 42.58,
+      "end": 48.34,
+      "text": "by step, kind of keeping track along the way. And hopefully at the end, you know you have a good result."
+    },
+    {
+      "start": 48.34,
+      "end": 53.55,
+      "text": "Different chefs might add in different ingredients or modify it based on their own taste."
+    },
+    {
+      "start": 53.55,
+      "end": 59.89,
+      "text": "And even if you follow the recipe in the exact same way, it might taste slightly different at the end."
+    },
+    {
+      "start": 59.89,
+      "end": 64.36,
+      "text": "I don't know what my mom does when she makes the soup, but it usually tastes better than when I make it."
+    },
+    {
+      "start": 64.36,
+      "end": 70.99,
+      "text": "There's just that magic touch that gets added in. So just like with cooking where you want high quality ingredients, when working"
+    },
+    {
+      "start": 70.99,
+      "end": 76.74,
+      "text": "with AI models, you want to give high quality context. That's the first part. The second part is that recipe."
+    },
+    {
+      "start": 76.74,
+      "end": 80.83,
+      "text": "So following a list, let's go back into Cursor and look at an example here."
+    },
+    {
+      "start": 80.83,
+      "end": 86.84,
+      "text": "So we have our page in the context and maybe we wanna say something like Add"
+    },
+    {
+      "start": 86.84,
+      "end": 93.88,
+      "text": "advanced filtering capabilities, and we're gonna kick this off and send it over to the agent."
+    },
+    {
+      "start": 93.88,
+      "end": 98.35,
+      "text": "Now we want the agent to be able to follow a list and work through it step by step."
+    },
+    {
+      "start": 98.35,
+      "end": 103.52,
+      "text": "So it's gonna read the context that we provided, and it's gonna make a to-do list, and it's gonna go through"
+    },
+    {
+      "start": 103.52,
+      "end": 107.19,
+      "text": "and check off each item incrementally step by step."
+    },
+    {
+      "start": 107.19,
+      "end": 113.15,
+      "text": "So it's gonna add some filter controls to the UI. It's gonna add some state management for the filters."
+    },
+    {
+      "start": 113.15,
+      "end": 117.87,
+      "text": "It's going to apply those filters to the runs, improve the sorting options,"
+    },
+    {
+      "start": 117.87,
+      "end": 123.96,
+      "text": "and just like at the end of cooking, you get that tasty soup that you can eat at the end of this generated code process."
+    },
+    {
+      "start": 123.96,
+      "end": 130.8,
+      "text": "Hopefully we have some working software that we can run and try out. So let's talk about what makes up the model context."
+    },
+    {
+      "start": 130.8,
+      "end": 135.59,
+      "text": "You have your inputs, like the messages that you send, as well as the model outputs."
+    },
+    {
+      "start": 135.59,
+      "end": 143.1,
+      "text": "All of this builds up over time, kind of like a long list where the AI model is keeping this working memory of a conversation."
+    },
+    {
+      "start": 143.1,
+      "end": 147.48,
+      "text": "So at the start, kind of hidden from the user is the system prompt."
+    },
+    {
+      "start": 147.48,
+      "end": 153.15,
+      "text": "This is how the tool creator is injecting some instructions or style for the model to follow."
+    },
+    {
+      "start": 153.15,
+      "end": 157.99,
+      "text": "It's just trying to help nudge the output in a specific direction and give it some instructions,"
+    },
+    {
+      "start": 157.99,
+      "end": 164.33,
+      "text": "which might be some rules to follow as well. And then you have the user message or prompt, which could be really any directions"
+    },
+    {
+      "start": 164.33,
+      "end": 170.96,
+      "text": "that you want to give the model. For example, in this case, we asked the model to add advanced filtering capabilities."
+    },
+    {
+      "start": 170.96,
+      "end": 175.97,
+      "text": "This doesn't have to be just text two. We showed an example earlier where you can include images"
+    },
+    {
+      "start": 175.97,
+      "end": 183.77,
+      "text": "and the underlying model can actually read the contents of that image and then include the text representation in the context."
+    },
+    {
+      "start": 183.77,
+      "end": 188.85,
+      "text": "Tools like Cursor can automatically include context based on the state of your code base."
+    },
+    {
+      "start": 188.85,
+      "end": 193.9,
+      "text": "So if we go back to our chat where we said add advanced filtering capabilities,"
+    },
+    {
+      "start": 193.9,
+      "end": 199.87,
+      "text": "you'll see that there was actually some linter errors generated by the model, and Cursor was able to take those errors"
+    },
+    {
+      "start": 199.87,
+      "end": 205.66,
+      "text": "and send them back to the model. Then the model can actually go ahead and just fix those automatically without you having"
+    },
+    {
+      "start": 205.66,
+      "end": 212.3,
+      "text": "to manually put that context in. Now as you have more context build over time in your chat"
+    },
+    {
+      "start": 212.3,
+      "end": 217.93,
+      "text": "and as you ask more questions, this all builds on top of each other and fills up the context window."
+    },
+    {
+      "start": 217.93,
+      "end": 224.01,
+      "text": "So if I said in the chat, explain what these changes did,"
+    },
+    {
+      "start": 224.01,
+      "end": 230.85,
+      "text": "just adding another user message into this conversation, what you're gonna see is when we talk to the model,"
+    },
+    {
+      "start": 230.85,
+      "end": 236.32,
+      "text": "it actually takes all of the previous conversation and includes that in the request."
+    },
+    {
+      "start": 236.32,
+      "end": 244.08,
+      "text": "So you can think about this as that context building and building over time, which means that if you have a separate"
+    },
+    {
+      "start": 244.08,
+      "end": 249.54,
+      "text": "or discrete tasks, it's probably better to start a new chat and just clear out the context window."
+    },
+    {
+      "start": 249.54,
+      "end": 255.34,
+      "text": "Because we see this 18%, we've used about 18,000 tokens here"
+    },
+    {
+      "start": 255.34,
+      "end": 261.43,
+      "text": "of a 200,000 token context window. So if I didn't actually need all of that previous context,"
+    },
+    {
+      "start": 261.43,
+      "end": 267.1,
+      "text": "we can get higher quality answers and also save on token usage by starting new chats."
+    },
+    {
+      "start": 267.1,
+      "end": 271.19,
+      "text": "Your conversation with the AI model may go on for many different turns."
+    },
+    {
+      "start": 271.19,
+      "end": 277.9,
+      "text": "Now, every message in that conversation, including both the inputs and the outputs gets stored in the working memory"
+    },
+    {
+      "start": 277.9,
+      "end": 283.32,
+      "text": "of context, and this length grows over time, which is really important to note."
+    },
+    {
+      "start": 283.32,
+      "end": 289.16,
+      "text": "Just like if you and I were having a conversation, there's only so much that you can keep in your brain at one time"
+    },
+    {
+      "start": 289.16,
+      "end": 294.54,
+      "text": "as the conversation goes on. After a while, it gets harder and harder for the model to remember things that you've said."
+    },
+    {
+      "start": 294.54,
+      "end": 298.92,
+      "text": "Just like if we were talking and you said something three hours ago, it gets hard to remember those things."
+    },
+    {
+      "start": 298.92,
+      "end": 303.68,
+      "text": "That's why managing context is a very important skill to learn and master."
+    },
+    {
+      "start": 303.68,
+      "end": 310.27,
+      "text": "So we've talked about how we can give the model context that we control, but what about if we want the model"
+    },
+    {
+      "start": 310.27,
+      "end": 313.94,
+      "text": "to dynamically retrieve context itself?"
+    },
+    {
+      "start": 313.94,
+      "end": 316.02,
+      "text": "That's where tool calling comes in. Let's take a look."
+    }
+  ]
+}

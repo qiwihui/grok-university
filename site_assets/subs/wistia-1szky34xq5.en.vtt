@@ -1,0 +1,2293 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.080
+Hi everyone, I'm Lindsay Scott, the state local and higher ed rep covering SpaceXSI.
+
+2
+00:00:09.080 --> 00:00:16.180
+Really excited to have you all here. I lead the education piece in more of a sales account rep fashion, and then I have partnered
+
+3
+00:00:16.180 --> 00:00:20.720
+with me, Santi Garza, who is our senior field engineer.
+
+4
+00:00:20.720 --> 00:00:25.240
+So today we'll be talking about specific use cases for higher ed.
+
+5
+00:00:25.240 --> 00:00:31.060
+Feel free to drop some questions in the chat. We'll try to make it interactive, stop when there's some natural pauses,
+
+6
+00:00:31.060 --> 00:00:37.840
+and we can make it as interactive as possible, but please drop everything in the chat and we'll field what we can
+
+7
+00:00:37.840 --> 00:00:42.400
+and we'll have time for Q&A at the end as well. Great, thank you, Lindsay.
+
+8
+00:00:42.400 --> 00:00:48.580
+Hi, everyone. Nice to meet you all. My name is Santee, as Lindsay mentioned, and I'm a senior field engineer here.
+
+9
+00:00:48.580 --> 00:00:55.940
+I come from the cursor side, so it was my role to be kind of like a technical expert on how to build with AI.
+
+10
+00:00:55.940 --> 00:01:04.900
+And now here at SpaceX SI, I'm now kind of like a technical, an account executives technical counterpart
+
+11
+00:01:04.900 --> 00:01:12.740
+for a lot of our products. So today we'll be covering several different product categories and how they might be used together
+
+12
+00:01:12.740 --> 00:01:17.540
+to increase efficiency across and within different departments in higher ed.
+
+13
+00:01:17.540 --> 00:01:21.700
+I did see that we also have some students joining. That's perfectly okay.
+
+14
+00:01:21.700 --> 00:01:30.480
+Today's session is targeted at kind of higher ed staff and administration, different departments, but you'll learn some things
+
+15
+00:01:30.480 --> 00:01:34.340
+that I think you can apply to your studies or your personal use cases.
+
+16
+00:01:34.340 --> 00:01:39.340
+So without further ado, I'll just kick things off here.
+
+17
+00:01:41.080 --> 00:01:44.780
+This session is recorded, just some housekeeping here.
+
+18
+00:01:45.720 --> 00:01:52.080
+So if you registered for this session, I believe you'll be getting a link to the recording later,
+
+19
+00:01:52.080 --> 00:01:57.680
+But joining live allows you to ask questions and hopefully we'll get to quite a few of those at the end.
+
+20
+00:01:58.800 --> 00:02:02.520
+So as you all know, intelligence is rapidly evolving.
+
+21
+00:02:02.520 --> 00:02:11.160
+And this has been a very, very exciting space. I'm a geek, an AI geek, and so it's been so fun the last few years.
+
+22
+00:02:11.160 --> 00:02:15.540
+We started with, as you all know, kind of the question and answer style chatbot.
+
+23
+00:02:15.540 --> 00:02:22.800
+A lot of people saw it as a sort of evolution of Google search or something similar, where you can kind of pick up the phone
+
+24
+00:02:22.800 --> 00:02:29.100
+and call a increasingly intelligent friend to get a response back.
+
+25
+00:02:29.100 --> 00:02:33.560
+And then last year we saw really the dawn of agentic work.
+
+26
+00:02:33.560 --> 00:02:40.860
+And so several products were able to actually reach into your files, add files and edit files,
+
+27
+00:02:40.860 --> 00:02:48.600
+and thus build applications and build out projects on your machine.
+
+28
+00:02:48.600 --> 00:02:57.520
+And so if you've used Cursor before some of the other products in the space, you'll know that that was a huge leap because the AI
+
+29
+00:02:58.080 --> 00:03:03.280
+agents could actually build something rather than just have you copy paste out of the chat.
+
+30
+00:03:04.400 --> 00:03:12.160
+But this year, I'm very proud to be part of the team that really popularized the idea of AI teams
+
+31
+00:03:12.160 --> 00:03:19.680
+and teammates. And the difference here is that the agents have their own computer, as you'll see today,
+
+32
+00:03:19.680 --> 00:03:27.760
+And that might sound like a small thing, but it's actually a really big thing because previously, AI agents had to respect the fact
+
+33
+00:03:27.760 --> 00:03:33.660
+that you were also on that machine and maybe other agents too. And so they weren't able to take over the computer
+
+34
+00:03:33.660 --> 00:03:40.000
+and actually do the work the way a human would. And so now that these AI teammates, or should I say,
+
+35
+00:03:40.000 --> 00:03:48.240
+SI teammates, have their own machines, they're able to actually test and click around and even
+
+36
+00:03:48.240 --> 00:03:52.960
+learn interfaces the way that a human would. And so you're able to delegate more and more and put
+
+37
+00:03:52.960 --> 00:04:03.120
+more and more trust into your small organization of agents. So we have several product categories
+
+38
+00:04:03.120 --> 00:04:09.040
+here. Super exciting, every single one of them. I'll touch on some of these more than others today,
+
+39
+00:04:09.040 --> 00:04:14.080
+but I just wanted to give you a sort of lay of the land to know what you get with SpaceX SI.
+
+40
+00:04:14.080 --> 00:04:20.240
+So first you get the Grok models. We saw a massive leap in the last two models,
+
+41
+00:04:20.240 --> 00:04:28.080
+Grok 4.6 and 4.7. And so you get frontier intelligence at a fraction of the cost.
+
+42
+00:04:28.080 --> 00:04:37.080
+Grok allows you to ask questions and get answers basically the way you could with other models.
+
+43
+00:04:37.080 --> 00:04:41.080
+Then we have Grokbot. We'll be spending most of our time here today on Grokbot.
+
+44
+00:04:41.080 --> 00:04:45.640
+but GrogBot is this idea of AI teammates.
+
+45
+00:04:45.640 --> 00:04:51.840
+Cursor, which was recently acquired by SpaceX, it is the agentic coding platform.
+
+46
+00:04:51.840 --> 00:04:59.360
+So for teams of engineers or even individual developers that are building with AI and actually creating applications,
+
+47
+00:04:59.360 --> 00:05:04.160
+creating web apps, Cursor is a leader in the space.
+
+48
+00:05:04.160 --> 00:05:08.720
+And so we'll touch on that a little bit as well today. Lastly, Grog API.
+
+49
+00:05:08.720 --> 00:05:12.680
+So we have an API that allows you to actually power
+
+50
+00:05:12.680 --> 00:05:18.080
+your applications with Grok and its many models and modalities.
+
+51
+00:05:18.080 --> 00:05:24.680
+So I'll cover each of these quickly here with the slides before we hop into the demo.
+
+52
+00:05:24.680 --> 00:05:30.440
+With the Grok models, these are truth-seeking models.
+
+53
+00:05:30.440 --> 00:05:37.480
+And so not only are they highly effective for question and answer, but also for sentiment analysis.
+
+54
+00:05:37.480 --> 00:05:43.960
+because we have X as well. And so you're able to get real-time data on what people are saying out there.
+
+55
+00:05:45.380 --> 00:05:51.800
+This is Grokbot. So Grokbot is, it's buzzing right now, and rightfully so.
+
+56
+00:05:53.240 --> 00:05:59.300
+It's actually personally, not just because I work here, but personally, it's become my number one used application
+
+57
+00:05:59.300 --> 00:06:05.580
+on both my phone and my computer. So it's incredibly powerful and very user-friendly.
+
+58
+00:06:05.580 --> 00:06:12.440
+but as you start to train in these bots and build out these teams, it becomes, you know, it's starting to really run my,
+
+59
+00:06:12.440 --> 00:06:17.420
+a lot of my work and a lot of my life, and it's really, really helpful. So I'll show you some examples of those today,
+
+60
+00:06:17.420 --> 00:06:23.800
+but bots are sort of individual identities and distinct identities.
+
+61
+00:06:23.800 --> 00:06:30.200
+You give them a name, you give them a job, and they have a persistent memory, short-term and long-term memory,
+
+62
+00:06:30.200 --> 00:06:37.180
+and also can learn and adapt to your workflows and build routines around them so you can trust them
+
+63
+00:06:37.180 --> 00:06:40.000
+to do work even while you're away or asleep.
+
+64
+00:06:42.480 --> 00:06:47.480
+Cursor is an extremely powerful agentic coding platform.
+
+65
+00:06:47.800 --> 00:06:52.120
+So this is gonna be more for engineering work, but it is user-friendly.
+
+66
+00:06:52.120 --> 00:06:59.960
+And so you can actually, if you wanna build applications, I highly recommend becoming an expert at Cursor.
+
+67
+00:06:59.960 --> 00:07:04.220
+Grokbot actually plays really well with Cursor. And so we'll see a little bit of that today.
+
+68
+00:07:04.220 --> 00:07:12.380
+But for those of you who don't want to be deep in the engineering side of things, you can actually have Grokbot leverage cursor cloud agents.
+
+69
+00:07:12.380 --> 00:07:17.380
+So cursor cloud agents are agents that build in parallel on the cloud.
+
+70
+00:07:17.380 --> 00:07:21.300
+So they're on their own machines, just like Grokbot, and they have their own desktops.
+
+71
+00:07:21.300 --> 00:07:29.300
+And so they're able to test the work. They even make you little demos of their work, which is actually extremely helpful for QA and testing.
+
+72
+00:07:29.300 --> 00:07:35.700
+You can kick off a build with a cursor cloud agent from anywhere.
+
+73
+00:07:35.700 --> 00:07:41.620
+You can kick it off from Slack or linear or Jira. You can kick it off from your phone or from your laptop.
+
+74
+00:07:41.620 --> 00:07:46.040
+So it's great for on the fly building.
+
+75
+00:07:46.040 --> 00:07:52.380
+And lastly, it will actually present proof that something works.
+
+76
+00:07:52.380 --> 00:07:59.960
+So it'll run the test. It'll run a QA checklist. It'll, like I said, click around the application, check edge cases the way a human would.
+
+77
+00:07:59.960 --> 00:08:08.640
+And so by the time the change is done, you'll know that it has been very well reviewed by cursor cloud agents.
+
+78
+00:08:09.500 --> 00:08:17.340
+The last category is the Grok API. So this is where you can actually use Grok to power your products or your interfaces
+
+79
+00:08:17.340 --> 00:08:22.340
+and put Grok actually inside your products so that people can interface with it.
+
+80
+00:08:22.340 --> 00:08:28.840
+So for example, we have agents that actually pick up the phone And so they're that first line.
+
+81
+00:08:28.840 --> 00:08:33.840
+And I'll show you a little bit about that today.
+
+82
+00:08:34.900 --> 00:08:41.700
+We also have Groc Imagine, which is very powerful for image generation, video generation.
+
+83
+00:08:41.700 --> 00:08:47.220
+It's very, very fast. It's very good. And we have several of their built-in tools as well.
+
+84
+00:08:48.580 --> 00:08:52.480
+All right, so without further ado, let's kick off the demo.
+
+85
+00:08:52.480 --> 00:08:57.480
+So we'll be working today with a made up university,
+
+86
+00:08:58.220 --> 00:09:02.300
+at least for now, we'll see, called University of Mars.
+
+87
+00:09:02.300 --> 00:09:09.820
+And we have several departments here. So we have the help center and the academic department.
+
+88
+00:09:09.820 --> 00:09:12.940
+We have admissions and aid.
+
+89
+00:09:13.880 --> 00:09:18.880
+We have help with repairs, research, et cetera.
+
+90
+00:09:18.880 --> 00:09:25.380
+And these are all going to be part of the university, the fake university we'll be dealing with today.
+
+91
+00:09:25.380 --> 00:09:30.640
+By the way, I did build this all with Cursor. It was a one-shot, so I just gave it one prompt.
+
+92
+00:09:30.640 --> 00:09:35.640
+And so I was impressed anyways by how well it pulled it off.
+
+93
+00:09:36.600 --> 00:09:42.860
+Before we jump into the actual Grokbot application, let's talk about Grokbot at a high level.
+
+94
+00:09:42.860 --> 00:09:51.740
+So the way to think about Grokbot is, If you were able to hire as many teammates as you wanted
+
+95
+00:09:53.180 --> 00:09:57.240
+to work for you, to work under you, who would you hire first?
+
+96
+00:09:58.660 --> 00:10:02.940
+And for a lot of people, the first answer is an assistant, right?
+
+97
+00:10:02.940 --> 00:10:09.380
+We all have so much on our plate. It would be so nice to have an assistant that would actually go and check your calendar,
+
+98
+00:10:09.380 --> 00:10:14.860
+check your mail, check your Slack, and help take things off your plate
+
+99
+00:10:14.860 --> 00:10:18.540
+and maybe even order things for you, things like that.
+
+100
+00:10:18.540 --> 00:10:25.780
+That was the first grok bot that I hired. But once you have the assistant,
+
+101
+00:10:25.780 --> 00:10:29.660
+which is incredibly helpful, who would you hire next?
+
+102
+00:10:29.660 --> 00:10:37.160
+And this is gonna depend largely on your organization and your role and your department.
+
+103
+00:10:37.160 --> 00:10:42.160
+So for example, someone who works with tickets or support,
+
+104
+00:10:42.160 --> 00:10:48.640
+support, it would be really nice if someone could actually triage those tickets, for example,
+
+105
+00:10:48.640 --> 00:10:52.880
+or try to take unstructured data from multiple sources and put it all into one
+
+106
+00:10:53.520 --> 00:11:00.640
+ticketing kind of interface or database. For designers or engineers, being able to have
+
+107
+00:11:00.640 --> 00:11:06.320
+someone that reviews designs, for example, or reviews code, that takes a lot off the plate.
+
+108
+00:11:06.320 --> 00:11:11.320
+We have, internally, our sales team runs several bots.
+
+109
+00:11:14.760 --> 00:11:19.520
+Each person has their own bots. And we also have team bots that help with,
+
+110
+00:11:20.680 --> 00:11:29.100
+competitive analysis or building slides live. And so I know that it's tempting to think of these systems
+
+111
+00:11:30.640 --> 00:11:36.000
+as sort of limiting because, limited, sorry, because of how we've used agentic,
+
+112
+00:11:38.120 --> 00:11:42.280
+I guess, workflows in the past, but now they are a lot more powerful.
+
+113
+00:11:42.280 --> 00:11:48.420
+And so I urge you to think about like, where could you use some help or where could your department use some help?
+
+114
+00:11:48.420 --> 00:11:53.360
+Because that's where Grokbot will fill in. So we have this visualizer here.
+
+115
+00:11:53.360 --> 00:11:57.440
+This is just an internal tool. This is not the product.
+
+116
+00:11:57.440 --> 00:12:02.800
+This is an internal tool that we have found is very, very helpful in communicating with our clients,
+
+117
+00:12:02.800 --> 00:12:08.920
+with our users on what Cropbot actually is. Because it is a new shape.
+
+118
+00:12:08.920 --> 00:12:15.980
+So what this allows us to do is it allows us to, here, I'm gonna move this to the side a little bit.
+
+119
+00:12:15.980 --> 00:12:24.380
+And it allows us to select from a few different workflows and see the agents that are involved in that workflow.
+
+120
+00:12:24.380 --> 00:12:32.460
+So for example, here in the, let's take the stall deal, right, for sales.
+
+121
+00:12:32.460 --> 00:12:37.540
+It'll use these four bots, the CRM bot, deal desk, outreach and sales lead together,
+
+122
+00:12:37.540 --> 00:12:41.600
+and they'll coordinate to handle this workflow.
+
+123
+00:12:41.600 --> 00:12:46.040
+So we're gonna start with the support workflow. So I'm gonna click here.
+
+124
+00:12:46.880 --> 00:12:53.320
+And again, this is just a visualizer, but at the top you have the three bots involved.
+
+125
+00:12:53.320 --> 00:12:59.840
+So what this workflow does is it handles support calls and it'll fix the issue
+
+126
+00:12:59.840 --> 00:13:04.000
+if it's something that needs fixing. And there are three bots involved.
+
+127
+00:13:04.000 --> 00:13:10.600
+We have the concierge bot, which answers the support line. We have the records bot, which manages past history
+
+128
+00:13:10.600 --> 00:13:14.480
+and promises that maybe were made to people who called in.
+
+129
+00:13:14.480 --> 00:13:21.600
+And then we have the QA bot that stands for quality assurance. And that checks if it can actually reproduce the issue
+
+130
+00:13:21.600 --> 00:13:28.320
+that the caller is reporting. So we're gonna go through the workflow here step by step.
+
+131
+00:13:28.320 --> 00:13:32.640
+So you guys can see kind of like an example of this actually in the works.
+
+132
+00:13:33.640 --> 00:13:41.820
+So, okay, when the call ends, the concierge bot will read the transcript.
+
+133
+00:13:41.820 --> 00:13:47.480
+And by the way, this is just one example. We actually have bots internally that will listen in
+
+134
+00:13:47.480 --> 00:13:54.200
+on a call and actually work while the call is happening. But in this case, it waits for the transcript to be done and handed over.
+
+135
+00:13:54.200 --> 00:14:02.840
+And then it decides, you know, first of all, It checks to see if with the records bot, if this is a returning caller.
+
+136
+00:14:02.840 --> 00:14:10.560
+If this caller has called before, the records bot is in charge of managing that history and it's actually able to pull in that history
+
+137
+00:14:10.560 --> 00:14:14.300
+and help fill in for the case notes.
+
+138
+00:14:15.260 --> 00:14:19.720
+Then it'll check the policy and I just wanna kind of, I'll click on these so you guys can see.
+
+139
+00:14:19.720 --> 00:14:23.240
+So these are actual steps on the right. I hope this isn't too small.
+
+140
+00:14:23.240 --> 00:14:28.620
+I'll make it a little bit bigger. So when it's reading the transcript, it has a step here.
+
+141
+00:14:28.620 --> 00:14:32.300
+It says, open the new case in the help desk and read the whole transcript.
+
+142
+00:14:32.300 --> 00:14:36.220
+Note who called, what they were trying to do, and what went wrong, right?
+
+143
+00:14:36.220 --> 00:14:40.940
+So if it's a returning caller, it routes that way. Regardless, it'll write the case notes.
+
+144
+00:14:40.940 --> 00:14:45.900
+So what did the caller want, what went wrong, and anything that records came back with.
+
+145
+00:14:47.100 --> 00:14:52.780
+Then step three is it'll check the case against the support policy in your memory.
+
+146
+00:14:52.780 --> 00:15:00.480
+So this will actually check to make sure that pull anything relating to the policy that might be needed to handle this.
+
+147
+00:15:00.480 --> 00:15:05.760
+And then it makes a decision. So if the policy answers it,
+
+148
+00:15:05.760 --> 00:15:10.140
+then you can go ahead and draft a reply back right away.
+
+149
+00:15:11.160 --> 00:15:20.160
+If something is broken, however, with our system, or we think that this is an issue with the system, then it'll hand it over to the QA bot.
+
+150
+00:15:20.160 --> 00:15:24.480
+And the QA bot will check to see if it can reproduce the issue.
+
+151
+00:15:24.480 --> 00:15:30.920
+So it'll actually go and do the digging and it knows how to do this. And if it locates an issue,
+
+152
+00:15:30.920 --> 00:15:39.120
+it'll actually draft like the reproduction steps to the issue and kind of fill in a ticket for a human or an agent to fix.
+
+153
+00:15:40.360 --> 00:15:47.360
+If it's a serious issue, like a safety risk, or if the caller was charged incorrectly
+
+154
+00:15:47.360 --> 00:15:54.880
+or something like that, according to its rules, or its discernment, it'll escalate it to a human team.
+
+155
+00:15:54.880 --> 00:15:58.780
+And so it'll actually ping the team.
+
+156
+00:15:58.780 --> 00:16:03.320
+And you can set this up however you want to. This is just an example.
+
+157
+00:16:03.320 --> 00:16:06.800
+The end of this particular part of the flow
+
+158
+00:16:06.800 --> 00:16:13.040
+is that it'll give you a draft, basically, for you to send.
+
+159
+00:16:13.040 --> 00:16:21.440
+So in this case, it stops and waits for me or my teammate to actually review and send the drafted reply.
+
+160
+00:16:21.440 --> 00:16:28.080
+It won't send it itself. Now, as you start to build trust in the systems, if it's a low risk send,
+
+161
+00:16:28.080 --> 00:16:31.780
+you can choose to allow it to send on its own.
+
+162
+00:16:31.780 --> 00:16:38.480
+I've actually started to do this for some of my systems, but we recommend kind of a crawl, walk, run approach to this
+
+163
+00:16:38.480 --> 00:16:44.160
+and actually spot checking and kind of iteration as part of training.
+
+164
+00:16:44.160 --> 00:16:51.680
+So if you see that it drafted in a way that didn't feel quite right, you can guide it in the right direction.
+
+165
+00:16:51.680 --> 00:16:58.920
+And because of that persistent memory, the bot will actually learn and it'll remember your preferences and adapt over time.
+
+166
+00:16:58.920 --> 00:17:05.840
+So let's say that the reply looks good or it's edited real quick.
+
+167
+00:17:05.840 --> 00:17:12.160
+After that, it'll actually send to our records bot how it ended.
+
+168
+00:17:12.160 --> 00:17:18.880
+So this is important because the record spot we'll factor that into its memory on the case
+
+169
+00:17:18.880 --> 00:17:24.860
+and it'll add it to the ticket. And so when subsequent calls come in
+
+170
+00:17:24.860 --> 00:17:33.000
+that look similar in shape, the record spot will be smart enough to say, oh, I've seen this before, and it'll be able to either link it
+
+171
+00:17:33.000 --> 00:17:37.040
+or even kind of guide the response.
+
+172
+00:17:37.040 --> 00:17:43.080
+And then finally the case gets marked as closed. So this is just one workflow.
+
+173
+00:17:43.080 --> 00:17:47.280
+I'm going to show you one more just to kind of get your idea going.
+
+174
+00:17:47.280 --> 00:17:51.440
+We won't go into so much detail, but... Hey, Santi. Quick question.
+
+175
+00:17:51.440 --> 00:17:56.840
+Is the visualizer, the Grokbot visualizer, something we can share?
+
+176
+00:17:56.840 --> 00:18:00.760
+Or there's a couple of questions in the chat.
+
+177
+00:18:00.760 --> 00:18:09.640
+Yeah, great, great question. So full disclosure, my brother, Lucas Garza, who also works here, he built this and now
+
+178
+00:18:09.640 --> 00:18:18.460
+Now we are all using it to show our customers because it is really a great, sometimes with such a simple interface,
+
+179
+00:18:18.460 --> 00:18:22.320
+it can be a little bit misleading. Actually, these systems are so powerful.
+
+180
+00:18:22.320 --> 00:18:27.320
+And so this has been very, very helpful with our customers.
+
+181
+00:18:27.880 --> 00:18:33.440
+It kind of like sets off the light bulb. Unfortunately, this is an internal tool right now.
+
+182
+00:18:33.440 --> 00:18:37.880
+That said, I've seen people use Grokbot to build one.
+
+183
+00:18:37.880 --> 00:18:43.360
+I have a one pager actually, you guys, that I'll share, that I can share that I built using Grokbot
+
+184
+00:18:43.360 --> 00:18:46.920
+that's similar to the Visualizer that's publicly facing.
+
+185
+00:18:46.920 --> 00:18:52.080
+So I can drop my info or I can find a way to get it to all the attendees.
+
+186
+00:18:53.040 --> 00:19:00.480
+Cool, thanks, Lindsey. Yeah, Grokbot, because it has access to Cursor Cloud Agents, it can actually build applications like this.
+
+187
+00:19:00.480 --> 00:19:09.160
+And because it knows its own memory, it's actually a really helpful tool for you to maybe audit your own workflows
+
+188
+00:19:09.160 --> 00:19:13.400
+that you start to build up with your Grokbot departments.
+
+189
+00:19:13.400 --> 00:19:19.840
+So super, super helpful. Maybe one day it'll be part of the product, I'm not sure.
+
+190
+00:19:19.840 --> 00:19:25.240
+So, okay, we're gonna look at this other one just to kind of get your imagination going.
+
+191
+00:19:25.240 --> 00:19:31.120
+So this workflow checks for inventory that's low in stock and orders it at the right time.
+
+192
+00:19:31.120 --> 00:19:38.520
+So the planner bot here, This will watch on weekday mornings.
+
+193
+00:19:39.520 --> 00:19:44.040
+It'll watch stock levels and flag when it's time to reorder.
+
+194
+00:19:44.040 --> 00:19:51.000
+The storekeeper monitors incoming parts on the ops platform, and then the purchaser actually drafts
+
+195
+00:19:51.000 --> 00:19:59.800
+the supplier orders for approval. So you can set this up to hook up to your own systems and your own inventory systems,
+
+196
+00:19:59.800 --> 00:20:04.580
+And eventually you can trust it enough.
+
+197
+00:20:04.580 --> 00:20:12.160
+I actually, just a quick aside, one of my bots, I don't have a lot of time during the day.
+
+198
+00:20:12.160 --> 00:20:19.520
+And so I've actually fed it, this is a personal use case, but I fed it all of my preferences and actually had it ask me for a questionnaire
+
+199
+00:20:19.520 --> 00:20:27.360
+and kind of build up my preferences. And it orders DoorDash for me every day because I don't have time to cook or even order DoorDash.
+
+200
+00:20:27.360 --> 00:20:35.700
+So I actually never know what's going to arrive at my doorstep, but it's pretty interesting when the bots actually start to have an effect
+
+201
+00:20:35.700 --> 00:20:41.100
+on the physical world and are able to make an order, for example, and it just shows up.
+
+202
+00:20:41.100 --> 00:20:47.640
+In this case, this purchaser actually drafts the order for review, but that's really helpful too, right?
+
+203
+00:20:47.640 --> 00:20:51.540
+It gets you 90% of the way there. You didn't have to go and check all the systems.
+
+204
+00:20:51.540 --> 00:20:59.760
+This is like routine rote work. And that is great work for a GrokBot so that you can kind of promote yourself, I guess,
+
+205
+00:20:59.760 --> 00:21:06.600
+to a manager and an approver, and also focus on building out the systems that matter, focus on the work that matters.
+
+206
+00:21:06.600 --> 00:21:13.960
+So I'm just gonna go back here to the main visualizer here.
+
+207
+00:21:13.960 --> 00:21:18.960
+So of course, there are endless workflows, endless routines.
+
+208
+00:21:20.560 --> 00:21:24.200
+We run thousands of these workflows internally.
+
+209
+00:21:24.200 --> 00:21:29.520
+And actually, now much of our work is actually handled now by these systems.
+
+210
+00:21:29.520 --> 00:21:33.740
+And so we've kind of become managers and builders of the system.
+
+211
+00:21:33.740 --> 00:21:39.200
+It's a little meta, but a lot of our work is in actually refining these systems that do the work.
+
+212
+00:21:39.200 --> 00:21:47.160
+So, all right. Without further ado, I know you're all itching to see GrokBot in action.
+
+213
+00:21:47.160 --> 00:21:51.320
+So, we're going to start by creating a new bot.
+
+214
+00:21:51.320 --> 00:21:56.460
+So, I'll go up here to the plus And this is gonna be the chief of staff.
+
+215
+00:21:58.140 --> 00:22:03.140
+This is a common approach to working with Grokbot.
+
+216
+00:22:03.440 --> 00:22:11.160
+Sometimes as you start to build more and more agents, you end up with more and more agents to manage
+
+217
+00:22:11.160 --> 00:22:19.400
+and more and more conversations to deal with. And so just like in a real organization, as you start to get outside of, I don't know,
+
+218
+00:22:19.400 --> 00:22:25.120
+five to 10 bots, you may find yourself in need of a manager or a chief of staff.
+
+219
+00:22:25.120 --> 00:22:28.240
+And that's just so that you have a single point in and a single point out,
+
+220
+00:22:28.240 --> 00:22:32.440
+and you're reading one conversation, and it's managing the other bots.
+
+221
+00:22:32.440 --> 00:22:40.680
+Now, it is Halloween at the time of recording, and so we have this fun little pumpkin option, which I'm obviously going to choose.
+
+222
+00:22:40.680 --> 00:22:44.080
+And we'll create this bot here.
+
+223
+00:22:44.080 --> 00:22:50.440
+And so it kind of feels like a new hire walking into the room
+
+224
+00:22:50.440 --> 00:22:54.000
+and willingly asking for work, which is great.
+
+225
+00:22:54.000 --> 00:22:57.860
+So I'm going to give it a task of coordinating my other bots.
+
+226
+00:22:57.860 --> 00:22:59.620
+That is its primary responsibility.
+
+227
+00:23:02.640 --> 00:23:08.200
+OK, cool. So it already sees that I've got some bots. It's going to manage those going forward.
+
+228
+00:23:08.200 --> 00:23:17.120
+But I wanted to actually hire in some more teammates. So I'm going to use the dictation mode here, and I'll say,
+
+229
+00:23:17.120 --> 00:23:22.840
+build three new bots that report to you. The first one should help navigate financial aid,
+
+230
+00:23:22.840 --> 00:23:26.700
+including deadlines, questions, and missing documents.
+
+231
+00:23:26.700 --> 00:23:35.540
+The second bot should help the admissions team by sending personalized follow-ups to prospective students after tours and info sessions
+
+232
+00:23:35.540 --> 00:23:41.820
+and tracking anyone who hasn't yet applied. And the third bot should help with alumni,
+
+233
+00:23:43.620 --> 00:23:50.220
+by giving, I'm sorry, I can't read, Giving by tracking pledges, re-engaging with alumni,
+
+234
+00:23:50.220 --> 00:23:58.820
+spotting alumni on social media like LinkedIn and X, who are likely to donate and drafting personalized outreach for the development office.
+
+235
+00:23:58.820 --> 00:24:05.080
+So now, let me send this. So now you'll see GrokBot is actually great at interpreting typos.
+
+236
+00:24:07.140 --> 00:24:11.540
+But it'll figure this out. So it's actually creating the bots on the left.
+
+237
+00:24:11.540 --> 00:24:18.500
+You can see them down here. We've got Financial Aid Fiona, Admissions Adam and alumni Alma.
+
+238
+00:24:18.500 --> 00:24:22.260
+I asked it to name my bots using alliteration.
+
+239
+00:24:22.260 --> 00:24:27.340
+It probably won't do this for you unless you ask it to. But it created these three new bots.
+
+240
+00:24:29.300 --> 00:24:34.940
+And so that's a great start, right? So it's got these bots, they're reporting to the chief of staff.
+
+241
+00:24:34.940 --> 00:24:41.120
+And it already started training them in. So let's just jump in there and see.
+
+242
+00:24:41.120 --> 00:24:47.800
+So in this case, every bot starts this way. So with alumni Alma, I'll say,
+
+243
+00:24:48.940 --> 00:24:53.040
+let's find likely donors on public social media first.
+
+244
+00:24:53.040 --> 00:24:59.780
+And so what you'll actually wanna do is you kind of wanna do one job at a time and really refine it.
+
+245
+00:24:59.780 --> 00:25:06.940
+I mentioned the crawl walk run approach earlier. What we like to do is we like to handhold like kind of like new hire style
+
+246
+00:25:06.940 --> 00:25:11.340
+and make sure that it really understands what we're after.
+
+247
+00:25:11.340 --> 00:25:17.920
+Then you, for the first week, you check it, check its work every day and iterate from there.
+
+248
+00:25:17.920 --> 00:25:21.760
+Like I said, it'll remember and it'll remember the training going forward.
+
+249
+00:25:21.760 --> 00:25:30.160
+And then you can kind of like spot check. So maybe once or twice a week until you start to trust it to run its system on its own.
+
+250
+00:25:32.120 --> 00:25:39.740
+So I'll just say to the chief of staff, train them in and give them instructions.
+
+251
+00:25:41.340 --> 00:25:45.100
+And so the chief of staff will start to train them in that way.
+
+252
+00:25:45.100 --> 00:25:51.340
+So if you're like me, you have thousands of messages coming in every direction.
+
+253
+00:25:51.340 --> 00:25:57.460
+Hopefully not. Things that you have to follow up on, just a constant barrage of priorities.
+
+254
+00:25:57.460 --> 00:26:02.860
+And so I actually have my Grokbot pulling from my email accounts,
+
+255
+00:26:02.860 --> 00:26:09.940
+from my Slack, from cursor release notes, even meetings that I'm unable to attend.
+
+256
+00:26:09.940 --> 00:26:14.940
+Grokbot is listening and gathering those meeting notes for me,
+
+257
+00:26:14.940 --> 00:26:19.940
+as well as like, gong transcripts in real time, etc. etc.
+
+258
+00:26:19.940 --> 00:26:27.940
+So what I like to do is I like for it to kind of bubble up the things that are high priority for me.
+
+259
+00:26:27.940 --> 00:26:34.940
+So I actually check in with it every morning. Believe it or not, I no longer open these individual applications.
+
+260
+00:26:34.940 --> 00:26:40.400
+Don't tell my manager. I actually interface through Grokbot because Grokbot has read everything
+
+261
+00:26:40.400 --> 00:26:48.000
+and has prioritized things that need my attention that day. But it's actually in fact doing more than that.
+
+262
+00:26:49.080 --> 00:26:53.800
+I woke up the other day to a meeting that had been booked last minute.
+
+263
+00:26:53.800 --> 00:26:58.320
+And so I had been asleep. I didn't know the meeting was coming and I had a really busy day.
+
+264
+00:26:58.320 --> 00:27:03.200
+And I've trained in my Grokbots enough to handle
+
+265
+00:27:03.200 --> 00:27:10.040
+and understand edge cases or kind of unexpected situations and be able to funnel those.
+
+266
+00:27:10.040 --> 00:27:17.440
+And so I woke up and one of the Grokbots had identified that this meeting had been booked and that I wasn't aware of it.
+
+267
+00:27:17.440 --> 00:27:24.040
+Had actually worked with other bots to pull all of the, this was a client that I hadn't worked with.
+
+268
+00:27:24.040 --> 00:27:29.720
+So it went in and pulled all of the client transcripts from other calls that I wasn't even in.
+
+269
+00:27:29.720 --> 00:27:38.080
+It did research on the client. It actually went into my demos and pulled a demo and adapted the demo and tested the demo on its own computer
+
+270
+00:27:38.080 --> 00:27:43.740
+to make sure that it worked. And it created like a prep sheet for me with that demo in there.
+
+271
+00:27:43.740 --> 00:27:47.480
+And it all happened while I was asleep. I didn't even know this was booked.
+
+272
+00:27:47.480 --> 00:27:51.720
+And I woke up and it just like, it put a huge smile on my face.
+
+273
+00:27:51.720 --> 00:27:58.840
+I actually screenshot it and sent it to some of my friends because I can now trust it to look out for me
+
+274
+00:27:58.840 --> 00:28:07.540
+and to work even while I'm away. So you may be used to having AI systems that you have to prompt and you have to babysit
+
+275
+00:28:07.540 --> 00:28:14.820
+and you have to like a light bulb has to go off in your head and then you have to come back and copy paste things over, check in on it.
+
+276
+00:28:14.820 --> 00:28:22.660
+Here, these teams are actually autonomous. They are agentic in the truest sense, they have agency.
+
+277
+00:28:22.660 --> 00:28:29.140
+And so I would have been really screwed honestly, if I hadn't had that prep work.
+
+278
+00:28:29.140 --> 00:28:37.820
+So I gave my Grokbots a thank you there. So you can hook it up to your own systems by connecting apps here.
+
+279
+00:28:37.820 --> 00:28:42.660
+So for example, I'll just show you the most obvious one, Gmail, for example.
+
+280
+00:28:42.660 --> 00:28:49.420
+But we have Slack, we have Figma if you're in design,
+
+281
+00:28:49.420 --> 00:28:55.000
+we have Datadog, we have so many connectors at Lassian.
+
+282
+00:28:55.000 --> 00:29:00.000
+And you can also set an X, of course, et cetera.
+
+283
+00:29:00.720 --> 00:29:06.800
+You can also add custom connectors too. So if you have tools that you want the bot to connect to,
+
+284
+00:29:08.000 --> 00:29:12.780
+you can hook that up here as well. And I'll just give a very quick,
+
+285
+00:29:15.680 --> 00:29:21.700
+just kind of like a plug here. So we have a marketplace. You can download these bots out of the box, super easy.
+
+286
+00:29:21.700 --> 00:29:26.120
+You just, like if you see one in here that might be helpful for you.
+
+287
+00:29:26.120 --> 00:29:32.640
+So like for example, here's one on outbound prospecting and you can import this bot
+
+288
+00:29:32.640 --> 00:29:37.400
+and the bot has context already, you know, it's generalized.
+
+289
+00:29:37.400 --> 00:29:42.480
+So it'll adapt to your department or your use cases, but it has context, it has routines.
+
+290
+00:29:42.480 --> 00:29:48.000
+So it'll do like in this case, like a weekly draft batch and a Friday prospecting recap, it has integrations.
+
+291
+00:29:48.000 --> 00:29:53.260
+And really we have all sorts of bots here that might be helpful.
+
+292
+00:29:53.260 --> 00:29:57.400
+At the very least, I think that they would be helpful for inspiration.
+
+293
+00:29:57.400 --> 00:30:03.320
+Like for example, here's one on SEO and AEO. So if you work on your website or marketing.
+
+294
+00:30:03.320 --> 00:30:07.780
+So I encourage you all to check that out. That's x.ai slash bot slash marketplace.
+
+295
+00:30:09.880 --> 00:30:16.440
+So going back to Grokbot, this is one kind of one of your first stops is to make sure that it's hooked up to your systems
+
+296
+00:30:16.440 --> 00:30:24.200
+because these are gonna be data sources for it. It's gonna like be a lot more aware of what's coming in and what needs attention.
+
+297
+00:30:24.200 --> 00:30:31.120
+And also, in some cases, you can have it actually interface or even build things out or send things out
+
+298
+00:30:31.120 --> 00:30:35.880
+to these different providers.
+
+299
+00:30:35.880 --> 00:30:42.080
+OK, so I'm going to head over to our Student Services Manager, this bot that I had built previously.
+
+300
+00:30:42.080 --> 00:30:46.160
+And I'll just say, what's in our inbox?
+
+301
+00:30:46.160 --> 00:30:48.520
+Summarize it and tell me what needs me first.
+
+302
+00:30:52.720 --> 00:31:00.160
+And so the bot is checking the inbox. Now, in this case, the bot actually has its own email address.
+
+303
+00:31:00.160 --> 00:31:08.880
+This is something that we released recently because some people preferred letting the bot send things
+
+304
+00:31:08.880 --> 00:31:14.760
+out the way an assistant would from its own email. But you can hook it up to your own email,
+
+305
+00:31:14.760 --> 00:31:21.400
+and it can draft replies for you and things like that. So here, it says that a parent is asking
+
+306
+00:31:21.400 --> 00:31:27.360
+why their daughter's aid hasn't paid and several other issues here.
+
+307
+00:31:27.360 --> 00:31:31.740
+So I'll say, show me the full email from the parent.
+
+308
+00:31:35.880 --> 00:31:42.080
+And so here's the message, great. And so I'll say, draft a reply.
+
+309
+00:31:48.720 --> 00:31:56.360
+So here's a reply that I can actually edit live if I want, and I can send it from here.
+
+310
+00:31:56.840 --> 00:32:04.960
+Also, here I can manage rules from here, decide whether or not it needs approval to send it,
+
+311
+00:32:04.960 --> 00:32:11.100
+but these rules are going to apply to every run, and so it's a great place for you to have hard rules.
+
+312
+00:32:12.280 --> 00:32:20.120
+For example, you could say, if this is an email about finance,
+
+313
+00:32:20.120 --> 00:32:25.340
+always ask for my approval. The default is going to be to ask for your approval, so you would have to tell it that it's okay
+
+314
+00:32:25.340 --> 00:32:29.800
+to send things in certain cases or in all cases on its own.
+
+315
+00:32:31.160 --> 00:32:36.220
+But this was just to show you kind of like what a back and forth would look like.
+
+316
+00:32:36.220 --> 00:32:41.380
+In reality, you can set up these systems to do the work without you having to prompt it.
+
+317
+00:32:41.380 --> 00:32:45.020
+So I mentioned earlier that it's hooked up to my email.
+
+318
+00:32:45.020 --> 00:32:52.240
+Actually, I don't check my inbox. I actually go to my drafts now every morning, and I check my drafts because my drafts are the things
+
+319
+00:32:52.240 --> 00:32:56.400
+that actually needed me to reply. And Grokbot already did a lot of the work.
+
+320
+00:32:56.400 --> 00:33:01.800
+It did the research, pulled together materials, it checked like past client conversations.
+
+321
+00:33:01.800 --> 00:33:07.320
+And so I actually check my drafts. I like to check them because I like to put a personal touch
+
+322
+00:33:07.320 --> 00:33:10.840
+on them sometimes and also be aware of what I'm sending.
+
+323
+00:33:10.840 --> 00:33:15.980
+But up to you, it does that on its own. So I don't have to ask it back and forth like this.
+
+324
+00:33:15.980 --> 00:33:20.980
+Okay, so let's do some actual work here.
+
+325
+00:33:22.420 --> 00:33:30.700
+So, compliance is obviously a big deal at universities due to funding, you know, fines, et cetera, et cetera.
+
+326
+00:33:30.700 --> 00:33:36.260
+But it can be really hard to keep up with audits, complaints, and also new rules and regulations.
+
+327
+00:33:36.260 --> 00:33:43.860
+And so this is a great case for a Crock-Bot. So we're going to get our manager to start delegating some work.
+
+328
+00:33:43.860 --> 00:33:48.020
+So I'm going to say here, I'm going to say,
+
+329
+00:33:48.020 --> 00:33:56.540
+ask accessibility Amy to check our website for ADA compliance.
+
+330
+00:33:56.540 --> 00:34:03.060
+And then I'll say, have grants Greta, sorry for these names,
+
+331
+00:34:03.060 --> 00:34:07.540
+draft this month's grant report.
+
+332
+00:34:07.540 --> 00:34:15.460
+And then I'll say have them report back to you and bubble up anything important.
+
+333
+00:34:15.460 --> 00:34:24.020
+Now you'll notice that I'm firing off messages while it works. You don't have to worry about
+
+334
+00:34:24.020 --> 00:34:30.020
+interrupting this agent. A little bit different. It can actually handle multiple things at once,
+
+335
+00:34:30.020 --> 00:34:36.420
+something I can't even do. And so it's actually running these things in parallel while being
+
+336
+00:34:36.420 --> 00:34:40.660
+able to answer new questions and even kick off new work.
+
+337
+00:34:40.660 --> 00:34:44.860
+You'll notice that it actually messaged these other agents.
+
+338
+00:34:44.860 --> 00:34:49.100
+So I can pop open this chat and see what's happening back here.
+
+339
+00:34:49.100 --> 00:34:54.220
+They're chatting. And I'll close this, and then I'll show you this one here, too.
+
+340
+00:34:54.220 --> 00:34:59.380
+So also having a parallel conversation on accessibility here.
+
+341
+00:34:59.380 --> 00:35:03.100
+And so it's actually going to check in on the bots for me.
+
+342
+00:35:03.100 --> 00:35:06.620
+And if it needs to redirect, it'll do that.
+
+343
+00:35:06.620 --> 00:35:10.660
+And so it's really helpful to have just kind of like one entry point.
+
+344
+00:35:10.660 --> 00:35:15.660
+I actually ran some of these already for you all so that we wouldn't have to sit here watching the paint dry.
+
+345
+00:35:15.660 --> 00:35:22.700
+But let me show you what happened here. So accessibility, Amy actually went in and found some issues.
+
+346
+00:35:22.700 --> 00:35:30.980
+So for example, here, it says down here, Home Hero Image with no alt text outlined in red.
+
+347
+00:35:30.980 --> 00:35:35.780
+So it put a little red border around that. So there's no alt text on that hero image.
+
+348
+00:35:35.780 --> 00:35:39.940
+Here it found some news dates with low contrast.
+
+349
+00:35:39.940 --> 00:35:44.980
+Again, this is looking for accessibility issues. And that is even harder to read for me.
+
+350
+00:35:44.980 --> 00:35:53.960
+So I think on a small screen or people who have issues with vision, they would have a problem reading that.
+
+351
+00:35:53.960 --> 00:35:58.940
+And then also here, the Help Center student ID field with no label outlined in red as well.
+
+352
+00:35:58.940 --> 00:36:07.340
+So it found three accessibility issues. and it actually kicked off cloud agents to fix them.
+
+353
+00:36:07.860 --> 00:36:12.660
+So I haven't even seen them yet, and they're already fixed. So pretty incredible.
+
+354
+00:36:12.660 --> 00:36:14.300
+Also show you here,
+
+355
+00:36:17.740 --> 00:36:21.720
+so Grants Grata also came back with a report as well.
+
+356
+00:36:23.320 --> 00:36:32.260
+And so this would have taken maybe days, to be honest, I don't work in these departments, but with our reports internally,
+
+357
+00:36:32.260 --> 00:36:38.900
+Sometimes they take weeks and it's able to do them with extremely high accuracy, sometimes
+
+358
+00:36:38.900 --> 00:36:45.340
+in minutes because it's hooked up to all of our systems. And so it can work really, really efficiently.
+
+359
+00:36:45.340 --> 00:36:52.220
+So okay. I want to show you one more thing here in accessibility, Amy's chat.
+
+360
+00:36:52.220 --> 00:36:59.280
+So one of the big reasons GrokBot is able to do all these things and act as a real teammate,
+
+361
+00:36:59.280 --> 00:37:06.600
+like I said, is the fact that they're always on. So that just means that they have their own computer, and they have the necessary tools
+
+362
+00:37:06.600 --> 00:37:15.040
+to get things done on their own. And so actually what happened here, I'm going to open up this computer.
+
+363
+00:37:15.040 --> 00:37:20.860
+And what accessibility Amy did, and maybe is doing right now, yeah, is actually doing right now,
+
+364
+00:37:20.860 --> 00:37:25.420
+is it's checking the entire website for accessibility problems.
+
+365
+00:37:25.420 --> 00:37:32.900
+And it's doing that in two ways. One is doing it visually the way that a student would actually experience the site.
+
+366
+00:37:32.900 --> 00:37:39.620
+So it's actually going through, clicking around, and with its own eyes, identifying issues.
+
+367
+00:37:39.620 --> 00:37:44.620
+The other cool thing it's doing is it's simultaneously checking the code on the front end.
+
+368
+00:37:44.620 --> 00:37:49.880
+So it's actually writing code into the console here. It's checking the HTML.
+
+369
+00:37:49.880 --> 00:37:53.780
+It's checking the CSS. And so it kind of has X-ray vision in that way.
+
+370
+00:37:53.780 --> 00:37:57.860
+Obviously an engineer could do this too, but it's painful work.
+
+371
+00:37:57.860 --> 00:38:05.300
+It would take a very, very long time. It's able to do this all on its own and learn how to navigate the site more and more effectively.
+
+372
+00:38:06.300 --> 00:38:12.500
+While we're here, I just wanna show you one kind of cool feature here that doesn't apply to this particular workflow,
+
+373
+00:38:12.500 --> 00:38:18.060
+but I can actually take control. And so with very little latency, I can say like,
+
+374
+00:38:19.500 --> 00:38:27.480
+I can actually test things out on its computer or make changes on its computer at any time and then hand back the control.
+
+375
+00:38:27.480 --> 00:38:33.100
+And it knows how to pick back up from there. So that's one of the major differentiators there
+
+376
+00:38:33.100 --> 00:38:39.000
+with probably some of the other AI products that you've seen is that they can actually click around and do real work.
+
+377
+00:38:39.000 --> 00:38:43.440
+So another cool thing about this is that you can actually teach it a task.
+
+378
+00:38:43.440 --> 00:38:49.760
+So for example, I can hit this plus button and I can say, teach a task and actually start recording.
+
+379
+00:38:49.760 --> 00:38:56.240
+And so if there's something that I want done a certain way, I can go in here and click around
+
+380
+00:38:56.240 --> 00:39:01.080
+and explain essentially the way I would within You Hire, hey, here's how you do this thing.
+
+381
+00:39:01.080 --> 00:39:09.020
+And then I can stop the recording and it'll watch the recording and learn how I like something done.
+
+382
+00:39:09.020 --> 00:39:14.960
+So if you have complex systems where first you have to go to this one system and copy paste this thing
+
+383
+00:39:14.960 --> 00:39:19.920
+and then like plug it in over here, things like that, that might be really hard to explain.
+
+384
+00:39:19.920 --> 00:39:28.040
+You can actually just teach it the task the way that you would a human being. So, okay, the last thing I'll say here is that
+
+385
+00:39:28.040 --> 00:39:35.080
+I can actually say, run an audit of our whole website weekly
+
+386
+00:39:35.080 --> 00:39:41.640
+and fix small copy changes yourself and surface bigger issues to our team for review.
+
+387
+00:39:45.000 --> 00:39:52.000
+So again, this is extremely helpful, but we've been treating it kind of like a one-off,
+
+388
+00:39:52.000 --> 00:39:57.560
+when in reality, looking for ADA compliance or any other kind of compliance is actually
+
+389
+00:39:57.560 --> 00:40:02.520
+routine task. It should be happening, you know, every so many days. And so here, it's
+
+390
+00:40:02.520 --> 00:40:09.000
+actually setting up a weekly audit. And you'll notice up here in the top right that it has
+
+391
+00:40:09.000 --> 00:40:15.440
+this upcoming run on Monday at 8 a.m. I can tell it to change it, hey, run it on Fridays
+
+392
+00:40:15.440 --> 00:40:20.180
+or whatever I want to do, run it daily. And it'll edit the routine over time. And as you
+
+393
+00:40:20.180 --> 00:40:25.240
+start to teach it more and more, it'll actually bake those learnings into that routine.
+
+394
+00:40:25.240 --> 00:40:30.240
+All right, so let's go over to the help desk.
+
+395
+00:40:31.520 --> 00:40:34.040
+So let me pull this up here.
+
+396
+00:40:35.980 --> 00:40:40.840
+All right, so obviously students submit tickets all the time.
+
+397
+00:40:40.840 --> 00:40:46.660
+I'm just gonna fill one in really quick here. So I'll say Santi Garza and I'll select a category.
+
+398
+00:40:46.660 --> 00:40:54.600
+Let's do financial aid hold and other hold. And I'll do bogus student ID.
+
+399
+00:40:55.240 --> 00:40:59.760
+And that's my cursor email.
+
+400
+00:40:59.760 --> 00:41:07.160
+Let's say umars.edu. And I'll say hold blocking registration.
+
+401
+00:41:07.160 --> 00:41:09.960
+And then I'll copy paste this in.
+
+402
+00:41:14.040 --> 00:41:19.120
+All right. And I'll say urgent. So I've submitted a request here.
+
+403
+00:41:19.120 --> 00:41:19.620
+Oops.
+
+404
+00:41:22.120 --> 00:41:28.440
+I guess the form validation works. Let's see, nine numbers, am I there? Cool.
+
+405
+00:41:28.440 --> 00:41:37.160
+All right, so I've submitted this ticket through the website. And so let me show you something pretty incredible.
+
+406
+00:41:37.160 --> 00:41:43.960
+This ticket was just processed by the system on the front end, but you'll see that Intake Andy is actually working over here on the left.
+
+407
+00:41:43.960 --> 00:41:48.460
+It's moving around and it's actually handling it on its own.
+
+408
+00:41:48.460 --> 00:41:56.760
+So the way I did this, by the way, for anyone interested is I just asked Grockbot to set up a webhook against this form.
+
+409
+00:41:56.760 --> 00:42:01.640
+So for anyone who's technical in the room or not technical, Grockbot can figure it out.
+
+410
+00:42:01.640 --> 00:42:07.680
+I basically said, hey, listen to this form input. And when a ticket comes in, just handle it.
+
+411
+00:42:07.680 --> 00:42:15.160
+You know how to handle it. Obviously I've trained it already. And so it was able to process the ticket on its own
+
+412
+00:42:15.160 --> 00:42:21.880
+and it even messaged its manager. So if something very serious gets propagated up, I'll see it.
+
+413
+00:42:22.940 --> 00:42:30.880
+So that's pretty awesome. But let me show you one more version of this.
+
+414
+00:42:30.880 --> 00:42:37.960
+So I'll go back to, let's go to the housing page this time. And I'm going to call support and hopefully you guys can hear this.
+
+415
+00:42:39.360 --> 00:42:45.720
+University of Mars housing. How can I help? Hi, I'm Santi Garza.
+
+416
+00:42:45.720 --> 00:42:53.300
+And I'm here on campus. The heater in my hall is room 214 has stopped working.
+
+417
+00:42:56.020 --> 00:43:03.420
+Nice to meet you, Santi. Could you share your student ID, UM email, which hall you're in, when you're free for a visit,
+
+418
+00:43:03.420 --> 00:43:10.060
+and how urgent this is? Sure, my student ID is 700-123-456.
+
+419
+00:43:10.060 --> 00:43:14.060
+My email is santigars.edu.
+
+420
+00:43:14.060 --> 00:43:19.060
+And the heater is in Isidus Hall, room 214.
+
+421
+00:43:20.220 --> 00:43:23.900
+It's urgent. Just your availability left.
+
+422
+00:43:23.900 --> 00:43:30.220
+What times work for you? Pero no hablo bien el inglés, puedo mueh mueh seguien español.
+
+423
+00:43:30.220 --> 00:43:34.660
+Puedo estar aí manana a las dos de la tarde.
+
+424
+00:43:35.940 --> 00:43:40.020
+El formulario y huestas completo. Reviselo y pulce en biar.
+
+425
+00:43:40.020 --> 00:43:43.580
+Y housing le biar a un correo para confirmar la joura de la reparación.
+
+426
+00:43:44.060 --> 00:43:53.980
+Okay. So you just saw a lot. But it filled out the form in realtime so that I can review
+
+427
+00:43:53.980 --> 00:43:58.900
+and edit any misspellings that might have happened there. It also made sure to gather
+
+428
+00:43:58.900 --> 00:44:04.640
+all of the necessary information the way that a human caller would. Lindsay, were you guys
+
+429
+00:44:04.640 --> 00:44:10.920
+able to hear that on your end? You were? Okay. Cool. It filled in the categories, even the
+
+430
+00:44:10.920 --> 00:44:18.760
+drop-down categories and gathered all the information for me. It also is able to handle
+
+431
+00:44:18.760 --> 00:44:25.080
+any language, which can be very difficult for call centers to do because there are a lot of
+
+432
+00:44:25.080 --> 00:44:30.840
+languages out there. And so some of these, you know, for international students, it would be
+
+433
+00:44:30.840 --> 00:44:37.320
+really helpful to be able to communicate in their own language. And it's able to handle that seamlessly.
+
+434
+00:44:37.320 --> 00:44:42.320
+But anyways, let me go ahead and submit this request.
+
+435
+00:44:43.460 --> 00:44:47.220
+By the way, you could have had it just submit the request on its own.
+
+436
+00:44:47.220 --> 00:44:54.580
+I just set it up this way so that I could review it. But I just want to kind of really quickly mention that
+
+437
+00:44:54.580 --> 00:45:00.200
+as part of the SpaceX SI platform, you do get access to things like this out of the box.
+
+438
+00:45:00.200 --> 00:45:07.040
+So the Grok Voice API is currently number one on speech to speech on artificial analysis.
+
+439
+00:45:07.040 --> 00:45:13.840
+and most other benchmarks at the time of recording. It is an unbelievably good voice model, as you just heard.
+
+440
+00:45:13.840 --> 00:45:21.520
+It just handles everything. I mean, I've tested it in demos and that's why I'm comfortable running a live demo on it.
+
+441
+00:45:21.520 --> 00:45:26.820
+It's just that good. So I just wanna say that here at Starlink,
+
+442
+00:45:26.820 --> 00:45:31.820
+we receive about 20,000 support and sales calls per day.
+
+443
+00:45:31.960 --> 00:45:36.920
+And it's able to handle roughly 70% of them without any human intervention.
+
+444
+00:45:36.920 --> 00:45:44.360
+using Grok Voice. Actually, the reason that there's that other 30% is because we actually want to speak to customers in certain cases,
+
+445
+00:45:44.360 --> 00:45:48.600
+and it knows intelligently to surface that up to a human.
+
+446
+00:45:48.600 --> 00:45:57.200
+So, you know, it's, I think it would be great for any higher ed institution personally, and you could hook it up to Grokbot.
+
+447
+00:45:57.200 --> 00:46:05.440
+So let me just show you real quick. It was actually able to, here's a phone call in Spanish that came in.
+
+448
+00:46:05.440 --> 00:46:12.360
+This happened while I was on the call. It was actually able to kick this off to a Grokbot agent
+
+449
+00:46:12.360 --> 00:46:18.720
+and which then messaged the student services manager. So all of this is getting handled and it starts to work kind of like a department,
+
+450
+00:46:18.720 --> 00:46:20.720
+kind of like a machine underneath you.
+
+451
+00:46:22.600 --> 00:46:26.640
+Okay, how much time do we have? Not that much, I'll be quick.
+
+452
+00:46:27.560 --> 00:46:36.300
+Let's talk about Cursor. So for anyone technical or not technical, Cursor is unbelievably powerful.
+
+453
+00:46:37.740 --> 00:46:46.420
+It's used by 64% of the Fortune 500. It writes 100 million lines of enterprise code per day at the time of writing.
+
+454
+00:46:46.420 --> 00:46:50.900
+And on campus, it gets used a ton as well.
+
+455
+00:46:50.900 --> 00:46:58.780
+A Stanford team with no web dev experience recently built AlphaCive with Cursor, which is a scientific discussion platform
+
+456
+00:46:58.780 --> 00:47:03.600
+and now hundreds of thousands of researchers use it today.
+
+457
+00:47:03.600 --> 00:47:08.300
+So really, really powerful if you want to build applications.
+
+458
+00:47:08.300 --> 00:47:15.660
+I'll just say, I'm going to go over to Intake in D and say,
+
+459
+00:47:15.660 --> 00:47:19.460
+hand the website fix to a Cursor agent. It's a text-only change.
+
+460
+00:47:19.460 --> 00:47:26.980
+Show me a screenshot of the fix page. Now, this is referencing something that happened earlier, where there
+
+461
+00:47:26.980 --> 00:47:31.860
+was an issue with financial aid where there's just a typo. It had the wrong year.
+
+462
+00:47:31.860 --> 00:47:39.140
+And so it's going to check in. And it's actually going to kick up a Cursor Cloud Agent to handle the coding change.
+
+463
+00:47:39.140 --> 00:47:44.900
+And like I said, here it's messaging with this time not another grok bot.
+
+464
+00:47:44.900 --> 00:47:51.340
+But it's actually messaging with a coding agent. If you're interested, by the way, in Cursor and Cloud Agents,
+
+465
+00:47:51.340 --> 00:47:55.200
+I highly recommend you go check the workshops page.
+
+466
+00:47:55.200 --> 00:47:59.500
+It's cursor.com slash workshops. And let me just show you real quick.
+
+467
+00:47:59.500 --> 00:48:07.080
+This is a really great stop, such a rich resource because not only do we run these live sessions,
+
+468
+00:48:07.080 --> 00:48:11.700
+we actually record and publish them here.
+
+469
+00:48:11.700 --> 00:48:16.400
+So you're able to go check on any specific or general category.
+
+470
+00:48:16.400 --> 00:48:21.440
+So for example, I highly recommend cursor 101, cursor 201 for anyone interested in cursor.
+
+471
+00:48:22.480 --> 00:48:29.760
+So going back here, it's interfacing here with the cursor cloud agent and actually it's going to kick up the agent and then check in on it.
+
+472
+00:48:29.760 --> 00:48:36.920
+So it has access to its agent trace and it can follow up. Like I said, I already ran this and it came back to me
+
+473
+00:48:36.920 --> 00:48:40.480
+with a screenshot where it was able to change the typo change.
+
+474
+00:48:40.480 --> 00:48:44.580
+And I'll just show you the PR here.
+
+475
+00:48:45.560 --> 00:48:46.740
+I can find it.
+
+476
+00:48:52.560 --> 00:48:58.600
+No, sorry, that's the wrong one. Well, anyways, basically if it's a small copy change,
+
+477
+00:48:59.040 --> 00:49:05.000
+I've set it up to auto merge and auto deploy. So if it's a really small thing, you can set up that way.
+
+478
+00:49:05.000 --> 00:49:11.600
+I'll show you, I know we're out of time. I'll just show you a few quick cloud agent runs just for fun.
+
+479
+00:49:12.640 --> 00:49:14.100
+Let me pull them up here.
+
+480
+00:49:16.480 --> 00:49:21.480
+So, let me pull into my other account here.
+
+481
+00:49:21.480 --> 00:49:25.040
+Okay, one sec. All right.
+
+482
+00:49:25.040 --> 00:49:28.560
+So last night I had it actually run.
+
+483
+00:49:29.740 --> 00:49:35.380
+Let me pop this open a little bit more. A few more ambitious tasks just so you all could see.
+
+484
+00:49:35.380 --> 00:49:40.580
+So here it created an entire site map on our website of the university.
+
+485
+00:49:41.780 --> 00:49:50.460
+It also created a, in this case it created a, like a command K, like search everything,
+
+486
+00:49:50.460 --> 00:49:56.620
+kind of intelligent search for the application. So up here in the top right, you can actually search pages
+
+487
+00:49:56.620 --> 00:50:02.940
+and you can see that it's demoing it on its computer, recording the change and actually pulling it back
+
+488
+00:50:02.940 --> 00:50:09.140
+for me to review, which is just incredible. I'll show you a couple more here.
+
+489
+00:50:09.140 --> 00:50:13.180
+There's some fun ones. Let me find, hold on.
+
+490
+00:50:16.100 --> 00:50:24.700
+Where are you? This one's kind of cool. So this is an interactive Mars globe that it built on the website.
+
+491
+00:50:24.700 --> 00:50:33.580
+And if we had more time, I would show you more changes, but this is all cursor and it's able to do really incredible engineering work.
+
+492
+00:50:33.580 --> 00:50:40.260
+And like I said, Grokbot acts as kind of like an outer loop, kind of like a manager for engineering tasks.
+
+493
+00:50:40.260 --> 00:50:48.440
+And so even if you have no coding experience, you can actually have Grokbot handle and manage this stuff and build it out.
+
+494
+00:50:48.440 --> 00:50:53.720
+So the other cool thing about it is if you do have engineering experience,
+
+495
+00:50:53.720 --> 00:51:00.880
+you can actually build systems that review for bugs, review for security vulnerabilities.
+
+496
+00:51:00.880 --> 00:51:04.760
+You can run like mytho style security audits.
+
+497
+00:51:04.760 --> 00:51:12.920
+You can, we have a new feature called rollouts, which follows your code into production and checks against your sentry.
+
+498
+00:51:12.920 --> 00:51:20.580
+And, you know, basically all of your logging to see if it had a positive and or negative effect on production.
+
+499
+00:51:20.580 --> 00:51:26.200
+So there's so much you can do with Cursor. Check out Lauren Tan, AKA Potato.
+
+500
+00:51:26.200 --> 00:51:30.980
+She has some great videos on how she has set up Cursor to run autonomously.
+
+501
+00:51:30.980 --> 00:51:34.900
+All right, I know we're close to time. I wanna leave time for questions.
+
+502
+00:51:34.900 --> 00:51:39.060
+So I'll stop there. And yeah, Lindsay, do you see anything?
+
+503
+00:51:39.060 --> 00:51:44.780
+Yeah, sure, I do. I've wrote down a couple. I'm gonna start actually with the compliance piece like out of the gate.
+
+504
+00:51:44.780 --> 00:51:48.740
+I think it's really important to understand how we're compliant in this space.
+
+505
+00:51:48.740 --> 00:51:56.380
+So, SpaceX SI, we are almost at our FedRAMP moderate moving towards also a FedRAMP high compliant,
+
+506
+00:51:56.380 --> 00:52:02.120
+if that's important to you, which some researchers in R1 with DOD funded data, that's important to them.
+
+507
+00:52:02.120 --> 00:52:09.100
+We also have a BAA for everything on our platform except Grokbot, but we are working on that.
+
+508
+00:52:09.100 --> 00:52:14.420
+It should be here very shortly. I don't have a firm ETA, but we're almost there.
+
+509
+00:52:14.420 --> 00:52:20.220
+It's just a newer product. So of course getting these compliance and audits take a little bit of time as we're kind of moving
+
+510
+00:52:20.220 --> 00:52:26.720
+as fast as humanly possible. So there was a question about HIPAA and GrokBot's the only piece of that puzzle.
+
+511
+00:52:26.720 --> 00:52:35.620
+What I've seen universities do is still test the platform and come up with these use cases, but we just make sure we don't include HIPAA data
+
+512
+00:52:35.620 --> 00:52:43.340
+within the GrokBot piece. Another question that was asked was like just the platform overall
+
+513
+00:52:43.340 --> 00:52:46.840
+and different use cases and just how we would test it.
+
+514
+00:52:46.840 --> 00:52:52.880
+Typically we have universities that do or come up with a couple of use cases and you can test any piece of our platform.
+
+515
+00:52:52.880 --> 00:52:56.860
+So, Santi had talked about the four pieces of SpaceX SI.
+
+516
+00:52:56.860 --> 00:53:05.420
+You would be able to test each of those. So, Cursor, Grokbuild, GrokAPI, Grokmain, that truth-seeking chat, and Grokbot,
+
+517
+00:53:05.420 --> 00:53:09.660
+all within the platform. Four pillars that we help you walk through specific use cases.
+
+518
+00:53:09.660 --> 00:53:15.660
+Hold your hand the entire way. The last thing I'll say, then I'm gonna pass it to Santi, I have a couple of technical questions for you.
+
+519
+00:53:15.660 --> 00:53:20.020
+People are asking about token optimization and token base.
+
+520
+00:53:20.020 --> 00:53:24.540
+So this is, we typically come up with token spend
+
+521
+00:53:24.540 --> 00:53:30.980
+or we agree to bucket of tokens that you can use any piece of our platform.
+
+522
+00:53:30.980 --> 00:53:36.900
+So it's not a per user per seat license, but you would essentially commit to XYZ bucket of tokens,
+
+523
+00:53:36.900 --> 00:53:41.520
+and you could use any piece of our platform and just submit it against the tokens.
+
+524
+00:53:41.700 --> 00:53:47.700
+All right, that was really quick. Sandy, can you go into a little bit?
+
+525
+00:53:47.700 --> 00:53:51.340
+Well, first off, can we submit bots to a public marketplace?
+
+526
+00:53:51.340 --> 00:53:56.460
+Yes, you can actually. So you can submit bots to a public marketplace.
+
+527
+00:53:58.500 --> 00:54:05.980
+If you look it up, you'll find it. I'll have to pull the exact form, but the marketplace that I showed you there
+
+528
+00:54:05.980 --> 00:54:10.460
+briefly is actually, let me pull it up again.
+
+529
+00:54:11.700 --> 00:54:17.580
+There it is. So you can think of this as like kind of like our app store.
+
+530
+00:54:17.580 --> 00:54:23.780
+These are reviewed by us when you submit them and certain bots are published.
+
+531
+00:54:23.780 --> 00:54:29.920
+Something I didn't mention because it is on some of the other workshops is that you can actually publish
+
+532
+00:54:29.920 --> 00:54:36.980
+a bot to your team. So if you have a team account, you'll actually be able to distribute it internally.
+
+533
+00:54:36.980 --> 00:54:43.300
+And this is really, really helpful. That way everybody doesn't have to create their own version of a bot if you have something
+
+534
+00:54:43.300 --> 00:54:45.840
+that should be department or institution-wide.
+
+535
+00:54:48.000 --> 00:54:48.840
+Awesome.
+
+536
+00:54:52.100 --> 00:54:58.460
+How long do you think it's taken you like in general to spend time with your bots and invest in your bots
+
+537
+00:54:58.460 --> 00:55:04.040
+to help with these like complex tasks and workflows that you were showing and demoing?
+
+538
+00:55:04.040 --> 00:55:09.980
+Yeah, good question. So I'll speak about my personal, my real work life
+
+539
+00:55:09.980 --> 00:55:14.060
+as opposed to this demo because the demos are kind of, you know, they're a bit thin,
+
+540
+00:55:14.060 --> 00:55:23.300
+obviously, they're just demos. But so, um, Grapa is remarkably helpful out of the gate,
+
+541
+00:55:23.300 --> 00:55:30.580
+like day one, it's very, very good at figuring out what you need and inferring that and like
+
+542
+00:55:30.580 --> 00:55:39.260
+getting a right to work. We, we are first movers in the space. And so we're actually able to iterate quite a bit before launch.
+
+543
+00:55:39.260 --> 00:55:47.980
+And they've gone remarkably good. Now, just because they're good doesn't mean they're doing things exactly as you want them to do them.
+
+544
+00:55:47.980 --> 00:55:55.820
+They can't read your mind. And so there's quite a lot of preference. And so, oh man, how long has it taken me?
+
+545
+00:55:55.820 --> 00:56:01.500
+It just keeps getting better and better by the day because they have that memory and adaptability.
+
+546
+00:56:01.500 --> 00:56:06.340
+So, I mean, it's a hard question to answer.
+
+547
+00:56:06.380 --> 00:56:12.120
+Like I said, every day literally gets better. Um, at this point they're essentially running my life.
+
+548
+00:56:12.380 --> 00:56:17.620
+I'll admit, uh, we, we internally, I'll just say real quick internally, we, we do
+
+549
+00:56:17.700 --> 00:56:24.840
+strongly encourage you to take like a review approach to their work early on,
+
+550
+00:56:24.840 --> 00:56:27.140
+especially until you build out those systems.
+
+551
+00:56:29.220 --> 00:56:33.060
+Great. What about bots as code?
+
+552
+00:56:33.060 --> 00:56:36.060
+So essentially manage and disseminate it.
+
+553
+00:56:36.060 --> 00:56:42.320
+Yeah. I won't have time to get into it because we're almost at time,
+
+554
+00:56:42.320 --> 00:56:48.660
+but we do have an agent SDK that is essentially bots as code.
+
+555
+00:56:48.660 --> 00:56:56.300
+It's really a structure for you to be able to have e-vals and hill climbing.
+
+556
+00:56:56.300 --> 00:57:02.260
+If you want something more structured, I highly recommend you check out our agent SDK for that.
+
+557
+00:57:04.260 --> 00:57:09.260
+Awesome. And last piece I'll add, I know we're right at time here. You guys are asking a lot about the workflows.
+
+558
+00:57:09.260 --> 00:57:14.260
+Don't get so hung up on the piece that Santi was talking about that's not public.
+
+559
+00:57:14.260 --> 00:57:18.260
+I have a one pager that is public. I will maybe I can put it on our website.
+
+560
+00:57:18.260 --> 00:57:22.260
+And it has just different use cases that my higher eds are testing.
+
+561
+00:57:22.260 --> 00:57:28.260
+I cover all higher education within the US, anywhere from large IVs and R1s to the really small universities.
+
+562
+00:57:28.260 --> 00:57:35.300
+So we had Grokbot scrape all of my calls for all of the use cases, and you'll be able to see the use cases.
+
+563
+00:57:35.300 --> 00:57:40.700
+And then you just pop that into Grokbot and ask it to work it out for you, and we'll show you a flow chart.
+
+564
+00:57:40.700 --> 00:57:46.060
+And the best way to do this, you can get in contact with me. I'll maybe we can follow up with contact information.
+
+565
+00:57:46.060 --> 00:57:50.660
+And the best way to see is to use and trial our products.
+
+566
+00:57:50.660 --> 00:57:54.180
+So we're always open to trials with specific use cases.
+
+567
+00:57:54.180 --> 00:57:58.880
+So thanks for hopping on. I think that's it. at a time, Santi.
+
+568
+00:57:58.880 --> 00:58:03.560
+Great timing. Down to the second. That was perfect. Thank you, Lindsay.
+
+569
+00:58:03.560 --> 00:58:07.480
+Thank you everybody for joining from all over the world. I hope this was helpful.
+
+570
+00:58:07.480 --> 00:58:14.600
+Please do check out our cursor.com slash workshops page for more and sign up for more upcoming sessions.
+
+571
+00:58:14.600 --> 00:58:18.240
+And thanks for all the reactions. I do see those and they do keep me going.
+
+572
+00:58:18.240 --> 00:58:22.000
+So I appreciate it. All right, all have a great day.
+
+573
+00:58:22.000 --> 00:58:25.440
+Have a great night. See you all later. Thanks you guys. Bye.

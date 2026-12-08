@@ -1,0 +1,273 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.840
+Okay, now you understand how AI models work. Let's talk about something I see many developers get tripped up on
+
+2
+00:00:06.840 --> 00:00:10.180
+when they first start using AI tools. And that's hallucination.
+
+3
+00:00:23.380 --> 00:00:28.860
+information that seems like it could be okay, but it's actually just incorrect.
+
+4
+00:00:28.860 --> 00:00:34.120
+And this can be hard to spot. So we're gonna show some examples. I'm gonna show you what hallucination looks like
+
+5
+00:00:34.120 --> 00:00:40.960
+so that you can be prepared as you're working with AI tools. Now, why do these models hallucinate in the first place?
+
+6
+00:00:40.960 --> 00:00:47.700
+If you remember, we talked about how an AI model really just predicts the next token or word in a sequence
+
+7
+00:00:47.700 --> 00:00:51.200
+based on everything that they've learned and they've been trained on.
+
+8
+00:00:51.200 --> 00:00:56.940
+Well, sometimes those patterns that they've learned will lead them down the wrong path.
+
+9
+00:00:56.940 --> 00:01:04.020
+It's like if you're typing in your phone and you've got this very powerful text autocomplete, and you say the weather today is blank,
+
+10
+00:01:04.020 --> 00:01:09.680
+you're gonna see your phone suggest the next word in that sequence. Maybe it's sunny, maybe it's cloudy.
+
+11
+00:01:09.680 --> 00:01:15.600
+It's been trained on this from common patterns. AI models are gonna do the same thing with coding,
+
+12
+00:01:15.600 --> 00:01:19.640
+but you're getting maybe an entire block of code or an entire concept.
+
+13
+00:01:19.640 --> 00:01:24.940
+if the AMP model doesn't know about something, it doesn't just say, actually, I don't know.
+
+14
+00:01:24.940 --> 00:01:31.020
+Instead, what usually happens is it generates something based on the patterns it's seen in the past.
+
+15
+00:01:31.020 --> 00:01:38.800
+So for coding, let's look at an example. This might mean inventing something that's like a plausible API, that just doesn't really exist.
+
+16
+00:01:38.800 --> 00:01:45.880
+This is the code from the last chapter. Maybe I'll say, let's migrate this code to tailwindv6.
+
+17
+00:01:45.880 --> 00:01:50.980
+and V6. Now I don't know what time you're watching this video,
+
+18
+00:01:50.980 --> 00:01:54.900
+but as of today, Tailwind V4 is the latest version.
+
+19
+00:01:54.900 --> 00:02:00.620
+So Tailwind V6 is the futuristic version that Adam has cooked up in a basement somewhere.
+
+20
+00:02:00.620 --> 00:02:05.200
+And I'm sure it's great. I'm sure it's amazing. But the models don't know about it.
+
+21
+00:02:05.200 --> 00:02:09.260
+It also doesn't exist, even if it goes and looks and searches the internet.
+
+22
+00:02:09.260 --> 00:02:13.280
+So it's telling me right now, perfect.
+
+23
+00:02:13.280 --> 00:02:17.720
+You have Tailwind V4 set up. let's move to Tailwind V6. I'm just gonna help you out here.
+
+24
+00:02:17.720 --> 00:02:22.120
+Well, they have all these new fancy features. It sounds so convincing.
+
+25
+00:02:22.120 --> 00:02:26.520
+Let me update this component to take advantage of these Tailwind V6 features.
+
+26
+00:02:26.520 --> 00:02:32.400
+Now, maybe this is what the Tailwind team should build. Whatever the model thinks is a good idea for V6.
+
+27
+00:02:32.400 --> 00:02:38.760
+But this is just wrong. None of this exists. And it's important for you to know this as the manager,
+
+28
+00:02:38.760 --> 00:02:44.360
+as the conductor, as the person steering the AI model. We really have to be intentional about the things we ask
+
+29
+00:02:44.360 --> 00:02:48.340
+and develop a sense of when the model is hallucinating something.
+
+30
+00:02:48.340 --> 00:02:54.500
+Now, in this example, I led the model astray. But you'll still find cases where the model will invent
+
+31
+00:02:54.500 --> 00:03:00.900
+plausible-sounding API methods that don't actually exist, or might accidentally mix up the syntax
+
+32
+00:03:00.900 --> 00:03:05.060
+between different tools, or even make a config option that isn't even real.
+
+33
+00:03:05.060 --> 00:03:12.180
+These are all things that you're going to learn to develop a sense of spawning out and fixing as you're reviewing the output of the model.
+
+34
+00:03:12.180 --> 00:03:17.540
+Now, why does this happen? The AM model providers are taking just a ton of text
+
+35
+00:03:17.540 --> 00:03:21.420
+and proprietary data on the internet to train these models.
+
+36
+00:03:21.420 --> 00:03:28.320
+And it's up to some date called the knowledge cutoff. You can think about this like the latest known knowledge that the models have.
+
+37
+00:03:28.320 --> 00:03:34.160
+If I ask for something that is past that date, you might be more likely to get hallucinations.
+
+38
+00:03:34.160 --> 00:03:42.280
+Hail1v4 came out in 2025. If a model's knowledge cutoff date was in 2024, it's more likely that you're gonna get a hallucination
+
+39
+00:03:42.280 --> 00:03:48.360
+when it tries to just make up some probable next suggestion for what it would do with Tailwind before.
+
+40
+00:03:48.360 --> 00:03:52.240
+As you work with AI models more, you're gonna learn how to spot these hallucinations.
+
+41
+00:03:52.240 --> 00:03:58.900
+So it's worth being skeptical of the results you get back from the model, and then doing some work to verify the suggestions
+
+42
+00:03:58.900 --> 00:04:05.960
+it makes independently. One way is to make sure you're using an editor or an IDE that gives you feedback in your environment.
+
+43
+00:04:05.960 --> 00:04:13.620
+So language servers, which we talked about, things like TypeScript and linters and tests, These are all things that if the model
+
+44
+00:04:13.620 --> 00:04:19.300
+generates incorrect code, ideally your editor lights up with colors and it says, actually this is wrong.
+
+45
+00:04:19.300 --> 00:04:24.820
+And you can give that as feedback back to the model. Now, if we go back to cursor on our example earlier
+
+46
+00:04:24.820 --> 00:04:31.940
+where the model hallucinated tailwind V6, you might push back on the model and say, no, this is wrong.
+
+47
+00:04:31.940 --> 00:04:36.040
+Tailwind V6 doesn't exist.
+
+48
+00:04:36.040 --> 00:04:41.000
+And what you might find is the model says something like, you're absolutely right.
+
+49
+00:04:41.000 --> 00:04:45.080
+I apologize for the confusion. Tailwind V6 doesn't actually exist.
+
+50
+00:04:45.080 --> 00:04:48.860
+The latest stable version is Tailwind V3.
+
+51
+00:04:48.860 --> 00:04:55.440
+This is a good example of two things. One, the model being confidently wrong, and then you having the ability to push back on it.
+
+52
+00:04:55.440 --> 00:04:59.240
+And two, it thinks that the latest version is V3.
+
+53
+00:04:59.240 --> 00:05:07.540
+This is the knowledge cutoff date in action. So Tailwind CSS V4 was made stable, I believe in January of 2025.
+
+54
+00:05:07.540 --> 00:05:14.000
+And the knowledge cutoff date here was I believe March of 2025 for this model of Cloud Force on it.
+
+55
+00:05:14.000 --> 00:05:19.720
+So in its training data, a lot of the information, tailwind CSS before was still an alpha or beta.
+
+56
+00:05:19.720 --> 00:05:26.760
+So it's just a good example of where you need to verify the output of the model and don't automatically trust that it's correct.
+
+57
+00:05:26.760 --> 00:05:33.120
+Hallucinations definitely happen. Now, even with all of this, hallucinations and the limitations of AI models,
+
+58
+00:05:33.120 --> 00:05:40.660
+they're still incredibly useful. The key to working effectively with these models is to have this mindset of verifying
+
+59
+00:05:40.660 --> 00:05:44.640
+and validating the outputs. These suggestions are just a starting point.
+
+60
+00:05:44.640 --> 00:05:48.700
+They're not the final answer. Now you might think, hmm, that seems like a lot of work.
+
+61
+00:05:48.700 --> 00:05:53.940
+I could just go kind of look it up myself. But when you learn to use these tools correctly,
+
+62
+00:05:53.940 --> 00:06:00.440
+it can help you save time from having to go dig through docs or go dig through random Google pages online
+
+63
+00:06:00.440 --> 00:06:06.600
+and help you focus on what you can do really effectively, which is build software.
+
+64
+00:06:06.600 --> 00:06:11.260
+Now, throughout this course, we're gonna suggest some approaches that you can take to improve the quality of the code
+
+65
+00:06:11.260 --> 00:06:16.960
+that gets generated from the models and just learn more tips on how to work effectively with AI models.
+
+66
+00:06:16.960 --> 00:06:21.980
+But before we can do that, we have to talk about how this interaction with the models works.
+
+67
+00:06:21.980 --> 00:06:26.780
+We need to understand more about how they think and how they're priced.
+
+68
+00:06:26.780 --> 00:06:31.220
+And to do that, we need to talk about tokens. So let's dig into that in our next lesson.

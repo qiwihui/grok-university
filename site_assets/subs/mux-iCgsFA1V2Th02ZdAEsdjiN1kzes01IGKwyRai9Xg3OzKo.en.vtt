@@ -1,0 +1,245 @@
+WEBVTT
+
+1
+00:00:00.040 --> 00:00:04.340
+As agents write more code for us, engineers are spending an increasing amount of time
+
+2
+00:00:04.340 --> 00:00:11.720
+reviewing that code and finding and fixing bugs. And even with help from coding agents, it's worth brushing up on the fundamentals
+
+3
+00:00:11.720 --> 00:00:13.760
+of how to do effective debugging.
+
+4
+00:00:22.270 --> 00:00:26.860
+Great debugging follows the same principles whether a human or an agent is doing the work.
+
+5
+00:00:26.860 --> 00:00:32.950
+First, you need to have a way to reproduce the issue. If you can't reproduce it, it's going to be hard to verify it was fixed.
+
+6
+00:00:32.950 --> 00:00:37.080
+Two you need to strip that down to the most minimal case.
+
+7
+00:00:37.080 --> 00:00:40.870
+Everything else will just be confusing for you and the agents.
+
+8
+00:00:40.870 --> 00:00:43.500
+Number three, you want to isolate the things that you're changing.
+
+9
+00:00:43.500 --> 00:00:48.380
+If you change three things at a time, it's going to be hard to find exactly the root cause.
+
+10
+00:00:48.380 --> 00:00:53.260
+Number four, you want to come in with some specific hypotheses on what the actual root
+
+11
+00:00:53.260 --> 00:00:57.890
+cause is that's going to help you idea and find the issue much faster.
+
+12
+00:00:57.890 --> 00:01:00.270
+Number five, you want to instrument your code.
+
+13
+00:01:00.270 --> 00:01:06.190
+So you want to add logging or use a debugger to help you figure out how the data flows through the system.
+
+14
+00:01:06.190 --> 00:01:12.410
+And then finally, once you actually find and fix the issue, you want to prevent regressions in the future by writing test.
+
+15
+00:01:12.410 --> 00:01:14.990
+This helps make sure the bug doesn't come back in the future.
+
+16
+00:01:14.990 --> 00:01:18.040
+Now, if you do these or something close to these debugging fundamentals,
+
+17
+00:01:18.040 --> 00:01:20.620
+you're going to have a good time in finding and fixing bugs.
+
+18
+00:01:20.620 --> 00:01:24.460
+for some bugs that have very clear error messages or are pretty straightforward,
+
+19
+00:01:24.460 --> 00:01:30.010
+the agent can usually just fix this problem directly. So for example, this error that we saw in the last chapter.
+
+20
+00:01:30.010 --> 00:01:34.550
+You can just paste this directly into the agent and say, hey, please fix this thing.
+
+21
+00:01:34.550 --> 00:01:39.100
+And it can pretty much figure out exactly what it needs from the stack trace that has been provided.
+
+22
+00:01:39.100 --> 00:01:43.520
+So in this case the agent works. It reloads and we fix the issue.
+
+23
+00:01:43.520 --> 00:01:47.770
+So this works for simple bugs. However, this doesn't work
+
+24
+00:01:47.770 --> 00:01:52.740
+when there's a more systematic issue that you need to debug and find the root cause.
+
+25
+00:01:52.740 --> 00:01:56.700
+For the most difficult bugs, we recommend using Debug Mode inside of Cursor.
+
+26
+00:01:56.700 --> 00:02:02.200
+Instead of pasting in a stack trace. Debug Mode is going to go collect runtime evidence first,
+
+27
+00:02:02.200 --> 00:02:05.750
+and follow a lot of those debugging fundamentals that we already talked about.
+
+28
+00:02:05.750 --> 00:02:10.130
+It's going to start with generating some hypotheses about what has went wrong.
+
+29
+00:02:10.130 --> 00:02:16.090
+Number two it's going to instrument your code and try to add some targeted logging that the agent can then read.
+
+30
+00:02:16.090 --> 00:02:19.600
+And then it's going to come back and ask you to actually reproduce the issue.
+
+31
+00:02:19.600 --> 00:02:25.940
+So you click through your application caused the bug. And then the agent is going to collect and read that data.
+
+32
+00:02:25.940 --> 00:02:30.020
+So it's then going to analyze the logs and try to find the root cause.
+
+33
+00:02:30.020 --> 00:02:34.570
+And then make a very targeted fix based on the evidence that it collected.
+
+34
+00:02:34.570 --> 00:02:40.450
+We've seen this be very effective for finding and fixing some of the most difficult bugs, versus having to manually
+
+35
+00:02:40.450 --> 00:02:44.120
+paste in a bunch of information or do a lot of slog work yourself.
+
+36
+00:02:44.120 --> 00:02:47.080
+Here are some other tips that I've personally found helpful when debugging.
+
+37
+00:02:47.080 --> 00:02:51.380
+So first you can ask multiple models to fix the same bug.
+
+38
+00:02:51.380 --> 00:02:56.720
+And then you can compare the results every model can take a somewhat different approach, and when you have
+
+39
+00:02:56.720 --> 00:03:01.060
+multiple shots on goal, you can then pick the best option out of the few.
+
+40
+00:03:01.060 --> 00:03:05.440
+You can also ask the agent to use tools to go and gather evidence for you.
+
+41
+00:03:05.440 --> 00:03:12.440
+If you're working with a database and you notice that there is a slow query, you can ask the agent to go and analyze that query.
+
+42
+00:03:12.440 --> 00:03:15.820
+And under the hood it might use an explain analyze statement.
+
+43
+00:03:15.820 --> 00:03:20.030
+For example, figure out why that query is slow and then suggest changes
+
+44
+00:03:20.030 --> 00:03:25.160
+you can make to your schema, or maybe an index that you need to add to speed up that query.
+
+45
+00:03:25.160 --> 00:03:28.670
+The agent can also go and pull data from external tools,
+
+46
+00:03:28.670 --> 00:03:33.380
+so you can install and use MCP servers to pull in that rich data.
+
+47
+00:03:33.380 --> 00:03:36.170
+For example, maybe you're trying to investigate an error,
+
+48
+00:03:36.170 --> 00:03:40.640
+and you can use the sentry MCP to go and pull real runtime error information
+
+49
+00:03:40.640 --> 00:03:45.350
+into the agent context to help find and fix the root cause in your application.
+
+50
+00:03:45.350 --> 00:03:49.850
+But by far my biggest tip is to make sure you really understand the proposed solution.
+
+51
+00:03:49.850 --> 00:03:55.190
+If you don't understand the fix, it's going to be very hard for you to validate whether the code is actually correct.
+
+52
+00:03:55.190 --> 00:03:59.320
+For example, if you're using TypeScript, the agent might add in an any type,
+
+53
+00:03:59.320 --> 00:04:05.040
+but that's probably not the ideal solution that you want. So when the agent proposes a fix,
+
+54
+00:04:05.040 --> 00:04:08.580
+you should ask questions until you really fully understand it.
+
+55
+00:04:08.580 --> 00:04:15.250
+You might say, are there other cases we haven't considered? Or is this really the root cause of the issue?
+
+56
+00:04:15.250 --> 00:04:20.510
+As we talked about in the first part of this course, agents sometimes hallucinate things and generate these plausible
+
+57
+00:04:20.510 --> 00:04:24.640
+sounding explanations or bits of code that don't actually fix the root issue.
+
+58
+00:04:24.640 --> 00:04:29.770
+So it's up to you to develop this conviction that you actually have the correct code to fix the issue.
+
+59
+00:04:29.770 --> 00:04:34.820
+Now that you understand debugging and how coding agents can help speed up your investigation, you need to make sure
+
+60
+00:04:34.820 --> 00:04:38.570
+that the changes are correct and will introduce regressions in the future.
+
+61
+00:04:38.570 --> 00:04:43.660
+So in the next chapter, you'll learn how you can use coding agents to review and test your code.

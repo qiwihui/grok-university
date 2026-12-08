@@ -74,5 +74,10 @@
   "totalVideosLabel": "videos",
   "audienceLabel": "Audience",
   "aboutCourseLabel": "About This Course",
-  "quizGatedNote": "Quiz available on learn.grok.com"
+  "quizGatedNote": "Quiz available on learn.grok.com",
+  "audioListenTitle": "Listen to Audio Edition",
+  "syncedTranscriptHeading": "Synced Transcript",
+  "autoScroll": "Auto-scroll",
+  "downloadVtt": "Download .vtt",
+  "liveCaptionHint": "Play the video to view live synced subtitles"
 }

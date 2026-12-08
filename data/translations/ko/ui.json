@@ -74,5 +74,10 @@
   "totalVideosLabel": "개 영상",
   "audienceLabel": "추천 대상",
   "aboutCourseLabel": "강의 안내",
-  "quizGatedNote": "퀴즈는 learn.grok.com에서 응시할 수 있습니다"
+  "quizGatedNote": "퀴즈는 learn.grok.com에서 응시할 수 있습니다",
+  "audioListenTitle": "오디오 버전 듣기",
+  "syncedTranscriptHeading": "동기화 자막 스크립트",
+  "autoScroll": "재생 따라가기",
+  "downloadVtt": ".vtt 다운로드",
+  "liveCaptionHint": "영상을 재생하면 실시간 동기화 자막이 표시됩니다"
 }

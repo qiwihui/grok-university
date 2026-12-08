@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.040 --> 00:00:04.880
+- So we've learned that AI models can call tools to extend their capabilities.
+
+2
+00:00:04.880 --> 00:00:11.390
+But what if we can let them call multiple tools, make decisions about what tools to use
+
+3
+00:00:11.390 --> 00:00:14.560
+and even learn from the results? That's where agents come in.
+
+4
+00:00:23.770 --> 00:00:29.450
+If you've been following along so far, you've already seen multiple demos of using the Cursor agent.
+
+5
+00:00:29.450 --> 00:00:34.030
+At its core, an agent is simply running tools in a loop.
+
+6
+00:00:34.030 --> 00:00:41.370
+You can kind of think about it like this. Instead of you having to tell the AI what to do step by step, you give it a goal
+
+7
+00:00:41.370 --> 00:00:47.590
+and you let it figure out the steps itself. It's kind of like the difference between giving someone turn
+
+8
+00:00:47.590 --> 00:00:53.390
+by turn directions versus just giving them the destination and then they use the GPS to figure it out.
+
+9
+00:00:53.390 --> 00:01:00.810
+So back in Cursor, I'm gonna say, let's pop confetti when a chat finishes.
+
+10
+00:01:01.060 --> 00:01:07.320
+Notice I didn't say, go look at this file and read this text and then add this new package.
+
+11
+00:01:07.320 --> 00:01:11.610
+I just gave it a ambitious goal. Let's pop this confetti when the chat finishes,
+
+12
+00:01:11.610 --> 00:01:18.200
+and I'm gonna let the agent figure out everything else between my intent and the code that gets output.
+
+13
+00:01:18.200 --> 00:01:25.170
+Now, when we look through the output of the agent log here, we're gonna see all of the concepts that we've talked about
+
+14
+00:01:25.170 --> 00:01:31.760
+so far, stacking and building on each other. We see a prompt that we give to the model.
+
+15
+00:01:31.760 --> 00:01:36.850
+We see tool calls that the agent is able to make, like searching and reading files.
+
+16
+00:01:36.850 --> 00:01:43.230
+We see the agent managing a to-do list and kind of walking through step by step everything that we need to do.
+
+17
+00:01:43.230 --> 00:01:50.650
+It's running commands, like adding new dependencies into our application and checking things off along the way.
+
+18
+00:01:50.650 --> 00:01:54.490
+It generates some code and it checks and makes sure that things work.
+
+19
+00:01:54.490 --> 00:02:00.040
+By checking for linting errors, everything seems good. So it's able to actually start up our dev server in the
+
+20
+00:02:00.040 --> 00:02:06.880
+background, and now we can actually step through the code in the editor and make sure that things look like what we expected.
+
+21
+00:02:06.880 --> 00:02:12.670
+So we have this trigger confetti function that gets called when it finishes.
+
+22
+00:02:12.670 --> 00:02:16.180
+It seems fine to me. And then we have this trigger confetti function.
+
+23
+00:02:16.180 --> 00:02:21.310
+It decided to use a package called canvas confetti. Sure, I didn't even know that existed.
+
+24
+00:02:21.310 --> 00:02:27.600
+So yeah, let's do that. And I can do a quick look over this code and this all seems fine to me.
+
+25
+00:02:27.600 --> 00:02:32.280
+Now we see on the right that this finished and we can actually go to port 3000 and validate
+
+26
+00:02:32.280 --> 00:02:37.410
+and make sure that this works successfully. So we have our application open on local host here.
+
+27
+00:02:37.410 --> 00:02:41.700
+It's kind of meta since this is what you're looking at right now, but we can just say, Hey,
+
+28
+00:02:41.700 --> 00:02:45.500
+and when this finishes, we get our confetti.
+
+29
+00:02:45.500 --> 00:02:51.840
+So it's awesome to see that it works successfully. Agents work well when there are clear objectives and established patterns.
+
+30
+00:02:51.840 --> 00:02:57.760
+So adding test to an existing code base or adding new documentation as you add a new feature.
+
+31
+00:02:57.760 --> 00:03:05.270
+However, they still struggle with complex debugging. That requires this deep understanding of how the code base works.
+
+32
+00:03:05.270 --> 00:03:10.810
+Also, if you give it a mockup or some design and you ask the agent to make this pixel perfect,
+
+33
+00:03:10.810 --> 00:03:17.360
+make no mistakes, they're probably not gonna be a good fit for that either. You need to think about agents like very fast junior
+
+34
+00:03:17.360 --> 00:03:23.750
+developers who require clear direction and oversight to make sure that they don't get stuck in these loops
+
+35
+00:03:23.750 --> 00:03:27.830
+where they're repeating the same issue over and over again without stepping back
+
+36
+00:03:27.830 --> 00:03:31.880
+and realizing there was a completely different strategy that they could have taken.
+
+37
+00:03:31.880 --> 00:03:38.760
+You as the developer, as the manager of the agents are still responsible for verifying the code works correctly
+
+38
+00:03:38.760 --> 00:03:45.270
+and critically that it meets your standards. Working effectively with these agents is about learning what
+
+39
+00:03:45.270 --> 00:03:52.650
+to delegate and when. So as you're just ramping up to working with agents, start with smaller well-defined tasks
+
+40
+00:03:52.650 --> 00:03:56.360
+and build up your confidence in managing your fleet of agents.
+
+41
+00:03:56.360 --> 00:04:02.620
+As you get comfortable, you can delegate out larger chunks of work, but you should always do this with validating
+
+42
+00:04:02.620 --> 00:04:07.080
+and checking the work along the way. Now, in the future, we're gonna cover more practical
+
+43
+00:04:07.080 --> 00:04:12.880
+examples of how you can best utilize working with agents. But for now, hopefully this is a good intro into
+
+44
+00:04:12.880 --> 00:04:16.460
+how agents work and how you can think about using an agent.
+
+45
+00:04:16.460 --> 00:04:22.930
+The goal isn't to remove the human involvement in any way, but to help augment you and allow you to get more done
+
+46
+00:04:22.930 --> 00:04:28.770
+and delegate different parts of the software creation process. Now you have this foundational knowledge about how
+
+47
+00:04:28.770 --> 00:04:32.270
+to build software with AI, but the next step is up to you.
+
+48
+00:04:32.270 --> 00:04:39.070
+I want you to take this knowledge and go apply it. Go build something with AI tools, whether it's a completely new project
+
+49
+00:04:39.070 --> 00:04:44.280
+or adding an existing feature into your application. The best way to really solidify this knowledge is
+
+50
+00:04:44.280 --> 00:04:51.290
+to go actually get hands on the keyboard and build some things. So please do that and stay tuned as we create more content
+
+51
+00:04:51.290 --> 00:04:55.210
+to teach practical application of using AI tools to build software.
+
+52
+00:04:55.210 --> 00:05:00.380
+We'd love to hear what you want us to talk about and teach. So let us know and stay tuned for the next one.

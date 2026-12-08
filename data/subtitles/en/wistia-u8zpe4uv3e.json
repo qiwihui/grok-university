@@ -1,0 +1,3104 @@
+{
+  "id": "wistia-u8zpe4uv3e",
+  "provider": "wistia",
+  "videoId": "u8zpe4uv3e",
+  "durationSeconds": 3511.0,
+  "model": "/Users/qiwihui/.cache/mlx-whisper-small-en-q4",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 7.04,
+      "text": "Awesome. So, hi, everyone. Today, we're going to be talking through Grok Bot and"
+    },
+    {
+      "start": 7.04,
+      "end": 14.08,
+      "text": "use cases for financial services. I'm Kristin. I'm on the Go to Market team here at SpaceXSI,"
+    },
+    {
+      "start": 14.08,
+      "end": 18.28,
+      "text": "joined by way of Cursor back in February. And so really my role, I've been working"
+    },
+    {
+      "start": 18.28,
+      "end": 24.56,
+      "text": "with our largest customers to deploy Cursor, Grok Bot, and many of our other products to"
+    },
+    {
+      "start": 24.56,
+      "end": 29.84,
+      "text": "the industry. And so today we have Hugo joining us from the field engineering team. He explicitly"
+    },
+    {
+      "start": 29.84,
+      "end": 35.2,
+      "text": "works with our largest FinServe customers and others as well. So he has a lot of experience"
+    },
+    {
+      "start": 35.2,
+      "end": 40.48,
+      "text": "in the field with real companies in the industry, but I will let him introduce himself further."
+    },
+    {
+      "start": 41.36,
+      "end": 43.6,
+      "text": "Great to meet you all. Very excited to start this webinar."
+    },
+    {
+      "start": 44.8,
+      "end": 48.56,
+      "text": "Perfect. Thank you. Let's get started. All right. I'll just get started with a quick safe harbor"
+    },
+    {
+      "start": 48.56,
+      "end": 53.12,
+      "text": "statement. So this presentation may contain four looking statements about the company."
+    },
+    {
+      "start": 53.92,
+      "end": 58.88,
+      "text": "These reflect current expectations that are subject to change. So again, Again, don't anchor too much on these."
+    },
+    {
+      "start": 58.88,
+      "end": 63.16,
+      "text": "Just want to make that clear moving forward. All right."
+    },
+    {
+      "start": 63.16,
+      "end": 66.76,
+      "text": "Now, in terms of like how we're thinking about this space overall."
+    },
+    {
+      "start": 66.76,
+      "end": 72.0,
+      "text": "So you might have seen what GrokBot is. I just wanted to kind of level set on what we're seeing in industry."
+    },
+    {
+      "start": 72.0,
+      "end": 80.32,
+      "text": "So we've seen this progression from purely chatbots, where it's sort of like a back and forth with a simple chatbot, question, answer."
+    },
+    {
+      "start": 80.32,
+      "end": 85.04,
+      "text": "People still do the work, but they're able to get some informational value out of a chatbot."
+    },
+    {
+      "start": 85.04,
+      "end": 89.72,
+      "text": "And then the second phase we saw in the industry who is focusing more on co-pilots."
+    },
+    {
+      "start": 89.72,
+      "end": 94.68,
+      "text": "So when you think about how typically these tasks are completed in a financial service company,"
+    },
+    {
+      "start": 94.68,
+      "end": 100.64,
+      "text": "we're seeing increasingly more of these agents that are able to help with different sorts of tasks individually."
+    },
+    {
+      "start": 100.64,
+      "end": 105.64,
+      "text": "So as opposed to just doing, for example, the research stage, they're also able to assemble that packet"
+    },
+    {
+      "start": 105.64,
+      "end": 112.16,
+      "text": "into an actual deliverable that you can then take over. But people still drive that individual back and forth,"
+    },
+    {
+      "start": 112.16,
+      "end": 117.82,
+      "text": "even though the agent is the one complaining the deliverable. And so that means that from stages of the job itself"
+    },
+    {
+      "start": 117.82,
+      "end": 123.24,
+      "text": "still have to be handed over from one face to the other. So there's still a lot of control involved."
+    },
+    {
+      "start": 123.24,
+      "end": 128.56,
+      "text": "Now where it starts to get interesting, and this is where Rockbot really fits in, is this idea of super intelligent teammates."
+    },
+    {
+      "start": 128.56,
+      "end": 135.02,
+      "text": "So these teammates would, instead of just focusing on one part of the workflow, they would own the entire workflow"
+    },
+    {
+      "start": 135.02,
+      "end": 139.92,
+      "text": "and they would own everything from the start to the finish. So they would know the outcomes as well."
+    },
+    {
+      "start": 139.92,
+      "end": 143.32,
+      "text": "And so that means that instead of focusing purely on completing tasks,"
+    },
+    {
+      "start": 143.32,
+      "end": 150.04,
+      "text": "way more focused on completing entire projects into it. So people would set a strong direction"
+    },
+    {
+      "start": 150.04,
+      "end": 154.52,
+      "text": "and then it would have the ability to review things very concisely at the end once the outcome"
+    },
+    {
+      "start": 154.52,
+      "end": 160.36,
+      "text": "is completed with much fewer handoffs in between. And so that saves a great amount of time and it's"
+    },
+    {
+      "start": 160.36,
+      "end": 165.32,
+      "text": "a bit of a different way of working that is somewhat very human in a way because you're"
+    },
+    {
+      "start": 165.32,
+      "end": 169.4,
+      "text": "giving a lot of direction and you're focusing much more on management than you're focusing purely on"
+    },
+    {
+      "start": 169.4,
+      "end": 175.24,
+      "text": "execution. And so that, of course, increases output greatly. Now the way we're thinking about this"
+    },
+    {
+      "start": 175.24,
+      "end": 179.56,
+      "text": "is through rockbots. So we have this sort of like new desktop application that you can download"
+    },
+    {
+      "start": 179.56,
+      "end": 184.36,
+      "text": "for Mac and Windows. And the idea is to have a very simplified UI where you're able to create"
+    },
+    {
+      "start": 184.36,
+      "end": 189.56,
+      "text": "different bots that each have their own specialized job, and that you're able to message like teammates."
+    },
+    {
+      "start": 189.56,
+      "end": 193.56,
+      "text": "So the same way they would have a group chat on iMessage or WhatsApp or some other tool,"
+    },
+    {
+      "start": 193.56,
+      "end": 198.28,
+      "text": "this functions the same way you would message your teammates. And each one of them has their"
+    },
+    {
+      "start": 198.28,
+      "end": 202.6,
+      "text": "their own set of tools that they can use to perform the projects at hand."
+    },
+    {
+      "start": 202.6,
+      "end": 206.48,
+      "text": "Now the bots themselves have a lot of context gathering capabilities."
+    },
+    {
+      "start": 206.48,
+      "end": 212.8,
+      "text": "So they can connect to different systems. They can also remember how things are done over time and the prerogatives that you give"
+    },
+    {
+      "start": 212.8,
+      "end": 217.64,
+      "text": "to them because they have this sort of like idea of infinite context."
+    },
+    {
+      "start": 217.64,
+      "end": 223.36,
+      "text": "And they have the ability to work with each other as well. So it's not just like individual agents like in the past."
+    },
+    {
+      "start": 223.36,
+      "end": 228.12,
+      "text": "It's more about bots that are able to operate fully autonomously and that are able to not"
+    },
+    {
+      "start": 228.12,
+      "end": 233.08,
+      "text": "only coordinate by you giving them instructions, but also coordinating amongst each other."
+    },
+    {
+      "start": 233.08,
+      "end": 238.28,
+      "text": "So it's a bit of a different way of working, so to speak. Additional features that come with this,"
+    },
+    {
+      "start": 238.28,
+      "end": 243.0,
+      "text": "number one, these bots have their own computer. So they can access systems that are not necessarily"
+    },
+    {
+      "start": 243.64,
+      "end": 248.84,
+      "text": "AI bound. So systems that don't necessarily have like an API or an MCP. So they can open something"
+    },
+    {
+      "start": 248.84,
+      "end": 253.48,
+      "text": "in the browser or an application and do their work in their own computer the same way human would."
+    },
+    {
+      "start": 254.04,
+      "end": 257.88,
+      "text": "And they also have the ability to set up routines and schedules. So the same way you had"
+    },
+    {
+      "start": 257.88,
+      "end": 261.4,
+      "text": "automation and a lot of these like very engineering focused tools in the past,"
+    },
+    {
+      "start": 262.04,
+      "end": 266.92,
+      "text": "for Grokbot, we went to keep it very simple, you have the ability to set up routines and"
+    },
+    {
+      "start": 266.92,
+      "end": 271.48,
+      "text": "schedules and things that trigger based on an event in a very natural language focused way."
+    },
+    {
+      "start": 273.24,
+      "end": 277.4,
+      "text": "These bots operate with their own sort of like computer, but they fundamentally reuse your"
+    },
+    {
+      "start": 277.4,
+      "end": 281.96,
+      "text": "identity. So you have the ability to reuse existing tools and permissions that you have within the"
+    },
+    {
+      "start": 281.96,
+      "end": 287.56,
+      "text": "the business. So in terms of like different ways of working here, it works 24 seven,"
+    },
+    {
+      "start": 287.56,
+      "end": 292.96,
+      "text": "even when your laptop is closed, as easy as iMessage, it uses your tools just like you."
+    },
+    {
+      "start": 292.96,
+      "end": 298.44,
+      "text": "So you can access your CRM, your different connectors, your drive, your Gmail, your teams,"
+    },
+    {
+      "start": 298.44,
+      "end": 303.92,
+      "text": "your SharePoint. It can finish the work all the way from inputs to outcomes. And it can"
+    },
+    {
+      "start": 303.92,
+      "end": 311.96,
+      "text": "also on their own figure out the direction where you're heading towards and even like replicate this autonomously as part of a routine."
+    },
+    {
+      "start": 311.96,
+      "end": 319.96,
+      "text": "And these bots, because they're sort of like very reproducible and very templatized, can be shared with other people among the company."
+    },
+    {
+      "start": 319.96,
+      "end": 324.96,
+      "text": "So I think in the past, we had this idea of like skills. Skills only encompass a workflow."
+    },
+    {
+      "start": 324.96,
+      "end": 328.84,
+      "text": "They don't necessarily encompass like a specialized bot."
+    },
+    {
+      "start": 328.84,
+      "end": 335.28,
+      "text": "Bots themselves are now shareable. So they have a lot more of like capabilities that you can just give over to the next person"
+    },
+    {
+      "start": 335.28,
+      "end": 342.04,
+      "text": "so they can replicate the way that you work. All right, now the use cases we've seen across Fincer."
+    },
+    {
+      "start": 342.04,
+      "end": 347.56,
+      "text": "So it's very interesting because when you look at the way a Fincer vests structure, there are many different organizations, obviously,"
+    },
+    {
+      "start": 347.56,
+      "end": 352.48,
+      "text": "throughout these companies. And we're seeing a vast amount of use cases that are appearing with Grokbots"
+    },
+    {
+      "start": 352.48,
+      "end": 360.04,
+      "text": "because we're able to create purpose-built bots for every different sort of like role or workflow within those sub-organizations."
+    },
+    {
+      "start": 360.04,
+      "end": 367.08,
+      "text": "So when you look at things like web off management and advisory, lots of like bots that are helpful on the customer-facing side."
+    },
+    {
+      "start": 367.08,
+      "end": 373.98,
+      "text": "So aggregated and synthesizing customer-facing work for client reviews or even for giving market commentaries"
+    },
+    {
+      "start": 373.98,
+      "end": 377.84,
+      "text": "and ready to go deliverable so you can give to your clients."
+    },
+    {
+      "start": 377.84,
+      "end": 383.56,
+      "text": "Asset management for being able to track different assets and having sort of like these deliverables"
+    },
+    {
+      "start": 383.56,
+      "end": 387.4,
+      "text": "around certain like results being automatically aggregated."
+    },
+    {
+      "start": 387.4,
+      "end": 393.6,
+      "text": "Insurance for a lot of the linear process that goes with filing claims or underwriting your applications."
+    },
+    {
+      "start": 393.6,
+      "end": 401.56,
+      "text": "Same thing for retail and commercial banking, being able to aggregate large amounts of unstructured information on a given file to be"
+    },
+    {
+      "start": 401.56,
+      "end": 409.36,
+      "text": "able to come with an answer very quickly, or being able to help with a lot of those, again, like a KYC process that we have when we're"
+    },
+    {
+      "start": 409.36,
+      "end": 413.6,
+      "text": "helping with a loan definition. And then same thing for hedge funds."
+    },
+    {
+      "start": 413.6,
+      "end": 421.04,
+      "text": "Lots of work being done to hedge funds that are around synthesis or understanding how different market trends are heading towards,"
+    },
+    {
+      "start": 421.04,
+      "end": 428.28,
+      "text": "understanding filings, overall market intelligence signals, aggregating all these, visualizing them,"
+    },
+    {
+      "start": 428.28,
+      "end": 434.62,
+      "text": "and making them easily parsable, all those things. Other sectors include investment banking,"
+    },
+    {
+      "start": 434.62,
+      "end": 441.64,
+      "text": "private equity and credit, capital markets and trading. There's a lot of use cases also in the operations part of the organization."
+    },
+    {
+      "start": 441.64,
+      "end": 447.4,
+      "text": "So when you think about, you know, IT, you think about marketing, you think about sales,"
+    },
+    {
+      "start": 447.4,
+      "end": 452.4,
+      "text": "all those rules have a lot of like productivity increases with Grokbot because you're able to build"
+    },
+    {
+      "start": 452.4,
+      "end": 459.36,
+      "text": "these purpose-built bots that are cross-functional in nature, and I can operate across a wide swath of different use cases"
+    },
+    {
+      "start": 459.36,
+      "end": 465.16,
+      "text": "and projects. On the specific bank side, we're seeing a lot of different use"
+    },
+    {
+      "start": 465.16,
+      "end": 470.28,
+      "text": "cases across front office, middle office, and back office. So front office, again, very much focused"
+    },
+    {
+      "start": 470.28,
+      "end": 476.64,
+      "text": "on client meeting prep, prospect research, being able to set routines, are able to watch client news"
+    },
+    {
+      "start": 476.64,
+      "end": 481.52,
+      "text": "automatically, and come back with specific insights that can be repackaged on the schedule,"
+    },
+    {
+      "start": 481.52,
+      "end": 489.36,
+      "text": "as opposed to you always having to drive this yourself every day. Mid office is more about building investment committee prep,"
+    },
+    {
+      "start": 489.36,
+      "end": 493.68,
+      "text": "having different schedules that can watch the risk threshold,"
+    },
+    {
+      "start": 493.68,
+      "end": 498.52,
+      "text": "first-in-portfolios, and explain what movements have happened overnight."
+    },
+    {
+      "start": 498.52,
+      "end": 507.16,
+      "text": "Back office is more focused on operations, so reconciliation, daily operation reports, even looking at back office, trading desk data"
+    },
+    {
+      "start": 507.16,
+      "end": 513.56,
+      "text": "to understand what trades went through, which one's in it, and keeping watching all this automatically with routines."
+    },
+    {
+      "start": 515.72,
+      "end": 520.68,
+      "text": "Of course, there's lots more of these use cases that we can go through because the possibilities are endless."
+    },
+    {
+      "start": 520.68,
+      "end": 525.7,
+      "text": "But one thing I do want to call out, this is something we're trying to see appear across different enterprises"
+    },
+    {
+      "start": 525.7,
+      "end": 533.76,
+      "text": "that we're moving purely from personal bots, where you have a bot for research, a bot for the trading desk, a bot for something else"
+    },
+    {
+      "start": 533.76,
+      "end": 539.72,
+      "text": "into this concept of a team bot. And this is super important for Fensor because obviously regulation calls"
+    },
+    {
+      "start": 539.72,
+      "end": 545.8,
+      "text": "for a standardized way of doing things, a standardized process. And so we're seeing this mix of personal bots and team bots"
+    },
+    {
+      "start": 545.8,
+      "end": 549.92,
+      "text": "become extremely important in the way that you're working with these autonomous colleagues."
+    },
+    {
+      "start": 549.92,
+      "end": 555.92,
+      "text": "So the personal bots are the ones that you create on your own. For example, a chief of staff, an issue research,"
+    },
+    {
+      "start": 555.92,
+      "end": 559.48,
+      "text": "a client coverage bot, a committee memo drafter bot."
+    },
+    {
+      "start": 559.48,
+      "end": 563.44,
+      "text": "The team bots are the bots that are owned by the bank or the organization."
+    },
+    {
+      "start": 563.44,
+      "end": 570.72,
+      "text": "And so they're owned by an admin who can sort of encode their own skills, routine schedules into the team bot itself so that everybody works"
+    },
+    {
+      "start": 570.72,
+      "end": 576.72,
+      "text": "off the same standard base. So for example, in the demo that I'm going to show, we have a number of personal bots"
+    },
+    {
+      "start": 576.72,
+      "end": 583.62,
+      "text": "here that are owned by an individual managing director. And then we have a number of team bots that are owned by the company or the function,"
+    },
+    {
+      "start": 583.62,
+      "end": 592.62,
+      "text": "for example, the wealth management function that handles some of these like more standard workflows that require access to privileged data."
+    },
+    {
+      "start": 592.62,
+      "end": 599.18,
+      "text": "So in this scenario, we had an exposure and positions bot that I'll show that handles risk and operations."
+    },
+    {
+      "start": 599.18,
+      "end": 606.9,
+      "text": "And this bot is managed by an admin. And it concatenates all the workflows that call for looking at exposure and positions."
+    },
+    {
+      "start": 606.9,
+      "end": 614.66,
+      "text": "So these will connect into read-only systems, like our homegrown portfolio management system for customers, and our custodian file."
+    },
+    {
+      "start": 614.66,
+      "end": 621.5,
+      "text": "So whenever I want to look at our current exposure and positions for a given customer as an MD who has their own personal bots,"
+    },
+    {
+      "start": 621.5,
+      "end": 630.02,
+      "text": "My personal bots will always call out to the team bot to get that verified data, as opposed to everybody having their own way of handling AI,"
+    },
+    {
+      "start": 630.02,
+      "end": 635.18,
+      "text": "so to speak. That avoids the situation where I'm building a skill for exposure positions,"
+    },
+    {
+      "start": 635.18,
+      "end": 639.92,
+      "text": "and each one of these people within the organization all have their own way of looking at exposure positions,"
+    },
+    {
+      "start": 639.92,
+      "end": 646.94,
+      "text": "which is a risk for the organization. So think about that team bot concept, because we do think it's going to be a massive lift"
+    },
+    {
+      "start": 646.94,
+      "end": 651.3,
+      "text": "when it comes to making SI superintelligence multiplayer"
+    },
+    {
+      "start": 651.3,
+      "end": 659.3,
+      "text": "within regulated and we think this is going to be the standard way to be working moving forward with these autonomous colleagues because they're able to have their own service accounts."
+    },
+    {
+      "start": 659.3,
+      "end": 676.3,
+      "text": "They have a version and govern connectors. They have these like standard processes that are always available to every employee within the bank without having every employee rebuild everything and reinvent the wheel every time trying to do a process or automated process."
+    },
+    {
+      "start": 676.3,
+      "end": 682.9,
+      "text": "All right, now in terms of like controls, so I talked a lot about team bots, the value of team bots and personal bots, different use cases."
+    },
+    {
+      "start": 682.9,
+      "end": 688.98,
+      "text": "These are the controls that we're seeing become extremely important when you think about much more capable, autonomous,"
+    },
+    {
+      "start": 688.98,
+      "end": 696.54,
+      "text": "super intelligent colleagues. Obviously there's this idea of like having standard security controls like SSO, skin provisioning,"
+    },
+    {
+      "start": 696.54,
+      "end": 703.3,
+      "text": "being able to drill down across the organization as to who is a manager of a bot versus just a collaborator."
+    },
+    {
+      "start": 704.24,
+      "end": 709.94,
+      "text": "There's data access scoping. So are we reusing the user's credentials to connect to a system, in which case,"
+    },
+    {
+      "start": 709.94,
+      "end": 713.8,
+      "text": "we'll just flow through that and prevent access escalation?"
+    },
+    {
+      "start": 713.8,
+      "end": 721.7,
+      "text": "Or are we giving service accounts and tokens that are standard and used across different BODs for a given process?"
+    },
+    {
+      "start": 721.7,
+      "end": 730.08,
+      "text": "Human approval, we have this concept inherited from our coding product called auto-review, which allows us to run a separate classifier"
+    },
+    {
+      "start": 730.08,
+      "end": 734.8,
+      "text": "on top of the actual actions that are executed by the BODs to review anything high risk."
+    },
+    {
+      "start": 734.8,
+      "end": 738.64,
+      "text": "And so for example, if you're asking, oh, can you send in this trade?"
+    },
+    {
+      "start": 738.64,
+      "end": 744.98,
+      "text": "It's very likely that it will get an auto review that says, actually, let's see if you want to allow this or deny it or even always allow it."
+    },
+    {
+      "start": 744.98,
+      "end": 750.56,
+      "text": "And sometimes this sort of action could be completely denied by the admin. So very useful again for a bucketing,"
+    },
+    {
+      "start": 750.56,
+      "end": 756.72,
+      "text": "what is the high risk versus medium risk versus low risk action and having the bot automatically interrupt to have a human loop"
+    },
+    {
+      "start": 756.72,
+      "end": 765.28,
+      "text": "to avoid those like escalations. Audit and monitoring, you have the ability to monitor all the events that go through different bots"
+    },
+    {
+      "start": 765.28,
+      "end": 771.8,
+      "text": "and log them into your SIEM. And we have the ability to do action recording, which means you can export the full history of this"
+    },
+    {
+      "start": 771.8,
+      "end": 777.56,
+      "text": "to check for any compliance deviations. And this can also link to OTL as well."
+    },
+    {
+      "start": 777.56,
+      "end": 781.84,
+      "text": "And obviously, this is sort of like, again, a standard in the industry, zero data retention."
+    },
+    {
+      "start": 781.84,
+      "end": 787.0,
+      "text": "We don't train on any of the inputs or outputs, whether that's us or third-party vendors."
+    },
+    {
+      "start": 787.0,
+      "end": 791.2,
+      "text": "And so that's very important again for privacy in the financial sector."
+    },
+    {
+      "start": 791.2,
+      "end": 799.12,
+      "text": "Final piece, isolated computing secrets. We have the ability to store secrets in the separate vaults that can be used for bots to use"
+    },
+    {
+      "start": 799.12,
+      "end": 806.56,
+      "text": "to connect to different systems. And so these computers that the bots share are isolated per user."
+    },
+    {
+      "start": 806.56,
+      "end": 811.64,
+      "text": "And so we have a lot more controls in that server-acidity that allow you to control what the computer can or cannot do,"
+    },
+    {
+      "start": 811.64,
+      "end": 817.88,
+      "text": "like accessing certain websites internally, being able to route through your own internal Firewall and VPN, and a lot more."
+    },
+    {
+      "start": 817.88,
+      "end": 822.88,
+      "text": "All right, so let's go to the demo."
+    },
+    {
+      "start": 822.88,
+      "end": 826.88,
+      "text": "Now I have a given scenario and I want to actually show the product here."
+    },
+    {
+      "start": 826.88,
+      "end": 830.88,
+      "text": "So this is the Grokbot desktop application."
+    },
+    {
+      "start": 830.88,
+      "end": 836.88,
+      "text": "Now the scenario I have in this situation here is basically this wealth managing managing director"
+    },
+    {
+      "start": 836.88,
+      "end": 841.88,
+      "text": "works at a private wealth company called Ellery Pride Wealth."
+    },
+    {
+      "start": 841.88,
+      "end": 846.44,
+      "text": "And this managing director, Maya, oversees a team of advisors that is serving about"
+    },
+    {
+      "start": 846.44,
+      "end": 851.96,
+      "text": "30 high net worth families that are also trusts and foundations. Now it's early in a Tuesday"
+    },
+    {
+      "start": 851.96,
+      "end": 858.44,
+      "text": "morning, a ratings agency called Kastron ratings had just put a Brennic freight to a large freight"
+    },
+    {
+      "start": 858.44,
+      "end": 863.56,
+      "text": "company. They put their bonds on review for a possible downgrade of their credit rating."
+    },
+    {
+      "start": 864.28,
+      "end": 869.72,
+      "text": "And so several of Maya's clients own those bonds. And one of them has already emailed saying,"
+    },
+    {
+      "start": 869.72,
+      "end": 875.72,
+      "text": "should we be selling? And so that client's advisor is pinging a team on Slack or Teams,"
+    },
+    {
+      "start": 875.72,
+      "end": 879.72,
+      "text": "and they're saying, what should we say? I don't necessarily want to wing this. I want to understand"
+    },
+    {
+      "start": 879.72,
+      "end": 884.6,
+      "text": "what the implications are. And we have an investment committee at 2pm. So normally,"
+    },
+    {
+      "start": 884.6,
+      "end": 889.56,
+      "text": "that's a pretty stressful morning of chasing people, understanding the current facts around"
+    },
+    {
+      "start": 889.56,
+      "end": 895.24,
+      "text": "this credit downgrade, how it affects the customers, checking with risk and operations to understand"
+    },
+    {
+      "start": 895.24,
+      "end": 900.92,
+      "text": "and who owns what, and checking what the compliance posture is to understand what advisors are allowed"
+    },
+    {
+      "start": 900.92,
+      "end": 906.64,
+      "text": "to respond to their customers following this event. And then finally, somebody writing the investment committee"
+    },
+    {
+      "start": 906.64,
+      "end": 911.88,
+      "text": "memos so we can take a decision. Now, the way this works in a Grokbot setup"
+    },
+    {
+      "start": 911.88,
+      "end": 919.28,
+      "text": "is that effectively, Maya has built her own separate team of bots that are able to operate independently and also"
+    },
+    {
+      "start": 919.28,
+      "end": 925.12,
+      "text": "coordinate with each other to fulfill this task. So you can see on the left here, you have your team of bots."
+    },
+    {
+      "start": 925.12,
+      "end": 930.94,
+      "text": "These are mainly personal bots, so they're bots that Maya has created, and they all match a specialized task."
+    },
+    {
+      "start": 930.94,
+      "end": 938.98,
+      "text": "So in this scenario, I actually have a issue or research bot that is responsible for handling everything tied"
+    },
+    {
+      "start": 938.98,
+      "end": 947.74,
+      "text": "to research around events that happens at companies that our customers have exposure to as wealth management clients."
+    },
+    {
+      "start": 947.74,
+      "end": 953.04,
+      "text": "I have a separate bot called client coverage that helps it understand the communications with clients,"
+    },
+    {
+      "start": 953.04,
+      "end": 960.08,
+      "text": "which advisors manage different client segments and how all this operates together."
+    },
+    {
+      "start": 960.08,
+      "end": 967.84,
+      "text": "I also have a committee memo drafter, but that is responsible for owning a lot of this like a committee process."
+    },
+    {
+      "start": 967.84,
+      "end": 975.96,
+      "text": "So having the investment committee meet daily, understanding the exposure, the risk threshold, highest all this, like, again,"
+    },
+    {
+      "start": 975.96,
+      "end": 981.64,
+      "text": "like tied to the way our customers are operating. And finally, this is more like the top level piece."
+    },
+    {
+      "start": 981.64,
+      "end": 986.84,
+      "text": "a Chief of Staff and the Chief of Staff sort of owns, delegating, dividing, conquering the work"
+    },
+    {
+      "start": 986.84,
+      "end": 993.32,
+      "text": "across all those bots. So Maya has built a Chief of Staff that sort of understands her own routines,"
+    },
+    {
+      "start": 993.32,
+      "end": 997.8,
+      "text": "the way she works, the way she talks to her advisors, the way she might talk to customers,"
+    },
+    {
+      "start": 998.36,
+      "end": 1003.16,
+      "text": "because we have this constant memories that the Chief of Staff is able to accumulate over time"
+    },
+    {
+      "start": 1003.16,
+      "end": 1006.92,
+      "text": "about her work style. And so that should that could even include things like the way she writes"
+    },
+    {
+      "start": 1006.92,
+      "end": 1010.92,
+      "text": "emails and the tone of voice in those emails, or the way that she communicates, whether it's like"
+    },
+    {
+      "start": 1010.92,
+      "end": 1015.72,
+      "text": "focus on more of a team's communication, whether it's email, whether there's a lot"
+    },
+    {
+      "start": 1015.72,
+      "end": 1021.0,
+      "text": "like deliverables involved, what kind of like style certain numbers should be presented as,"
+    },
+    {
+      "start": 1021.0,
+      "end": 1027.08,
+      "text": "those sorts of things. So in this scenario, what's interesting too, as well, is that we have two"
+    },
+    {
+      "start": 1027.08,
+      "end": 1030.52,
+      "text": "bots that are not regular bots. They're actually the team bots I mentioned."
+    },
+    {
+      "start": 1031.24,
+      "end": 1036.6,
+      "text": "So there's two team bots here. There's one called comms policy. And that team bot is meant for"
+    },
+    {
+      "start": 1036.6,
+      "end": 1043.44,
+      "text": "for checking client nodes that we send to the customers against compliance as approved language and flag any issues for human review."
+    },
+    {
+      "start": 1043.44,
+      "end": 1047.36,
+      "text": "And so, routed to compliance for human review. And so, that's very important because we need to have"
+    },
+    {
+      "start": 1047.36,
+      "end": 1053.04,
+      "text": "a unified voice of customer when we're talking to those clients and we're making sure that the language is complete."
+    },
+    {
+      "start": 1054.04,
+      "end": 1061.72,
+      "text": "Same thing here, we have this team bot called exposure and positions. And so, this team bot is responsible for sort of like"
+    },
+    {
+      "start": 1061.72,
+      "end": 1067.28,
+      "text": "understanding what the exposure of certain customers are against certain positions and trades."
+    },
+    {
+      "start": 1067.28,
+      "end": 1073.86,
+      "text": "And so that's very helpful because again, it's like something that has to be funneled through one read only system"
+    },
+    {
+      "start": 1073.86,
+      "end": 1079.14,
+      "text": "that is our internal homegrown system for portfolio management. And it has to be secure."
+    },
+    {
+      "start": 1079.14,
+      "end": 1086.04,
+      "text": "The numbers have to be true and verified. And we need all advisors and managing directors to flow through this specific team bot"
+    },
+    {
+      "start": 1086.04,
+      "end": 1090.72,
+      "text": "because they can't create their own bot to verify this information. It has to be compliant."
+    },
+    {
+      "start": 1090.72,
+      "end": 1095.58,
+      "text": "And so this team bot is again, created by an admin and managed by the team."
+    },
+    {
+      "start": 1095.58,
+      "end": 1101.56,
+      "text": "And it has a number of existing things involved. So it has API keys, secrets that are already stored in the vault."
+    },
+    {
+      "start": 1101.56,
+      "end": 1107.0,
+      "text": "It can use service accounts to access our own systems. So we're already pre-configuring this directly."
+    },
+    {
+      "start": 1107.0,
+      "end": 1110.94,
+      "text": "It could connect to Slack and Teams as well to communicate on Slack and Teams."
+    },
+    {
+      "start": 1110.94,
+      "end": 1117.64,
+      "text": "And more importantly, it has some computer and has the ability to access that there on platform"
+    },
+    {
+      "start": 1117.64,
+      "end": 1125.18,
+      "text": "that I talked about that is the homegrown platform. this company uses to manage the positions of their wealth management clients."
+    },
+    {
+      "start": 1125.18,
+      "end": 1133.88,
+      "text": "So think about any system within the bank or Fentriff company you work at that is not accessible through an AI tool like an MCP or an API."
+    },
+    {
+      "start": 1133.88,
+      "end": 1138.86,
+      "text": "A lot of times it might be helpful for in this scenario to have a team bot that is fully controlled by an admin"
+    },
+    {
+      "start": 1138.86,
+      "end": 1143.4,
+      "text": "that has the ability to access those internal systems through UI directly in the browser."
+    },
+    {
+      "start": 1143.4,
+      "end": 1149.38,
+      "text": "And so this is where the computer really helps because the computer can access those systems, acts as the UI."
+    },
+    {
+      "start": 1149.38,
+      "end": 1154.98,
+      "text": "And so you see in this case the bots computer and individually what it can see on the screen on its own."
+    },
+    {
+      "start": 1154.98,
+      "end": 1161.68,
+      "text": "So it's able to use a computer with computers. So let's go through a simple summary"
+    },
+    {
+      "start": 1161.68,
+      "end": 1165.54,
+      "text": "of like the org structure of Maya's bots here."
+    },
+    {
+      "start": 1165.54,
+      "end": 1169.5,
+      "text": "So she basically has a chief of staff. The chief of staff manages those like different bots"
+    },
+    {
+      "start": 1169.5,
+      "end": 1173.08,
+      "text": "we talked about, both personal bots and team bots."
+    },
+    {
+      "start": 1173.08,
+      "end": 1179.86,
+      "text": "And they're able to help with anything that is like client facing by summarizing research deliverables,"
+    },
+    {
+      "start": 1179.86,
+      "end": 1185.74,
+      "text": "verifying it against the commerce policy team bot, looking at the exposure of certain clients"
+    },
+    {
+      "start": 1185.74,
+      "end": 1191.38,
+      "text": "through the exposure and position of the team bot, and then coming to a result and decision"
+    },
+    {
+      "start": 1191.38,
+      "end": 1197.78,
+      "text": "with the investment committee and communicating all this to different parts of the organization, including her advisors."
+    },
+    {
+      "start": 1197.78,
+      "end": 1203.26,
+      "text": "So you can see all those hit-offs are actually handled automatically. It doesn't even feel like I need one AI or one"
+    },
+    {
+      "start": 1203.26,
+      "end": 1210.1,
+      "text": "SI for each one of these different silos and having to build a hand-offs myself, this is all done by my team of bots."
+    },
+    {
+      "start": 1210.1,
+      "end": 1218.26,
+      "text": "So let's go into an example here with the chief of staff. So I have this like a sample prompt here."
+    },
+    {
+      "start": 1218.26,
+      "end": 1225.58,
+      "text": "And so what I'm gonna say is I'm gonna say, I'm gonna submit this, cast your ratings put running freight on review this morning"
+    },
+    {
+      "start": 1225.58,
+      "end": 1230.22,
+      "text": "due to their credit down rating, which one of my clients owns it, who should we call first"
+    },
+    {
+      "start": 1230.22,
+      "end": 1233.74,
+      "text": "and what can the advisors actually say following this event?"
+    },
+    {
+      "start": 1233.74,
+      "end": 1239.98,
+      "text": "And I need something for the 2 p.m. investment committee. So you see the first muscle memory of my chief of staff"
+    },
+    {
+      "start": 1239.98,
+      "end": 1244.18,
+      "text": "is actually to message a number of other bots that might have this information."
+    },
+    {
+      "start": 1244.18,
+      "end": 1250.14,
+      "text": "So in this scenario, you see messaging that versioned and governed team bot that I have called exposure positions"
+    },
+    {
+      "start": 1250.14,
+      "end": 1253.8,
+      "text": "to find which customers are actually exposed to this."
+    },
+    {
+      "start": 1254.78,
+      "end": 1259.9,
+      "text": "And so you can look into the individual team bot or personal bot to see what they're doing"
+    },
+    {
+      "start": 1259.9,
+      "end": 1265.1,
+      "text": "If you don't want to just rely on the chief of bot is communicating The chief of staff bot is communicating back to you."
+    },
+    {
+      "start": 1265.1,
+      "end": 1268.86,
+      "text": "So you can see this one is working the exposure positions one is working."
+    },
+    {
+      "start": 1268.86,
+      "end": 1273.9,
+      "text": "It says I want the Brennak Pact to understand which customers are exposed to Brennak."
+    },
+    {
+      "start": 1273.9,
+      "end": 1280.3,
+      "text": "I've logged as a request and I'm holding the holdings live from there now to tie them out against what we talked about."
+    },
+    {
+      "start": 1280.3,
+      "end": 1284.94,
+      "text": "And so this is actually the the agent the bot itself the exposure positions bot"
+    },
+    {
+      "start": 1284.94,
+      "end": 1289.34,
+      "text": "looking into our internal system automatically to find which customers are exposed against"
+    },
+    {
+      "start": 1289.34,
+      "end": 1294.14,
+      "text": "this specific piece here. And so you can see navigating autonomously in our own internal"
+    },
+    {
+      "start": 1294.14,
+      "end": 1298.06,
+      "text": "system. So this is not MCP, it's on API, it's purely computer use, and it's automated."
+    },
+    {
+      "start": 1299.42,
+      "end": 1304.54,
+      "text": "And so it'll find this like information on its own. And I don't necessarily have to like,"
+    },
+    {
+      "start": 1304.54,
+      "end": 1307.98,
+      "text": "you know, hand hold it, it'll just handle this on its own. I don't have to do anything."
+    },
+    {
+      "start": 1307.98,
+      "end": 1312.14,
+      "text": "And it's communicating with my other bots to understand more about the context. So it"
+    },
+    {
+      "start": 1312.14,
+      "end": 1317.34,
+      "text": "doesn't feel like I have to repeat myself and say, hey, you do this, you do that. They will"
+    },
+    {
+      "start": 1317.34,
+      "end": 1321.66,
+      "text": "always coordinate with each other and understand what the ultimate motive or outcome is."
+    },
+    {
+      "start": 1322.78,
+      "end": 1327.1,
+      "text": "There we go. So it looks like Chief of Staff and Client Coverage both have the pack now."
+    },
+    {
+      "start": 1327.74,
+      "end": 1332.62,
+      "text": "We'll head up their red lines. It seems that we have about 2.8 million exposure across"
+    },
+    {
+      "start": 1332.62,
+      "end": 1336.7,
+      "text": "10 different accounts from what it says in there on here. And it was able to come back"
+    },
+    {
+      "start": 1336.7,
+      "end": 1340.62,
+      "text": "with a screenshot of that exposure. So you can see there's different customers here."
+    },
+    {
+      "start": 1340.62,
+      "end": 1345.58,
+      "text": "And these customers have some exposure to that instrument. And we can even quantify this pretty"
+    },
+    {
+      "start": 1345.58,
+      "end": 1350.3,
+      "text": "quickly. This would probably take way more time if I didn't have this tool because I would have"
+    },
+    {
+      "start": 1350.3,
+      "end": 1355.66,
+      "text": "to dig in the internal system myself, export the CSV, do all this stuff on my own. It would have"
+    },
+    {
+      "start": 1355.66,
+      "end": 1360.46,
+      "text": "been pretty hard. Let's see what the Chief of Staff is doing right now. So they got the numbers,"
+    },
+    {
+      "start": 1360.46,
+      "end": 1365.66,
+      "text": "it talked to exposure and positions, which is our team bot. It talked to client coverage to understand"
+    },
+    {
+      "start": 1366.7,
+      "end": 1371.26,
+      "text": "what the communications are with the client are currently. And it's talking to committee memo"
+    },
+    {
+      "start": 1371.26,
+      "end": 1376.86,
+      "text": "draft or to get started on the actual task of building a memo for the investment committee."
+    },
+    {
+      "start": 1376.86,
+      "end": 1380.86,
+      "text": "So I don't have to necessarily prompt this myself. It's sort of like assume that this is how I work"
+    },
+    {
+      "start": 1380.86,
+      "end": 1385.98,
+      "text": "due to pass interactions with the bots. There we go. So this is the breakdown per customer."
+    },
+    {
+      "start": 1385.98,
+      "end": 1389.1,
+      "text": "You can see we have this charitable foundation, which is exposed at 11%."
+    },
+    {
+      "start": 1390.3,
+      "end": 1398.34,
+      "text": "All these other ones are also exposed. It looks like we have a bunch of like different things things you want to correct here."
+    },
+    {
+      "start": 1398.34,
+      "end": 1405.98,
+      "text": "The call order is ready. So we have this sample page concept where the bot can produce pages directly in line in the space."
+    },
+    {
+      "start": 1405.98,
+      "end": 1411.26,
+      "text": "And so that's very useful to be able to, again, have a quick summary, concise summary,"
+    },
+    {
+      "start": 1411.26,
+      "end": 1416.02,
+      "text": "of what different actions they need to take moving forward."
+    },
+    {
+      "start": 1416.02,
+      "end": 1419.7,
+      "text": "So I have the client call order. I have the full summary and everything."
+    },
+    {
+      "start": 1419.7,
+      "end": 1428.14,
+      "text": "And I can just read through this. I can even reprompt it to make it clear. I can say rebuild this to include better visuals"
+    },
+    {
+      "start": 1429.34,
+      "end": 1434.34,
+      "text": "and make it a bit more concise for the meeting."
+    },
+    {
+      "start": 1434.78,
+      "end": 1439.54,
+      "text": "There we go. And so that'll just send it in line. You can see how it's easy to have the chief of staff"
+    },
+    {
+      "start": 1439.54,
+      "end": 1443.38,
+      "text": "basically editing the deliverables directly, the artifacts directly."
+    },
+    {
+      "start": 1443.38,
+      "end": 1448.58,
+      "text": "So I can message it. You'll see this in line through the chat while you're actually looking at the page for the feedback and being satanious."
+    },
+    {
+      "start": 1448.58,
+      "end": 1453.46,
+      "text": "You don't have to like submit in chat, wait, open the page again, close it again."
+    },
+    {
+      "start": 1453.46,
+      "end": 1457.06,
+      "text": "It's basically like sort of a design mode for artifacts."
+    },
+    {
+      "start": 1458.26,
+      "end": 1463.54,
+      "text": "All right, so let's keep going. So it's basically rebuilding that branded one page brief."
+    },
+    {
+      "start": 1463.54,
+      "end": 1469.58,
+      "text": "Meanwhile, let's look at the other bots and see what they're doing. So this is what the issue or research was doing."
+    },
+    {
+      "start": 1469.58,
+      "end": 1476.16,
+      "text": "This is basically my own like SI analyst. It was looking at market data for a more internal connector"
+    },
+    {
+      "start": 1476.16,
+      "end": 1482.38,
+      "text": "that we have with the market data system, that we use internally. And it came back with a sort of exposure"
+    },
+    {
+      "start": 1482.38,
+      "end": 1488.22,
+      "text": "and proxy market data for that specific company we were talking about."
+    },
+    {
+      "start": 1488.22,
+      "end": 1493.86,
+      "text": "And so what the overall credit rating looks like compared to peers. So you can see it's fairly consistent here."
+    },
+    {
+      "start": 1493.86,
+      "end": 1499.46,
+      "text": "It was able to produce this completely on its own. This is not like a pre-built graph. It was able to produce it directly based"
+    },
+    {
+      "start": 1499.46,
+      "end": 1507.62,
+      "text": "on our internal systems and the source of data bento. And so part of this research workflow here is having a bot"
+    },
+    {
+      "start": 1507.62,
+      "end": 1513.74,
+      "text": "that is able to autonomously perform the research across a variety of sources and come back with really easy to read deliverables"
+    },
+    {
+      "start": 1513.74,
+      "end": 1518.46,
+      "text": "that are basically custom and on demand, as opposed to me having to search through a database of things,"
+    },
+    {
+      "start": 1518.46,
+      "end": 1524.46,
+      "text": "do my own data science, know how to use Python, run Matplotlib, and build this on my own."
+    },
+    {
+      "start": 1524.46,
+      "end": 1530.3,
+      "text": "This is all fully automated into it. Now, the key to this, and again, because back to how do we version and make sure"
+    },
+    {
+      "start": 1530.3,
+      "end": 1538.14,
+      "text": "we have the proper connections in the context, is this connector window, where you can add different integrations for your bots."
+    },
+    {
+      "start": 1538.14,
+      "end": 1542.54,
+      "text": "So you can see how all these connectors are available. When you're in a Fintive company,"
+    },
+    {
+      "start": 1542.54,
+      "end": 1548.48,
+      "text": "what will happen is like you'll have the admin scope, these different integrations to different groups of the company."
+    },
+    {
+      "start": 1548.48,
+      "end": 1554.18,
+      "text": "So if I have a wealth management function, it's very likely I'll have connectors that are dedicated to wealth management,"
+    },
+    {
+      "start": 1554.18,
+      "end": 1558.38,
+      "text": "that will be version and controlled, and that will come pre-set up with skills or workflows"
+    },
+    {
+      "start": 1558.38,
+      "end": 1566.46,
+      "text": "that are bound to be automatically done by the team bot. So the same way that team up produces like very easy market proxy data visual."
+    },
+    {
+      "start": 1566.46,
+      "end": 1572.5,
+      "text": "This could be a workflow that could just be running on autopilot based on this team bot and its connectors."
+    },
+    {
+      "start": 1572.5,
+      "end": 1578.12,
+      "text": "So to give you some examples of connectors that we have specific. So we have S and P global."
+    },
+    {
+      "start": 1578.12,
+      "end": 1584.34,
+      "text": "We have a number of others that are, I think, pretty useful here across like a variety of Fint of systems."
+    },
+    {
+      "start": 1584.34,
+      "end": 1591.74,
+      "text": "We have anything that's more like knowledge or focus. So for example, email, Gmail, Outlook, SharePoint,"
+    },
+    {
+      "start": 1591.74,
+      "end": 1597.9,
+      "text": "Slack, Microsoft Teams, Google Calendar slides. Right now there's a lot of engineering-focused ones,"
+    },
+    {
+      "start": 1597.9,
+      "end": 1602.62,
+      "text": "but we're increasing the amount of knowledge work and Fensor-focused ones that we're releasing"
+    },
+    {
+      "start": 1602.62,
+      "end": 1608.52,
+      "text": "with partnerships like the one we have with S&P Global. So once you have those connectors in place,"
+    },
+    {
+      "start": 1608.52,
+      "end": 1616.24,
+      "text": "these bots have the ability to synthesize data across a wide variety of sources, not just the actual verified market intelligence data,"
+    },
+    {
+      "start": 1616.24,
+      "end": 1621.4,
+      "text": "but also a lot of unstructured and messy and chaotic data that you have internally in the company."
+    },
+    {
+      "start": 1621.4,
+      "end": 1627.18,
+      "text": "Things that live in Slack for example, or in Teams. Things that live in your email that are maybe in a very messy Excel sheet"
+    },
+    {
+      "start": 1627.18,
+      "end": 1632.18,
+      "text": "that is buried in your computer. All those things are useful signal that can be aggregated and synthesized"
+    },
+    {
+      "start": 1632.18,
+      "end": 1636.22,
+      "text": "so that your research feels as complete as possible and as verifiable as possible."
+    },
+    {
+      "start": 1638.1,
+      "end": 1642.38,
+      "text": "So that was my issue research. Let's look at how the rest of doing."
+    },
+    {
+      "start": 1642.38,
+      "end": 1649.58,
+      "text": "There we go. So it looks like the chief of staff while I was talking was able to build the entire IC brief."
+    },
+    {
+      "start": 1650.42,
+      "end": 1656.58,
+      "text": "So let's open it. This is a new page. You can see the visual feedback that I gave was actually taking into account."
+    },
+    {
+      "start": 1656.58,
+      "end": 1661.42,
+      "text": "And now you can see the exposure for each one of these like different customers."
+    },
+    {
+      "start": 1661.42,
+      "end": 1665.0,
+      "text": "So there's 1.3 million across different accounts."
+    },
+    {
+      "start": 1665.0,
+      "end": 1671.1,
+      "text": "You can see there's a different tie out depending on like a bunch of these and these are the call orders for all these."
+    },
+    {
+      "start": 1672.58,
+      "end": 1677.22,
+      "text": "These are also the different like notes that the advisors can actually send."
+    },
+    {
+      "start": 1677.22,
+      "end": 1681.22,
+      "text": "All this was actually checked against the commerce policy team"
+    },
+    {
+      "start": 1681.22,
+      "end": 1688.46,
+      "text": "bot. So this deliverable concatenated the research visuals, actual approval from the"
+    },
+    {
+      "start": 1688.46,
+      "end": 1692.94,
+      "text": "team bot and like the exposure of the numbers, and then separately approval from the commerce"
+    },
+    {
+      "start": 1692.94,
+      "end": 1696.9,
+      "text": "policy team bot that says whether a note is compliant or not in the way that we sent"
+    },
+    {
+      "start": 1696.9,
+      "end": 1702.02,
+      "text": "to the customer. So let's look a little bit at the commerce policy one for a second here."
+    },
+    {
+      "start": 1702.02,
+      "end": 1705.98,
+      "text": "This is the one that the comes policy approves. It says we place the bonds on review for possible"
+    },
+    {
+      "start": 1705.98,
+      "end": 1711.82,
+      "text": "downgrade. This is a review, not a down grade. The bonds were made rated BBB while the credit"
+    },
+    {
+      "start": 1711.82,
+      "end": 1717.02,
+      "text": "rating agency reviews them. And so the investment committee meets to review its guidance on this"
+    },
+    {
+      "start": 1717.02,
+      "end": 1721.42,
+      "text": "issue and we'll come back to you with more by this date. This is the officially approved comps"
+    },
+    {
+      "start": 1721.42,
+      "end": 1725.18,
+      "text": "that were flowed through the team bot. And if you look at how the commerce policy came to that"
+    },
+    {
+      "start": 1725.18,
+      "end": 1729.82,
+      "text": "conclusion, you can see it was able to use some workflows to get to that point. Workflows that"
+    },
+    {
+      "start": 1729.82,
+      "end": 1735.26,
+      "text": "you've like preset in the past as an admin. So for example, a commerce policy team bot could say,"
+    },
+    {
+      "start": 1735.26,
+      "end": 1738.94,
+      "text": "we're never going to say that we're making a trade directly, we're going to say that we're"
+    },
+    {
+      "start": 1738.94,
+      "end": 1741.98,
+      "text": "going to evaluate this position before making an incision. That's an example of something you would"
+    },
+    {
+      "start": 1741.98,
+      "end": 1749.02,
+      "text": "say. And of course, you can pre-encode SEC and other regulations that you are following internally"
+    },
+    {
+      "start": 1749.02,
+      "end": 1753.18,
+      "text": "directly in these team bots so that they always spit out standard language that can be approved."
+    },
+    {
+      "start": 1754.54,
+      "end": 1758.54,
+      "text": "So Chief of Staff came back with a briefing. The briefing, again, maps to all these numbers and"
+    },
+    {
+      "start": 1758.54,
+      "end": 1764.14,
+      "text": "like the different approved pieces we have. These are all the things that require human sign-off."
+    },
+    {
+      "start": 1764.14,
+      "end": 1768.86,
+      "text": "So it's not just jumping in there and sending emails, actually making sure everything is like checkboxed."
+    },
+    {
+      "start": 1769.98,
+      "end": 1774.54,
+      "text": "So there's still a bunch of pending things to do here. And it knows exactly who to reach out to internally,"
+    },
+    {
+      "start": 1774.54,
+      "end": 1782.46,
+      "text": "because again, we've connected Slack and Teams. So it knows how you work, it knows who to work with amongst people within the organization"
+    },
+    {
+      "start": 1782.46,
+      "end": 1788.06,
+      "text": "because it sees who you've talked to before when making these decisions or when taking action."
+    },
+    {
+      "start": 1788.06,
+      "end": 1792.7,
+      "text": "So a lot of it is about how do you build shared institutional context"
+    },
+    {
+      "start": 1792.7,
+      "end": 1796.3,
+      "text": "that can be reused across these bots so it doesn't feel like you're always directing"
+    },
+    {
+      "start": 1796.86,
+      "end": 1801.1,
+      "text": "your analysts or your bots, right? There's something about how do you move from just"
+    },
+    {
+      "start": 1801.1,
+      "end": 1805.82,
+      "text": "having a co-pilot that can do the research to how do you have these bots autonomously"
+    },
+    {
+      "start": 1805.82,
+      "end": 1810.78,
+      "text": "gathering information exactly in those information silos that you know about because you have the"
+    },
+    {
+      "start": 1810.78,
+      "end": 1814.94,
+      "text": "tribal knowledge about your corporation and how do you have them produce the deliverables end to end"
+    },
+    {
+      "start": 1814.94,
+      "end": 1818.62,
+      "text": "as opposed to you having to guide them towards producing those deliverables for you."
+    },
+    {
+      "start": 1818.62,
+      "end": 1822.46,
+      "text": "All right, now let's look at the actual memos."
+    },
+    {
+      "start": 1822.46,
+      "end": 1827.16,
+      "text": "So that was the internal IC draft for me, for Maya, basically looking at this internally."
+    },
+    {
+      "start": 1827.16,
+      "end": 1832.02,
+      "text": "Let's look at the memos that are ready for the actual investment committee meeting."
+    },
+    {
+      "start": 1832.02,
+      "end": 1838.34,
+      "text": "So let me switch screens. This is something that the agent produced. This is the investment committee memo on Brenwick Freight Lines"
+    },
+    {
+      "start": 1838.34,
+      "end": 1845.34,
+      "text": "and the impact of that credit downgrade. So here is the exposure summarized for each one of these customers."
+    },
+    {
+      "start": 1845.34,
+      "end": 1850.78,
+      "text": "These are over the standard limit that we set internally. And here are the options and decision."
+    },
+    {
+      "start": 1850.78,
+      "end": 1854.78,
+      "text": "So we're still figuring out what the open items are and what the decision is, whether it's to hold"
+    },
+    {
+      "start": 1854.78,
+      "end": 1861.34,
+      "text": "for those customers, whether it's to have a sell guidance, whether it's to reduce the exposure to a certain percentage or target percentage."
+    },
+    {
+      "start": 1861.34,
+      "end": 1868.02,
+      "text": "This is still what we need to figure out during the investment committee, but all those other bulls are already pretty much ready to go"
+    },
+    {
+      "start": 1868.02,
+      "end": 1872.5,
+      "text": "for that meeting at 2 p.m. And this was, again, done in like a few minutes."
+    },
+    {
+      "start": 1872.5,
+      "end": 1877.86,
+      "text": "And it's done the right way with the proper compliance guardrails. You have support in detail."
+    },
+    {
+      "start": 1877.86,
+      "end": 1882.86,
+      "text": "So you can see how we're able to go like very much into detail or ground the exposure of those customers"
+    },
+    {
+      "start": 1882.86,
+      "end": 1890.68,
+      "text": "and we're able to look at the different events as well. And even some public source summary that was injected by the issuer research bot."
+    },
+    {
+      "start": 1890.68,
+      "end": 1895.92,
+      "text": "It went into the 8K filings. It went into our capital markets ledger internally."
+    },
+    {
+      "start": 1895.92,
+      "end": 1901.02,
+      "text": "It looked at the credit rating release that a credit rating agency built out for us."
+    },
+    {
+      "start": 1901.02,
+      "end": 1905.22,
+      "text": "So it was able to find that online and aggregate all the actual learnings."
+    },
+    {
+      "start": 1905.22,
+      "end": 1912.12,
+      "text": "and then come back with that additional visual that we talked about the graph with those ETF proxies."
+    },
+    {
+      "start": 1912.12,
+      "end": 1919.56,
+      "text": "So this is the memo. It also produced something else that it came back with, which is the deck itself for the meeting."
+    },
+    {
+      "start": 1919.56,
+      "end": 1926.52,
+      "text": "So let's look at the actual deck for the meeting. It's pretty similar to the memo, except it's in much more digestible form for presentation."
+    },
+    {
+      "start": 1926.52,
+      "end": 1931.24,
+      "text": "So for example, if Maya has to present this to the investment committee, this is pretty much ready to go."
+    },
+    {
+      "start": 1931.24,
+      "end": 1936.84,
+      "text": "She doesn't have to like rebuild the deck on her own. It's already a synthesized from all those insights we did previously."
+    },
+    {
+      "start": 1936.84,
+      "end": 1942.82,
+      "text": "So we have the event and research view, the overall number holdings and accounts affected."
+    },
+    {
+      "start": 1942.82,
+      "end": 1950.14,
+      "text": "We have the concentration, suitability, and data quality across the seven accounts, and which one includes the, I mean, goes over the limit."
+    },
+    {
+      "start": 1950.14,
+      "end": 1954.28,
+      "text": "And then finally, we have the decision for the committee and what we want to actually do here."
+    },
+    {
+      "start": 1955.56,
+      "end": 1959.64,
+      "text": "So all these are ready to go, and I am pretty much ready for that meeting."
+    },
+    {
+      "start": 1959.64,
+      "end": 1968.34,
+      "text": "So you can see how easy it was to basically concatenate all these things together, and do an entire project's work within 30 minutes,"
+    },
+    {
+      "start": 1968.34,
+      "end": 1974.86,
+      "text": "which would have taken typically much more time, much more coordination, since we're talking about regulated processes"
+    },
+    {
+      "start": 1974.86,
+      "end": 1982.06,
+      "text": "that require some compliance intervention, and much more, again, like grunt work of building the side, reusing your branded template,"
+    },
+    {
+      "start": 1982.06,
+      "end": 1989.16,
+      "text": "preparing the meeting notes, and all those things. One thing I'll call out as well is this is a process"
+    },
+    {
+      "start": 1989.16,
+      "end": 1994.78,
+      "text": "that was just learned about, so to speak, with the bot itself. It was able to understand how you operate."
+    },
+    {
+      "start": 1994.78,
+      "end": 2002.34,
+      "text": "Now, where it gets interesting is you can say, this is something that will likely happen in the future."
+    },
+    {
+      "start": 2007.06,
+      "end": 2009.3,
+      "text": "I want you to set up a routine"
+    },
+    {
+      "start": 2011.78,
+      "end": 2016.78,
+      "text": "for other credit downgrades of the same type"
+    },
+    {
+      "start": 2017.18,
+      "end": 2024.06,
+      "text": "across assets or clients are exposed to."
+    },
+    {
+      "start": 2024.06,
+      "end": 2028.3,
+      "text": "Focus a lot more on the high impact clients"
+    },
+    {
+      "start": 2028.3,
+      "end": 2034.24,
+      "text": "and set this up every day at 7 AM."
+    },
+    {
+      "start": 2034.24,
+      "end": 2040.66,
+      "text": "There we go. And so what we just basically did here is we said, I want you to set up a routine that can do this autonomously every day,"
+    },
+    {
+      "start": 2040.66,
+      "end": 2048.54,
+      "text": "knowing it's going to be a repeatable process. So everything we just did, which was watching for risk thresholds, going over,"
+    },
+    {
+      "start": 2048.54,
+      "end": 2052.58,
+      "text": "watching for credit downgrades, which which is a specific issue we have."
+    },
+    {
+      "start": 2052.58,
+      "end": 2058.34,
+      "text": "Watching the markets, looking at exposure from our customers, coming with the recommendation for the daily investment"
+    },
+    {
+      "start": 2058.34,
+      "end": 2064.42,
+      "text": "committee meeting at 2 PM, coming with the deck, interfacing with different personas internally."
+    },
+    {
+      "start": 2064.42,
+      "end": 2071.18,
+      "text": "All this now runs completely autonomously. And I just get to the point where I'm able to review all the critical points one by one"
+    },
+    {
+      "start": 2071.18,
+      "end": 2077.42,
+      "text": "as the human in the loop. And I'm able to come to the investment committee with all this work done, walk in focus and other things."
+    },
+    {
+      "start": 2077.42,
+      "end": 2083.04,
+      "text": "There we go. Each run looks for new downgrades, reviews for downgrading negative outlooks on anything your clients hold."
+    },
+    {
+      "start": 2083.04,
+      "end": 2090.18,
+      "text": "It pulls official exposure from the team bot, which again pulls from assistance or record that are properly assigned."
+    },
+    {
+      "start": 2090.18,
+      "end": 2095.22,
+      "text": "We look at anyone over their single issue or limit, their largest positions, anyone who's already asked."
+    },
+    {
+      "start": 2095.22,
+      "end": 2102.82,
+      "text": "When an action hits those clients, it hands the four jobs out, sends the talking points to comms policy and Rachel before they reach Maya."
+    },
+    {
+      "start": 2102.82,
+      "end": 2108.02,
+      "text": "Results come directly to you here, leading with Maya's decision. If nothing new comes up, you won't hear from it."
+    },
+    {
+      "start": 2108.02,
+      "end": 2115.54,
+      "text": "but the routine is now running autonomously every day. And so you can imagine this happening across a wide variety of workflows"
+    },
+    {
+      "start": 2115.54,
+      "end": 2123.68,
+      "text": "that you're running into every day. Things like for example, watching for other risk thresholds that are being, again, like exposed"
+    },
+    {
+      "start": 2123.68,
+      "end": 2129.18,
+      "text": "in this like wealth management use case. But then think about other use cases. Like for example, think about in capital markets"
+    },
+    {
+      "start": 2129.18,
+      "end": 2136.04,
+      "text": "how you're watching certain positions to check whether these are moving based on news or even based on the X feed."
+    },
+    {
+      "start": 2136.04,
+      "end": 2141.78,
+      "text": "Because we have that native X integration, we have the ability to pull all those data sources"
+    },
+    {
+      "start": 2141.78,
+      "end": 2146.1,
+      "text": "from different bots and build autonomous packets that can run on a schedule."
+    },
+    {
+      "start": 2146.1,
+      "end": 2153.62,
+      "text": "And then same thing for operations. When you think about more like client facing work, being able to interact with the Salesforce CRM,"
+    },
+    {
+      "start": 2153.62,
+      "end": 2158.9,
+      "text": "being able to set autonomous meeting notes that build a point of view on a given client."
+    },
+    {
+      "start": 2158.9,
+      "end": 2162.42,
+      "text": "You're thinking about front office, back office, and middle office."
+    },
+    {
+      "start": 2162.42,
+      "end": 2169.58,
+      "text": "All of these have use cases that can repackage into these bots or routines that you can even share with other members of the team over time"
+    },
+    {
+      "start": 2169.58,
+      "end": 2172.22,
+      "text": "while still following the bank's regulations."
+    },
+    {
+      "start": 2175.54,
+      "end": 2179.1,
+      "text": "All right, perfect. That was pretty much the end of the demo."
+    },
+    {
+      "start": 2180.3,
+      "end": 2184.22,
+      "text": "Just to kind of summarize, so we're able to have all these bots created for Maya."
+    },
+    {
+      "start": 2184.22,
+      "end": 2192.3,
+      "text": "If I were to create new bots as well, it's very simple. I can say I want you to create a new bot dedicated"
+    },
+    {
+      "start": 2192.3,
+      "end": 2196.38,
+      "text": "dedicated only to credit downgrades."
+    },
+    {
+      "start": 2198.46,
+      "end": 2204.02,
+      "text": "And you can see very easily the chief of staff based on all the previous information is able to repackage this into a new bot."
+    },
+    {
+      "start": 2204.02,
+      "end": 2210.06,
+      "text": "So it's as easy as that to be able to assemble your team or again, change the way that your team is operating,"
+    },
+    {
+      "start": 2210.06,
+      "end": 2218.3,
+      "text": "like deleting bots, moving them to a new section, renaming them, changing their routines, building skills with them, et cetera, et cetera."
+    },
+    {
+      "start": 2219.46,
+      "end": 2227.06,
+      "text": "These bots are also shareable. So you have the ability to click on some of these bots, for example, and then share them with the team."
+    },
+    {
+      "start": 2227.06,
+      "end": 2231.98,
+      "text": "If you look at this team bot, you can click on share, then change who has access to it."
+    },
+    {
+      "start": 2231.98,
+      "end": 2237.66,
+      "text": "So right now it's focused mainly on the engineering group. In this case, there's a leftover of my internal org,"
+    },
+    {
+      "start": 2237.66,
+      "end": 2243.38,
+      "text": "but you could have this be shared with another coworker who needs access to this comms policy bot"
+    },
+    {
+      "start": 2243.38,
+      "end": 2249.42,
+      "text": "to understand how to talk to their customers. You could share this with another person and make them a manager of the bot as well."
+    },
+    {
+      "start": 2249.42,
+      "end": 2255.18,
+      "text": "If there needs to be multiple managers to feed the source of truth to that team bot so other advisors can consume it."
+    },
+    {
+      "start": 2256.64,
+      "end": 2263.24,
+      "text": "It looks like our credit downgrades bot was built out and the bots are also very proactive."
+    },
+    {
+      "start": 2263.24,
+      "end": 2269.22,
+      "text": "So they have the ability to ask you questions, right? Like for example, here, I am actually pulling the latest credit actions"
+    },
+    {
+      "start": 2269.22,
+      "end": 2273.64,
+      "text": "from the proof sources and checking them against the clients. Is there anything else you want me to do?"
+    },
+    {
+      "start": 2273.64,
+      "end": 2279.78,
+      "text": "You're gonna see this happen often. These bots, because we know it's very tiresome and there's a lot of cognitive load"
+    },
+    {
+      "start": 2279.78,
+      "end": 2285.42,
+      "text": "having to prompt them yourself manually will come to you directly with action items."
+    },
+    {
+      "start": 2285.42,
+      "end": 2288.98,
+      "text": "And this is especially true for the chief of staff, which has this little star here."
+    },
+    {
+      "start": 2288.98,
+      "end": 2294.54,
+      "text": "And so it's my primary bot. The chief of staff, my directly messaged me saying,"
+    },
+    {
+      "start": 2294.54,
+      "end": 2298.14,
+      "text": "hey, one of your coworkers came with a question."
+    },
+    {
+      "start": 2298.14,
+      "end": 2303.94,
+      "text": "I already researched it for you. And here's the entire result if you want to respond to them directly."
+    },
+    {
+      "start": 2303.94,
+      "end": 2308.02,
+      "text": "And you can learn over time and again, like set up automated meeting preps."
+    },
+    {
+      "start": 2308.02,
+      "end": 2313.5,
+      "text": "If you have certain meetings on the calendar, I can look at emails and understand what potential you could respond."
+    },
+    {
+      "start": 2313.5,
+      "end": 2318.5,
+      "text": "That proactivity piece is very important because you don't want people feeling like they have to be adding more work"
+    },
+    {
+      "start": 2318.5,
+      "end": 2322.48,
+      "text": "by directing the agents themselves. So I keep that in mind as well."
+    },
+    {
+      "start": 2324.14,
+      "end": 2327.98,
+      "text": "Okay, perfect. One thing I'll call it as well is that we have a mobile app."
+    },
+    {
+      "start": 2327.98,
+      "end": 2335.0,
+      "text": "And so we're seeing a lot of people downloading the desktop application and the mobile app"
+    },
+    {
+      "start": 2335.0,
+      "end": 2341.06,
+      "text": "and taking these bots on to go with them Because it's all cloud based, the handoff between those two apps is automatic."
+    },
+    {
+      "start": 2341.06,
+      "end": 2345.74,
+      "text": "It's fully synced. So I don't feel like I have to only be coupled to my laptop."
+    },
+    {
+      "start": 2345.74,
+      "end": 2350.14,
+      "text": "I can just have this run on the go. Especially useful if you have a bunch of workloads"
+    },
+    {
+      "start": 2350.14,
+      "end": 2355.14,
+      "text": "that you want to run in the background while you're outside, while you're in a customer meeting at an onsite,"
+    },
+    {
+      "start": 2355.14,
+      "end": 2360.26,
+      "text": "or whether you're taking a lunch break or even during the night, those things could all run on your phone"
+    },
+    {
+      "start": 2360.26,
+      "end": 2365.48,
+      "text": "directly with the mobile app, including creating new bots, having the bots talk to each other."
+    },
+    {
+      "start": 2365.48,
+      "end": 2368.56,
+      "text": "It feels like a very natural experience that is very similar to iMessage."
+    },
+    {
+      "start": 2370.46,
+      "end": 2374.34,
+      "text": "All right, so that was most of it. I'm gonna stop here. I do wanna leave some time for questions"
+    },
+    {
+      "start": 2374.34,
+      "end": 2376.96,
+      "text": "because I did see there were a lot of interesting questions in the chat."
+    },
+    {
+      "start": 2379.36,
+      "end": 2384.08,
+      "text": "Awesome, thanks so much Hugo. Yeah, so I've been monitoring a bunch in the Q&A as well."
+    },
+    {
+      "start": 2384.08,
+      "end": 2391.8,
+      "text": "And maybe we can start off with kind of more like a philosophical mental model question of when you're working across multiple bots"
+    },
+    {
+      "start": 2391.8,
+      "end": 2396.48,
+      "text": "and working multiple tasks, How do you think about managing all those together?"
+    },
+    {
+      "start": 2396.48,
+      "end": 2401.92,
+      "text": "I know you mentioned the main bot, chief of staff bot, but maybe if you can just give your mental model"
+    },
+    {
+      "start": 2401.92,
+      "end": 2405.76,
+      "text": "of how you work through multiple tasks all at once."
+    },
+    {
+      "start": 2405.76,
+      "end": 2412.72,
+      "text": "Yeah, I think it's a very personal answer in the sense that these bots can sort of operate like their own org structure."
+    },
+    {
+      "start": 2412.72,
+      "end": 2417.8,
+      "text": "So we see people changing the way, like shaping the way they use these bots in a very personal way."
+    },
+    {
+      "start": 2417.8,
+      "end": 2422.96,
+      "text": "So we have people who prefer the chief of staff model, where the chief of staff centralizes all communications"
+    },
+    {
+      "start": 2422.96,
+      "end": 2428.74,
+      "text": "with the user, and then Chief of Staff delegates to different bots that each are much more specialized in nature."
+    },
+    {
+      "start": 2428.74,
+      "end": 2432.82,
+      "text": "We also see people who prefer decisions by committee. So they'll have three main bots that"
+    },
+    {
+      "start": 2432.82,
+      "end": 2438.1,
+      "text": "focus on three main aspects of their life or their work and have more specialized bots."
+    },
+    {
+      "start": 2438.1,
+      "end": 2443.26,
+      "text": "And those three bots are actually the one who are coordinating by committee the other bots."
+    },
+    {
+      "start": 2443.26,
+      "end": 2449.22,
+      "text": "And then sometimes we see people who prefer to go to each individual bot and converse with them as a way of mentally"
+    },
+    {
+      "start": 2449.22,
+      "end": 2456.62,
+      "text": "bucketing the work that happens in their lives versus using the Chief of Staff as like a catalyst for all comms, if that makes sense."
+    },
+    {
+      "start": 2456.62,
+      "end": 2460.92,
+      "text": "So it really depends on how you work. Sometimes the bot can have more or less scope."
+    },
+    {
+      "start": 2460.92,
+      "end": 2465.56,
+      "text": "We've seen people who have a Chief of Staff bots and two bots who do pretty much everything."
+    },
+    {
+      "start": 2465.56,
+      "end": 2472.08,
+      "text": "We've seen people who break these down based on the individual shape of a workflow. I broke it down based on like the credit rating piece,"
+    },
+    {
+      "start": 2472.08,
+      "end": 2477.64,
+      "text": "which is very specific, but I could also have just like a wealth management bot that handles all this for me."
+    },
+    {
+      "start": 2477.64,
+      "end": 2483.42,
+      "text": "And sometimes you see some interesting carve-outs as well. Like for example, in client facing context,"
+    },
+    {
+      "start": 2483.42,
+      "end": 2491.46,
+      "text": "we have a lot of like reps internally at SpaceX AI who is SpaceX SI who use bots in a way that is tied"
+    },
+    {
+      "start": 2491.46,
+      "end": 2497.0,
+      "text": "to one individual customer. And that bot knows everything about the customer. It can handle a lot of this autonomously"
+    },
+    {
+      "start": 2497.0,
+      "end": 2503.22,
+      "text": "and then learn over time about that context. So they don't have to necessarily have one customer bot to have multiple of these."
+    },
+    {
+      "start": 2503.22,
+      "end": 2508.6,
+      "text": "And they talk to those as if they were like the all knowing rep on that account."
+    },
+    {
+      "start": 2510.18,
+      "end": 2518.22,
+      "text": "Awesome, thank you. Another question or kind of pattern I'm seeing in the questions too is around form factor and UI."
+    },
+    {
+      "start": 2518.22,
+      "end": 2524.56,
+      "text": "So I guess like with the team bots, but also the individual bots, how do you suggest teams working together,"
+    },
+    {
+      "start": 2524.56,
+      "end": 2532.22,
+      "text": "look at these bots together and interact with them in a way that is like very collaborative and kind of like easy to use,"
+    },
+    {
+      "start": 2532.22,
+      "end": 2536.02,
+      "text": "like one of the best practices there? Yeah, that's a great question."
+    },
+    {
+      "start": 2536.02,
+      "end": 2539.94,
+      "text": "The way to think about it today is that ideally the team bots should be tied to a function."
+    },
+    {
+      "start": 2539.94,
+      "end": 2546.3,
+      "text": "So when you think about the Norg diagram and you have certain like, you know, go-to functions within a different like,"
+    },
+    {
+      "start": 2546.3,
+      "end": 2553.66,
+      "text": "specific like sub-organization. Like for example, for wealth management, I had a comms policy bot that was a team bot."
+    },
+    {
+      "start": 2553.66,
+      "end": 2559.06,
+      "text": "I had also exposure and positions bot, which is focused on exposure and positions for different customers."
+    },
+    {
+      "start": 2559.06,
+      "end": 2564.28,
+      "text": "Those sort of like functional bots that are shared by the entire team should be team bots."
+    },
+    {
+      "start": 2564.28,
+      "end": 2568.98,
+      "text": "Personal bots will be unique to every user and what they're actually doing in their day to day."
+    },
+    {
+      "start": 2568.98,
+      "end": 2574.74,
+      "text": "So when you think about the broad organization, if you have like front office, middle office, back office and different functions of a bank,"
+    },
+    {
+      "start": 2574.74,
+      "end": 2579.74,
+      "text": "all those different functions could have team bots that are version governed by an admin for that function."
+    },
+    {
+      "start": 2579.74,
+      "end": 2584.44,
+      "text": "And then each individual has their own personal bots that communicate with those team bots"
+    },
+    {
+      "start": 2584.44,
+      "end": 2591.38,
+      "text": "to be able to perform versioned and governable work. Obviously based on like different ways, you have to respect regulation,"
+    },
+    {
+      "start": 2591.38,
+      "end": 2596.78,
+      "text": "like certain departments can't talk to each other. Like an M&A department cannot talk to a trading desk."
+    },
+    {
+      "start": 2596.78,
+      "end": 2602.46,
+      "text": "That's why you wanna make sure these team bots or configured the white way so it doesn't feel like certain ors can talk to each other."
+    },
+    {
+      "start": 2602.46,
+      "end": 2606.02,
+      "text": "Because team bots can also talk to each other."
+    },
+    {
+      "start": 2606.02,
+      "end": 2614.7,
+      "text": "Awesome. Great. Some questions around sharing context across bots."
+    },
+    {
+      "start": 2614.7,
+      "end": 2620.74,
+      "text": "I know we talked a little bit about having a main bot and then talking to other bots as well."
+    },
+    {
+      "start": 2620.74,
+      "end": 2626.66,
+      "text": "Can you share context across individual bots as well? And how do you think about, I guess, managing that context?"
+    },
+    {
+      "start": 2626.66,
+      "end": 2633.42,
+      "text": "maybe some of the benefits that Grakpop provides there. Yeah, I think the main piece is context is not fully solved,"
+    },
+    {
+      "start": 2633.42,
+      "end": 2637.54,
+      "text": "but we're sort of like getting there to an extent. I think gone are the days of having to like compact"
+    },
+    {
+      "start": 2637.54,
+      "end": 2641.62,
+      "text": "or summarize or do all those things like in a coding tool. This is pretty much solved at this point"
+    },
+    {
+      "start": 2641.62,
+      "end": 2648.34,
+      "text": "because we really perfected that like a cloud agent harness sandbox technology that we have in the background."
+    },
+    {
+      "start": 2648.34,
+      "end": 2653.7,
+      "text": "Keep in mind the boss themselves have separate context, but because they're able to communicate with each other,"
+    },
+    {
+      "start": 2653.7,
+      "end": 2658.84,
+      "text": "they're able to gather context, the same way human would by talking to a coworker and accumulating that tribal knowledge."
+    },
+    {
+      "start": 2658.84,
+      "end": 2664.76,
+      "text": "So in a way, having like that coordinator model is useful because to basically have context flow"
+    },
+    {
+      "start": 2664.76,
+      "end": 2670.14,
+      "text": "across different people, the same way you'd have, you know, coordinate across different and flow across different bots."
+    },
+    {
+      "start": 2670.14,
+      "end": 2675.82,
+      "text": "These bots will just talk to each other. And you can even tell them to talk to each other if you want to, like you'd say, chief of staff,"
+    },
+    {
+      "start": 2675.82,
+      "end": 2679.7,
+      "text": "go have like the issue or research bot, talk to this other research bot that I created,"
+    },
+    {
+      "start": 2679.7,
+      "end": 2685.2,
+      "text": "and you guys should converse about what is there to do and what are the ways of doing it?"
+    },
+    {
+      "start": 2686.88,
+      "end": 2694.84,
+      "text": "Great. I can still, I can keep throwing questions at you Hugo, unless you wanna talk about anything else, but happy to keep going."
+    },
+    {
+      "start": 2694.84,
+      "end": 2699.52,
+      "text": "Yeah, we can keep going, yeah. Awesome, yeah, there was a question that I answered very briefly,"
+    },
+    {
+      "start": 2699.52,
+      "end": 2707.28,
+      "text": "but it was, how do you make sure that bots are, providing the correct information, giving you the right answers back and not hallucinating?"
+    },
+    {
+      "start": 2707.28,
+      "end": 2715.4,
+      "text": "And I kind of briefly talked about how we can, just making sure that it has access to the right information and the right context and"
+    },
+    {
+      "start": 2716.36,
+      "end": 2720.04,
+      "text": "kind of guiding it in the right direction so it learns over time but i'm curious if you have like"
+    },
+    {
+      "start": 2720.04,
+      "end": 2724.76,
+      "text": "kind of more best practices in that regard. Yeah I think it's most of it I think the"
+    },
+    {
+      "start": 2724.76,
+      "end": 2729.16,
+      "text": "model side become increasingly better at this so we're seeing less and less like pure hallucinations"
+    },
+    {
+      "start": 2729.16,
+      "end": 2736.04,
+      "text": "in the sense of like making completely obvious mistakes we're seeing more and more lack of"
+    },
+    {
+      "start": 2736.04,
+      "end": 2740.04,
+      "text": "context against it to your point making sure you have the right systems and connectors in place"
+    },
+    {
+      "start": 2740.04,
+      "end": 2744.68,
+      "text": "so that all the context is approachable and usable by the agent, by the bot."
+    },
+    {
+      "start": 2745.24,
+      "end": 2749.48,
+      "text": "That's very important. I think part of it is also making sure you set the right boundaries"
+    },
+    {
+      "start": 2749.48,
+      "end": 2753.0,
+      "text": "for what a bot should be and should be not doing. Obviously, we have controls in place"
+    },
+    {
+      "start": 2753.0,
+      "end": 2757.08,
+      "text": "for this with auto review. And we can basically say where the bot should be making an assumption"
+    },
+    {
+      "start": 2757.08,
+      "end": 2760.92,
+      "text": "versus not. But oftentimes, the bot and the way we have the harness configured,"
+    },
+    {
+      "start": 2761.48,
+      "end": 2767.78,
+      "text": "they're meant to really search for as much information as possible before making an an educated guess or decision."
+    },
+    {
+      "start": 2767.78,
+      "end": 2772.44,
+      "text": "So oftentimes when I ask my bot, find info on this and then take this action, like build a deck."
+    },
+    {
+      "start": 2772.44,
+      "end": 2777.18,
+      "text": "The first thing it will do is understand where have I seen this before in my own chat?"
+    },
+    {
+      "start": 2777.18,
+      "end": 2783.64,
+      "text": "Have other bots seen this before? Do I have a team bot that I can talk to to, you know, produce this workflow if it's like supposed"
+    },
+    {
+      "start": 2783.64,
+      "end": 2788.56,
+      "text": "to be functional at the functional level? Or do I have to look at different systems like a Gmail"
+    },
+    {
+      "start": 2788.56,
+      "end": 2792.24,
+      "text": "or a Slack or Teams or something to gather information before I make a decision?"
+    },
+    {
+      "start": 2792.24,
+      "end": 2798.48,
+      "text": "But the goal is not to make decisions in silos because that's exactly how you get to a hallucinatory state"
+    },
+    {
+      "start": 2798.48,
+      "end": 2803.04,
+      "text": "where, again, the model is saying things that are not necessarily true. We try to avoid that as much as possible"
+    },
+    {
+      "start": 2803.04,
+      "end": 2806.56,
+      "text": "because we have a very powerful harness in the back end that catches those things."
+    },
+    {
+      "start": 2808.08,
+      "end": 2814.68,
+      "text": "Awesome. Another question just posed here in the chat, but how can Grogbot connect with internal systems"
+    },
+    {
+      "start": 2814.68,
+      "end": 2819.32,
+      "text": "and how do we keep that secure and that information secure?"
+    },
+    {
+      "start": 2819.32,
+      "end": 2823.84,
+      "text": "Specifically, there was a question around can you create an API or a custom connector to internal apps,"
+    },
+    {
+      "start": 2823.84,
+      "end": 2829.04,
+      "text": "but maybe we can answer it more broadly. Yeah, that's a great question, obviously very timely for FinServe."
+    },
+    {
+      "start": 2829.04,
+      "end": 2835.72,
+      "text": "One thing I will call out is that we have the ability to route the traffic through your computer within the settings and the computer tab."
+    },
+    {
+      "start": 2835.72,
+      "end": 2841.16,
+      "text": "And so that means technically if you have a firewall or you're behind a VPN, you have the ability to connect that directly."
+    },
+    {
+      "start": 2841.16,
+      "end": 2847.12,
+      "text": "We can also explore other more custom setups on the enterprise side, and with things like Tailscale among others,"
+    },
+    {
+      "start": 2847.12,
+      "end": 2852.72,
+      "text": "we have like setup scripts that we can give you as well to help set up the VM itself in a way that is compliant"
+    },
+    {
+      "start": 2852.72,
+      "end": 2856.44,
+      "text": "with the way the organization wants it and to connect to different systems."
+    },
+    {
+      "start": 2856.44,
+      "end": 2863.96,
+      "text": "Typically that's, again, if you want to access different systems that are not MCP ready, the ideal way of doing it is really focusing"
+    },
+    {
+      "start": 2863.96,
+      "end": 2869.84,
+      "text": "on building connectors here, because those use MCP or APIs and they come pre-packaged and versioned."
+    },
+    {
+      "start": 2869.84,
+      "end": 2875.6,
+      "text": "These are things that you can build directly within the dashboard as a team and that you can scope to different scheme groups."
+    },
+    {
+      "start": 2875.6,
+      "end": 2884.32,
+      "text": "So oftentimes we see organizations who build custom plugins that come with like a pre-scope, for your improved MCP API that you need to use."
+    },
+    {
+      "start": 2884.32,
+      "end": 2889.48,
+      "text": "That thing is built in, available here. The user clicks Add, they're pretty much ready to go."
+    },
+    {
+      "start": 2889.48,
+      "end": 2895.16,
+      "text": "So it's something like an S&P Global again, or perhaps like a custom Bloomberg plugin."
+    },
+    {
+      "start": 2895.16,
+      "end": 2901.44,
+      "text": "All these would be versioned available and would flow through the authorized paths that you have within your organization,"
+    },
+    {
+      "start": 2901.44,
+      "end": 2905.52,
+      "text": "whether that's your VPN, MCP API, SDK, whatever it is exactly, yeah."
+    },
+    {
+      "start": 2908.44,
+      "end": 2912.16,
+      "text": "Great, thank you. Moving on, yeah, it's the next one."
+    },
+    {
+      "start": 2912.16,
+      "end": 2918.96,
+      "text": "So if a bot is not a team bot, where can you see setup description skills, like all this information?"
+    },
+    {
+      "start": 2918.96,
+      "end": 2926.68,
+      "text": "Maybe we can just talk a little bit about how we can have more visibility into the bots, maybe within the UI or elsewhere."
+    },
+    {
+      "start": 2926.68,
+      "end": 2932.8,
+      "text": "Yeah. It's fairly lightweight by design. So if you look at this new bot I created, that's called credit downgrades."
+    },
+    {
+      "start": 2932.8,
+      "end": 2936.32,
+      "text": "This one was great to do a sweep initially."
+    },
+    {
+      "start": 2936.32,
+      "end": 2940.92,
+      "text": "A lot of these things can be set off in natural language. So for example, here you can see on the right,"
+    },
+    {
+      "start": 2940.92,
+      "end": 2947.16,
+      "text": "I have the details, which include, you know, the title and label, includes routines I would have set up."
+    },
+    {
+      "start": 2947.16,
+      "end": 2951.32,
+      "text": "I don't have any routines right now, so there's nothing here. But if you were to go to like the chief of staff one,"
+    },
+    {
+      "start": 2951.32,
+      "end": 2959.12,
+      "text": "I have a watch routine that's already set up. And you can also look at the library of pages, files and apps that the bot makes."
+    },
+    {
+      "start": 2959.12,
+      "end": 2965.72,
+      "text": "And you can look at the computer that the bot is using. So here, if I wake up the computer, you can see it has its own VM here."
+    },
+    {
+      "start": 2965.72,
+      "end": 2973.16,
+      "text": "But it's fairly simple by design. The idea is that you would use the prompt bar here to really give instructions on how you"
+    },
+    {
+      "start": 2973.16,
+      "end": 2978.12,
+      "text": "want this bot to be set up. And a lot of this is abstracted from the user by design."
+    },
+    {
+      "start": 2978.12,
+      "end": 2984.28,
+      "text": "So when you think about instructions, you think about memories, which remember when I was remembering, the routines, all those things"
+    },
+    {
+      "start": 2984.28,
+      "end": 2988.82,
+      "text": "are things you would describe directly to the bot as opposed to tweaking them within a sidebar menu."
+    },
+    {
+      "start": 2988.82,
+      "end": 2994.24,
+      "text": "And this is also because you want to make it easy to add new features. So the bot can just modify those features via a tool call."
+    },
+    {
+      "start": 2994.24,
+      "end": 3003.76,
+      "text": "Great. Yeah, next, there's actually a lot of interest, surprisingly, around Grokbot"
+    },
+    {
+      "start": 3003.76,
+      "end": 3010.04,
+      "text": "having access to make phone calls and phone numbers. Do you have any experience working"
+    },
+    {
+      "start": 3010.04,
+      "end": 3016.84,
+      "text": "with customers in some of those use cases or just can talk a little bit more about how Grokbot has access to make phone calls?"
+    },
+    {
+      "start": 3016.84,
+      "end": 3020.88,
+      "text": "Yeah, we're still figuring this out internally. I think there's obviously some compliance"
+    },
+    {
+      "start": 3020.88,
+      "end": 3025.84,
+      "text": "pieces here that we need to respect, you know, from like that standpoint. We're still experimenting with that piece."
+    },
+    {
+      "start": 3025.84,
+      "end": 3033.28,
+      "text": "I will say today you can use the GrokVoice API separately, which you've seen a lot of customers do to revamp their call center experience"
+    },
+    {
+      "start": 3033.28,
+      "end": 3038.96,
+      "text": "or think about more of the rep-facing pieces. Starlink itself runs on, you know, GrokVoice,"
+    },
+    {
+      "start": 3039.68,
+      "end": 3044.24,
+      "text": "and a lot of those like systems are automated through those. It's honestly GrokBot directly."
+    },
+    {
+      "start": 3044.24,
+      "end": 3048.0,
+      "text": "It's more like API based. There's still like a setup piece, but it is something you can do today."
+    },
+    {
+      "start": 3048.0,
+      "end": 3054.1,
+      "text": "And GrokVoice has a lot of like that back and forth intelligence. One thing I will call out is that in Grogbot,"
+    },
+    {
+      "start": 3054.1,
+      "end": 3060.14,
+      "text": "you can use voice directly with Grogbot. So I'm not talking about calling people, I'm talking more about how you would interact"
+    },
+    {
+      "start": 3060.14,
+      "end": 3063.98,
+      "text": "with Grogbot directly. And I highly recommend using this."
+    },
+    {
+      "start": 3063.98,
+      "end": 3068.98,
+      "text": "So just to give an example, let me allow the microphone here."
+    },
+    {
+      "start": 3069.12,
+      "end": 3074.34,
+      "text": "Can you go through the process of looking at other risk vectors we have for a lot of these customers,"
+    },
+    {
+      "start": 3074.34,
+      "end": 3081.58,
+      "text": "not just credit downgrades, but for example, exposures to commodities that are having a rough time the market like oil right now."
+    },
+    {
+      "start": 3082.98,
+      "end": 3088.66,
+      "text": "Pulling every risk vector beyond credit across the client book, oil and commodities included."
+    },
+    {
+      "start": 3089.82,
+      "end": 3097.02,
+      "text": "And so the voice scanning running, it'll cover oil and other stress commodities first, then layer in concentration,"
+    },
+    {
+      "start": 3097.26,
+      "end": 3103.58,
+      "text": "rate sensitivity and anything else that shows up. Want me to weight oil more heavily than the rest or keep them even?"
+    },
+    {
+      "start": 3104.58,
+      "end": 3111.58,
+      "text": "Keep it as is. Yeah, it's fine. Good, leaving it balanced. Anything else you want folded in before it reports back."
+    },
+    {
+      "start": 3111.58,
+      "end": 3116.1,
+      "text": "That's all good. Thank you. Goodbye. Talk soon Hugo."
+    },
+    {
+      "start": 3116.1,
+      "end": 3122.56,
+      "text": "All right. So when you think about like that, what just happened? The idea is like you use Grokvoice for the actual interactivity piece."
+    },
+    {
+      "start": 3122.56,
+      "end": 3128.7,
+      "text": "And then the Grokvoice will do the handoff to the bot itself to produce those projects end to end for you."
+    },
+    {
+      "start": 3128.7,
+      "end": 3135.32,
+      "text": "So I use it personally on my phone when I'm on the go. I don't know if you saw, but there was a ex post recently that said,"
+    },
+    {
+      "start": 3135.32,
+      "end": 3139.58,
+      "text": "you should be using the action button on your iPhone to talk to Grokbot."
+    },
+    {
+      "start": 3139.58,
+      "end": 3144.26,
+      "text": "You can connect the action button and say, I want this hooked up to this specific Grok voice piece."
+    },
+    {
+      "start": 3144.26,
+      "end": 3148.38,
+      "text": "Click the action button, spins up Grok voice, just talk to it, close it."
+    },
+    {
+      "start": 3148.38,
+      "end": 3154.36,
+      "text": "That task gets handed off or project gets handed off to the bots to handle for you, including a team of staff who's gonna delegate"
+    },
+    {
+      "start": 3154.36,
+      "end": 3161.82,
+      "text": "to the other bots. So that time the iteration is pretty much instantaneous and it feels extremely natural as a way of like working"
+    },
+    {
+      "start": 3161.82,
+      "end": 3165.62,
+      "text": "because it feels like talking to a person. So this is something you can do right now."
+    },
+    {
+      "start": 3165.62,
+      "end": 3169.96,
+      "text": "We're not yet at like the calling people stage, but in a sense you are like, you know, calling home"
+    },
+    {
+      "start": 3169.96,
+      "end": 3173.96,
+      "text": "because you're basically talking to your chief of staff. So yeah, and there we go."
+    },
+    {
+      "start": 3173.96,
+      "end": 3179.36,
+      "text": "This is already done. It took me like two minutes, so fairly quick. That's great."
+    },
+    {
+      "start": 3179.36,
+      "end": 3184.56,
+      "text": "Yeah, I see a lot of folks these days kind of talking to their grok bot on the way to work."
+    },
+    {
+      "start": 3184.56,
+      "end": 3191.76,
+      "text": "I kind of do that in order to maybe like set up some emails for the day or do like a daily check"
+    },
+    {
+      "start": 3191.76,
+      "end": 3199.0,
+      "text": "on how a lot of my customers are doing. So it's really easy to be able to use like that voice feature just to talk to your gawk bot"
+    },
+    {
+      "start": 3199.0,
+      "end": 3206.08,
+      "text": "as if you were talking to another agent and actually have it complete tasks for you versus just like back and forth question and answer."
+    },
+    {
+      "start": 3206.08,
+      "end": 3209.68,
+      "text": "So it's been really useful and very productive like on my walk to work."
+    },
+    {
+      "start": 3209.68,
+      "end": 3216.4,
+      "text": "Yeah. A lot of questions. I know we talked a little bit about memory storage"
+    },
+    {
+      "start": 3216.4,
+      "end": 3222.72,
+      "text": "but I think that we're maybe looking for some best practices around like storing maybe longer context memory"
+    },
+    {
+      "start": 3222.72,
+      "end": 3231.52,
+      "text": "or if you've seen that there are systems in place today where that can help the GrokBot store maybe longer context"
+    },
+    {
+      "start": 3231.52,
+      "end": 3238.0,
+      "text": "memory. Some folks are talking about storing it within a repo or a file that the GrokBot can access."
+    },
+    {
+      "start": 3238.0,
+      "end": 3243.2,
+      "text": "Curious if you've seen other ways in which people are managing context in this way."
+    },
+    {
+      "start": 3243.2,
+      "end": 3249.72,
+      "text": "Yeah. A lot of the integrated harness will manage your memories on your behalf automatically."
+    },
+    {
+      "start": 3249.72,
+      "end": 3257.64,
+      "text": "So that includes both personal bots and team bots who have a shared team memory feature that's meant to give, again, institutional knowledge"
+    },
+    {
+      "start": 3257.64,
+      "end": 3263.64,
+      "text": "back to the team. So you can reuse how people work and make it, of course, efficient."
+    },
+    {
+      "start": 3263.64,
+      "end": 3269.52,
+      "text": "So a lot of this is already integrated to an extent. And it's very efficient. It works really well across extremely long context windows."
+    },
+    {
+      "start": 3269.52,
+      "end": 3274.52,
+      "text": "So I've never stopped talking to my bot. I didn't delete the bot, create a new one to get the context running again."
+    },
+    {
+      "start": 3274.52,
+      "end": 3278.56,
+      "text": "You just keep going. It just is able to pick that up automatically with the harness."
+    },
+    {
+      "start": 3278.56,
+      "end": 3283.16,
+      "text": "If there's certain requirements, like, for example, you're working with a repo, or you're"
+    },
+    {
+      "start": 3283.16,
+      "end": 3287.0,
+      "text": "working with more sensitive data and there was like a certain way your organization handles these things."
+    },
+    {
+      "start": 3287.24,
+      "end": 3293.48,
+      "text": "A few options, right? If it's like repo based, these bots have the ability to basically run"
+    },
+    {
+      "start": 3293.48,
+      "end": 3298.24,
+      "text": "cursor cloud agents autonomously. So you can think of as like a master orchestrator that can run cursor"
+    },
+    {
+      "start": 3298.24,
+      "end": 3304.36,
+      "text": "cloud agents, those cloud agents can have access to repos and so do the bots. So they can use GitHub CLI,"
+    },
+    {
+      "start": 3304.36,
+      "end": 3309.24,
+      "text": "for example, to access the repos, look at the context and then use that as like its memory layer, if it's"
+    },
+    {
+      "start": 3309.24,
+      "end": 3312.44,
+      "text": "something you feel like you need to do versus using a native one."
+    },
+    {
+      "start": 3312.44,
+      "end": 3316.52,
+      "text": "Separately, if needed and you have an existing memory layer you want to use,"
+    },
+    {
+      "start": 3316.52,
+      "end": 3319.8,
+      "text": "again, we have a lot of connectors here that are very engineering-focused."
+    },
+    {
+      "start": 3319.8,
+      "end": 3324.04,
+      "text": "We have Mem0. There's a lot of like, you know, super memory here in Mem, etc."
+    },
+    {
+      "start": 3324.04,
+      "end": 3330.76,
+      "text": "If these are things that you're using as a third party, we can also connect to that and the bot can use that as its memory layer."
+    },
+    {
+      "start": 3330.76,
+      "end": 3336.12,
+      "text": "So up to you, depending on what the risk, security, you know, storage imperatives are,"
+    },
+    {
+      "start": 3336.12,
+      "end": 3342.2,
+      "text": "we can make it fairly varied. I typically use a lot of the repo-based options. So my bots have"
+    },
+    {
+      "start": 3342.2,
+      "end": 3346.36,
+      "text": "their own memory. And then all the work that I'm doing oftentimes lives in a repo because I'm"
+    },
+    {
+      "start": 3346.36,
+      "end": 3350.76,
+      "text": "actually building internal applications. The bot has context over all this, including all the"
+    },
+    {
+      "start": 3350.76,
+      "end": 3356.36,
+      "text": "repos I touch. So it's able to mix both knowledge work context that lives in our memory layer with"
+    },
+    {
+      "start": 3356.36,
+      "end": 3363.4,
+      "text": "engineering-based repo context that lives in the repo. Awesome. Thank you, Hugo. And maybe"
+    },
+    {
+      "start": 3363.4,
+      "end": 3367.32,
+      "text": "I know we only have a few minutes left, maybe like one more topic here."
+    },
+    {
+      "start": 3367.32,
+      "end": 3374.36,
+      "text": "So obviously for financial services industry, security and privacy is very top of mind."
+    },
+    {
+      "start": 3374.36,
+      "end": 3379.96,
+      "text": "I know you touched on a few things, but curious to learn more about like our privacy policies."
+    },
+    {
+      "start": 3379.96,
+      "end": 3385.0,
+      "text": "How do we make sure that like client data, things like emails, bank accounts are safe"
+    },
+    {
+      "start": 3385.0,
+      "end": 3389.72,
+      "text": "when using Grokbot, maybe some of the configurations that we provide today?"
+    },
+    {
+      "start": 3390.36,
+      "end": 3397.6,
+      "text": "Yeah, 100%. So coming back to a lot of what we showed on the control side, part of it is configuring it so that it"
+    },
+    {
+      "start": 3397.6,
+      "end": 3401.24,
+      "text": "matches the existing requirements of the organization."
+    },
+    {
+      "start": 3401.24,
+      "end": 3408.44,
+      "text": "So that means when you think about things like data loss prevention, for example, we can help you set up the bots to use the loss prevention"
+    },
+    {
+      "start": 3408.44,
+      "end": 3413.44,
+      "text": "solutions that you already have. We can set up with hooks. We can have action recording to record"
+    },
+    {
+      "start": 3413.44,
+      "end": 3421.76,
+      "text": "what's been done in the underlying bot VM or even outside and understand what that looks like in an SIM and do some alerting."
+    },
+    {
+      "start": 3421.76,
+      "end": 3427.88,
+      "text": "There is obviously the auto review rules, which are very important to define what a bot should and should not do."
+    },
+    {
+      "start": 3427.88,
+      "end": 3433.44,
+      "text": "For example, saying an email with privileged client data should be something flagged automatically via the review."
+    },
+    {
+      "start": 3433.44,
+      "end": 3438.04,
+      "text": "Obviously, we're still iterating on those controls. A lot of it is integrative in nature"
+    },
+    {
+      "start": 3438.04,
+      "end": 3443.24,
+      "text": "because we know that financial services have existing controls and systems that they use, or even third party vendors,"
+    },
+    {
+      "start": 3443.24,
+      "end": 3449.0,
+      "text": "for security scanning and, again, the loss prevention and EDRs."
+    },
+    {
+      "start": 3449.0,
+      "end": 3453.8,
+      "text": "We have a very mature posture in that department that we can talk to as part of an enterprise agreement."
+    },
+    {
+      "start": 3456.36,
+      "end": 3462.12,
+      "text": "Awesome. I know we only have one minute left. Is there any parting thoughts, Hugo, things you're excited about,"
+    },
+    {
+      "start": 3462.12,
+      "end": 3467.54,
+      "text": "anything we can leave the group with? Yeah, I'll just say there's lots of different ways of using the bots."
+    },
+    {
+      "start": 3467.54,
+      "end": 3474.96,
+      "text": "I think this is the final boss of creativity in the SI space because you can shave the bots to be whatever you want."
+    },
+    {
+      "start": 3474.96,
+      "end": 3483.0,
+      "text": "I have bots that track a number of different things, in my personal life. So just want to call out that Grotbot is what you make it. And"
+    },
+    {
+      "start": 3483.0,
+      "end": 3486.88,
+      "text": "that's also the beauty of it is that we're not trying to constrain you into a workflow"
+    },
+    {
+      "start": 3486.88,
+      "end": 3491.4,
+      "text": "that's engineering focus or it should be this or that you pretty much choose your own world."
+    },
+    {
+      "start": 3491.4,
+      "end": 3495.56,
+      "text": "So do with that what you will. But yeah, encourage you to be creative."
+    },
+    {
+      "start": 3495.56,
+      "end": 3501.24,
+      "text": "Awesome. Well, thank you so much, Hugo. We will be sharing a recording afterwards, but"
+    },
+    {
+      "start": 3501.24,
+      "end": 3505.6,
+      "text": "really appreciate everyone joining today. It was awesome to see folks from around the world today."
+    },
+    {
+      "start": 3505.6,
+      "end": 3509.52,
+      "text": "Yeah, thank you so much. Thank you. Great to hear everybody. Take."
+    }
+  ]
+}

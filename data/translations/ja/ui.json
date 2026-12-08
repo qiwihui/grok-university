@@ -74,5 +74,10 @@
   "totalVideosLabel": "本の動画",
   "audienceLabel": "対象者",
   "aboutCourseLabel": "コースについて",
-  "quizGatedNote": "クイズは learn.grok.com で受験できます"
+  "quizGatedNote": "クイズは learn.grok.com で受験できます",
+  "audioListenTitle": "音声版を聴く",
+  "syncedTranscriptHeading": "同期トランスクリプト",
+  "autoScroll": "再生に追従",
+  "downloadVtt": ".vtt をダウンロード",
+  "liveCaptionHint": "動画を再生すると同期字幕が表示されます"
 }

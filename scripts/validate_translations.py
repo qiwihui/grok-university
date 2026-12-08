@@ -81,6 +81,11 @@ REQUIRED_UI_KEYS = [
     "audienceLabel",
     "aboutCourseLabel",
     "quizGatedNote",
+    "audioListenTitle",
+    "syncedTranscriptHeading",
+    "autoScroll",
+    "downloadVtt",
+    "liveCaptionHint",
 ]
 
 LANG_SCRIPT_RE = {

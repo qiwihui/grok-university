@@ -1,0 +1,307 @@
+{
+  "id": "mux-TVEI1qteP9PzBGojxcJazbO24ipeCrwAaYERrJMIXag",
+  "provider": "mux",
+  "videoId": "TVEI1qteP9PzBGojxcJazbO24ipeCrwAaYERrJMIXag",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 6.59,
+      "text": "- So we've talked about how we can give the model context that we control, but what about if we want the model"
+    },
+    {
+      "start": 6.59,
+      "end": 10.22,
+      "text": "to dynamically retrieve context itself?"
+    },
+    {
+      "start": 10.22,
+      "end": 12.43,
+      "text": "That's where tool calling comes in. Let's take a look."
+    },
+    {
+      "start": 21.94,
+      "end": 29.53,
+      "text": "Okay, now that you understand what context is and how it works, let's explore how AI models can do more than just generate text."
+    },
+    {
+      "start": 29.53,
+      "end": 35.08,
+      "text": "They can actually take actions and retrieve information dynamically through tool calling."
+    },
+    {
+      "start": 35.08,
+      "end": 40.79,
+      "text": "We talked about how AI models are like API Endpoints tool calling is like giving those models the ability"
+    },
+    {
+      "start": 40.79,
+      "end": 46.05,
+      "text": "to call other APIs themselves. It's like the model can learn new skills."
+    },
+    {
+      "start": 46.05,
+      "end": 49.97,
+      "text": "So if we go back to the cooking analogy, I'm like really hungry today or something."
+    },
+    {
+      "start": 49.97,
+      "end": 54.43,
+      "text": "Imagine you're helping a friend cook and you're giving them instructions over the phone."
+    },
+    {
+      "start": 54.43,
+      "end": 61.48,
+      "text": "You can give them these steps, but you can't actually see what's inside their fridge or taste the food that they're making."
+    },
+    {
+      "start": 61.48,
+      "end": 67.9,
+      "text": "But imagine that they send you a photo of their fridge or they tell you the exact temperature of their oven."
+    },
+    {
+      "start": 67.9,
+      "end": 73.78,
+      "text": "Suddenly you can give way better advice because you have access to this real time information."
+    },
+    {
+      "start": 73.78,
+      "end": 79.5,
+      "text": "That's basically what tool calling does for AI models. The developers who are building AI applications are able"
+    },
+    {
+      "start": 79.5,
+      "end": 86.92,
+      "text": "to give the models these specific tools and extend the abilities beyond just thinking and responding with text."
+    },
+    {
+      "start": 86.92,
+      "end": 92.93,
+      "text": "Now, you actually have already seen us use tools many different times in the demos that I've shown so far,"
+    },
+    {
+      "start": 92.93,
+      "end": 97.81,
+      "text": "and here's what's happening under the hood. The model is getting a request"
+    },
+    {
+      "start": 97.81,
+      "end": 105.27,
+      "text": "and it recognizes that it needs some additional capabilities like searching the code base or reading and writing to files."
+    },
+    {
+      "start": 105.27,
+      "end": 112.36,
+      "text": "It takes this response in JSON, so a structured data format and it specifies what tool to use"
+    },
+    {
+      "start": 112.36,
+      "end": 118.62,
+      "text": "and what parameters to pass. Then the application runs that tool and returns the response"
+    },
+    {
+      "start": 118.62,
+      "end": 123.33,
+      "text": "and the model can incorporate that into the context and continue the conversation."
+    },
+    {
+      "start": 123.33,
+      "end": 128.17,
+      "text": "So let's go into Cursor and take an example of using tools in a chat."
+    },
+    {
+      "start": 128.17,
+      "end": 135.38,
+      "text": "So I've got the agent open on the right and I'm gonna say Fix all of the lint issues in this project."
+    },
+    {
+      "start": 136.64,
+      "end": 140.76,
+      "text": "Now we're gonna see that the agent is able to call a number of different tools."
+    },
+    {
+      "start": 140.76,
+      "end": 144.56,
+      "text": "We see it read the ES lint file that's reading a tool."
+    },
+    {
+      "start": 144.56,
+      "end": 148.44,
+      "text": "We see that it runs ES lint through a shell command."
+    },
+    {
+      "start": 148.44,
+      "end": 156.41,
+      "text": "That's also calling a tool. And as the model works, as the agent works, it calls additional files, it grips"
+    },
+    {
+      "start": 156.41,
+      "end": 164.2,
+      "text": "or searches over additional files, and it uses the shell to check the status of ES lint, which it's failing."
+    },
+    {
+      "start": 164.2,
+      "end": 170.5,
+      "text": "Some things here makes some code modifications so we can actually click in and see the changes."
+    },
+    {
+      "start": 170.5,
+      "end": 178.09,
+      "text": "That looks great. And then we see, hey, it fixed all the issues for us and it was able to successfully run the lint command again"
+    },
+    {
+      "start": 178.09,
+      "end": 182.93,
+      "text": "and validate that everything was working correctly. This is a great example of the model"
+    },
+    {
+      "start": 182.93,
+      "end": 188.69,
+      "text": "and the agent taking advantage of tools to be able to autonomously solve its own issues."
+    },
+    {
+      "start": 188.69,
+      "end": 194.61,
+      "text": "This is why tools are so helpful when building software. You can read and write files in your code base."
+    },
+    {
+      "start": 194.61,
+      "end": 198.74,
+      "text": "You can search through code, you can find specific functions or patterns."
+    },
+    {
+      "start": 198.74,
+      "end": 203.87,
+      "text": "You can run shell commands, you can go search documentation or anything on the web."
+    },
+    {
+      "start": 203.87,
+      "end": 208.88,
+      "text": "You can read back the results of linters or tests without tools."
+    },
+    {
+      "start": 208.88,
+      "end": 214.25,
+      "text": "The models would be limited to only the information that you explicitly provide it in the context,"
+    },
+    {
+      "start": 214.25,
+      "end": 218.43,
+      "text": "but with tools it can actively explore and interact with your code base."
+    },
+    {
+      "start": 218.43,
+      "end": 224.47,
+      "text": "Now remember how we talked about tokens in pricing? Tool calls also consume tokens in two different ways."
+    },
+    {
+      "start": 224.47,
+      "end": 230.48,
+      "text": "The first is the tool definitions, which get included in the input context, which honestly isn't that many tokens."
+    },
+    {
+      "start": 230.48,
+      "end": 234.32,
+      "text": "But number two, more importantly, are the results of calling a tool."
+    },
+    {
+      "start": 234.32,
+      "end": 240.49,
+      "text": "So the output that gets put into the context. Now this is gonna vary based on the tool, how it's defined,"
+    },
+    {
+      "start": 240.49,
+      "end": 246.04,
+      "text": "how it's implemented, but the general theme is that conversations will fill up a lot faster"
+    },
+    {
+      "start": 246.04,
+      "end": 249.54,
+      "text": "and you'll fill up more of that context window when you're using tools."
+    },
+    {
+      "start": 249.54,
+      "end": 253.92,
+      "text": "Now this trade off is usually worth it because as we saw in this demo,"
+    },
+    {
+      "start": 253.92,
+      "end": 259.63,
+      "text": "it's really helpful when the model can autonomously use tools in a loop"
+    },
+    {
+      "start": 259.63,
+      "end": 264.14,
+      "text": "and be able to solve problems on its own while accessing this real time information."
+    },
+    {
+      "start": 264.14,
+      "end": 272.06,
+      "text": "Recently, a new standard called Model Context Protocol or MCP was created, and you can think about this like a universal way"
+    },
+    {
+      "start": 272.06,
+      "end": 278.44,
+      "text": "for AI models to integrate and use tools across the entire ecosystem, and not just external ones,"
+    },
+    {
+      "start": 278.44,
+      "end": 284.66,
+      "text": "but also internal tools and APIs. So you might connect to Figma to get some design files"
+    },
+    {
+      "start": 284.66,
+      "end": 290.75,
+      "text": "or linear to view issues or even query and read data from some internal database."
+    },
+    {
+      "start": 290.75,
+      "end": 294.25,
+      "text": "Let's look at an example of how you can use MCP inside of Cursor."
+    },
+    {
+      "start": 294.25,
+      "end": 301.13,
+      "text": "So I've already configured the Vercel MCP to work with Cursor, and in my agent chat here I'm gonna say,"
+    },
+    {
+      "start": 301.13,
+      "end": 306.1,
+      "text": "how many projects do I have on the site?"
+    },
+    {
+      "start": 307.85,
+      "end": 312.64,
+      "text": "I can ask a question that requires external context and external information."
+    },
+    {
+      "start": 312.64,
+      "end": 317.94,
+      "text": "And the Vercel MCP is like teaching the AI model new tricks or new skills it knows,"
+    },
+    {
+      "start": 317.94,
+      "end": 322.15,
+      "text": "and it has these tools available to list the teams and list the projects."
+    },
+    {
+      "start": 322.15,
+      "end": 325.91,
+      "text": "And I see that there's about 11 projects on my Vercel team."
+    },
+    {
+      "start": 325.91,
+      "end": 331.33,
+      "text": "This is able to go and securely authenticate and connect with that account and then bring that conversation back into"
+    },
+    {
+      "start": 331.33,
+      "end": 338.71,
+      "text": "the model context. So now that you understand how individual tool calls work, let's see what happens when we let the AI models use"
+    },
+    {
+      "start": 338.71,
+      "end": 345.64,
+      "text": "multiple tools in a sequence. That's where things start to get really interesting when working with AI agents."
+    }
+  ]
+}
