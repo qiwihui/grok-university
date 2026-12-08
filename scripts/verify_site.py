@@ -78,9 +78,6 @@ def verify_files() -> list[str]:
 
     subs_dir = ROOT / "site_assets" / "subs"
     if subs_dir.is_dir():
-        for jf in subs_dir.glob("*.json"):
-            if not (DIST / "assets" / "subs" / jf.name).is_file():
-                errs.append(f"missing dist/assets/subs/{jf.name}")
         for vf in subs_dir.glob("*.vtt"):
             if not (DIST / "assets" / "subs" / vf.name).is_file():
                 errs.append(f"missing dist/assets/subs/{vf.name}")
@@ -92,6 +89,8 @@ def verify_files() -> list[str]:
             errs.append(f"{hf}: missing <title>")
         if "synced-caption-bar" in txt:
             errs.append(f"{hf.relative_to(DIST)}: legacy synced-caption-bar present")
+        if "transcript-box" in txt:
+            errs.append(f"{hf.relative_to(DIST)}: transcript-box should be hidden/removed")
         for raw_href in re.findall(r'href="(/[^"]*)"', txt):
             href = raw_href.split("#", 1)[0].split("?", 1)[0]
             if not href or href == "/":
@@ -157,11 +156,6 @@ def verify_http() -> list[str]:
             "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.zh-TW.vtt",
             "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.ja.vtt",
             "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.ko.vtt",
-            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.en.json",
-            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.zh-CN.json",
-            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.zh-TW.json",
-            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.ja.json",
-            "/assets/subs/mux-00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.ko.json",
         ]
         for r in routes:
             url = f"http://127.0.0.1:{port}{r}"

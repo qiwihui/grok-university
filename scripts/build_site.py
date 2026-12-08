@@ -132,8 +132,7 @@ def render_shell(
 
 
 def has_synced_sub(sub_key: str, lang: str) -> bool:
-    subs_dir = ASSETS_SRC / "subs"
-    return (subs_dir / f"{sub_key}.{lang}.json").is_file() and (subs_dir / f"{sub_key}.{lang}.vtt").is_file()
+    return (ASSETS_SRC / "subs" / f"{sub_key}.{lang}.vtt").is_file()
 
 
 def render_audio_card(audio_entry: dict | None, ui: dict) -> str:
@@ -196,25 +195,6 @@ def render_synced_video_player(
 </div>"""
 
 
-def render_synced_transcript_box(sub_key: str, lang: str, ui: dict) -> str:
-    toggle_btn = (
-        f'<button type="button" class="btn-ghost" data-toggle-en data-show-label="{e(ui["showEnglishTranscript"])}" data-hide-label="{e(ui["hideEnglishTranscript"])}">{e(ui["showEnglishTranscript"])}</button>'
-        if lang != "en"
-        else ""
-    )
-    return f"""<section class="transcript-box" data-sync-for="{e(sub_key)}">
-  <div class="transcript-header">
-    <h3>{e(ui["syncedTranscriptHeading"])} <span data-cue-count></span></h3>
-    <div class="transcript-controls">
-      {toggle_btn}
-      <button type="button" class="pill active" data-toggle-autoscroll>{e(ui["autoScroll"])}</button>
-      <a class="btn-ghost" href="/assets/subs/{e(sub_key)}.{e(lang)}.vtt" download>{e(ui["downloadVtt"])}</a>
-    </div>
-  </div>
-  <div class="transcript-list"></div>
-</section>"""
-
-
 def upgrade_mux_embeds(body_html: str, lang: str) -> str:
     def _repl(match: re.Match) -> str:
         mux_id = match.group(1)
@@ -241,16 +221,14 @@ def upgrade_mux_embeds(body_html: str, lang: str) -> str:
 
 def render_video_blocks(
     videos: list[dict],
-    en_videos: list[dict],
     ui: dict,
     lang: str = "en",
     skip_mux_iframe: bool = False,
-) -> tuple[str, str]:
-    """Return (embed_html, transcript_html)."""
+) -> str:
+    """Return HTML embeds for videos (with in-video WebVTT <track> subtitles)."""
     embeds: list[str] = []
-    transcripts: list[str] = []
 
-    for idx, v in enumerate(videos):
+    for v in videos:
         provider = v.get("provider")
         vid = v.get("id") or ""
         embed_url = v.get("embedUrl") or ""
@@ -283,38 +261,7 @@ def render_video_blocks(
                     f'<div class="video-frame"><iframe src="{e(embed_url)}" title="Video" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
                 )
 
-        if use_synced:
-            transcripts.append(render_synced_transcript_box(sub_key, lang, ui))
-            continue
-
-        t_rows = v.get("transcript") or []
-        if t_rows:
-            en_rows = (en_videos[idx].get("transcript") or []) if idx < len(en_videos) else []
-            rows_html = []
-            for j, row in enumerate(t_rows):
-                en_txt = en_rows[j]["text"] if j < len(en_rows) else ""
-                en_div = f'<div class="transcript-en">{e(en_txt)}</div>' if en_txt and en_txt != row.get("text") else ""
-                rows_html.append(
-                    f'<div class="transcript-row"><div class="transcript-ts">{e(row.get("start", ""))}</div><div><div>{e(row.get("text", ""))}</div>{en_div}</div></div>'
-                )
-            toggle_btn = (
-                f'<button type="button" class="btn-ghost" data-toggle-en data-show-label="{e(ui["showEnglishTranscript"])}" data-hide-label="{e(ui["hideEnglishTranscript"])}">{e(ui["showEnglishTranscript"])}</button>'
-                if any(en_rows) and any(en_rows[j]["text"] != t_rows[j]["text"] for j in range(min(len(en_rows), len(t_rows))))
-                else ""
-            )
-            transcripts.append(
-                f"""<section class="transcript-box">
-  <div class="transcript-header">
-    <h3>{e(ui["transcriptHeading"])} ({len(t_rows)})</h3>
-    {toggle_btn}
-  </div>
-  <div class="transcript-list">
-    {"".join(rows_html)}
-  </div>
-</section>"""
-            )
-
-    return "\n".join(embeds), "\n".join(transcripts)
+    return "\n".join(embeds)
 
 
 def rewrite_source_links(raw_html: str, lang: str) -> str:
@@ -701,14 +648,13 @@ def main() -> None:
             if it["kind"] == "article" and open_lessons:
                 l = open_lessons[0]
                 lslug = l["slug"]
-                meta, body_html, en_meta = load_lesson_content(lang, slug, lslug)
+                meta, body_html, _ = load_lesson_content(lang, slug, lslug)
                 ltitle = meta.get("title") or lesson_title_map.get(lslug, l["title"])
                 videos = meta.get("videos") or []
-                en_videos = en_meta.get("videos") or []
                 body_html = upgrade_mux_embeds(body_html, lang)
                 has_mux_in_body = "player.mux.com" in body_html or 'data-provider="mux"' in body_html
-                embed_html, transcript_html = render_video_blocks(
-                    videos, en_videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
+                embed_html = render_video_blocks(
+                    videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
                 )
                 audio_html = render_audio_card(audio_items_by_lang[lang].get(f"{slug}/{lslug}"), ui)
                 extra_scripts = ""
@@ -734,7 +680,6 @@ def main() -> None:
     <div class="lesson-content">
       {embed_html}
       {body_html}
-      {transcript_html}
     </div>
     <div class="lesson-nav">
       <button type="button" class="btn-ghost" data-complete-key="{e(slug)}/{e(lslug)}" data-todo-label="{e(ui["markComplete"])}" data-done-label="✓ {e(ui["completed"])}">{e(ui["markComplete"])}</button>
@@ -916,15 +861,14 @@ def main() -> None:
             # Build every open lesson page under /<lang>/<slug>/<lesson_slug>/
             for idx, l in enumerate(open_lessons):
                 lslug = l["slug"]
-                meta, body_html, en_meta = load_lesson_content(lang, slug, lslug)
+                meta, body_html, _ = load_lesson_content(lang, slug, lslug)
                 ltitle = meta.get("title") or lesson_title_map.get(lslug, l["title"])
                 videos = meta.get("videos") or []
-                en_videos = en_meta.get("videos") or []
 
                 body_html = upgrade_mux_embeds(body_html, lang)
                 has_mux_in_body = "player.mux.com" in body_html or 'data-provider="mux"' in body_html
-                embed_html, transcript_html = render_video_blocks(
-                    videos, en_videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
+                embed_html = render_video_blocks(
+                    videos, ui, lang=lang, skip_mux_iframe=has_mux_in_body
                 )
                 audio_html = render_audio_card(audio_items_by_lang[lang].get(f"{slug}/{lslug}"), ui)
                 extra_scripts = ""
@@ -958,7 +902,6 @@ def main() -> None:
     <div class="lesson-content">
       {embed_html}
       {body_html}
-      {transcript_html}
     </div>
     <div class="lesson-nav">
       <button type="button" class="btn-ghost" data-complete-key="{e(slug)}/{e(lslug)}" data-todo-label="{e(ui["markComplete"])}" data-done-label="✓ {e(ui["completed"])}">{e(ui["markComplete"])}</button>

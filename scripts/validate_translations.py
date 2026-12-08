@@ -30,9 +30,6 @@ REQUIRED_UI_KEYS = [
     "openLessonsLabel",
     "watchLabel",
     "readLabel",
-    "transcriptHeading",
-    "showEnglishTranscript",
-    "hideEnglishTranscript",
     "prevLesson",
     "nextLesson",
     "markComplete",
@@ -82,9 +79,6 @@ REQUIRED_UI_KEYS = [
     "aboutCourseLabel",
     "quizGatedNote",
     "audioListenTitle",
-    "syncedTranscriptHeading",
-    "autoScroll",
-    "downloadVtt",
 ]
 
 LANG_SCRIPT_RE = {

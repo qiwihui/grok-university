@@ -11,9 +11,6 @@
   "openLessonsLabel": "レッスン",
   "watchLabel": "動画を見る",
   "readLabel": "記事を読む",
-  "transcriptHeading": "動画トランスクリプト",
-  "showEnglishTranscript": "英語原文を表示",
-  "hideEnglishTranscript": "英語原文を隠す",
   "prevLesson": "前へ",
   "nextLesson": "次へ",
   "markComplete": "完了にする",
@@ -75,8 +72,5 @@
   "audienceLabel": "対象者",
   "aboutCourseLabel": "コースについて",
   "quizGatedNote": "クイズは learn.grok.com で受験できます",
-  "audioListenTitle": "音声版を聴く",
-  "syncedTranscriptHeading": "同期トランスクリプト",
-  "autoScroll": "再生に追従",
-  "downloadVtt": ".vtt をダウンロード"
+  "audioListenTitle": "音声版を聴く"
 }

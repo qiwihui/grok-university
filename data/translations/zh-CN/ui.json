@@ -11,9 +11,6 @@
   "openLessonsLabel": "节课时",
   "watchLabel": "观看视频",
   "readLabel": "阅读正文",
-  "transcriptHeading": "视频字幕文稿",
-  "showEnglishTranscript": "显示英文原文字幕",
-  "hideEnglishTranscript": "隐藏英文原文字幕",
   "prevLesson": "上一节",
   "nextLesson": "下一节",
   "markComplete": "标记完成",
@@ -75,8 +72,5 @@
   "audienceLabel": "适合人群",
   "aboutCourseLabel": "课程说明",
   "quizGatedNote": "测验需前往 learn.grok.com 完成",
-  "audioListenTitle": "收听中文语音版",
-  "syncedTranscriptHeading": "同步中文字幕文稿",
-  "autoScroll": "跟随播放滚动",
-  "downloadVtt": "下载 .vtt"
+  "audioListenTitle": "收听中文语音版"
 }

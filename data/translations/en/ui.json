@@ -11,9 +11,6 @@
   "openLessonsLabel": "lessons",
   "watchLabel": "Watch",
   "readLabel": "Read",
-  "transcriptHeading": "Video Transcript",
-  "showEnglishTranscript": "Show English original",
-  "hideEnglishTranscript": "Hide English original",
   "prevLesson": "Previous",
   "nextLesson": "Next",
   "markComplete": "Mark complete",
@@ -75,8 +72,5 @@
   "audienceLabel": "Audience",
   "aboutCourseLabel": "About This Course",
   "quizGatedNote": "Quiz available on learn.grok.com",
-  "audioListenTitle": "Listen to Audio Edition",
-  "syncedTranscriptHeading": "Synced Transcript",
-  "autoScroll": "Auto-scroll",
-  "downloadVtt": "Download .vtt"
+  "audioListenTitle": "Listen to Audio Edition"
 }

@@ -171,16 +171,14 @@ def check_audio_manifest(lang: str) -> tuple[list[str], int]:
     return errs, total_bytes
 
 
-def compile_vtt_and_json() -> tuple[int, int]:
+def compile_vtt() -> int:
     SUBS_OUT.mkdir(parents=True, exist_ok=True)
     keys = expected_video_keys()
-    # Remove legacy {vid_key}.json files without a language suffix
+    # Remove any subtitle JSON artifacts in site_assets/subs/ (WebVTT <track> is self-sufficient)
     for old_jf in SUBS_OUT.glob("*.json"):
-        if not any(old_jf.name.endswith(f".{lang}.json") for lang in ALL_LANGS):
-            old_jf.unlink()
+        old_jf.unlink()
 
     built_vtt = 0
-    built_json = 0
     for vk in keys:
         en_p = SUBS_EN / f"{vk}.json"
         if not en_p.is_file():
@@ -188,9 +186,6 @@ def compile_vtt_and_json() -> tuple[int, int]:
         en_cues = json.loads(en_p.read_text("utf-8"))["cues"]
         atomic_write_text(SUBS_OUT / f"{vk}.en.vtt", build_vtt_text(en_cues))
         built_vtt += 1
-        en_compact = [[round(float(c["start"]), 2), round(float(c["end"]), 2), c["text"]] for c in en_cues]
-        atomic_write_text(SUBS_OUT / f"{vk}.en.json", json.dumps(en_compact, ensure_ascii=False, separators=(",", ":")))
-        built_json += 1
 
         for lang in TARGET_SUB_LANGS:
             tr_p = SUBS_DIR / lang / f"{vk}.json"
@@ -199,13 +194,7 @@ def compile_vtt_and_json() -> tuple[int, int]:
             tr_cues = json.loads(tr_p.read_text("utf-8"))["cues"]
             atomic_write_text(SUBS_OUT / f"{vk}.{lang}.vtt", build_vtt_text(tr_cues))
             built_vtt += 1
-            compact = [
-                [round(float(t["start"]), 2), round(float(t["end"]), 2), t["text"], e["text"]]
-                for t, e in zip(tr_cues, en_cues)
-            ]
-            atomic_write_text(SUBS_OUT / f"{vk}.{lang}.json", json.dumps(compact, ensure_ascii=False, separators=(",", ":")))
-            built_json += 1
-    return built_vtt, built_json
+    return built_vtt
 
 
 def main() -> int:
@@ -233,8 +222,8 @@ def main() -> int:
         return 0
 
     if args.build_vtt:
-        v_cnt, j_cnt = compile_vtt_and_json()
-        print(f"Compiled {v_cnt} VTT and {j_cnt} sync JSON files into {SUBS_OUT}")
+        v_cnt = compile_vtt()
+        print(f"Compiled {v_cnt} VTT files into {SUBS_OUT}")
         return 0
 
     errs: list[str] = []
@@ -252,8 +241,8 @@ def main() -> int:
         for lang in ALL_LANGS:
             sub_errs = check_sub_pair(lang, vk)
             errs.extend([f"[{lang}/{vk}] {e}" for e in sub_errs])
-            if not (SUBS_OUT / f"{vk}.{lang}.vtt").is_file() or not (SUBS_OUT / f"{vk}.{lang}.json").is_file():
-                errs.append(f"[{lang}/{vk}] missing compiled VTT/JSON in site_assets/subs/")
+            if not (SUBS_OUT / f"{vk}.{lang}.vtt").is_file():
+                errs.append(f"[{lang}/{vk}] missing compiled VTT in site_assets/subs/")
 
     scope = f"{len(ALL_LANGS)} langs subtitles" if args.subs_only else f"{len(ALL_LANGS)} langs audio + {len(keys)}x{len(ALL_LANGS)} video subtitle sets"
     print(f"Validated {scope}. Errors: {len(errs)}")

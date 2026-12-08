@@ -11,9 +11,6 @@
   "openLessonsLabel": "節課時",
   "watchLabel": "觀看影片",
   "readLabel": "閱讀內文",
-  "transcriptHeading": "影片字幕逐字稿",
-  "showEnglishTranscript": "顯示英文原文字幕",
-  "hideEnglishTranscript": "隱藏英文原文字幕",
   "prevLesson": "上一節",
   "nextLesson": "下一節",
   "markComplete": "標記完成",
@@ -75,8 +72,5 @@
   "audienceLabel": "適合對象",
   "aboutCourseLabel": "課程說明",
   "quizGatedNote": "測驗需前往 learn.grok.com 完成",
-  "audioListenTitle": "收聽語音版",
-  "syncedTranscriptHeading": "同步字幕逐字稿",
-  "autoScroll": "跟隨播放捲動",
-  "downloadVtt": "下載 .vtt"
+  "audioListenTitle": "收聽語音版"
 }

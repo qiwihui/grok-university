@@ -11,9 +11,6 @@
   "openLessonsLabel": "레슨",
   "watchLabel": "영상 보기",
   "readLabel": "본문 읽기",
-  "transcriptHeading": "영상 스크립트",
-  "showEnglishTranscript": "영어 원문 보기",
-  "hideEnglishTranscript": "영어 원문 숨기기",
   "prevLesson": "이전",
   "nextLesson": "다음",
   "markComplete": "완료 표시",
@@ -75,8 +72,5 @@
   "audienceLabel": "추천 대상",
   "aboutCourseLabel": "강의 안내",
   "quizGatedNote": "퀴즈는 learn.grok.com에서 응시할 수 있습니다",
-  "audioListenTitle": "오디오 버전 듣기",
-  "syncedTranscriptHeading": "동기화 자막 스크립트",
-  "autoScroll": "재생 따라가기",
-  "downloadVtt": ".vtt 다운로드"
+  "audioListenTitle": "오디오 버전 듣기"
 }
