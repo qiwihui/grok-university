@@ -67,6 +67,13 @@
         "quiz": "測驗"
       }
     },
+    "getting-started-with-grok-bot-in-5-steps": {
+      "title": "5 步驟快速上手 Grok Bot",
+      "description": "只需 5 個步驟，就能讓你的機器人從一個名稱變成替你節省時間的好隊友。",
+      "lessonTitles": {
+        "main": "5 步驟快速上手 Grok Bot"
+      }
+    },
     "getting-started-with-grok-build": {
       "title": "Grok Build 快速入門",
       "description": "將實際程式設計工作交給 Grok Build：從選擇模式與使用 Auto，到審查程式碼變更與設定規則。",

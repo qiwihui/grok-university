@@ -1,15 +1,15 @@
 {
   "stats": {
-    "total_items": 21,
-    "public_items": 17,
-    "gated_items": 4,
-    "open_lessons": 87,
-    "gated_lessons": 13,
+    "total_items": 22,
+    "public_items": 22,
+    "gated_items": 0,
+    "open_lessons": 96,
+    "gated_lessons": 5,
     "mux_videos": 12,
     "mux_with_transcript": 12,
-    "wistia_videos": 9,
-    "images_downloaded": 168,
-    "images_total": 168
+    "wistia_videos": 13,
+    "images_downloaded": 185,
+    "images_total": 185
   },
   "items": [
     {
@@ -258,6 +258,26 @@
       ]
     },
     {
+      "slug": "getting-started-with-grok-bot-in-5-steps",
+      "title": "Getting Started With Grok Bot in 5 Steps",
+      "description": "In 5 steps, your Bot goes from a name to a teammate that saves you time.",
+      "kind": "article",
+      "contentType": "Article",
+      "productArea": "Grok Bot",
+      "coverImage": "/assets/img/4ccc22575904.png",
+      "sourceUrl": "https://learn.grok.com/learn/article/getting-started-with-grok-bot-in-5-steps",
+      "isPublic": true,
+      "openLessonCount": 1,
+      "gatedLessonCount": 0,
+      "lessonTitles": [
+        {
+          "slug": "main",
+          "title": "Getting Started With Grok Bot in 5 Steps",
+          "access": "open"
+        }
+      ]
+    },
+    {
       "slug": "getting-started-with-grok-build",
       "title": "Getting Started With Grok Build",
       "description": "Hand real coding work to Grok Build, from picking a mode and using Auto to reviewing changes and setting rules.",
@@ -391,19 +411,19 @@
       "productArea": "Grok Bot",
       "coverImage": "/assets/img/913646ae49a8.png",
       "sourceUrl": "https://learn.grok.com/courses/grok-bot-for-customer-support",
-      "isPublic": false,
-      "openLessonCount": 0,
-      "gatedLessonCount": 2,
+      "isPublic": true,
+      "openLessonCount": 2,
+      "gatedLessonCount": 0,
       "lessonTitles": [
         {
           "slug": "watch-the-recording",
           "title": "Watch the recording",
-          "access": "gated"
+          "access": "open"
         },
         {
           "slug": "session-notes",
           "title": "Session notes",
-          "access": "gated"
+          "access": "open"
         }
       ]
     },
@@ -416,19 +436,19 @@
       "productArea": "Grok Bot",
       "coverImage": "/assets/img/9e6164cd5af7.png",
       "sourceUrl": "https://learn.grok.com/courses/grok-bot-for-enterprise-teams",
-      "isPublic": false,
-      "openLessonCount": 0,
-      "gatedLessonCount": 2,
+      "isPublic": true,
+      "openLessonCount": 2,
+      "gatedLessonCount": 0,
       "lessonTitles": [
         {
           "slug": "watch-the-recording",
           "title": "Watch the recording",
-          "access": "gated"
+          "access": "open"
         },
         {
           "slug": "session-notes",
           "title": "Session notes",
-          "access": "gated"
+          "access": "open"
         }
       ]
     },
@@ -466,19 +486,19 @@
       "productArea": "Grok Bot",
       "coverImage": "/assets/img/ebd39d57d4fa.png",
       "sourceUrl": "https://learn.grok.com/courses/grok-bot-for-gtm-from-prospecting-to-customer-calls",
-      "isPublic": false,
-      "openLessonCount": 0,
-      "gatedLessonCount": 2,
+      "isPublic": true,
+      "openLessonCount": 2,
+      "gatedLessonCount": 0,
       "lessonTitles": [
         {
           "slug": "watch-the-recording",
           "title": "Watch the recording",
-          "access": "gated"
+          "access": "open"
         },
         {
           "slug": "session-notes",
           "title": "Session notes",
-          "access": "gated"
+          "access": "open"
         }
       ]
     },
@@ -586,19 +606,19 @@
       "productArea": "Grok Build",
       "coverImage": "/assets/img/22fa6ce87c15.png",
       "sourceUrl": "https://learn.grok.com/courses/grok-build-for-admins",
-      "isPublic": false,
-      "openLessonCount": 0,
-      "gatedLessonCount": 2,
+      "isPublic": true,
+      "openLessonCount": 2,
+      "gatedLessonCount": 0,
       "lessonTitles": [
         {
           "slug": "watch-the-recording",
           "title": "Watch the recording",
-          "access": "gated"
+          "access": "open"
         },
         {
           "slug": "session-notes",
           "title": "Session notes",
-          "access": "gated"
+          "access": "open"
         }
       ]
     },

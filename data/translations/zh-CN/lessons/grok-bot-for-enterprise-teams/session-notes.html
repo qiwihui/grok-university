@@ -1,0 +1,11 @@
+<h3 id="key-takeaways">核心要点</h3>
+<ul>
+<li><strong>按角色聘用，而非针对单次提示词临时拼凑。</strong>先从「最先想聘用谁」出发——通常是负责邮件、Slack 和日程的助理——再逐步补充负责发布、QA、客服分诊或客户跟进的专职 Bot。</li>
+<li><strong>用主管 Bot 控制消息噪音。</strong>将 Competitive Carl 这类 Bot 提升为主管来协调各专职子 Bot，即可让它们每日例行巡检，同时除非出现紧急故障，否则仅在每周一向你发送一份汇总简报。</li>
+<li><strong>同一用户的多个 Bot 共享云端虚拟机与独立桌面。</strong>每个 Bot 都在各自的桌面窗口中运行，既可并行处理任务，又能复用虚拟机上的文件与已认证会话。</li>
+<li><strong>Teach a task（任务教学）可将录屏转化为可自适应的例行任务。</strong>在 Chrome 中录制一次票价查询过程，即可让 Bot 学会整个工作流，无需依赖脆弱的选择器；当出现新路线时也能自动适应，并按工作日计划定时运行。</li>
+<li><strong>切勿将凭据直接粘贴到聊天框。</strong>使用 Grok Bot 的安全登录弹窗或 1Password 集成，让密码留在 Vault（密码库）中，避免进入对话历史记录。</li>
+<li><strong>用自动拟稿替代单纯的收件箱分拣。</strong>Bot 不必只做未读邮件摘要，而是能从已连接的各类工具中收集上下文，并将可直接编辑修改的回复保存在邮箱草稿箱（Drafts）中。</li>
+<li><strong>Grok Voice、Grok Bot 与 Grok Build 打通从客户来电到代码修复的链路。</strong>支持通话中途切换语言的 Grok Voice 客服热线负责填写工单表单，通过 Webhook 触发客服 Bot，进而启动 Grok Build 云端智能体复现结账失败问题、补充测试，并附带截图提交 PR。</li>
+<li><strong>跨部门共享 Bot 能持续放大降本增效成果。</strong>销售团队可接入 Granola、Clay 与 Gong 完成通话前准备，采购和 IT 团队则可导入 Hagglebot 等共享 Bot，自动识别闲置席位与软件许可证开销。</li>
+</ul>

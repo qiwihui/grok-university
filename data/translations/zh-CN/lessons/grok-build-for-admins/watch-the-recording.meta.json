@@ -1,0 +1,17 @@
+{
+  "courseSlug": "grok-build-for-admins",
+  "lessonSlug": "watch-the-recording",
+  "title": "观看回放",
+  "type": "video",
+  "videos": [
+    {
+      "provider": "wistia",
+      "id": "x4pyov7t1l",
+      "title": "01-cursor-for-admins.mp4",
+      "durationSeconds": 3383.4,
+      "embedUrl": "https://fast.wistia.net/embed/iframe/x4pyov7t1l?seo=true&videoFoam=true",
+      "thumbnailUrl": null,
+      "transcript": []
+    }
+  ]
+}

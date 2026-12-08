@@ -40,9 +40,10 @@ def run_validator_single(lang: str, slug: str, lesson_slug: str) -> tuple[bool, 
 def build_catalog_job(lang: str) -> str:
     src = str(NORM_DIR / "catalog.json")
     dst = str(TRANS_DIR / lang / "catalog.json")
-    return f"""Translate the catalog metadata into {LANG_SPECS[lang]}.
+    return f"""Translate or update the catalog metadata into {LANG_SPECS[lang]}.
 
 Read: {src}
+If {dst} already exists, read it first and preserve its existing translated entries, adding/updating any missing slugs from {src}.
 Write valid JSON to: {dst}
 
 Required output JSON schema:
@@ -59,7 +60,7 @@ Required output JSON schema:
 }}
 
 Rules:
-- Include ALL 21 slugs from source `items`, and ALL `lessonTitles` slugs for each item.
+- Include ALL slugs from source `items`, and ALL `lessonTitles` slugs for each item.
 - Keep brand names (`Grok`, `Grok Bot`, `Grok Build`, `SpaceXSI`, `Cursor`, `MCP`, `GitHub`) natural and recognizable.
 - Write ONLY valid JSON using write_file (Overwrite: true). Do not wrap in markdown fences.
 - After writing, run `python3 {VALIDATOR} --check-catalog {lang}` via run_command to verify it exits 0.

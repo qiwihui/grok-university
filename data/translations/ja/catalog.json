@@ -67,6 +67,13 @@
         "quiz": "確認クイズ"
       }
     },
+    "getting-started-with-grok-bot-in-5-steps": {
+      "title": "5 ステップで始める Grok Bot",
+      "description": "5 つのステップで、Bot は単なる名前から、あなたの時間を節約するチームの一員へと変わります。",
+      "lessonTitles": {
+        "main": "5 ステップで始める Grok Bot"
+      }
+    },
     "getting-started-with-grok-build": {
       "title": "Grok Build 入門",
       "description": "モードの選択や Auto 機能の活用から変更のレビュー、ルールの設定まで、実際のコーディング作業を Grok Build に任せる方法を学びます。",

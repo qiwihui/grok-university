@@ -1,0 +1,12 @@
+<h3 id="key-takeaways">Key takeaways</h3>
+<ul>
+<li><strong>Start with the baseline.</strong> Privacy mode (zero data retention) is on by default for enterprise. Connect Single Sign-On (SSO) and consider requiring it, turn on System for Cross-domain Identity Management (SCIM) provisioning, and set allowed team IDs through Mobile Device Management (MDM) so company devices can't sign in to personal accounts.</li>
+<li><strong>Team defaults are the floor; groups only add.</strong> When a user's team and groups disagree, the most permissive value wins: highest spend limit, union of models, loosest setting. So keep team defaults strict and use groups to expand access for specific cohorts. SCIM-synced groups can also drive team membership.</li>
+<li><strong>Model cost is controlled at the variant level.</strong> Beyond turning providers and models on or off, admins can turn off thinking, fast, expanded-context, and high-effort variants. Effort levels on one model can differ about threefold in cost.</li>
+<li><strong>Spend limits can be hard or soft.</strong> Hard limits cut users off. Soft limits send an alert. Percentage alerts warn earlier in the month. The Cursor router can be made the default for new agents to nudge people toward cheaper choices.</li>
+<li><strong>Guardrails stack in layers.</strong> The run mode decides what needs approval. Auto-review is the recommended mode. The sandbox decides what can actually run and blocks network by default. Model Context Protocol (MCP) controls limit outside tools. Hooks are the deterministic last line, and they can fail closed.</li>
+<li><strong>Cloud agents get their own controls.</strong> Repo access, conversation retention, network egress, and private networking. Self-hosting is available but adds overhead.</li>
+<li><strong>Grok Bot reuses the same governance.</strong> Shared plugins and MCP policies, network egress control, team rules that members can't turn off, and enforced auto-review.</li>
+<li><strong>Observability has several sources.</strong> The audit log covers admin and security events, hooks handle prompt-level logging, and OpenTelemetry, the admin application programming interface (API), and analytics cover usage.</li>
+<li><strong>Automations can run under a service account</strong> so team-wide jobs don't drain one person's budget.</li>
+</ul>

@@ -1,0 +1,17 @@
+{
+  "courseSlug": "grok-bot-for-gtm-from-prospecting-to-customer-calls",
+  "lessonSlug": "watch-the-recording",
+  "title": "觀看錄影",
+  "type": "video",
+  "videos": [
+    {
+      "provider": "wistia",
+      "id": "dfhx3rv522",
+      "title": "03-grok-bot-for-gtm.curated.mp4",
+      "durationSeconds": 3182.0,
+      "embedUrl": "https://fast.wistia.net/embed/iframe/dfhx3rv522?seo=true&videoFoam=true",
+      "thumbnailUrl": null,
+      "transcript": []
+    }
+  ]
+}

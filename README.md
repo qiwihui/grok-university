@@ -3,7 +3,7 @@
 Multilingual static mirror of [learn.grok.com/catalog](https://learn.grok.com/catalog) deployed at [groku.qiwihui.com](https://groku.qiwihui.com).
 
 ## Coverage
-- **21 catalog items**: 17 publicly accessible items (3 standalone articles, 6 eLearning courses, 8 recorded webinars) plus 4 login-gated webinar previews with original `learn.grok.com` links.
+- **22 catalog items**: All 22 items (4 standalone articles, 6 eLearning courses, 12 recorded webinars) with full text, images, and video embeds; 5 end-of-course quizzes remain marked as login-gated on `learn.grok.com`.
 - **5 languages**: `en` (original), `zh-CN`, `zh-TW`, `ja`, `ko`.
 - **Videos & Transcripts**: Direct Mux (`player.mux.com`) and Wistia (`fast.wistia.net`) embeds, plus extracted and translated timestamped transcripts for all 12 Mux video lessons.
 

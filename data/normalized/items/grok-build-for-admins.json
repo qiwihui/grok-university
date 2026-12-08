@@ -9,25 +9,35 @@
   "coverImage": "/assets/img/22fa6ce87c15.png",
   "detailImage": "/assets/img/19593fb4ea8d.png",
   "sourceUrl": "https://learn.grok.com/courses/grok-build-for-admins",
-  "isPublic": false,
-  "openLessonCount": 0,
-  "gatedLessonCount": 2,
+  "isPublic": true,
+  "openLessonCount": 2,
+  "gatedLessonCount": 0,
   "lessons": [
     {
       "slug": "watch-the-recording",
       "title": "Watch the recording",
-      "access": "gated",
-      "type": "gated",
-      "videos": [],
+      "access": "open",
+      "type": "video",
+      "videos": [
+        {
+          "provider": "wistia",
+          "id": "x4pyov7t1l",
+          "title": "01-cursor-for-admins.mp4",
+          "durationSeconds": 3383.4,
+          "embedUrl": "https://fast.wistia.net/embed/iframe/x4pyov7t1l?seo=true&videoFoam=true",
+          "thumbnailUrl": null,
+          "transcript": []
+        }
+      ],
       "hasHtml": false
     },
     {
       "slug": "session-notes",
       "title": "Session notes",
-      "access": "gated",
-      "type": "gated",
+      "access": "open",
+      "type": "text",
       "videos": [],
-      "hasHtml": false
+      "hasHtml": true
     }
   ]
 }

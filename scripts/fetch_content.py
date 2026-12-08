@@ -41,6 +41,14 @@ def atomic_write_json(path: Path, obj: object) -> None:
     atomic_write_text(path, json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
 
 
+def strip_user_state(obj: object) -> object:
+    if isinstance(obj, dict):
+        return {k: strip_user_state(v) for k, v in obj.items() if not k.startswith("currentUser")}
+    if isinstance(obj, list):
+        return [strip_user_state(v) for v in obj]
+    return obj
+
+
 def fetch_bytes(url: str, cookie: str | None = None, accept: str = "*/*", timeout: int = 25) -> tuple[bytes, str]:
     headers = {"User-Agent": USER_AGENT, "Accept": accept}
     if cookie and url.startswith(BASE_URL):
@@ -247,7 +255,7 @@ def main() -> None:
         if not meta.get("hasMore") or not items or page >= 20:
             break
         page += 1
-    atomic_write_json(DATA_RAW / "catalog.json", {"pages": raw_pages, "contentItems": all_content_items})
+    atomic_write_json(DATA_RAW / "catalog.json", strip_user_state({"pages": raw_pages, "contentItems": all_content_items}))
 
     # Deduplicate by slug preserving catalog order
     seen_slugs: set[str] = set()
@@ -261,7 +269,7 @@ def main() -> None:
     # 2. Fetch raw course/article JSON concurrently
     def fetch_course(slug: str) -> tuple[str, dict]:
         data = fetch_json(f"{BASE_URL}/learn/courses?slug={urllib.parse.quote(slug)}&clientSlug=", cookie=cookie)
-        atomic_write_json(DATA_RAW / "courses" / f"{slug}.json", data)
+        atomic_write_json(DATA_RAW / "courses" / f"{slug}.json", strip_user_state(data))
         return slug, data
 
     raw_courses: dict[str, dict] = {}

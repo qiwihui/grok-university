@@ -9,25 +9,35 @@
   "coverImage": "/assets/img/ebd39d57d4fa.png",
   "detailImage": "/assets/img/9cfe265696a1.png",
   "sourceUrl": "https://learn.grok.com/courses/grok-bot-for-gtm-from-prospecting-to-customer-calls",
-  "isPublic": false,
-  "openLessonCount": 0,
-  "gatedLessonCount": 2,
+  "isPublic": true,
+  "openLessonCount": 2,
+  "gatedLessonCount": 0,
   "lessons": [
     {
       "slug": "watch-the-recording",
       "title": "Watch the recording",
-      "access": "gated",
-      "type": "gated",
-      "videos": [],
+      "access": "open",
+      "type": "video",
+      "videos": [
+        {
+          "provider": "wistia",
+          "id": "dfhx3rv522",
+          "title": "03-grok-bot-for-gtm.curated.mp4",
+          "durationSeconds": 3182.0,
+          "embedUrl": "https://fast.wistia.net/embed/iframe/dfhx3rv522?seo=true&videoFoam=true",
+          "thumbnailUrl": null,
+          "transcript": []
+        }
+      ],
       "hasHtml": false
     },
     {
       "slug": "session-notes",
       "title": "Session notes",
-      "access": "gated",
-      "type": "gated",
+      "access": "open",
+      "type": "text",
       "videos": [],
-      "hasHtml": false
+      "hasHtml": true
     }
   ]
 }

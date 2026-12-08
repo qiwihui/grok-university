@@ -67,6 +67,13 @@
         "quiz": "测验"
       }
     },
+    "getting-started-with-grok-bot-in-5-steps": {
+      "title": "5 步上手 Grok Bot",
+      "description": "只需 5 步，让你的机器人从一个名字成长为帮你节省时间的协作助手。",
+      "lessonTitles": {
+        "main": "5 步上手 Grok Bot"
+      }
+    },
     "getting-started-with-grok-build": {
       "title": "Grok Build 快速入门",
       "description": "将真实编程任务交给 Grok Build：从选择工作模式、启用 Auto 到审查代码变更与配置规则。",

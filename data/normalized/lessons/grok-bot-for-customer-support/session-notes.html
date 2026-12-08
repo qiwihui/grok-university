@@ -1,0 +1,12 @@
+<h3 id="key-takeaways">Key takeaways</h3>
+<ul>
+<li><strong>Grok Bot runs without you.</strong> Each bot has its own computer, so it keeps working when your laptop is closed. Routines are cron jobs or event-based triggers, and you create one by asking for it in plain conversation.</li>
+<li><strong>Connect your stack, and build what's missing.</strong> Marketplace connectors cover tools such as Plain, Zendesk, Intercom, Slack, and Notion. If a connector doesn't exist, you can have Grok Bot spin up a cloud agent to build it instead of waiting on a vendor.</li>
+<li><strong>Crawl, walk, run toward replies.</strong> First have the bot read tickets and summarize the root issue. Next have it post draft replies as notes on the ticket for review. Let it reply to customers only once you're confident. Evaluations (evals) and traces show its thinking and planned actions before it publishes.</li>
+<li><strong>Instructions in the knowledge base shape every reply.</strong> In the demo, the bot follows a written process on every run (read, look up knowledge, reply or hand off, act, leave a note). With no matching docs and an instruction to reply only when confident, it marks low confidence and hands off.</li>
+<li><strong>It applies internal policy without leaking it.</strong> It refunded a customer inside the refund window and canceled the subscription in Stripe. It denied a customer outside the window with a vague reply that didn't reveal the internal procedure, and offered to cancel at the end of the period.</li>
+<li><strong>Keep a person in charge of the knowledge base.</strong> When an answer was missing, the bot recommended adding it rather than doing it alone. David says you probably want the final say there, since a wrong entry could reach many customers.</li>
+<li><strong>The same knowledge base can answer teammates.</strong> An internal question-and-answer agent in Slack lets someone on the billing team ask for the internal refund procedure, which is not public information.</li>
+<li><strong>Start with one bot.</strong> The demo uses four bots (build, reply, alert, tune), but David recommends one generically named bot taught one workflow. Split into specialists when the scope grows or you need several running at once. Permissions can differ per bot.</li>
+<li><strong>Cost depends on how involved the loop is.</strong> His medium to complex tickets cost about $1 to $2 each. Batching simple tickets with a script brought them to about 20 cents each, compared with per-resolution support agents that charge at least a dollar.</li>
+</ul>

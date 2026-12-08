@@ -1,0 +1,17 @@
+{
+  "courseSlug": "grok-bot-for-enterprise-teams",
+  "lessonSlug": "watch-the-recording",
+  "title": "녹화 영상 보기",
+  "type": "video",
+  "videos": [
+    {
+      "provider": "wistia",
+      "id": "732kxd322u",
+      "title": "grok-bot-for-enterprise-teams.mp4",
+      "durationSeconds": 3315.8,
+      "embedUrl": "https://fast.wistia.net/embed/iframe/732kxd322u?seo=true&videoFoam=true",
+      "thumbnailUrl": null,
+      "transcript": []
+    }
+  ]
+}

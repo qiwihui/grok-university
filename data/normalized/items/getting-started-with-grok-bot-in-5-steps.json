@@ -1,0 +1,25 @@
+{
+  "slug": "getting-started-with-grok-bot-in-5-steps",
+  "title": "Getting Started With Grok Bot in 5 Steps",
+  "description": "In 5 steps, your Bot goes from a name to a teammate that saves you time.",
+  "metaDescription": "In 5 steps, your Bot goes from a name to a teammate that saves you time.",
+  "kind": "article",
+  "contentType": "Article",
+  "productArea": "Grok Bot",
+  "coverImage": "/assets/img/4ccc22575904.png",
+  "detailImage": "/assets/img/4ccc22575904.png",
+  "sourceUrl": "https://learn.grok.com/learn/article/getting-started-with-grok-bot-in-5-steps",
+  "isPublic": true,
+  "openLessonCount": 1,
+  "gatedLessonCount": 0,
+  "lessons": [
+    {
+      "slug": "main",
+      "title": "Getting Started With Grok Bot in 5 Steps",
+      "access": "open",
+      "type": "article",
+      "videos": [],
+      "hasHtml": true
+    }
+  ]
+}
