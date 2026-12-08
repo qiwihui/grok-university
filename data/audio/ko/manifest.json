@@ -1,0 +1,360 @@
+{
+  "voice": "ko-KR-SunHiNeural",
+  "count": 59,
+  "items": {
+    "ai-adoption-maturity-model/main": {
+      "path": "/assets/audio/ko/ai-adoption-maturity-model__main.mp3",
+      "durationSeconds": 934.0,
+      "sizeBytes": 2802476,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "ai-durable-skills-framework/main": {
+      "path": "/assets/audio/ko/ai-durable-skills-framework__main.mp3",
+      "durationSeconds": 784.4,
+      "sizeBytes": 2353700,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/check-what-fills-your-agents-context-window": {
+      "path": "/assets/audio/ko/directing-agents__check-what-fills-your-agents-context-window.mp3",
+      "durationSeconds": 468.4,
+      "sizeBytes": 1405676,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/choose-between-a-rule-and-a-skill": {
+      "path": "/assets/audio/ko/directing-agents__choose-between-a-rule-and-a-skill.mp3",
+      "durationSeconds": 322.7,
+      "sizeBytes": 968564,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/choose-how-to-split-a-task-across-agents": {
+      "path": "/assets/audio/ko/directing-agents__choose-how-to-split-a-task-across-agents.mp3",
+      "durationSeconds": 390.6,
+      "sizeBytes": 1172036,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/choose-the-work-youll-hand-to-your-agents": {
+      "path": "/assets/audio/ko/directing-agents__choose-the-work-youll-hand-to-your-agents.mp3",
+      "durationSeconds": 348.3,
+      "sizeBytes": 1045172,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/connect-only-the-mcp-servers-your-workflow-needs": {
+      "path": "/assets/audio/ko/directing-agents__connect-only-the-mcp-servers-your-workflow-needs.mp3",
+      "durationSeconds": 501.2,
+      "sizeBytes": 1504100,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/package-your-teams-tool-workflow-as-a-plugin": {
+      "path": "/assets/audio/ko/directing-agents__package-your-teams-tool-workflow-as-a-plugin.mp3",
+      "durationSeconds": 447.3,
+      "sizeBytes": 1342388,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/point-each-agent-at-the-context-it-needs": {
+      "path": "/assets/audio/ko/directing-agents__point-each-agent-at-the-context-it-needs.mp3",
+      "durationSeconds": 607.4,
+      "sizeBytes": 1822556,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/run-a-task-with-multitask-and-review-the-result": {
+      "path": "/assets/audio/ko/directing-agents__run-a-task-with-multitask-and-review-the-result.mp3",
+      "durationSeconds": 662.8,
+      "sizeBytes": 1988804,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/set-up-a-plan-and-subagents-before-you-launch": {
+      "path": "/assets/audio/ko/directing-agents__set-up-a-plan-and-subagents-before-you-launch.mp3",
+      "durationSeconds": 717.2,
+      "sizeBytes": 2152028,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/share-a-skill-with-your-team-from-the-repo": {
+      "path": "/assets/audio/ko/directing-agents__share-a-skill-with-your-team-from-the-repo.mp3",
+      "durationSeconds": 440.6,
+      "sizeBytes": 1322084,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/start-a-new-agent-when-context-grows": {
+      "path": "/assets/audio/ko/directing-agents__start-a-new-agent-when-context-grows.mp3",
+      "durationSeconds": 295.5,
+      "sizeBytes": 886772,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "directing-agents/turn-an-instruction-you-repeat-into-a-skill": {
+      "path": "/assets/audio/ko/directing-agents__turn-an-instruction-you-repeat-into-a-skill.mp3",
+      "durationSeconds": 346.3,
+      "sizeBytes": 1039268,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-bot-in-5-steps/main": {
+      "path": "/assets/audio/ko/getting-started-with-grok-bot-in-5-steps__main.mp3",
+      "durationSeconds": 910.4,
+      "sizeBytes": 2731484,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/choose-ai-assisted-or-agent-first-work": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__choose-ai-assisted-or-agent-first-work.mp3",
+      "durationSeconds": 251.5,
+      "sizeBytes": 754796,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/complete-a-real-task-from-prompt-to-approved-changes": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__complete-a-real-task-from-prompt-to-approved-changes.mp3",
+      "durationSeconds": 486.1,
+      "sizeBytes": 1458740,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/connect-tools-with-mcp-and-track-work-in-canvas": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__connect-tools-with-mcp-and-track-work-in-canvas.mp3",
+      "durationSeconds": 384.4,
+      "sizeBytes": 1153604,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/find-the-work-an-agent-can-do-for-you": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__find-the-work-an-agent-can-do-for-you.mp3",
+      "durationSeconds": 327.0,
+      "sizeBytes": 981236,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/give-the-agent-what-it-needs-to-do-good-work": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__give-the-agent-what-it-needs-to-do-good-work.mp3",
+      "durationSeconds": 312.3,
+      "sizeBytes": 937172,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/let-auto-pick-the-model-for-each-task": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__let-auto-pick-the-model-for-each-task.mp3",
+      "durationSeconds": 223.2,
+      "sizeBytes": 670052,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/match-the-mode-to-the-task": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__match-the-mode-to-the-task.mp3",
+      "durationSeconds": 562.8,
+      "sizeBytes": 1688636,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/open-a-codebase-you-know-in-grok-build": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__open-a-codebase-you-know-in-grok-build.mp3",
+      "durationSeconds": 221.1,
+      "sizeBytes": 663644,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/review-steer-and-rewind-the-agents-changes": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__review-steer-and-rewind-the-agents-changes.mp3",
+      "durationSeconds": 524.5,
+      "sizeBytes": 1573796,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/set-rules-so-the-agent-follows-your-standards": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__set-rules-so-the-agent-follows-your-standards.mp3",
+      "durationSeconds": 418.6,
+      "sizeBytes": 1256204,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/what-is-grok-build": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__what-is-grok-build.mp3",
+      "durationSeconds": 435.3,
+      "sizeBytes": 1306388,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "getting-started-with-grok-build/work-within-your-organizations-controls": {
+      "path": "/assets/audio/ko/getting-started-with-grok-build__work-within-your-organizations-controls.mp3",
+      "durationSeconds": 146.0,
+      "sizeBytes": 438500,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-best-practices/main": {
+      "path": "/assets/audio/ko/grok-bot-best-practices__main.mp3",
+      "durationSeconds": 1321.4,
+      "sizeBytes": 3964628,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/add-and-customize-1-marketing-template": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__add-and-customize-1-marketing-template.mp3",
+      "durationSeconds": 147.5,
+      "sizeBytes": 442820,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/build-the-page-and-paused-ad-shell": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__build-the-page-and-paused-ad-shell.mp3",
+      "durationSeconds": 131.2,
+      "sizeBytes": 394076,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/connect-your-marketing-stack-to-bots": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__connect-your-marketing-stack-to-bots.mp3",
+      "durationSeconds": 189.5,
+      "sizeBytes": 568820,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/find-positioning-gaps-against-competitors": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__find-positioning-gaps-against-competitors.mp3",
+      "durationSeconds": 193.3,
+      "sizeBytes": 580268,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/guard-spend-publishing-and-sends": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__guard-spend-publishing-and-sends.mp3",
+      "durationSeconds": 125.2,
+      "sizeBytes": 376004,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/make-the-call-from-a-campaign-readout": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__make-the-call-from-a-campaign-readout.mp3",
+      "durationSeconds": 99.9,
+      "sizeBytes": 300188,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/run-campaigns-through-1-project-manager-bot": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__run-campaigns-through-1-project-manager-bot.mp3",
+      "durationSeconds": 196.2,
+      "sizeBytes": 588836,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/set-up-your-chief-of-staff-first": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__set-up-your-chief-of-staff-first.mp3",
+      "durationSeconds": 247.9,
+      "sizeBytes": 744140,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/split-your-launch-into-bot-jobs": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__split-your-launch-into-bot-jobs.mp3",
+      "durationSeconds": 229.0,
+      "sizeBytes": 687476,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/triage-your-ops-queue-with-bots": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__triage-your-ops-queue-with-bots.mp3",
+      "durationSeconds": 196.9,
+      "sizeBytes": 591140,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/try-it-find-your-positioning-gaps": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__try-it-find-your-positioning-gaps.mp3",
+      "durationSeconds": 19.8,
+      "sizeBytes": 59636,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/try-it-hand-off-1-real-campaign": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__try-it-hand-off-1-real-campaign.mp3",
+      "durationSeconds": 31.8,
+      "sizeBytes": 95636,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/try-it-revise-a-real-brief": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__try-it-revise-a-real-brief.mp3",
+      "durationSeconds": 17.9,
+      "sizeBytes": 53948,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/try-it-start-your-chief-of-staff": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__try-it-start-your-chief-of-staff.mp3",
+      "durationSeconds": 30.1,
+      "sizeBytes": 90596,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "grok-bot-for-marketing/turn-doc-comments-into-a-revised-brief": {
+      "path": "/assets/audio/ko/grok-bot-for-marketing__turn-doc-comments-into-a-revised-brief.mp3",
+      "durationSeconds": 195.7,
+      "sizeBytes": 587540,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/add-connected-apps-and-accounts": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__add-connected-apps-and-accounts.mp3",
+      "durationSeconds": 131.1,
+      "sizeBytes": 393644,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/build-a-small-specialist-roster": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__build-a-small-specialist-roster.mp3",
+      "durationSeconds": 144.7,
+      "sizeBytes": 434540,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/create-a-focused-bot": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__create-a-focused-bot.mp3",
+      "durationSeconds": 191.1,
+      "sizeBytes": 573644,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/create-a-routine-that-runs-alone": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__create-a-routine-that-runs-alone.mp3",
+      "durationSeconds": 178.2,
+      "sizeBytes": 534908,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/decide-when-to-use-a-focused-bot": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__decide-when-to-use-a-focused-bot.mp3",
+      "durationSeconds": 184.3,
+      "sizeBytes": 553196,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/finish-jobs-without-a-connected-app": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__finish-jobs-without-a-connected-app.mp3",
+      "durationSeconds": 141.1,
+      "sizeBytes": 423740,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/finish-one-real-task-end-to-end": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__finish-one-real-task-end-to-end.mp3",
+      "durationSeconds": 177.8,
+      "sizeBytes": 533828,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/keep-work-moving-from-mobile": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__keep-work-moving-from-mobile.mp3",
+      "durationSeconds": 128.7,
+      "sizeBytes": 386372,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/meet-grok-bot": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__meet-grok-bot.mp3",
+      "durationSeconds": 355.1,
+      "sizeBytes": 1065764,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/point-the-bot-at-your-work": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__point-the-bot-at-your-work.mp3",
+      "durationSeconds": 212.6,
+      "sizeBytes": 638156,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/set-allow-and-ask-rules": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__set-allow-and-ask-rules.mp3",
+      "durationSeconds": 135.2,
+      "sizeBytes": 406028,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/set-up-your-primary-bot": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__set-up-your-primary-bot.mp3",
+      "durationSeconds": 320.2,
+      "sizeBytes": 960860,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/share-a-bot-with-your-team": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__share-a-bot-with-your-team.mp3",
+      "durationSeconds": 214.0,
+      "sizeBytes": 642260,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/test-a-workflow-before-you-trust-it": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__test-a-workflow-before-you-trust-it.mp3",
+      "durationSeconds": 155.6,
+      "sizeBytes": 467156,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/turn-a-workflow-into-a-skill": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__turn-a-workflow-into-a-skill.mp3",
+      "durationSeconds": 141.9,
+      "sizeBytes": 426116,
+      "voice": "ko-KR-SunHiNeural"
+    },
+    "introduction-to-grok-bot/write-standing-preferences-that-stick": {
+      "path": "/assets/audio/ko/introduction-to-grok-bot__write-standing-preferences-that-stick.mp3",
+      "durationSeconds": 162.3,
+      "sizeBytes": 487316,
+      "voice": "ko-KR-SunHiNeural"
+    }
+  }
+}
