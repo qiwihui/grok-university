@@ -20,6 +20,32 @@
       var chosen = langSelect.value;
       var pathRest = langSelect.getAttribute("data-rest") || "/";
       localStorage.setItem("groku-lang", chosen);
+      var bestPlayer = null;
+      var bestScore = -1;
+      document.querySelectorAll(".synced-player[data-sub-key]").forEach(function (playerEl) {
+        var v = playerEl.querySelector("video.synced-video");
+        var sk = playerEl.getAttribute("data-sub-key") || "";
+        if (!v || !sk || !(v.currentTime > 0.5)) return;
+        var playingBonus = !v.paused ? 1000000 : 0;
+        var score = playingBonus + v.currentTime;
+        if (score > bestScore) {
+          bestScore = score;
+          bestPlayer = { subKey: sk, time: v.currentTime, wasPlaying: !v.paused };
+        }
+      });
+      if (bestPlayer) {
+        try {
+          sessionStorage.setItem(
+            "groku-video-resume",
+            JSON.stringify({
+              subKey: bestPlayer.subKey,
+              time: bestPlayer.time,
+              wasPlaying: bestPlayer.wasPlaying,
+              ts: Date.now(),
+            })
+          );
+        } catch (_e) {}
+      }
       window.location.href = "/" + chosen + pathRest;
     });
   }
@@ -591,10 +617,31 @@
 
   // 13. Unified HLS Video Player (Mux + Wistia)
   document.querySelectorAll(".synced-player[data-sub-key]").forEach(function (playerEl) {
+    var subKey = playerEl.getAttribute("data-sub-key") || "";
     var pageLang = (playerEl.getAttribute("data-lang") || document.documentElement.lang || "en").toLowerCase();
     var hlsSrc = playerEl.getAttribute("data-hls-src");
     var fallbackIframe = playerEl.getAttribute("data-fallback-iframe") || "";
     var videoEl = playerEl.querySelector("video.synced-video");
+
+    var resumeTime = 0;
+    var resumeWasPlaying = false;
+    try {
+      var rawResume = sessionStorage.getItem("groku-video-resume");
+      if (rawResume) {
+        var parsedResume = JSON.parse(rawResume);
+        if (
+          parsedResume &&
+          parsedResume.subKey === subKey &&
+          typeof parsedResume.time === "number" &&
+          parsedResume.time > 0.5 &&
+          Date.now() - (parsedResume.ts || 0) < 30000
+        ) {
+          sessionStorage.removeItem("groku-video-resume");
+          resumeTime = parsedResume.time;
+          resumeWasPlaying = !!parsedResume.wasPlaying;
+        }
+      }
+    } catch (_e) {}
 
     function mountFallbackIframe() {
       if (!fallbackIframe) return;
@@ -620,8 +667,33 @@
         }
       }
 
+      var resumeApplied = false;
+      function applyResume() {
+        if (resumeApplied || !(resumeTime > 0)) return;
+        resumeApplied = true;
+        var target =
+          isFinite(videoEl.duration) && videoEl.duration > 0
+            ? Math.min(resumeTime, Math.max(0, videoEl.duration - 0.5))
+            : resumeTime;
+        try {
+          if (Math.abs(videoEl.currentTime - target) > 1) {
+            videoEl.currentTime = target;
+          }
+          if (resumeWasPlaying) {
+            var p = videoEl.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+        } catch (_e) {}
+      }
+
       activateDefaultTrack();
-      videoEl.addEventListener("loadedmetadata", activateDefaultTrack);
+      videoEl.addEventListener("loadedmetadata", function () {
+        activateDefaultTrack();
+        applyResume();
+      });
+      if (resumeTime > 0) {
+        videoEl.addEventListener("canplay", applyResume);
+      }
       if (videoEl.textTracks && videoEl.textTracks.addEventListener) {
         videoEl.textTracks.addEventListener("addtrack", function (ev) {
           if (ev && ev.track && !ev.track.id) {
@@ -633,11 +705,15 @@
       }
 
       if (window.Hls && window.Hls.isSupported()) {
-        var hls = new window.Hls({
+        var hlsCfg = {
           enableWebVTT: false,
           enableIMSC1: false,
           enableCEA708Captions: false,
-        });
+        };
+        if (resumeTime > 0) {
+          hlsCfg.startPosition = resumeTime;
+        }
+        var hls = new window.Hls(hlsCfg);
         hls.loadSource(hlsSrc);
         hls.attachMedia(videoEl);
         hls.on(window.Hls.Events.ERROR, function (_ev, data) {
