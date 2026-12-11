@@ -127,6 +127,8 @@ def verify_files() -> list[str]:
             errs.append(f"{rel_hf}: legacy synced-caption-bar present")
         if "transcript-box" in txt:
             errs.append(f"{rel_hf}: transcript-box should be hidden/removed")
+        if "https://www.googletagmanager.com/gtm.js?id=GTM-KH6SLLNB" not in txt:
+            errs.append(f"{rel_hf}: missing Google Tag GTM-KH6SLLNB")
 
         if rel_hf in ("404.html", "index.html") or rel_hf.endswith("/dashboard/index.html") or rel_hf.endswith("/main/index.html"):
             if "noindex" not in txt:

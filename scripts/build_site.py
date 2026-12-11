@@ -53,6 +53,12 @@ AI_BOTS = [
     "Google-Extended",
     "Applebot-Extended",
 ]
+GOOGLE_TAG_SNIPPET = """  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KH6SLLNB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>"""
 
 _SUB_TEXT_CACHE: dict[tuple[str, str], str] = {}
 
@@ -432,6 +438,7 @@ def render_shell(
 <html lang="{e(lang)}">
 <head>
   <meta charset="utf-8" />
+{GOOGLE_TAG_SNIPPET}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d10" />
@@ -753,6 +760,7 @@ def main() -> None:
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+{GOOGLE_TAG_SNIPPET}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d10" />
